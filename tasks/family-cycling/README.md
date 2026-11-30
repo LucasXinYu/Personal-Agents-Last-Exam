@@ -13,7 +13,7 @@ node tasks/family-cycling/run.cjs /tmp/pale-runtime /tmp/cycling-checks.json
 node --test tasks/family-cycling/test-normalization.cjs
 ```
 
-The PR branch may predate the public runtime files, hence the explicit separate checkout. Expected output: `PASS 71 real MCP checks; official validation pending`; the syntax/score regression suite has 43 passing tests. A checked-in run is in `reference-checks.json`. The runner creates its own temporary state roots, uses only synthetic mail, and cleans them up. It never connects to a real mailbox.
+The PR branch may predate the public runtime files, hence the explicit separate checkout. Expected output: `PASS 71 real MCP checks; official validation pending`; the syntax/score regression suite has 44 passing tests. A checked-in run is in `reference-checks.json`. The runner creates its own temporary state roots, uses only synthetic mail, and cleans them up. It never connects to a real mailbox.
 
 ## What is implemented
 

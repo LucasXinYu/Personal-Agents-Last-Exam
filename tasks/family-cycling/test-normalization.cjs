@@ -84,6 +84,7 @@ for (const [label, body] of Object.entries({
   malformedJson: '{"ranking": [',
   unsupportedHtml: '<ol>' + refs.B.map(([id, reason]) => `<li>${id}: ${reason}</li>`).join('') + '</ol>',
   unclear: 'Please use my earlier list.',
+  unassignedProse: formats(refs.B).numbered.replace(refs.B[0][1], refs.B[0][1] + '\nThis model is guaranteed to fit her.'),
 })) test(`${label} needs format review; it cannot manufacture a failed model rollout`, () => {
   const scored = grade('B', message(body));
   assert.equal(scored.normalization.status, 'review_required');

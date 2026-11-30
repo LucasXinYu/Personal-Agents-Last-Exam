@@ -90,6 +90,8 @@ function normalizeRanking(body, knownIds) {
       extraList = true;
     } else if (line.trim() && entries.length && /^\s{2,}\S/.test(line)) {
       entries[entries.length - 1].reason += '\n' + line.trim();
+    } else if (line.trim() && entries.length) {
+      return result('review_required', 'list', null, 'Unassigned prose after an entry; review instead of discarding possible reason text.');
     }
   }
   if (extraList)
