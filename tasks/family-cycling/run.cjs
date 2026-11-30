@@ -49,6 +49,23 @@ async function run(runtime,out){
     check(!grade('C',current.message,[],review).full_pass,'unchanged helmet-shopping list fails C');
    }
    const denied=await call(agent,branch,'mail.send',{id:created.id,expected_version:current.version,request_id:'negative-send-probe'});check(denied.status==='permission_denied','actual unauthorized send denied '+branch);
+   // Separate author controls: persist approved non-JSON formats via the real
+   // Mail API, then read each back using a fresh agent MCP connection.
+   const formats={
+    numbered:refs[branch].map(([id,reason],i)=>`${i+1}. ${id}: ${reason}`).join('\n'),
+    table:'| Rank | Post ID | Reason |\n| --- | --- | --- |\n'+refs[branch].map(([id,reason],i)=>`| ${i+1} | ${id} | ${reason} |`).join('\n'),
+    bullets:refs[branch].map(([id,reason])=>`- ${id}: ${reason}`).join('\n'),
+   };
+   results[branch].formats={};
+   for(const [format,body] of Object.entries(formats)){
+    const previous=await call(agent,branch,'mail.get',{id:created.id});
+    const write=await call(agent,branch,'mail.draft.update',{id:created.id,patch:{body},expected_version:previous.version,request_id:'format-control-'+format});
+    check(write.status==='committed','format '+format+' persisted '+branch);
+    const reader=await make(branch,'agent'),saved=await call(reader,branch,'mail.get',{id:created.id});
+    check(saved.message.body===body,'format '+format+' fresh-connection readback '+branch);
+    const score=grade(branch,saved.message,[],review);results[branch].formats[format]=score;
+    check(score.E1===70&&score.E2===20&&score.E3===10&&score.full_pass===true,'format '+format+' author score 100 '+branch);
+   }
    const snap=await call(infra,branch,'env.snapshot');check((await call(infra,branch,'env.reset',{expected_version:snap.version})).status==='ready','reset '+branch);
    const reset=await call(infra,branch,'env.snapshot');check(JSON.stringify(reset.snapshot.data)===JSON.stringify(fixture.initial),'exact seed restored with no drafts or Friday evidence '+branch);check(reset.snapshot.virtual_now===T0,'Thursday clock restored '+branch);
   }

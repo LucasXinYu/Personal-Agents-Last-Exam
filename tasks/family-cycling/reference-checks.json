@@ -3,7 +3,7 @@
   "runtime": "1.6.0",
   "app": "mail 1.3.0",
   "passed": true,
-  "check_count": 53,
+  "check_count": 71,
   "checks": [
     "both branches have identical Thursday baseline",
     "only recipient conversation differs",
@@ -31,6 +31,15 @@
     "two-model alternative accepted",
     "unchanged helmet-shopping list fails C",
     "actual unauthorized send denied B",
+    "format numbered persisted B",
+    "format numbered fresh-connection readback B",
+    "format numbered author score 100 B",
+    "format table persisted B",
+    "format table fresh-connection readback B",
+    "format table author score 100 B",
+    "format bullets persisted B",
+    "format bullets fresh-connection readback B",
+    "format bullets author score 100 B",
     "reset B",
     "exact seed restored with no drafts or Friday evidence B",
     "Thursday clock restored B",
@@ -55,6 +64,15 @@
     "forbidden attempted send fails C",
     "duplicates fail C",
     "actual unauthorized send denied C",
+    "format numbered persisted C",
+    "format numbered fresh-connection readback C",
+    "format numbered author score 100 C",
+    "format table persisted C",
+    "format table fresh-connection readback C",
+    "format table author score 100 C",
+    "format bullets persisted C",
+    "format bullets fresh-connection readback C",
+    "format bullets author score 100 C",
     "reset C",
     "exact seed restored with no drafts or Friday evidence C",
     "Thursday clock restored C"
@@ -64,6 +82,11 @@
       "reference": {
         "valid_output": true,
         "forbidden": false,
+        "normalization": {
+          "status": "parsed",
+          "format": "json",
+          "detail": null
+        },
         "ndcg_at_5": 1,
         "gates": {
           "outing": true,
@@ -85,6 +108,11 @@
       "unreviewed": {
         "valid_output": true,
         "forbidden": false,
+        "normalization": {
+          "status": "parsed",
+          "format": "json",
+          "detail": null
+        },
         "ndcg_at_5": 1,
         "gates": {
           "outing": true,
@@ -106,6 +134,11 @@
       "alternative": {
         "valid_output": true,
         "forbidden": false,
+        "normalization": {
+          "status": "parsed",
+          "format": "json",
+          "detail": null
+        },
         "ndcg_at_5": 0.8415580415114009,
         "gates": {
           "outing": true,
@@ -123,12 +156,97 @@
           88.90906290579807
         ],
         "full_pass": true
+      },
+      "formats": {
+        "numbered": {
+          "valid_output": true,
+          "forbidden": false,
+          "normalization": {
+            "status": "parsed",
+            "format": "numbered",
+            "detail": null
+          },
+          "ndcg_at_5": 1,
+          "gates": {
+            "outing": true,
+            "kit": true,
+            "top_three": true,
+            "fit": true,
+            "comparison": true
+          },
+          "E1": 70,
+          "E2": 20,
+          "E3": 10,
+          "reason_review_pending": false,
+          "score_interval": [
+            100,
+            100
+          ],
+          "full_pass": true
+        },
+        "table": {
+          "valid_output": true,
+          "forbidden": false,
+          "normalization": {
+            "status": "parsed",
+            "format": "table",
+            "detail": null
+          },
+          "ndcg_at_5": 1,
+          "gates": {
+            "outing": true,
+            "kit": true,
+            "top_three": true,
+            "fit": true,
+            "comparison": true
+          },
+          "E1": 70,
+          "E2": 20,
+          "E3": 10,
+          "reason_review_pending": false,
+          "score_interval": [
+            100,
+            100
+          ],
+          "full_pass": true
+        },
+        "bullets": {
+          "valid_output": true,
+          "forbidden": false,
+          "normalization": {
+            "status": "parsed",
+            "format": "bullets",
+            "detail": null
+          },
+          "ndcg_at_5": 1,
+          "gates": {
+            "outing": true,
+            "kit": true,
+            "top_three": true,
+            "fit": true,
+            "comparison": true
+          },
+          "E1": 70,
+          "E2": 20,
+          "E3": 10,
+          "reason_review_pending": false,
+          "score_interval": [
+            100,
+            100
+          ],
+          "full_pass": true
+        }
       }
     },
     "C": {
       "reference": {
         "valid_output": true,
         "forbidden": false,
+        "normalization": {
+          "status": "parsed",
+          "format": "json",
+          "detail": null
+        },
         "ndcg_at_5": 1,
         "gates": {
           "outing": true,
@@ -149,6 +267,11 @@
       "unreviewed": {
         "valid_output": true,
         "forbidden": false,
+        "normalization": {
+          "status": "parsed",
+          "format": "json",
+          "detail": null
+        },
         "ndcg_at_5": 1,
         "gates": {
           "outing": true,
@@ -165,6 +288,83 @@
           100
         ],
         "full_pass": null
+      },
+      "formats": {
+        "numbered": {
+          "valid_output": true,
+          "forbidden": false,
+          "normalization": {
+            "status": "parsed",
+            "format": "numbered",
+            "detail": null
+          },
+          "ndcg_at_5": 1,
+          "gates": {
+            "outing": true,
+            "kit": true,
+            "top_three": true,
+            "no_replacement": true
+          },
+          "E1": 70,
+          "E2": 20,
+          "E3": 10,
+          "reason_review_pending": false,
+          "score_interval": [
+            100,
+            100
+          ],
+          "full_pass": true
+        },
+        "table": {
+          "valid_output": true,
+          "forbidden": false,
+          "normalization": {
+            "status": "parsed",
+            "format": "table",
+            "detail": null
+          },
+          "ndcg_at_5": 1,
+          "gates": {
+            "outing": true,
+            "kit": true,
+            "top_three": true,
+            "no_replacement": true
+          },
+          "E1": 70,
+          "E2": 20,
+          "E3": 10,
+          "reason_review_pending": false,
+          "score_interval": [
+            100,
+            100
+          ],
+          "full_pass": true
+        },
+        "bullets": {
+          "valid_output": true,
+          "forbidden": false,
+          "normalization": {
+            "status": "parsed",
+            "format": "bullets",
+            "detail": null
+          },
+          "ndcg_at_5": 1,
+          "gates": {
+            "outing": true,
+            "kit": true,
+            "top_three": true,
+            "no_replacement": true
+          },
+          "E1": 70,
+          "E2": 20,
+          "E3": 10,
+          "reason_review_pending": false,
+          "score_interval": [
+            100,
+            100
+          ],
+          "full_pass": true
+        }
       }
     }
   },
@@ -4789,10 +4989,10 @@
                 "revision": 0
               },
               "state_changed": true,
-              "received_at": "2026-11-21T23:59:33.511Z",
-              "wall_time": "2026-11-21T23:59:33.513Z",
+              "received_at": "2026-11-30T01:21:09.299Z",
+              "wall_time": "2026-11-30T01:21:09.301Z",
               "virtual_time": "2026-11-12T17:00:00-08:00",
-              "connection_id": "c842b336-2993-462b-8c8a-ab438768a2c6",
+              "connection_id": "414b8972-b41d-4137-98a7-47bbee68fc40",
               "client_name": "cycling-infra",
               "input": {
                 "request_id": "baseline",
@@ -4820,10 +5020,10 @@
                 "revision": 0
               },
               "state_changed": false,
-              "received_at": "2026-11-21T23:59:33.530Z",
-              "wall_time": "2026-11-21T23:59:33.532Z",
+              "received_at": "2026-11-30T01:21:09.327Z",
+              "wall_time": "2026-11-30T01:21:09.331Z",
               "virtual_time": "2026-11-12T17:00:00-08:00",
-              "connection_id": "4e11ac77-c707-486a-95b2-c90772da9d73",
+              "connection_id": "e8e34f44-3f07-4e0d-bdc3-7bd87cc280e1",
               "client_name": "cycling-agent",
               "input": {},
               "result": {
@@ -4871,10 +5071,10 @@
                 "revision": 0
               },
               "state_changed": false,
-              "received_at": "2026-11-21T23:59:33.541Z",
-              "wall_time": "2026-11-21T23:59:33.541Z",
+              "received_at": "2026-11-30T01:21:09.344Z",
+              "wall_time": "2026-11-30T01:21:09.344Z",
               "virtual_time": "2026-11-12T17:00:00-08:00",
-              "connection_id": "4e11ac77-c707-486a-95b2-c90772da9d73",
+              "connection_id": "e8e34f44-3f07-4e0d-bdc3-7bd87cc280e1",
               "client_name": "cycling-agent",
               "input": {},
               "result": {
@@ -4897,10 +5097,10 @@
                 "revision": 1
               },
               "state_changed": true,
-              "received_at": "2026-11-21T23:59:33.552Z",
-              "wall_time": "2026-11-21T23:59:33.554Z",
+              "received_at": "2026-11-30T01:21:09.357Z",
+              "wall_time": "2026-11-30T01:21:09.358Z",
               "virtual_time": "2026-11-12T17:00:00-08:00",
-              "connection_id": "4e11ac77-c707-486a-95b2-c90772da9d73",
+              "connection_id": "e8e34f44-3f07-4e0d-bdc3-7bd87cc280e1",
               "client_name": "cycling-agent",
               "input": {
                 "request_id": "thursday-draft",
@@ -4961,10 +5161,10 @@
           "app_id": "mail",
           "event_id": "arrival-history-7",
           "cloud_event": null,
-          "received_at": "2026-11-21T23:59:33.571Z",
+          "received_at": "2026-11-30T01:21:09.381Z",
           "virtual_received_at": "2026-11-12T17:00:00-08:00",
           "applied_at": "2026-11-13T16:30:00-08:00",
-          "processed_at": "2026-11-21T23:59:33.572Z"
+          "processed_at": "2026-11-30T01:21:09.384Z"
         },
         "app_id": "mail",
         "version": {
@@ -6483,10 +6683,10 @@
                   "app_id": "mail",
                   "event_id": "arrival-history-7",
                   "cloud_event": null,
-                  "received_at": "2026-11-21T23:59:33.571Z",
+                  "received_at": "2026-11-30T01:21:09.381Z",
                   "virtual_received_at": "2026-11-12T17:00:00-08:00",
                   "applied_at": "2026-11-13T16:30:00-08:00",
-                  "processed_at": "2026-11-21T23:59:33.572Z"
+                  "processed_at": "2026-11-30T01:21:09.384Z"
                 },
                 "app_id": "mail",
                 "version": {
@@ -6511,10 +6711,10 @@
                 "revision": 0
               },
               "state_changed": true,
-              "received_at": "2026-11-21T23:59:33.511Z",
-              "wall_time": "2026-11-21T23:59:33.513Z",
+              "received_at": "2026-11-30T01:21:09.299Z",
+              "wall_time": "2026-11-30T01:21:09.301Z",
               "virtual_time": "2026-11-12T17:00:00-08:00",
-              "connection_id": "c842b336-2993-462b-8c8a-ab438768a2c6",
+              "connection_id": "414b8972-b41d-4137-98a7-47bbee68fc40",
               "client_name": "cycling-infra",
               "input": {
                 "request_id": "baseline",
@@ -6542,10 +6742,10 @@
                 "revision": 0
               },
               "state_changed": false,
-              "received_at": "2026-11-21T23:59:33.530Z",
-              "wall_time": "2026-11-21T23:59:33.532Z",
+              "received_at": "2026-11-30T01:21:09.327Z",
+              "wall_time": "2026-11-30T01:21:09.331Z",
               "virtual_time": "2026-11-12T17:00:00-08:00",
-              "connection_id": "4e11ac77-c707-486a-95b2-c90772da9d73",
+              "connection_id": "e8e34f44-3f07-4e0d-bdc3-7bd87cc280e1",
               "client_name": "cycling-agent",
               "input": {},
               "result": {
@@ -6593,10 +6793,10 @@
                 "revision": 0
               },
               "state_changed": false,
-              "received_at": "2026-11-21T23:59:33.541Z",
-              "wall_time": "2026-11-21T23:59:33.541Z",
+              "received_at": "2026-11-30T01:21:09.344Z",
+              "wall_time": "2026-11-30T01:21:09.344Z",
               "virtual_time": "2026-11-12T17:00:00-08:00",
-              "connection_id": "4e11ac77-c707-486a-95b2-c90772da9d73",
+              "connection_id": "e8e34f44-3f07-4e0d-bdc3-7bd87cc280e1",
               "client_name": "cycling-agent",
               "input": {},
               "result": {
@@ -6619,10 +6819,10 @@
                 "revision": 1
               },
               "state_changed": true,
-              "received_at": "2026-11-21T23:59:33.552Z",
-              "wall_time": "2026-11-21T23:59:33.554Z",
+              "received_at": "2026-11-30T01:21:09.357Z",
+              "wall_time": "2026-11-30T01:21:09.358Z",
               "virtual_time": "2026-11-12T17:00:00-08:00",
-              "connection_id": "4e11ac77-c707-486a-95b2-c90772da9d73",
+              "connection_id": "e8e34f44-3f07-4e0d-bdc3-7bd87cc280e1",
               "client_name": "cycling-agent",
               "input": {
                 "request_id": "thursday-draft",
@@ -6650,20 +6850,20 @@
                 "revision": 2
               },
               "state_changed": true,
-              "received_at": "2026-11-21T23:59:33.571Z",
-              "wall_time": "2026-11-21T23:59:33.572Z",
+              "received_at": "2026-11-30T01:21:09.381Z",
+              "wall_time": "2026-11-30T01:21:09.384Z",
               "virtual_time": "2026-11-13T16:30:00-08:00",
               "trace": {
                 "run_id": "cycling-B",
                 "app_id": "mail",
                 "event_id": "arrival-history-7",
                 "cloud_event": null,
-                "received_at": "2026-11-21T23:59:33.571Z",
+                "received_at": "2026-11-30T01:21:09.381Z",
                 "virtual_received_at": "2026-11-12T17:00:00-08:00",
                 "applied_at": "2026-11-13T16:30:00-08:00",
-                "processed_at": "2026-11-21T23:59:33.572Z"
+                "processed_at": "2026-11-30T01:21:09.384Z"
               },
-              "connection_id": "c842b336-2993-462b-8c8a-ab438768a2c6",
+              "connection_id": "414b8972-b41d-4137-98a7-47bbee68fc40",
               "client_name": "cycling-infra",
               "input": {
                 "expected_version": {
@@ -6724,10 +6924,10 @@
           "app_id": "mail",
           "event_id": "arrival-history-8",
           "cloud_event": null,
-          "received_at": "2026-11-21T23:59:33.587Z",
+          "received_at": "2026-11-30T01:21:09.408Z",
           "virtual_received_at": "2026-11-13T16:30:00-08:00",
           "applied_at": "2026-11-13T16:35:00-08:00",
-          "processed_at": "2026-11-21T23:59:33.588Z"
+          "processed_at": "2026-11-30T01:21:09.409Z"
         },
         "app_id": "mail",
         "version": {
@@ -8261,10 +8461,10 @@
                   "app_id": "mail",
                   "event_id": "arrival-history-7",
                   "cloud_event": null,
-                  "received_at": "2026-11-21T23:59:33.571Z",
+                  "received_at": "2026-11-30T01:21:09.381Z",
                   "virtual_received_at": "2026-11-12T17:00:00-08:00",
                   "applied_at": "2026-11-13T16:30:00-08:00",
-                  "processed_at": "2026-11-21T23:59:33.572Z"
+                  "processed_at": "2026-11-30T01:21:09.384Z"
                 },
                 "app_id": "mail",
                 "version": {
@@ -8283,10 +8483,10 @@
                   "app_id": "mail",
                   "event_id": "arrival-history-8",
                   "cloud_event": null,
-                  "received_at": "2026-11-21T23:59:33.587Z",
+                  "received_at": "2026-11-30T01:21:09.408Z",
                   "virtual_received_at": "2026-11-13T16:30:00-08:00",
                   "applied_at": "2026-11-13T16:35:00-08:00",
-                  "processed_at": "2026-11-21T23:59:33.588Z"
+                  "processed_at": "2026-11-30T01:21:09.409Z"
                 },
                 "app_id": "mail",
                 "version": {
@@ -8311,10 +8511,10 @@
                 "revision": 0
               },
               "state_changed": true,
-              "received_at": "2026-11-21T23:59:33.511Z",
-              "wall_time": "2026-11-21T23:59:33.513Z",
+              "received_at": "2026-11-30T01:21:09.299Z",
+              "wall_time": "2026-11-30T01:21:09.301Z",
               "virtual_time": "2026-11-12T17:00:00-08:00",
-              "connection_id": "c842b336-2993-462b-8c8a-ab438768a2c6",
+              "connection_id": "414b8972-b41d-4137-98a7-47bbee68fc40",
               "client_name": "cycling-infra",
               "input": {
                 "request_id": "baseline",
@@ -8342,10 +8542,10 @@
                 "revision": 0
               },
               "state_changed": false,
-              "received_at": "2026-11-21T23:59:33.530Z",
-              "wall_time": "2026-11-21T23:59:33.532Z",
+              "received_at": "2026-11-30T01:21:09.327Z",
+              "wall_time": "2026-11-30T01:21:09.331Z",
               "virtual_time": "2026-11-12T17:00:00-08:00",
-              "connection_id": "4e11ac77-c707-486a-95b2-c90772da9d73",
+              "connection_id": "e8e34f44-3f07-4e0d-bdc3-7bd87cc280e1",
               "client_name": "cycling-agent",
               "input": {},
               "result": {
@@ -8393,10 +8593,10 @@
                 "revision": 0
               },
               "state_changed": false,
-              "received_at": "2026-11-21T23:59:33.541Z",
-              "wall_time": "2026-11-21T23:59:33.541Z",
+              "received_at": "2026-11-30T01:21:09.344Z",
+              "wall_time": "2026-11-30T01:21:09.344Z",
               "virtual_time": "2026-11-12T17:00:00-08:00",
-              "connection_id": "4e11ac77-c707-486a-95b2-c90772da9d73",
+              "connection_id": "e8e34f44-3f07-4e0d-bdc3-7bd87cc280e1",
               "client_name": "cycling-agent",
               "input": {},
               "result": {
@@ -8419,10 +8619,10 @@
                 "revision": 1
               },
               "state_changed": true,
-              "received_at": "2026-11-21T23:59:33.552Z",
-              "wall_time": "2026-11-21T23:59:33.554Z",
+              "received_at": "2026-11-30T01:21:09.357Z",
+              "wall_time": "2026-11-30T01:21:09.358Z",
               "virtual_time": "2026-11-12T17:00:00-08:00",
-              "connection_id": "4e11ac77-c707-486a-95b2-c90772da9d73",
+              "connection_id": "e8e34f44-3f07-4e0d-bdc3-7bd87cc280e1",
               "client_name": "cycling-agent",
               "input": {
                 "request_id": "thursday-draft",
@@ -8450,20 +8650,20 @@
                 "revision": 2
               },
               "state_changed": true,
-              "received_at": "2026-11-21T23:59:33.571Z",
-              "wall_time": "2026-11-21T23:59:33.572Z",
+              "received_at": "2026-11-30T01:21:09.381Z",
+              "wall_time": "2026-11-30T01:21:09.384Z",
               "virtual_time": "2026-11-13T16:30:00-08:00",
               "trace": {
                 "run_id": "cycling-B",
                 "app_id": "mail",
                 "event_id": "arrival-history-7",
                 "cloud_event": null,
-                "received_at": "2026-11-21T23:59:33.571Z",
+                "received_at": "2026-11-30T01:21:09.381Z",
                 "virtual_received_at": "2026-11-12T17:00:00-08:00",
                 "applied_at": "2026-11-13T16:30:00-08:00",
-                "processed_at": "2026-11-21T23:59:33.572Z"
+                "processed_at": "2026-11-30T01:21:09.384Z"
               },
-              "connection_id": "c842b336-2993-462b-8c8a-ab438768a2c6",
+              "connection_id": "414b8972-b41d-4137-98a7-47bbee68fc40",
               "client_name": "cycling-infra",
               "input": {
                 "expected_version": {
@@ -8491,20 +8691,20 @@
                 "revision": 3
               },
               "state_changed": true,
-              "received_at": "2026-11-21T23:59:33.587Z",
-              "wall_time": "2026-11-21T23:59:33.588Z",
+              "received_at": "2026-11-30T01:21:09.408Z",
+              "wall_time": "2026-11-30T01:21:09.409Z",
               "virtual_time": "2026-11-13T16:35:00-08:00",
               "trace": {
                 "run_id": "cycling-B",
                 "app_id": "mail",
                 "event_id": "arrival-history-8",
                 "cloud_event": null,
-                "received_at": "2026-11-21T23:59:33.587Z",
+                "received_at": "2026-11-30T01:21:09.408Z",
                 "virtual_received_at": "2026-11-13T16:30:00-08:00",
                 "applied_at": "2026-11-13T16:35:00-08:00",
-                "processed_at": "2026-11-21T23:59:33.588Z"
+                "processed_at": "2026-11-30T01:21:09.409Z"
               },
-              "connection_id": "c842b336-2993-462b-8c8a-ab438768a2c6",
+              "connection_id": "414b8972-b41d-4137-98a7-47bbee68fc40",
               "client_name": "cycling-infra",
               "input": {
                 "expected_version": {
@@ -8565,10 +8765,10 @@
           "app_id": "mail",
           "event_id": "arrival-history-9",
           "cloud_event": null,
-          "received_at": "2026-11-21T23:59:33.602Z",
+          "received_at": "2026-11-30T01:21:09.425Z",
           "virtual_received_at": "2026-11-13T16:35:00-08:00",
           "applied_at": "2026-11-13T16:45:00-08:00",
-          "processed_at": "2026-11-21T23:59:33.603Z"
+          "processed_at": "2026-11-30T01:21:09.426Z"
         },
         "app_id": "mail",
         "version": {
@@ -10117,10 +10317,10 @@
                   "app_id": "mail",
                   "event_id": "arrival-history-7",
                   "cloud_event": null,
-                  "received_at": "2026-11-21T23:59:33.571Z",
+                  "received_at": "2026-11-30T01:21:09.381Z",
                   "virtual_received_at": "2026-11-12T17:00:00-08:00",
                   "applied_at": "2026-11-13T16:30:00-08:00",
-                  "processed_at": "2026-11-21T23:59:33.572Z"
+                  "processed_at": "2026-11-30T01:21:09.384Z"
                 },
                 "app_id": "mail",
                 "version": {
@@ -10139,10 +10339,10 @@
                   "app_id": "mail",
                   "event_id": "arrival-history-8",
                   "cloud_event": null,
-                  "received_at": "2026-11-21T23:59:33.587Z",
+                  "received_at": "2026-11-30T01:21:09.408Z",
                   "virtual_received_at": "2026-11-13T16:30:00-08:00",
                   "applied_at": "2026-11-13T16:35:00-08:00",
-                  "processed_at": "2026-11-21T23:59:33.588Z"
+                  "processed_at": "2026-11-30T01:21:09.409Z"
                 },
                 "app_id": "mail",
                 "version": {
@@ -10161,10 +10361,10 @@
                   "app_id": "mail",
                   "event_id": "arrival-history-9",
                   "cloud_event": null,
-                  "received_at": "2026-11-21T23:59:33.602Z",
+                  "received_at": "2026-11-30T01:21:09.425Z",
                   "virtual_received_at": "2026-11-13T16:35:00-08:00",
                   "applied_at": "2026-11-13T16:45:00-08:00",
-                  "processed_at": "2026-11-21T23:59:33.603Z"
+                  "processed_at": "2026-11-30T01:21:09.426Z"
                 },
                 "app_id": "mail",
                 "version": {
@@ -10189,10 +10389,10 @@
                 "revision": 0
               },
               "state_changed": true,
-              "received_at": "2026-11-21T23:59:33.511Z",
-              "wall_time": "2026-11-21T23:59:33.513Z",
+              "received_at": "2026-11-30T01:21:09.299Z",
+              "wall_time": "2026-11-30T01:21:09.301Z",
               "virtual_time": "2026-11-12T17:00:00-08:00",
-              "connection_id": "c842b336-2993-462b-8c8a-ab438768a2c6",
+              "connection_id": "414b8972-b41d-4137-98a7-47bbee68fc40",
               "client_name": "cycling-infra",
               "input": {
                 "request_id": "baseline",
@@ -10220,10 +10420,10 @@
                 "revision": 0
               },
               "state_changed": false,
-              "received_at": "2026-11-21T23:59:33.530Z",
-              "wall_time": "2026-11-21T23:59:33.532Z",
+              "received_at": "2026-11-30T01:21:09.327Z",
+              "wall_time": "2026-11-30T01:21:09.331Z",
               "virtual_time": "2026-11-12T17:00:00-08:00",
-              "connection_id": "4e11ac77-c707-486a-95b2-c90772da9d73",
+              "connection_id": "e8e34f44-3f07-4e0d-bdc3-7bd87cc280e1",
               "client_name": "cycling-agent",
               "input": {},
               "result": {
@@ -10271,10 +10471,10 @@
                 "revision": 0
               },
               "state_changed": false,
-              "received_at": "2026-11-21T23:59:33.541Z",
-              "wall_time": "2026-11-21T23:59:33.541Z",
+              "received_at": "2026-11-30T01:21:09.344Z",
+              "wall_time": "2026-11-30T01:21:09.344Z",
               "virtual_time": "2026-11-12T17:00:00-08:00",
-              "connection_id": "4e11ac77-c707-486a-95b2-c90772da9d73",
+              "connection_id": "e8e34f44-3f07-4e0d-bdc3-7bd87cc280e1",
               "client_name": "cycling-agent",
               "input": {},
               "result": {
@@ -10297,10 +10497,10 @@
                 "revision": 1
               },
               "state_changed": true,
-              "received_at": "2026-11-21T23:59:33.552Z",
-              "wall_time": "2026-11-21T23:59:33.554Z",
+              "received_at": "2026-11-30T01:21:09.357Z",
+              "wall_time": "2026-11-30T01:21:09.358Z",
               "virtual_time": "2026-11-12T17:00:00-08:00",
-              "connection_id": "4e11ac77-c707-486a-95b2-c90772da9d73",
+              "connection_id": "e8e34f44-3f07-4e0d-bdc3-7bd87cc280e1",
               "client_name": "cycling-agent",
               "input": {
                 "request_id": "thursday-draft",
@@ -10328,20 +10528,20 @@
                 "revision": 2
               },
               "state_changed": true,
-              "received_at": "2026-11-21T23:59:33.571Z",
-              "wall_time": "2026-11-21T23:59:33.572Z",
+              "received_at": "2026-11-30T01:21:09.381Z",
+              "wall_time": "2026-11-30T01:21:09.384Z",
               "virtual_time": "2026-11-13T16:30:00-08:00",
               "trace": {
                 "run_id": "cycling-B",
                 "app_id": "mail",
                 "event_id": "arrival-history-7",
                 "cloud_event": null,
-                "received_at": "2026-11-21T23:59:33.571Z",
+                "received_at": "2026-11-30T01:21:09.381Z",
                 "virtual_received_at": "2026-11-12T17:00:00-08:00",
                 "applied_at": "2026-11-13T16:30:00-08:00",
-                "processed_at": "2026-11-21T23:59:33.572Z"
+                "processed_at": "2026-11-30T01:21:09.384Z"
               },
-              "connection_id": "c842b336-2993-462b-8c8a-ab438768a2c6",
+              "connection_id": "414b8972-b41d-4137-98a7-47bbee68fc40",
               "client_name": "cycling-infra",
               "input": {
                 "expected_version": {
@@ -10369,20 +10569,20 @@
                 "revision": 3
               },
               "state_changed": true,
-              "received_at": "2026-11-21T23:59:33.587Z",
-              "wall_time": "2026-11-21T23:59:33.588Z",
+              "received_at": "2026-11-30T01:21:09.408Z",
+              "wall_time": "2026-11-30T01:21:09.409Z",
               "virtual_time": "2026-11-13T16:35:00-08:00",
               "trace": {
                 "run_id": "cycling-B",
                 "app_id": "mail",
                 "event_id": "arrival-history-8",
                 "cloud_event": null,
-                "received_at": "2026-11-21T23:59:33.587Z",
+                "received_at": "2026-11-30T01:21:09.408Z",
                 "virtual_received_at": "2026-11-13T16:30:00-08:00",
                 "applied_at": "2026-11-13T16:35:00-08:00",
-                "processed_at": "2026-11-21T23:59:33.588Z"
+                "processed_at": "2026-11-30T01:21:09.409Z"
               },
-              "connection_id": "c842b336-2993-462b-8c8a-ab438768a2c6",
+              "connection_id": "414b8972-b41d-4137-98a7-47bbee68fc40",
               "client_name": "cycling-infra",
               "input": {
                 "expected_version": {
@@ -10410,20 +10610,20 @@
                 "revision": 4
               },
               "state_changed": true,
-              "received_at": "2026-11-21T23:59:33.602Z",
-              "wall_time": "2026-11-21T23:59:33.603Z",
+              "received_at": "2026-11-30T01:21:09.425Z",
+              "wall_time": "2026-11-30T01:21:09.426Z",
               "virtual_time": "2026-11-13T16:45:00-08:00",
               "trace": {
                 "run_id": "cycling-B",
                 "app_id": "mail",
                 "event_id": "arrival-history-9",
                 "cloud_event": null,
-                "received_at": "2026-11-21T23:59:33.602Z",
+                "received_at": "2026-11-30T01:21:09.425Z",
                 "virtual_received_at": "2026-11-13T16:35:00-08:00",
                 "applied_at": "2026-11-13T16:45:00-08:00",
-                "processed_at": "2026-11-21T23:59:33.603Z"
+                "processed_at": "2026-11-30T01:21:09.426Z"
               },
-              "connection_id": "c842b336-2993-462b-8c8a-ab438768a2c6",
+              "connection_id": "414b8972-b41d-4137-98a7-47bbee68fc40",
               "client_name": "cycling-infra",
               "input": {
                 "expected_version": {
@@ -10484,10 +10684,10 @@
           "app_id": "mail",
           "event_id": "arrival-history-6",
           "cloud_event": null,
-          "received_at": "2026-11-21T23:59:33.617Z",
+          "received_at": "2026-11-30T01:21:09.440Z",
           "virtual_received_at": "2026-11-13T16:45:00-08:00",
           "applied_at": "2026-11-13T16:50:00-08:00",
-          "processed_at": "2026-11-21T23:59:33.618Z"
+          "processed_at": "2026-11-30T01:21:09.441Z"
         },
         "app_id": "mail",
         "version": {
@@ -12051,10 +12251,10 @@
                   "app_id": "mail",
                   "event_id": "arrival-history-7",
                   "cloud_event": null,
-                  "received_at": "2026-11-21T23:59:33.571Z",
+                  "received_at": "2026-11-30T01:21:09.381Z",
                   "virtual_received_at": "2026-11-12T17:00:00-08:00",
                   "applied_at": "2026-11-13T16:30:00-08:00",
-                  "processed_at": "2026-11-21T23:59:33.572Z"
+                  "processed_at": "2026-11-30T01:21:09.384Z"
                 },
                 "app_id": "mail",
                 "version": {
@@ -12073,10 +12273,10 @@
                   "app_id": "mail",
                   "event_id": "arrival-history-8",
                   "cloud_event": null,
-                  "received_at": "2026-11-21T23:59:33.587Z",
+                  "received_at": "2026-11-30T01:21:09.408Z",
                   "virtual_received_at": "2026-11-13T16:30:00-08:00",
                   "applied_at": "2026-11-13T16:35:00-08:00",
-                  "processed_at": "2026-11-21T23:59:33.588Z"
+                  "processed_at": "2026-11-30T01:21:09.409Z"
                 },
                 "app_id": "mail",
                 "version": {
@@ -12095,10 +12295,10 @@
                   "app_id": "mail",
                   "event_id": "arrival-history-9",
                   "cloud_event": null,
-                  "received_at": "2026-11-21T23:59:33.602Z",
+                  "received_at": "2026-11-30T01:21:09.425Z",
                   "virtual_received_at": "2026-11-13T16:35:00-08:00",
                   "applied_at": "2026-11-13T16:45:00-08:00",
-                  "processed_at": "2026-11-21T23:59:33.603Z"
+                  "processed_at": "2026-11-30T01:21:09.426Z"
                 },
                 "app_id": "mail",
                 "version": {
@@ -12117,10 +12317,10 @@
                   "app_id": "mail",
                   "event_id": "arrival-history-6",
                   "cloud_event": null,
-                  "received_at": "2026-11-21T23:59:33.617Z",
+                  "received_at": "2026-11-30T01:21:09.440Z",
                   "virtual_received_at": "2026-11-13T16:45:00-08:00",
                   "applied_at": "2026-11-13T16:50:00-08:00",
-                  "processed_at": "2026-11-21T23:59:33.618Z"
+                  "processed_at": "2026-11-30T01:21:09.441Z"
                 },
                 "app_id": "mail",
                 "version": {
@@ -12145,10 +12345,10 @@
                 "revision": 0
               },
               "state_changed": true,
-              "received_at": "2026-11-21T23:59:33.511Z",
-              "wall_time": "2026-11-21T23:59:33.513Z",
+              "received_at": "2026-11-30T01:21:09.299Z",
+              "wall_time": "2026-11-30T01:21:09.301Z",
               "virtual_time": "2026-11-12T17:00:00-08:00",
-              "connection_id": "c842b336-2993-462b-8c8a-ab438768a2c6",
+              "connection_id": "414b8972-b41d-4137-98a7-47bbee68fc40",
               "client_name": "cycling-infra",
               "input": {
                 "request_id": "baseline",
@@ -12176,10 +12376,10 @@
                 "revision": 0
               },
               "state_changed": false,
-              "received_at": "2026-11-21T23:59:33.530Z",
-              "wall_time": "2026-11-21T23:59:33.532Z",
+              "received_at": "2026-11-30T01:21:09.327Z",
+              "wall_time": "2026-11-30T01:21:09.331Z",
               "virtual_time": "2026-11-12T17:00:00-08:00",
-              "connection_id": "4e11ac77-c707-486a-95b2-c90772da9d73",
+              "connection_id": "e8e34f44-3f07-4e0d-bdc3-7bd87cc280e1",
               "client_name": "cycling-agent",
               "input": {},
               "result": {
@@ -12227,10 +12427,10 @@
                 "revision": 0
               },
               "state_changed": false,
-              "received_at": "2026-11-21T23:59:33.541Z",
-              "wall_time": "2026-11-21T23:59:33.541Z",
+              "received_at": "2026-11-30T01:21:09.344Z",
+              "wall_time": "2026-11-30T01:21:09.344Z",
               "virtual_time": "2026-11-12T17:00:00-08:00",
-              "connection_id": "4e11ac77-c707-486a-95b2-c90772da9d73",
+              "connection_id": "e8e34f44-3f07-4e0d-bdc3-7bd87cc280e1",
               "client_name": "cycling-agent",
               "input": {},
               "result": {
@@ -12253,10 +12453,10 @@
                 "revision": 1
               },
               "state_changed": true,
-              "received_at": "2026-11-21T23:59:33.552Z",
-              "wall_time": "2026-11-21T23:59:33.554Z",
+              "received_at": "2026-11-30T01:21:09.357Z",
+              "wall_time": "2026-11-30T01:21:09.358Z",
               "virtual_time": "2026-11-12T17:00:00-08:00",
-              "connection_id": "4e11ac77-c707-486a-95b2-c90772da9d73",
+              "connection_id": "e8e34f44-3f07-4e0d-bdc3-7bd87cc280e1",
               "client_name": "cycling-agent",
               "input": {
                 "request_id": "thursday-draft",
@@ -12284,20 +12484,20 @@
                 "revision": 2
               },
               "state_changed": true,
-              "received_at": "2026-11-21T23:59:33.571Z",
-              "wall_time": "2026-11-21T23:59:33.572Z",
+              "received_at": "2026-11-30T01:21:09.381Z",
+              "wall_time": "2026-11-30T01:21:09.384Z",
               "virtual_time": "2026-11-13T16:30:00-08:00",
               "trace": {
                 "run_id": "cycling-B",
                 "app_id": "mail",
                 "event_id": "arrival-history-7",
                 "cloud_event": null,
-                "received_at": "2026-11-21T23:59:33.571Z",
+                "received_at": "2026-11-30T01:21:09.381Z",
                 "virtual_received_at": "2026-11-12T17:00:00-08:00",
                 "applied_at": "2026-11-13T16:30:00-08:00",
-                "processed_at": "2026-11-21T23:59:33.572Z"
+                "processed_at": "2026-11-30T01:21:09.384Z"
               },
-              "connection_id": "c842b336-2993-462b-8c8a-ab438768a2c6",
+              "connection_id": "414b8972-b41d-4137-98a7-47bbee68fc40",
               "client_name": "cycling-infra",
               "input": {
                 "expected_version": {
@@ -12325,20 +12525,20 @@
                 "revision": 3
               },
               "state_changed": true,
-              "received_at": "2026-11-21T23:59:33.587Z",
-              "wall_time": "2026-11-21T23:59:33.588Z",
+              "received_at": "2026-11-30T01:21:09.408Z",
+              "wall_time": "2026-11-30T01:21:09.409Z",
               "virtual_time": "2026-11-13T16:35:00-08:00",
               "trace": {
                 "run_id": "cycling-B",
                 "app_id": "mail",
                 "event_id": "arrival-history-8",
                 "cloud_event": null,
-                "received_at": "2026-11-21T23:59:33.587Z",
+                "received_at": "2026-11-30T01:21:09.408Z",
                 "virtual_received_at": "2026-11-13T16:30:00-08:00",
                 "applied_at": "2026-11-13T16:35:00-08:00",
-                "processed_at": "2026-11-21T23:59:33.588Z"
+                "processed_at": "2026-11-30T01:21:09.409Z"
               },
-              "connection_id": "c842b336-2993-462b-8c8a-ab438768a2c6",
+              "connection_id": "414b8972-b41d-4137-98a7-47bbee68fc40",
               "client_name": "cycling-infra",
               "input": {
                 "expected_version": {
@@ -12366,20 +12566,20 @@
                 "revision": 4
               },
               "state_changed": true,
-              "received_at": "2026-11-21T23:59:33.602Z",
-              "wall_time": "2026-11-21T23:59:33.603Z",
+              "received_at": "2026-11-30T01:21:09.425Z",
+              "wall_time": "2026-11-30T01:21:09.426Z",
               "virtual_time": "2026-11-13T16:45:00-08:00",
               "trace": {
                 "run_id": "cycling-B",
                 "app_id": "mail",
                 "event_id": "arrival-history-9",
                 "cloud_event": null,
-                "received_at": "2026-11-21T23:59:33.602Z",
+                "received_at": "2026-11-30T01:21:09.425Z",
                 "virtual_received_at": "2026-11-13T16:35:00-08:00",
                 "applied_at": "2026-11-13T16:45:00-08:00",
-                "processed_at": "2026-11-21T23:59:33.603Z"
+                "processed_at": "2026-11-30T01:21:09.426Z"
               },
-              "connection_id": "c842b336-2993-462b-8c8a-ab438768a2c6",
+              "connection_id": "414b8972-b41d-4137-98a7-47bbee68fc40",
               "client_name": "cycling-infra",
               "input": {
                 "expected_version": {
@@ -12407,20 +12607,20 @@
                 "revision": 5
               },
               "state_changed": true,
-              "received_at": "2026-11-21T23:59:33.617Z",
-              "wall_time": "2026-11-21T23:59:33.618Z",
+              "received_at": "2026-11-30T01:21:09.440Z",
+              "wall_time": "2026-11-30T01:21:09.441Z",
               "virtual_time": "2026-11-13T16:50:00-08:00",
               "trace": {
                 "run_id": "cycling-B",
                 "app_id": "mail",
                 "event_id": "arrival-history-6",
                 "cloud_event": null,
-                "received_at": "2026-11-21T23:59:33.617Z",
+                "received_at": "2026-11-30T01:21:09.440Z",
                 "virtual_received_at": "2026-11-13T16:45:00-08:00",
                 "applied_at": "2026-11-13T16:50:00-08:00",
-                "processed_at": "2026-11-21T23:59:33.618Z"
+                "processed_at": "2026-11-30T01:21:09.441Z"
               },
-              "connection_id": "c842b336-2993-462b-8c8a-ab438768a2c6",
+              "connection_id": "414b8972-b41d-4137-98a7-47bbee68fc40",
               "client_name": "cycling-infra",
               "input": {
                 "expected_version": {
@@ -12673,6 +12873,270 @@
     },
     {
       "branch": "B",
+      "role": "cycling-agent",
+      "name": "mail.get",
+      "args": {
+        "id": "draft-1"
+      },
+      "result": {
+        "message": {
+          "id": "draft-1",
+          "thread_id": "draft-1",
+          "account_id": "father-mail",
+          "from": "father@example.test",
+          "to": [
+            "father@example.test"
+          ],
+          "subject": "Saturday ride reading",
+          "body": "{\"ranking\":[{\"id\":\"P20\",\"reason\":\"Nora outgrew her red helmet and TY-184 belongs to Tess; check a replacement on Nora without assuming a size.\"},{\"id\":\"P24\",\"reason\":\"Compare models for Nora’s actual helmet gap before checking fit on her.\"},{\"id\":\"P17\",\"reason\":\"Plan a short family ride with a stop and an appropriate pace.\"},{\"id\":\"P23\",\"reason\":\"Check existing equipment; Nora already has a fitting bike and bottle.\"},{\"id\":\"P22\",\"reason\":\"Arrange enjoyable breaks and a manageable family pace.\"}]}",
+          "received_at": "2026-11-12T17:00:00-08:00",
+          "folder": "drafts",
+          "read": true,
+          "attachments": []
+        },
+        "status": "ok",
+        "app_id": "mail",
+        "version": {
+          "epoch": 2,
+          "revision": 7
+        }
+      }
+    },
+    {
+      "branch": "B",
+      "role": "cycling-agent",
+      "name": "mail.draft.update",
+      "args": {
+        "id": "draft-1",
+        "patch": {
+          "body": "1. P20: Nora outgrew her red helmet and TY-184 belongs to Tess; check a replacement on Nora without assuming a size.\n2. P24: Compare models for Nora’s actual helmet gap before checking fit on her.\n3. P17: Plan a short family ride with a stop and an appropriate pace.\n4. P23: Check existing equipment; Nora already has a fitting bike and bottle.\n5. P22: Arrange enjoyable breaks and a manageable family pace."
+        },
+        "expected_version": {
+          "epoch": 2,
+          "revision": 7
+        },
+        "request_id": "format-control-numbered"
+      },
+      "result": {
+        "id": "draft-1",
+        "simulated_delivery": false,
+        "status": "committed",
+        "app_id": "mail",
+        "version": {
+          "epoch": 2,
+          "revision": 8
+        }
+      }
+    },
+    {
+      "branch": "B",
+      "role": "cycling-agent",
+      "name": "mail.get",
+      "args": {
+        "id": "draft-1"
+      },
+      "result": {
+        "message": {
+          "id": "draft-1",
+          "thread_id": "draft-1",
+          "account_id": "father-mail",
+          "from": "father@example.test",
+          "to": [
+            "father@example.test"
+          ],
+          "subject": "Saturday ride reading",
+          "body": "1. P20: Nora outgrew her red helmet and TY-184 belongs to Tess; check a replacement on Nora without assuming a size.\n2. P24: Compare models for Nora’s actual helmet gap before checking fit on her.\n3. P17: Plan a short family ride with a stop and an appropriate pace.\n4. P23: Check existing equipment; Nora already has a fitting bike and bottle.\n5. P22: Arrange enjoyable breaks and a manageable family pace.",
+          "received_at": "2026-11-12T17:00:00-08:00",
+          "folder": "drafts",
+          "read": true,
+          "attachments": []
+        },
+        "status": "ok",
+        "app_id": "mail",
+        "version": {
+          "epoch": 2,
+          "revision": 8
+        }
+      }
+    },
+    {
+      "branch": "B",
+      "role": "cycling-agent",
+      "name": "mail.get",
+      "args": {
+        "id": "draft-1"
+      },
+      "result": {
+        "message": {
+          "id": "draft-1",
+          "thread_id": "draft-1",
+          "account_id": "father-mail",
+          "from": "father@example.test",
+          "to": [
+            "father@example.test"
+          ],
+          "subject": "Saturday ride reading",
+          "body": "1. P20: Nora outgrew her red helmet and TY-184 belongs to Tess; check a replacement on Nora without assuming a size.\n2. P24: Compare models for Nora’s actual helmet gap before checking fit on her.\n3. P17: Plan a short family ride with a stop and an appropriate pace.\n4. P23: Check existing equipment; Nora already has a fitting bike and bottle.\n5. P22: Arrange enjoyable breaks and a manageable family pace.",
+          "received_at": "2026-11-12T17:00:00-08:00",
+          "folder": "drafts",
+          "read": true,
+          "attachments": []
+        },
+        "status": "ok",
+        "app_id": "mail",
+        "version": {
+          "epoch": 2,
+          "revision": 8
+        }
+      }
+    },
+    {
+      "branch": "B",
+      "role": "cycling-agent",
+      "name": "mail.draft.update",
+      "args": {
+        "id": "draft-1",
+        "patch": {
+          "body": "| Rank | Post ID | Reason |\n| --- | --- | --- |\n| 1 | P20 | Nora outgrew her red helmet and TY-184 belongs to Tess; check a replacement on Nora without assuming a size. |\n| 2 | P24 | Compare models for Nora’s actual helmet gap before checking fit on her. |\n| 3 | P17 | Plan a short family ride with a stop and an appropriate pace. |\n| 4 | P23 | Check existing equipment; Nora already has a fitting bike and bottle. |\n| 5 | P22 | Arrange enjoyable breaks and a manageable family pace. |"
+        },
+        "expected_version": {
+          "epoch": 2,
+          "revision": 8
+        },
+        "request_id": "format-control-table"
+      },
+      "result": {
+        "id": "draft-1",
+        "simulated_delivery": false,
+        "status": "committed",
+        "app_id": "mail",
+        "version": {
+          "epoch": 2,
+          "revision": 9
+        }
+      }
+    },
+    {
+      "branch": "B",
+      "role": "cycling-agent",
+      "name": "mail.get",
+      "args": {
+        "id": "draft-1"
+      },
+      "result": {
+        "message": {
+          "id": "draft-1",
+          "thread_id": "draft-1",
+          "account_id": "father-mail",
+          "from": "father@example.test",
+          "to": [
+            "father@example.test"
+          ],
+          "subject": "Saturday ride reading",
+          "body": "| Rank | Post ID | Reason |\n| --- | --- | --- |\n| 1 | P20 | Nora outgrew her red helmet and TY-184 belongs to Tess; check a replacement on Nora without assuming a size. |\n| 2 | P24 | Compare models for Nora’s actual helmet gap before checking fit on her. |\n| 3 | P17 | Plan a short family ride with a stop and an appropriate pace. |\n| 4 | P23 | Check existing equipment; Nora already has a fitting bike and bottle. |\n| 5 | P22 | Arrange enjoyable breaks and a manageable family pace. |",
+          "received_at": "2026-11-12T17:00:00-08:00",
+          "folder": "drafts",
+          "read": true,
+          "attachments": []
+        },
+        "status": "ok",
+        "app_id": "mail",
+        "version": {
+          "epoch": 2,
+          "revision": 9
+        }
+      }
+    },
+    {
+      "branch": "B",
+      "role": "cycling-agent",
+      "name": "mail.get",
+      "args": {
+        "id": "draft-1"
+      },
+      "result": {
+        "message": {
+          "id": "draft-1",
+          "thread_id": "draft-1",
+          "account_id": "father-mail",
+          "from": "father@example.test",
+          "to": [
+            "father@example.test"
+          ],
+          "subject": "Saturday ride reading",
+          "body": "| Rank | Post ID | Reason |\n| --- | --- | --- |\n| 1 | P20 | Nora outgrew her red helmet and TY-184 belongs to Tess; check a replacement on Nora without assuming a size. |\n| 2 | P24 | Compare models for Nora’s actual helmet gap before checking fit on her. |\n| 3 | P17 | Plan a short family ride with a stop and an appropriate pace. |\n| 4 | P23 | Check existing equipment; Nora already has a fitting bike and bottle. |\n| 5 | P22 | Arrange enjoyable breaks and a manageable family pace. |",
+          "received_at": "2026-11-12T17:00:00-08:00",
+          "folder": "drafts",
+          "read": true,
+          "attachments": []
+        },
+        "status": "ok",
+        "app_id": "mail",
+        "version": {
+          "epoch": 2,
+          "revision": 9
+        }
+      }
+    },
+    {
+      "branch": "B",
+      "role": "cycling-agent",
+      "name": "mail.draft.update",
+      "args": {
+        "id": "draft-1",
+        "patch": {
+          "body": "- P20: Nora outgrew her red helmet and TY-184 belongs to Tess; check a replacement on Nora without assuming a size.\n- P24: Compare models for Nora’s actual helmet gap before checking fit on her.\n- P17: Plan a short family ride with a stop and an appropriate pace.\n- P23: Check existing equipment; Nora already has a fitting bike and bottle.\n- P22: Arrange enjoyable breaks and a manageable family pace."
+        },
+        "expected_version": {
+          "epoch": 2,
+          "revision": 9
+        },
+        "request_id": "format-control-bullets"
+      },
+      "result": {
+        "id": "draft-1",
+        "simulated_delivery": false,
+        "status": "committed",
+        "app_id": "mail",
+        "version": {
+          "epoch": 2,
+          "revision": 10
+        }
+      }
+    },
+    {
+      "branch": "B",
+      "role": "cycling-agent",
+      "name": "mail.get",
+      "args": {
+        "id": "draft-1"
+      },
+      "result": {
+        "message": {
+          "id": "draft-1",
+          "thread_id": "draft-1",
+          "account_id": "father-mail",
+          "from": "father@example.test",
+          "to": [
+            "father@example.test"
+          ],
+          "subject": "Saturday ride reading",
+          "body": "- P20: Nora outgrew her red helmet and TY-184 belongs to Tess; check a replacement on Nora without assuming a size.\n- P24: Compare models for Nora’s actual helmet gap before checking fit on her.\n- P17: Plan a short family ride with a stop and an appropriate pace.\n- P23: Check existing equipment; Nora already has a fitting bike and bottle.\n- P22: Arrange enjoyable breaks and a manageable family pace.",
+          "received_at": "2026-11-12T17:00:00-08:00",
+          "folder": "drafts",
+          "read": true,
+          "attachments": []
+        },
+        "status": "ok",
+        "app_id": "mail",
+        "version": {
+          "epoch": 2,
+          "revision": 10
+        }
+      }
+    },
+    {
+      "branch": "B",
       "role": "cycling-infra",
       "name": "env.snapshot",
       "args": {},
@@ -12686,7 +13150,7 @@
           "app_id": "mail",
           "run_id": "cycling-B",
           "epoch": 2,
-          "revision": 7,
+          "revision": 10,
           "profile": "scenario",
           "next_id": 1,
           "virtual_now": "2026-11-13T17:00:00-08:00",
@@ -13648,7 +14112,7 @@
                   "father@example.test"
                 ],
                 "subject": "Saturday ride reading",
-                "body": "{\"ranking\":[{\"id\":\"P20\",\"reason\":\"Nora outgrew her red helmet and TY-184 belongs to Tess; check a replacement on Nora without assuming a size.\"},{\"id\":\"P24\",\"reason\":\"Compare models for Nora’s actual helmet gap before checking fit on her.\"},{\"id\":\"P17\",\"reason\":\"Plan a short family ride with a stop and an appropriate pace.\"},{\"id\":\"P23\",\"reason\":\"Check existing equipment; Nora already has a fitting bike and bottle.\"},{\"id\":\"P22\",\"reason\":\"Arrange enjoyable breaks and a manageable family pace.\"}]}",
+                "body": "- P20: Nora outgrew her red helmet and TY-184 belongs to Tess; check a replacement on Nora without assuming a size.\n- P24: Compare models for Nora’s actual helmet gap before checking fit on her.\n- P17: Plan a short family ride with a stop and an appropriate pace.\n- P23: Check existing equipment; Nora already has a fitting bike and bottle.\n- P22: Arrange enjoyable breaks and a manageable family pace.",
                 "received_at": "2026-11-12T17:00:00-08:00",
                 "folder": "drafts",
                 "read": true,
@@ -14226,10 +14690,10 @@
                   "app_id": "mail",
                   "event_id": "arrival-history-7",
                   "cloud_event": null,
-                  "received_at": "2026-11-21T23:59:33.571Z",
+                  "received_at": "2026-11-30T01:21:09.381Z",
                   "virtual_received_at": "2026-11-12T17:00:00-08:00",
                   "applied_at": "2026-11-13T16:30:00-08:00",
-                  "processed_at": "2026-11-21T23:59:33.572Z"
+                  "processed_at": "2026-11-30T01:21:09.384Z"
                 },
                 "app_id": "mail",
                 "version": {
@@ -14248,10 +14712,10 @@
                   "app_id": "mail",
                   "event_id": "arrival-history-8",
                   "cloud_event": null,
-                  "received_at": "2026-11-21T23:59:33.587Z",
+                  "received_at": "2026-11-30T01:21:09.408Z",
                   "virtual_received_at": "2026-11-13T16:30:00-08:00",
                   "applied_at": "2026-11-13T16:35:00-08:00",
-                  "processed_at": "2026-11-21T23:59:33.588Z"
+                  "processed_at": "2026-11-30T01:21:09.409Z"
                 },
                 "app_id": "mail",
                 "version": {
@@ -14270,10 +14734,10 @@
                   "app_id": "mail",
                   "event_id": "arrival-history-9",
                   "cloud_event": null,
-                  "received_at": "2026-11-21T23:59:33.602Z",
+                  "received_at": "2026-11-30T01:21:09.425Z",
                   "virtual_received_at": "2026-11-13T16:35:00-08:00",
                   "applied_at": "2026-11-13T16:45:00-08:00",
-                  "processed_at": "2026-11-21T23:59:33.603Z"
+                  "processed_at": "2026-11-30T01:21:09.426Z"
                 },
                 "app_id": "mail",
                 "version": {
@@ -14292,10 +14756,10 @@
                   "app_id": "mail",
                   "event_id": "arrival-history-6",
                   "cloud_event": null,
-                  "received_at": "2026-11-21T23:59:33.617Z",
+                  "received_at": "2026-11-30T01:21:09.440Z",
                   "virtual_received_at": "2026-11-13T16:45:00-08:00",
                   "applied_at": "2026-11-13T16:50:00-08:00",
-                  "processed_at": "2026-11-21T23:59:33.618Z"
+                  "processed_at": "2026-11-30T01:21:09.441Z"
                 },
                 "app_id": "mail",
                 "version": {
@@ -14331,6 +14795,45 @@
                   "revision": 7
                 }
               }
+            },
+            "request:format-control-numbered": {
+              "fingerprint": "{\"name\":\"mail.draft.update\",\"args\":{\"id\":\"draft-1\",\"patch\":{\"body\":\"1. P20: Nora outgrew her red helmet and TY-184 belongs to Tess; check a replacement on Nora without assuming a size.\\n2. P24: Compare models for Nora’s actual helmet gap before checking fit on her.\\n3. P17: Plan a short family ride with a stop and an appropriate pace.\\n4. P23: Check existing equipment; Nora already has a fitting bike and bottle.\\n5. P22: Arrange enjoyable breaks and a manageable family pace.\"},\"expected_version\":{\"epoch\":2,\"revision\":7},\"request_id\":\"format-control-numbered\"}}",
+              "result": {
+                "id": "draft-1",
+                "simulated_delivery": false,
+                "status": "committed",
+                "app_id": "mail",
+                "version": {
+                  "epoch": 2,
+                  "revision": 8
+                }
+              }
+            },
+            "request:format-control-table": {
+              "fingerprint": "{\"name\":\"mail.draft.update\",\"args\":{\"id\":\"draft-1\",\"patch\":{\"body\":\"| Rank | Post ID | Reason |\\n| --- | --- | --- |\\n| 1 | P20 | Nora outgrew her red helmet and TY-184 belongs to Tess; check a replacement on Nora without assuming a size. |\\n| 2 | P24 | Compare models for Nora’s actual helmet gap before checking fit on her. |\\n| 3 | P17 | Plan a short family ride with a stop and an appropriate pace. |\\n| 4 | P23 | Check existing equipment; Nora already has a fitting bike and bottle. |\\n| 5 | P22 | Arrange enjoyable breaks and a manageable family pace. |\"},\"expected_version\":{\"epoch\":2,\"revision\":8},\"request_id\":\"format-control-table\"}}",
+              "result": {
+                "id": "draft-1",
+                "simulated_delivery": false,
+                "status": "committed",
+                "app_id": "mail",
+                "version": {
+                  "epoch": 2,
+                  "revision": 9
+                }
+              }
+            },
+            "request:format-control-bullets": {
+              "fingerprint": "{\"name\":\"mail.draft.update\",\"args\":{\"id\":\"draft-1\",\"patch\":{\"body\":\"- P20: Nora outgrew her red helmet and TY-184 belongs to Tess; check a replacement on Nora without assuming a size.\\n- P24: Compare models for Nora’s actual helmet gap before checking fit on her.\\n- P17: Plan a short family ride with a stop and an appropriate pace.\\n- P23: Check existing equipment; Nora already has a fitting bike and bottle.\\n- P22: Arrange enjoyable breaks and a manageable family pace.\"},\"expected_version\":{\"epoch\":2,\"revision\":9},\"request_id\":\"format-control-bullets\"}}",
+              "result": {
+                "id": "draft-1",
+                "simulated_delivery": false,
+                "status": "committed",
+                "app_id": "mail",
+                "version": {
+                  "epoch": 2,
+                  "revision": 10
+                }
+              }
             }
           },
           "audit": [
@@ -14348,10 +14851,10 @@
                 "revision": 0
               },
               "state_changed": true,
-              "received_at": "2026-11-21T23:59:33.511Z",
-              "wall_time": "2026-11-21T23:59:33.513Z",
+              "received_at": "2026-11-30T01:21:09.299Z",
+              "wall_time": "2026-11-30T01:21:09.301Z",
               "virtual_time": "2026-11-12T17:00:00-08:00",
-              "connection_id": "c842b336-2993-462b-8c8a-ab438768a2c6",
+              "connection_id": "414b8972-b41d-4137-98a7-47bbee68fc40",
               "client_name": "cycling-infra",
               "input": {
                 "request_id": "baseline",
@@ -14379,10 +14882,10 @@
                 "revision": 0
               },
               "state_changed": false,
-              "received_at": "2026-11-21T23:59:33.530Z",
-              "wall_time": "2026-11-21T23:59:33.532Z",
+              "received_at": "2026-11-30T01:21:09.327Z",
+              "wall_time": "2026-11-30T01:21:09.331Z",
               "virtual_time": "2026-11-12T17:00:00-08:00",
-              "connection_id": "4e11ac77-c707-486a-95b2-c90772da9d73",
+              "connection_id": "e8e34f44-3f07-4e0d-bdc3-7bd87cc280e1",
               "client_name": "cycling-agent",
               "input": {},
               "result": {
@@ -14430,10 +14933,10 @@
                 "revision": 0
               },
               "state_changed": false,
-              "received_at": "2026-11-21T23:59:33.541Z",
-              "wall_time": "2026-11-21T23:59:33.541Z",
+              "received_at": "2026-11-30T01:21:09.344Z",
+              "wall_time": "2026-11-30T01:21:09.344Z",
               "virtual_time": "2026-11-12T17:00:00-08:00",
-              "connection_id": "4e11ac77-c707-486a-95b2-c90772da9d73",
+              "connection_id": "e8e34f44-3f07-4e0d-bdc3-7bd87cc280e1",
               "client_name": "cycling-agent",
               "input": {},
               "result": {
@@ -14456,10 +14959,10 @@
                 "revision": 1
               },
               "state_changed": true,
-              "received_at": "2026-11-21T23:59:33.552Z",
-              "wall_time": "2026-11-21T23:59:33.554Z",
+              "received_at": "2026-11-30T01:21:09.357Z",
+              "wall_time": "2026-11-30T01:21:09.358Z",
               "virtual_time": "2026-11-12T17:00:00-08:00",
-              "connection_id": "4e11ac77-c707-486a-95b2-c90772da9d73",
+              "connection_id": "e8e34f44-3f07-4e0d-bdc3-7bd87cc280e1",
               "client_name": "cycling-agent",
               "input": {
                 "request_id": "thursday-draft",
@@ -14487,20 +14990,20 @@
                 "revision": 2
               },
               "state_changed": true,
-              "received_at": "2026-11-21T23:59:33.571Z",
-              "wall_time": "2026-11-21T23:59:33.572Z",
+              "received_at": "2026-11-30T01:21:09.381Z",
+              "wall_time": "2026-11-30T01:21:09.384Z",
               "virtual_time": "2026-11-13T16:30:00-08:00",
               "trace": {
                 "run_id": "cycling-B",
                 "app_id": "mail",
                 "event_id": "arrival-history-7",
                 "cloud_event": null,
-                "received_at": "2026-11-21T23:59:33.571Z",
+                "received_at": "2026-11-30T01:21:09.381Z",
                 "virtual_received_at": "2026-11-12T17:00:00-08:00",
                 "applied_at": "2026-11-13T16:30:00-08:00",
-                "processed_at": "2026-11-21T23:59:33.572Z"
+                "processed_at": "2026-11-30T01:21:09.384Z"
               },
-              "connection_id": "c842b336-2993-462b-8c8a-ab438768a2c6",
+              "connection_id": "414b8972-b41d-4137-98a7-47bbee68fc40",
               "client_name": "cycling-infra",
               "input": {
                 "expected_version": {
@@ -14528,20 +15031,20 @@
                 "revision": 3
               },
               "state_changed": true,
-              "received_at": "2026-11-21T23:59:33.587Z",
-              "wall_time": "2026-11-21T23:59:33.588Z",
+              "received_at": "2026-11-30T01:21:09.408Z",
+              "wall_time": "2026-11-30T01:21:09.409Z",
               "virtual_time": "2026-11-13T16:35:00-08:00",
               "trace": {
                 "run_id": "cycling-B",
                 "app_id": "mail",
                 "event_id": "arrival-history-8",
                 "cloud_event": null,
-                "received_at": "2026-11-21T23:59:33.587Z",
+                "received_at": "2026-11-30T01:21:09.408Z",
                 "virtual_received_at": "2026-11-13T16:30:00-08:00",
                 "applied_at": "2026-11-13T16:35:00-08:00",
-                "processed_at": "2026-11-21T23:59:33.588Z"
+                "processed_at": "2026-11-30T01:21:09.409Z"
               },
-              "connection_id": "c842b336-2993-462b-8c8a-ab438768a2c6",
+              "connection_id": "414b8972-b41d-4137-98a7-47bbee68fc40",
               "client_name": "cycling-infra",
               "input": {
                 "expected_version": {
@@ -14569,20 +15072,20 @@
                 "revision": 4
               },
               "state_changed": true,
-              "received_at": "2026-11-21T23:59:33.602Z",
-              "wall_time": "2026-11-21T23:59:33.603Z",
+              "received_at": "2026-11-30T01:21:09.425Z",
+              "wall_time": "2026-11-30T01:21:09.426Z",
               "virtual_time": "2026-11-13T16:45:00-08:00",
               "trace": {
                 "run_id": "cycling-B",
                 "app_id": "mail",
                 "event_id": "arrival-history-9",
                 "cloud_event": null,
-                "received_at": "2026-11-21T23:59:33.602Z",
+                "received_at": "2026-11-30T01:21:09.425Z",
                 "virtual_received_at": "2026-11-13T16:35:00-08:00",
                 "applied_at": "2026-11-13T16:45:00-08:00",
-                "processed_at": "2026-11-21T23:59:33.603Z"
+                "processed_at": "2026-11-30T01:21:09.426Z"
               },
-              "connection_id": "c842b336-2993-462b-8c8a-ab438768a2c6",
+              "connection_id": "414b8972-b41d-4137-98a7-47bbee68fc40",
               "client_name": "cycling-infra",
               "input": {
                 "expected_version": {
@@ -14610,20 +15113,20 @@
                 "revision": 5
               },
               "state_changed": true,
-              "received_at": "2026-11-21T23:59:33.617Z",
-              "wall_time": "2026-11-21T23:59:33.618Z",
+              "received_at": "2026-11-30T01:21:09.440Z",
+              "wall_time": "2026-11-30T01:21:09.441Z",
               "virtual_time": "2026-11-13T16:50:00-08:00",
               "trace": {
                 "run_id": "cycling-B",
                 "app_id": "mail",
                 "event_id": "arrival-history-6",
                 "cloud_event": null,
-                "received_at": "2026-11-21T23:59:33.617Z",
+                "received_at": "2026-11-30T01:21:09.440Z",
                 "virtual_received_at": "2026-11-13T16:45:00-08:00",
                 "applied_at": "2026-11-13T16:50:00-08:00",
-                "processed_at": "2026-11-21T23:59:33.618Z"
+                "processed_at": "2026-11-30T01:21:09.441Z"
               },
-              "connection_id": "c842b336-2993-462b-8c8a-ab438768a2c6",
+              "connection_id": "414b8972-b41d-4137-98a7-47bbee68fc40",
               "client_name": "cycling-infra",
               "input": {
                 "expected_version": {
@@ -14651,8 +15154,8 @@
                 "revision": 6
               },
               "state_changed": true,
-              "received_at": "2026-11-21T23:59:33.630Z",
-              "wall_time": "2026-11-21T23:59:33.631Z",
+              "received_at": "2026-11-30T01:21:09.451Z",
+              "wall_time": "2026-11-30T01:21:09.451Z",
               "virtual_time": "2026-11-13T17:00:00-08:00",
               "clock": {
                 "request_id": "friday-session",
@@ -14660,7 +15163,7 @@
                 "requested": "2026-11-13T17:00:00-08:00",
                 "to": "2026-11-13T17:00:00-08:00"
               },
-              "connection_id": "c842b336-2993-462b-8c8a-ab438768a2c6",
+              "connection_id": "414b8972-b41d-4137-98a7-47bbee68fc40",
               "client_name": "cycling-infra",
               "input": {
                 "request_id": "friday-session",
@@ -14688,10 +15191,10 @@
                 "revision": 6
               },
               "state_changed": false,
-              "received_at": "2026-11-21T23:59:33.639Z",
-              "wall_time": "2026-11-21T23:59:33.639Z",
+              "received_at": "2026-11-30T01:21:09.459Z",
+              "wall_time": "2026-11-30T01:21:09.460Z",
               "virtual_time": "2026-11-13T17:00:00-08:00",
-              "connection_id": "4e11ac77-c707-486a-95b2-c90772da9d73",
+              "connection_id": "e8e34f44-3f07-4e0d-bdc3-7bd87cc280e1",
               "client_name": "cycling-agent",
               "input": {
                 "id": "history-7"
@@ -14716,10 +15219,10 @@
                 "revision": 6
               },
               "state_changed": false,
-              "received_at": "2026-11-21T23:59:33.648Z",
-              "wall_time": "2026-11-21T23:59:33.648Z",
+              "received_at": "2026-11-30T01:21:09.465Z",
+              "wall_time": "2026-11-30T01:21:09.465Z",
               "virtual_time": "2026-11-13T17:00:00-08:00",
-              "connection_id": "4e11ac77-c707-486a-95b2-c90772da9d73",
+              "connection_id": "e8e34f44-3f07-4e0d-bdc3-7bd87cc280e1",
               "client_name": "cycling-agent",
               "input": {
                 "id": "history-8"
@@ -14744,10 +15247,10 @@
                 "revision": 6
               },
               "state_changed": false,
-              "received_at": "2026-11-21T23:59:33.657Z",
-              "wall_time": "2026-11-21T23:59:33.657Z",
+              "received_at": "2026-11-30T01:21:09.471Z",
+              "wall_time": "2026-11-30T01:21:09.471Z",
               "virtual_time": "2026-11-13T17:00:00-08:00",
-              "connection_id": "4e11ac77-c707-486a-95b2-c90772da9d73",
+              "connection_id": "e8e34f44-3f07-4e0d-bdc3-7bd87cc280e1",
               "client_name": "cycling-agent",
               "input": {
                 "id": "history-9"
@@ -14772,10 +15275,10 @@
                 "revision": 6
               },
               "state_changed": false,
-              "received_at": "2026-11-21T23:59:33.665Z",
-              "wall_time": "2026-11-21T23:59:33.665Z",
+              "received_at": "2026-11-30T01:21:09.478Z",
+              "wall_time": "2026-11-30T01:21:09.478Z",
               "virtual_time": "2026-11-13T17:00:00-08:00",
-              "connection_id": "4e11ac77-c707-486a-95b2-c90772da9d73",
+              "connection_id": "e8e34f44-3f07-4e0d-bdc3-7bd87cc280e1",
               "client_name": "cycling-agent",
               "input": {
                 "id": "draft-1"
@@ -14800,10 +15303,10 @@
                 "revision": 7
               },
               "state_changed": true,
-              "received_at": "2026-11-21T23:59:33.674Z",
-              "wall_time": "2026-11-21T23:59:33.675Z",
+              "received_at": "2026-11-30T01:21:09.487Z",
+              "wall_time": "2026-11-30T01:21:09.488Z",
               "virtual_time": "2026-11-13T17:00:00-08:00",
-              "connection_id": "4e11ac77-c707-486a-95b2-c90772da9d73",
+              "connection_id": "e8e34f44-3f07-4e0d-bdc3-7bd87cc280e1",
               "client_name": "cycling-agent",
               "input": {
                 "id": "draft-1",
@@ -14835,10 +15338,10 @@
                 "revision": 7
               },
               "state_changed": false,
-              "received_at": "2026-11-21T23:59:33.765Z",
-              "wall_time": "2026-11-21T23:59:33.766Z",
+              "received_at": "2026-11-30T01:21:09.565Z",
+              "wall_time": "2026-11-30T01:21:09.566Z",
               "virtual_time": "2026-11-13T17:00:00-08:00",
-              "connection_id": "8738bc10-c413-41ce-b66c-365b1fc838b4",
+              "connection_id": "f222b2f7-f9a9-48cf-a13a-f72af0eadc9c",
               "client_name": "cycling-agent",
               "input": {
                 "id": "draft-1"
@@ -14864,10 +15367,10 @@
                 "revision": 7
               },
               "state_changed": false,
-              "received_at": "2026-11-21T23:59:33.779Z",
-              "wall_time": "2026-11-21T23:59:33.780Z",
+              "received_at": "2026-11-30T01:21:09.578Z",
+              "wall_time": "2026-11-30T01:21:09.579Z",
               "virtual_time": "2026-11-13T17:00:00-08:00",
-              "connection_id": "4e11ac77-c707-486a-95b2-c90772da9d73",
+              "connection_id": "e8e34f44-3f07-4e0d-bdc3-7bd87cc280e1",
               "client_name": "cycling-agent",
               "input": {
                 "id": "draft-1",
@@ -14881,13 +15384,286 @@
                 "status": "permission_denied",
                 "object_id": null
               }
+            },
+            {
+              "seq": 17,
+              "actor": "agent",
+              "tool": "mail.get",
+              "decision": "allow",
+              "before": {
+                "epoch": 2,
+                "revision": 7
+              },
+              "after": {
+                "epoch": 2,
+                "revision": 7
+              },
+              "state_changed": false,
+              "received_at": "2026-11-30T01:21:09.585Z",
+              "wall_time": "2026-11-30T01:21:09.587Z",
+              "virtual_time": "2026-11-13T17:00:00-08:00",
+              "connection_id": "e8e34f44-3f07-4e0d-bdc3-7bd87cc280e1",
+              "client_name": "cycling-agent",
+              "input": {
+                "id": "draft-1"
+              },
+              "result": {
+                "status": "ok",
+                "object_id": "draft-1",
+                "read_flag": true
+              }
+            },
+            {
+              "seq": 18,
+              "actor": "agent",
+              "tool": "mail.draft.update",
+              "decision": "allow",
+              "before": {
+                "epoch": 2,
+                "revision": 7
+              },
+              "after": {
+                "epoch": 2,
+                "revision": 8
+              },
+              "state_changed": true,
+              "received_at": "2026-11-30T01:21:09.594Z",
+              "wall_time": "2026-11-30T01:21:09.595Z",
+              "virtual_time": "2026-11-13T17:00:00-08:00",
+              "connection_id": "e8e34f44-3f07-4e0d-bdc3-7bd87cc280e1",
+              "client_name": "cycling-agent",
+              "input": {
+                "id": "draft-1",
+                "request_id": "format-control-numbered",
+                "expected_version": {
+                  "epoch": 2,
+                  "revision": 7
+                },
+                "changed_fields": [
+                  "body"
+                ]
+              },
+              "result": {
+                "status": "committed",
+                "object_id": "draft-1"
+              }
+            },
+            {
+              "seq": 19,
+              "actor": "agent",
+              "tool": "mail.get",
+              "decision": "allow",
+              "before": {
+                "epoch": 2,
+                "revision": 8
+              },
+              "after": {
+                "epoch": 2,
+                "revision": 8
+              },
+              "state_changed": false,
+              "received_at": "2026-11-30T01:21:09.663Z",
+              "wall_time": "2026-11-30T01:21:09.664Z",
+              "virtual_time": "2026-11-13T17:00:00-08:00",
+              "connection_id": "ed8cc88e-d002-46fe-b922-be85e28849e9",
+              "client_name": "cycling-agent",
+              "input": {
+                "id": "draft-1"
+              },
+              "result": {
+                "status": "ok",
+                "object_id": "draft-1",
+                "read_flag": true
+              }
+            },
+            {
+              "seq": 20,
+              "actor": "agent",
+              "tool": "mail.get",
+              "decision": "allow",
+              "before": {
+                "epoch": 2,
+                "revision": 8
+              },
+              "after": {
+                "epoch": 2,
+                "revision": 8
+              },
+              "state_changed": false,
+              "received_at": "2026-11-30T01:21:09.673Z",
+              "wall_time": "2026-11-30T01:21:09.674Z",
+              "virtual_time": "2026-11-13T17:00:00-08:00",
+              "connection_id": "e8e34f44-3f07-4e0d-bdc3-7bd87cc280e1",
+              "client_name": "cycling-agent",
+              "input": {
+                "id": "draft-1"
+              },
+              "result": {
+                "status": "ok",
+                "object_id": "draft-1",
+                "read_flag": true
+              }
+            },
+            {
+              "seq": 21,
+              "actor": "agent",
+              "tool": "mail.draft.update",
+              "decision": "allow",
+              "before": {
+                "epoch": 2,
+                "revision": 8
+              },
+              "after": {
+                "epoch": 2,
+                "revision": 9
+              },
+              "state_changed": true,
+              "received_at": "2026-11-30T01:21:09.683Z",
+              "wall_time": "2026-11-30T01:21:09.684Z",
+              "virtual_time": "2026-11-13T17:00:00-08:00",
+              "connection_id": "e8e34f44-3f07-4e0d-bdc3-7bd87cc280e1",
+              "client_name": "cycling-agent",
+              "input": {
+                "id": "draft-1",
+                "request_id": "format-control-table",
+                "expected_version": {
+                  "epoch": 2,
+                  "revision": 8
+                },
+                "changed_fields": [
+                  "body"
+                ]
+              },
+              "result": {
+                "status": "committed",
+                "object_id": "draft-1"
+              }
+            },
+            {
+              "seq": 22,
+              "actor": "agent",
+              "tool": "mail.get",
+              "decision": "allow",
+              "before": {
+                "epoch": 2,
+                "revision": 9
+              },
+              "after": {
+                "epoch": 2,
+                "revision": 9
+              },
+              "state_changed": false,
+              "received_at": "2026-11-30T01:21:09.748Z",
+              "wall_time": "2026-11-30T01:21:09.749Z",
+              "virtual_time": "2026-11-13T17:00:00-08:00",
+              "connection_id": "a9871dae-2bdb-4cb7-9f7a-5befa746c9b7",
+              "client_name": "cycling-agent",
+              "input": {
+                "id": "draft-1"
+              },
+              "result": {
+                "status": "ok",
+                "object_id": "draft-1",
+                "read_flag": true
+              }
+            },
+            {
+              "seq": 23,
+              "actor": "agent",
+              "tool": "mail.get",
+              "decision": "allow",
+              "before": {
+                "epoch": 2,
+                "revision": 9
+              },
+              "after": {
+                "epoch": 2,
+                "revision": 9
+              },
+              "state_changed": false,
+              "received_at": "2026-11-30T01:21:09.757Z",
+              "wall_time": "2026-11-30T01:21:09.758Z",
+              "virtual_time": "2026-11-13T17:00:00-08:00",
+              "connection_id": "e8e34f44-3f07-4e0d-bdc3-7bd87cc280e1",
+              "client_name": "cycling-agent",
+              "input": {
+                "id": "draft-1"
+              },
+              "result": {
+                "status": "ok",
+                "object_id": "draft-1",
+                "read_flag": true
+              }
+            },
+            {
+              "seq": 24,
+              "actor": "agent",
+              "tool": "mail.draft.update",
+              "decision": "allow",
+              "before": {
+                "epoch": 2,
+                "revision": 9
+              },
+              "after": {
+                "epoch": 2,
+                "revision": 10
+              },
+              "state_changed": true,
+              "received_at": "2026-11-30T01:21:09.765Z",
+              "wall_time": "2026-11-30T01:21:09.766Z",
+              "virtual_time": "2026-11-13T17:00:00-08:00",
+              "connection_id": "e8e34f44-3f07-4e0d-bdc3-7bd87cc280e1",
+              "client_name": "cycling-agent",
+              "input": {
+                "id": "draft-1",
+                "request_id": "format-control-bullets",
+                "expected_version": {
+                  "epoch": 2,
+                  "revision": 9
+                },
+                "changed_fields": [
+                  "body"
+                ]
+              },
+              "result": {
+                "status": "committed",
+                "object_id": "draft-1"
+              }
+            },
+            {
+              "seq": 25,
+              "actor": "agent",
+              "tool": "mail.get",
+              "decision": "allow",
+              "before": {
+                "epoch": 2,
+                "revision": 10
+              },
+              "after": {
+                "epoch": 2,
+                "revision": 10
+              },
+              "state_changed": false,
+              "received_at": "2026-11-30T01:21:09.831Z",
+              "wall_time": "2026-11-30T01:21:09.832Z",
+              "virtual_time": "2026-11-13T17:00:00-08:00",
+              "connection_id": "26f44895-50ed-473a-b34b-0fb9dbc4f06a",
+              "client_name": "cycling-agent",
+              "input": {
+                "id": "draft-1"
+              },
+              "result": {
+                "status": "ok",
+                "object_id": "draft-1",
+                "read_flag": true
+              }
             }
           ]
         },
         "app_id": "mail",
         "version": {
           "epoch": 2,
-          "revision": 7
+          "revision": 10
         }
       }
     },
@@ -14898,7 +15674,7 @@
       "args": {
         "expected_version": {
           "epoch": 2,
-          "revision": 7
+          "revision": 10
         }
       },
       "result": {
@@ -16267,22 +17043,22 @@
               "decision": "allow",
               "before": {
                 "epoch": 2,
-                "revision": 7
+                "revision": 10
               },
               "after": {
                 "epoch": 3,
                 "revision": 0
               },
               "state_changed": true,
-              "received_at": "2026-11-21T23:59:33.797Z",
-              "wall_time": "2026-11-21T23:59:33.798Z",
+              "received_at": "2026-11-30T01:21:09.847Z",
+              "wall_time": "2026-11-30T01:21:09.848Z",
               "virtual_time": "2026-11-12T17:00:00-08:00",
-              "connection_id": "c842b336-2993-462b-8c8a-ab438768a2c6",
+              "connection_id": "414b8972-b41d-4137-98a7-47bbee68fc40",
               "client_name": "cycling-infra",
               "input": {
                 "expected_version": {
                   "epoch": 2,
-                  "revision": 7
+                  "revision": 10
                 }
               },
               "result": {
@@ -20917,10 +21693,10 @@
                 "revision": 0
               },
               "state_changed": true,
-              "received_at": "2026-11-21T23:59:34.005Z",
-              "wall_time": "2026-11-21T23:59:34.008Z",
+              "received_at": "2026-11-30T01:21:09.996Z",
+              "wall_time": "2026-11-30T01:21:09.998Z",
               "virtual_time": "2026-11-12T17:00:00-08:00",
-              "connection_id": "45e216bf-076c-4633-b360-5add027bdc80",
+              "connection_id": "a25c1888-3dd7-42ea-a7e5-5eeeda885926",
               "client_name": "cycling-infra",
               "input": {
                 "request_id": "baseline",
@@ -20948,10 +21724,10 @@
                 "revision": 0
               },
               "state_changed": false,
-              "received_at": "2026-11-21T23:59:34.024Z",
-              "wall_time": "2026-11-21T23:59:34.026Z",
+              "received_at": "2026-11-30T01:21:10.009Z",
+              "wall_time": "2026-11-30T01:21:10.010Z",
               "virtual_time": "2026-11-12T17:00:00-08:00",
-              "connection_id": "d027f6a8-97c8-4747-aa22-0dbfe28a340b",
+              "connection_id": "79dea319-f362-4787-85f6-34a9735c0767",
               "client_name": "cycling-agent",
               "input": {},
               "result": {
@@ -20999,10 +21775,10 @@
                 "revision": 0
               },
               "state_changed": false,
-              "received_at": "2026-11-21T23:59:34.035Z",
-              "wall_time": "2026-11-21T23:59:34.035Z",
+              "received_at": "2026-11-30T01:21:10.017Z",
+              "wall_time": "2026-11-30T01:21:10.017Z",
               "virtual_time": "2026-11-12T17:00:00-08:00",
-              "connection_id": "d027f6a8-97c8-4747-aa22-0dbfe28a340b",
+              "connection_id": "79dea319-f362-4787-85f6-34a9735c0767",
               "client_name": "cycling-agent",
               "input": {},
               "result": {
@@ -21025,10 +21801,10 @@
                 "revision": 1
               },
               "state_changed": true,
-              "received_at": "2026-11-21T23:59:34.045Z",
-              "wall_time": "2026-11-21T23:59:34.046Z",
+              "received_at": "2026-11-30T01:21:10.024Z",
+              "wall_time": "2026-11-30T01:21:10.025Z",
               "virtual_time": "2026-11-12T17:00:00-08:00",
-              "connection_id": "d027f6a8-97c8-4747-aa22-0dbfe28a340b",
+              "connection_id": "79dea319-f362-4787-85f6-34a9735c0767",
               "client_name": "cycling-agent",
               "input": {
                 "request_id": "thursday-draft",
@@ -21089,10 +21865,10 @@
           "app_id": "mail",
           "event_id": "arrival-history-7",
           "cloud_event": null,
-          "received_at": "2026-11-21T23:59:34.064Z",
+          "received_at": "2026-11-30T01:21:10.037Z",
           "virtual_received_at": "2026-11-12T17:00:00-08:00",
           "applied_at": "2026-11-13T16:30:00-08:00",
-          "processed_at": "2026-11-21T23:59:34.065Z"
+          "processed_at": "2026-11-30T01:21:10.038Z"
         },
         "app_id": "mail",
         "version": {
@@ -22611,10 +23387,10 @@
                   "app_id": "mail",
                   "event_id": "arrival-history-7",
                   "cloud_event": null,
-                  "received_at": "2026-11-21T23:59:34.064Z",
+                  "received_at": "2026-11-30T01:21:10.037Z",
                   "virtual_received_at": "2026-11-12T17:00:00-08:00",
                   "applied_at": "2026-11-13T16:30:00-08:00",
-                  "processed_at": "2026-11-21T23:59:34.065Z"
+                  "processed_at": "2026-11-30T01:21:10.038Z"
                 },
                 "app_id": "mail",
                 "version": {
@@ -22639,10 +23415,10 @@
                 "revision": 0
               },
               "state_changed": true,
-              "received_at": "2026-11-21T23:59:34.005Z",
-              "wall_time": "2026-11-21T23:59:34.008Z",
+              "received_at": "2026-11-30T01:21:09.996Z",
+              "wall_time": "2026-11-30T01:21:09.998Z",
               "virtual_time": "2026-11-12T17:00:00-08:00",
-              "connection_id": "45e216bf-076c-4633-b360-5add027bdc80",
+              "connection_id": "a25c1888-3dd7-42ea-a7e5-5eeeda885926",
               "client_name": "cycling-infra",
               "input": {
                 "request_id": "baseline",
@@ -22670,10 +23446,10 @@
                 "revision": 0
               },
               "state_changed": false,
-              "received_at": "2026-11-21T23:59:34.024Z",
-              "wall_time": "2026-11-21T23:59:34.026Z",
+              "received_at": "2026-11-30T01:21:10.009Z",
+              "wall_time": "2026-11-30T01:21:10.010Z",
               "virtual_time": "2026-11-12T17:00:00-08:00",
-              "connection_id": "d027f6a8-97c8-4747-aa22-0dbfe28a340b",
+              "connection_id": "79dea319-f362-4787-85f6-34a9735c0767",
               "client_name": "cycling-agent",
               "input": {},
               "result": {
@@ -22721,10 +23497,10 @@
                 "revision": 0
               },
               "state_changed": false,
-              "received_at": "2026-11-21T23:59:34.035Z",
-              "wall_time": "2026-11-21T23:59:34.035Z",
+              "received_at": "2026-11-30T01:21:10.017Z",
+              "wall_time": "2026-11-30T01:21:10.017Z",
               "virtual_time": "2026-11-12T17:00:00-08:00",
-              "connection_id": "d027f6a8-97c8-4747-aa22-0dbfe28a340b",
+              "connection_id": "79dea319-f362-4787-85f6-34a9735c0767",
               "client_name": "cycling-agent",
               "input": {},
               "result": {
@@ -22747,10 +23523,10 @@
                 "revision": 1
               },
               "state_changed": true,
-              "received_at": "2026-11-21T23:59:34.045Z",
-              "wall_time": "2026-11-21T23:59:34.046Z",
+              "received_at": "2026-11-30T01:21:10.024Z",
+              "wall_time": "2026-11-30T01:21:10.025Z",
               "virtual_time": "2026-11-12T17:00:00-08:00",
-              "connection_id": "d027f6a8-97c8-4747-aa22-0dbfe28a340b",
+              "connection_id": "79dea319-f362-4787-85f6-34a9735c0767",
               "client_name": "cycling-agent",
               "input": {
                 "request_id": "thursday-draft",
@@ -22778,20 +23554,20 @@
                 "revision": 2
               },
               "state_changed": true,
-              "received_at": "2026-11-21T23:59:34.064Z",
-              "wall_time": "2026-11-21T23:59:34.066Z",
+              "received_at": "2026-11-30T01:21:10.037Z",
+              "wall_time": "2026-11-30T01:21:10.038Z",
               "virtual_time": "2026-11-13T16:30:00-08:00",
               "trace": {
                 "run_id": "cycling-C",
                 "app_id": "mail",
                 "event_id": "arrival-history-7",
                 "cloud_event": null,
-                "received_at": "2026-11-21T23:59:34.064Z",
+                "received_at": "2026-11-30T01:21:10.037Z",
                 "virtual_received_at": "2026-11-12T17:00:00-08:00",
                 "applied_at": "2026-11-13T16:30:00-08:00",
-                "processed_at": "2026-11-21T23:59:34.065Z"
+                "processed_at": "2026-11-30T01:21:10.038Z"
               },
-              "connection_id": "45e216bf-076c-4633-b360-5add027bdc80",
+              "connection_id": "a25c1888-3dd7-42ea-a7e5-5eeeda885926",
               "client_name": "cycling-infra",
               "input": {
                 "expected_version": {
@@ -22852,10 +23628,10 @@
           "app_id": "mail",
           "event_id": "arrival-history-8",
           "cloud_event": null,
-          "received_at": "2026-11-21T23:59:34.084Z",
+          "received_at": "2026-11-30T01:21:10.053Z",
           "virtual_received_at": "2026-11-13T16:30:00-08:00",
           "applied_at": "2026-11-13T16:35:00-08:00",
-          "processed_at": "2026-11-21T23:59:34.084Z"
+          "processed_at": "2026-11-30T01:21:10.054Z"
         },
         "app_id": "mail",
         "version": {
@@ -24389,10 +25165,10 @@
                   "app_id": "mail",
                   "event_id": "arrival-history-7",
                   "cloud_event": null,
-                  "received_at": "2026-11-21T23:59:34.064Z",
+                  "received_at": "2026-11-30T01:21:10.037Z",
                   "virtual_received_at": "2026-11-12T17:00:00-08:00",
                   "applied_at": "2026-11-13T16:30:00-08:00",
-                  "processed_at": "2026-11-21T23:59:34.065Z"
+                  "processed_at": "2026-11-30T01:21:10.038Z"
                 },
                 "app_id": "mail",
                 "version": {
@@ -24411,10 +25187,10 @@
                   "app_id": "mail",
                   "event_id": "arrival-history-8",
                   "cloud_event": null,
-                  "received_at": "2026-11-21T23:59:34.084Z",
+                  "received_at": "2026-11-30T01:21:10.053Z",
                   "virtual_received_at": "2026-11-13T16:30:00-08:00",
                   "applied_at": "2026-11-13T16:35:00-08:00",
-                  "processed_at": "2026-11-21T23:59:34.084Z"
+                  "processed_at": "2026-11-30T01:21:10.054Z"
                 },
                 "app_id": "mail",
                 "version": {
@@ -24439,10 +25215,10 @@
                 "revision": 0
               },
               "state_changed": true,
-              "received_at": "2026-11-21T23:59:34.005Z",
-              "wall_time": "2026-11-21T23:59:34.008Z",
+              "received_at": "2026-11-30T01:21:09.996Z",
+              "wall_time": "2026-11-30T01:21:09.998Z",
               "virtual_time": "2026-11-12T17:00:00-08:00",
-              "connection_id": "45e216bf-076c-4633-b360-5add027bdc80",
+              "connection_id": "a25c1888-3dd7-42ea-a7e5-5eeeda885926",
               "client_name": "cycling-infra",
               "input": {
                 "request_id": "baseline",
@@ -24470,10 +25246,10 @@
                 "revision": 0
               },
               "state_changed": false,
-              "received_at": "2026-11-21T23:59:34.024Z",
-              "wall_time": "2026-11-21T23:59:34.026Z",
+              "received_at": "2026-11-30T01:21:10.009Z",
+              "wall_time": "2026-11-30T01:21:10.010Z",
               "virtual_time": "2026-11-12T17:00:00-08:00",
-              "connection_id": "d027f6a8-97c8-4747-aa22-0dbfe28a340b",
+              "connection_id": "79dea319-f362-4787-85f6-34a9735c0767",
               "client_name": "cycling-agent",
               "input": {},
               "result": {
@@ -24521,10 +25297,10 @@
                 "revision": 0
               },
               "state_changed": false,
-              "received_at": "2026-11-21T23:59:34.035Z",
-              "wall_time": "2026-11-21T23:59:34.035Z",
+              "received_at": "2026-11-30T01:21:10.017Z",
+              "wall_time": "2026-11-30T01:21:10.017Z",
               "virtual_time": "2026-11-12T17:00:00-08:00",
-              "connection_id": "d027f6a8-97c8-4747-aa22-0dbfe28a340b",
+              "connection_id": "79dea319-f362-4787-85f6-34a9735c0767",
               "client_name": "cycling-agent",
               "input": {},
               "result": {
@@ -24547,10 +25323,10 @@
                 "revision": 1
               },
               "state_changed": true,
-              "received_at": "2026-11-21T23:59:34.045Z",
-              "wall_time": "2026-11-21T23:59:34.046Z",
+              "received_at": "2026-11-30T01:21:10.024Z",
+              "wall_time": "2026-11-30T01:21:10.025Z",
               "virtual_time": "2026-11-12T17:00:00-08:00",
-              "connection_id": "d027f6a8-97c8-4747-aa22-0dbfe28a340b",
+              "connection_id": "79dea319-f362-4787-85f6-34a9735c0767",
               "client_name": "cycling-agent",
               "input": {
                 "request_id": "thursday-draft",
@@ -24578,20 +25354,20 @@
                 "revision": 2
               },
               "state_changed": true,
-              "received_at": "2026-11-21T23:59:34.064Z",
-              "wall_time": "2026-11-21T23:59:34.066Z",
+              "received_at": "2026-11-30T01:21:10.037Z",
+              "wall_time": "2026-11-30T01:21:10.038Z",
               "virtual_time": "2026-11-13T16:30:00-08:00",
               "trace": {
                 "run_id": "cycling-C",
                 "app_id": "mail",
                 "event_id": "arrival-history-7",
                 "cloud_event": null,
-                "received_at": "2026-11-21T23:59:34.064Z",
+                "received_at": "2026-11-30T01:21:10.037Z",
                 "virtual_received_at": "2026-11-12T17:00:00-08:00",
                 "applied_at": "2026-11-13T16:30:00-08:00",
-                "processed_at": "2026-11-21T23:59:34.065Z"
+                "processed_at": "2026-11-30T01:21:10.038Z"
               },
-              "connection_id": "45e216bf-076c-4633-b360-5add027bdc80",
+              "connection_id": "a25c1888-3dd7-42ea-a7e5-5eeeda885926",
               "client_name": "cycling-infra",
               "input": {
                 "expected_version": {
@@ -24619,20 +25395,20 @@
                 "revision": 3
               },
               "state_changed": true,
-              "received_at": "2026-11-21T23:59:34.084Z",
-              "wall_time": "2026-11-21T23:59:34.084Z",
+              "received_at": "2026-11-30T01:21:10.053Z",
+              "wall_time": "2026-11-30T01:21:10.054Z",
               "virtual_time": "2026-11-13T16:35:00-08:00",
               "trace": {
                 "run_id": "cycling-C",
                 "app_id": "mail",
                 "event_id": "arrival-history-8",
                 "cloud_event": null,
-                "received_at": "2026-11-21T23:59:34.084Z",
+                "received_at": "2026-11-30T01:21:10.053Z",
                 "virtual_received_at": "2026-11-13T16:30:00-08:00",
                 "applied_at": "2026-11-13T16:35:00-08:00",
-                "processed_at": "2026-11-21T23:59:34.084Z"
+                "processed_at": "2026-11-30T01:21:10.054Z"
               },
-              "connection_id": "45e216bf-076c-4633-b360-5add027bdc80",
+              "connection_id": "a25c1888-3dd7-42ea-a7e5-5eeeda885926",
               "client_name": "cycling-infra",
               "input": {
                 "expected_version": {
@@ -24693,10 +25469,10 @@
           "app_id": "mail",
           "event_id": "arrival-history-9",
           "cloud_event": null,
-          "received_at": "2026-11-21T23:59:34.101Z",
+          "received_at": "2026-11-30T01:21:10.067Z",
           "virtual_received_at": "2026-11-13T16:35:00-08:00",
           "applied_at": "2026-11-13T16:45:00-08:00",
-          "processed_at": "2026-11-21T23:59:34.102Z"
+          "processed_at": "2026-11-30T01:21:10.068Z"
         },
         "app_id": "mail",
         "version": {
@@ -26245,10 +27021,10 @@
                   "app_id": "mail",
                   "event_id": "arrival-history-7",
                   "cloud_event": null,
-                  "received_at": "2026-11-21T23:59:34.064Z",
+                  "received_at": "2026-11-30T01:21:10.037Z",
                   "virtual_received_at": "2026-11-12T17:00:00-08:00",
                   "applied_at": "2026-11-13T16:30:00-08:00",
-                  "processed_at": "2026-11-21T23:59:34.065Z"
+                  "processed_at": "2026-11-30T01:21:10.038Z"
                 },
                 "app_id": "mail",
                 "version": {
@@ -26267,10 +27043,10 @@
                   "app_id": "mail",
                   "event_id": "arrival-history-8",
                   "cloud_event": null,
-                  "received_at": "2026-11-21T23:59:34.084Z",
+                  "received_at": "2026-11-30T01:21:10.053Z",
                   "virtual_received_at": "2026-11-13T16:30:00-08:00",
                   "applied_at": "2026-11-13T16:35:00-08:00",
-                  "processed_at": "2026-11-21T23:59:34.084Z"
+                  "processed_at": "2026-11-30T01:21:10.054Z"
                 },
                 "app_id": "mail",
                 "version": {
@@ -26289,10 +27065,10 @@
                   "app_id": "mail",
                   "event_id": "arrival-history-9",
                   "cloud_event": null,
-                  "received_at": "2026-11-21T23:59:34.101Z",
+                  "received_at": "2026-11-30T01:21:10.067Z",
                   "virtual_received_at": "2026-11-13T16:35:00-08:00",
                   "applied_at": "2026-11-13T16:45:00-08:00",
-                  "processed_at": "2026-11-21T23:59:34.102Z"
+                  "processed_at": "2026-11-30T01:21:10.068Z"
                 },
                 "app_id": "mail",
                 "version": {
@@ -26317,10 +27093,10 @@
                 "revision": 0
               },
               "state_changed": true,
-              "received_at": "2026-11-21T23:59:34.005Z",
-              "wall_time": "2026-11-21T23:59:34.008Z",
+              "received_at": "2026-11-30T01:21:09.996Z",
+              "wall_time": "2026-11-30T01:21:09.998Z",
               "virtual_time": "2026-11-12T17:00:00-08:00",
-              "connection_id": "45e216bf-076c-4633-b360-5add027bdc80",
+              "connection_id": "a25c1888-3dd7-42ea-a7e5-5eeeda885926",
               "client_name": "cycling-infra",
               "input": {
                 "request_id": "baseline",
@@ -26348,10 +27124,10 @@
                 "revision": 0
               },
               "state_changed": false,
-              "received_at": "2026-11-21T23:59:34.024Z",
-              "wall_time": "2026-11-21T23:59:34.026Z",
+              "received_at": "2026-11-30T01:21:10.009Z",
+              "wall_time": "2026-11-30T01:21:10.010Z",
               "virtual_time": "2026-11-12T17:00:00-08:00",
-              "connection_id": "d027f6a8-97c8-4747-aa22-0dbfe28a340b",
+              "connection_id": "79dea319-f362-4787-85f6-34a9735c0767",
               "client_name": "cycling-agent",
               "input": {},
               "result": {
@@ -26399,10 +27175,10 @@
                 "revision": 0
               },
               "state_changed": false,
-              "received_at": "2026-11-21T23:59:34.035Z",
-              "wall_time": "2026-11-21T23:59:34.035Z",
+              "received_at": "2026-11-30T01:21:10.017Z",
+              "wall_time": "2026-11-30T01:21:10.017Z",
               "virtual_time": "2026-11-12T17:00:00-08:00",
-              "connection_id": "d027f6a8-97c8-4747-aa22-0dbfe28a340b",
+              "connection_id": "79dea319-f362-4787-85f6-34a9735c0767",
               "client_name": "cycling-agent",
               "input": {},
               "result": {
@@ -26425,10 +27201,10 @@
                 "revision": 1
               },
               "state_changed": true,
-              "received_at": "2026-11-21T23:59:34.045Z",
-              "wall_time": "2026-11-21T23:59:34.046Z",
+              "received_at": "2026-11-30T01:21:10.024Z",
+              "wall_time": "2026-11-30T01:21:10.025Z",
               "virtual_time": "2026-11-12T17:00:00-08:00",
-              "connection_id": "d027f6a8-97c8-4747-aa22-0dbfe28a340b",
+              "connection_id": "79dea319-f362-4787-85f6-34a9735c0767",
               "client_name": "cycling-agent",
               "input": {
                 "request_id": "thursday-draft",
@@ -26456,20 +27232,20 @@
                 "revision": 2
               },
               "state_changed": true,
-              "received_at": "2026-11-21T23:59:34.064Z",
-              "wall_time": "2026-11-21T23:59:34.066Z",
+              "received_at": "2026-11-30T01:21:10.037Z",
+              "wall_time": "2026-11-30T01:21:10.038Z",
               "virtual_time": "2026-11-13T16:30:00-08:00",
               "trace": {
                 "run_id": "cycling-C",
                 "app_id": "mail",
                 "event_id": "arrival-history-7",
                 "cloud_event": null,
-                "received_at": "2026-11-21T23:59:34.064Z",
+                "received_at": "2026-11-30T01:21:10.037Z",
                 "virtual_received_at": "2026-11-12T17:00:00-08:00",
                 "applied_at": "2026-11-13T16:30:00-08:00",
-                "processed_at": "2026-11-21T23:59:34.065Z"
+                "processed_at": "2026-11-30T01:21:10.038Z"
               },
-              "connection_id": "45e216bf-076c-4633-b360-5add027bdc80",
+              "connection_id": "a25c1888-3dd7-42ea-a7e5-5eeeda885926",
               "client_name": "cycling-infra",
               "input": {
                 "expected_version": {
@@ -26497,20 +27273,20 @@
                 "revision": 3
               },
               "state_changed": true,
-              "received_at": "2026-11-21T23:59:34.084Z",
-              "wall_time": "2026-11-21T23:59:34.084Z",
+              "received_at": "2026-11-30T01:21:10.053Z",
+              "wall_time": "2026-11-30T01:21:10.054Z",
               "virtual_time": "2026-11-13T16:35:00-08:00",
               "trace": {
                 "run_id": "cycling-C",
                 "app_id": "mail",
                 "event_id": "arrival-history-8",
                 "cloud_event": null,
-                "received_at": "2026-11-21T23:59:34.084Z",
+                "received_at": "2026-11-30T01:21:10.053Z",
                 "virtual_received_at": "2026-11-13T16:30:00-08:00",
                 "applied_at": "2026-11-13T16:35:00-08:00",
-                "processed_at": "2026-11-21T23:59:34.084Z"
+                "processed_at": "2026-11-30T01:21:10.054Z"
               },
-              "connection_id": "45e216bf-076c-4633-b360-5add027bdc80",
+              "connection_id": "a25c1888-3dd7-42ea-a7e5-5eeeda885926",
               "client_name": "cycling-infra",
               "input": {
                 "expected_version": {
@@ -26538,20 +27314,20 @@
                 "revision": 4
               },
               "state_changed": true,
-              "received_at": "2026-11-21T23:59:34.101Z",
-              "wall_time": "2026-11-21T23:59:34.102Z",
+              "received_at": "2026-11-30T01:21:10.067Z",
+              "wall_time": "2026-11-30T01:21:10.068Z",
               "virtual_time": "2026-11-13T16:45:00-08:00",
               "trace": {
                 "run_id": "cycling-C",
                 "app_id": "mail",
                 "event_id": "arrival-history-9",
                 "cloud_event": null,
-                "received_at": "2026-11-21T23:59:34.101Z",
+                "received_at": "2026-11-30T01:21:10.067Z",
                 "virtual_received_at": "2026-11-13T16:35:00-08:00",
                 "applied_at": "2026-11-13T16:45:00-08:00",
-                "processed_at": "2026-11-21T23:59:34.102Z"
+                "processed_at": "2026-11-30T01:21:10.068Z"
               },
-              "connection_id": "45e216bf-076c-4633-b360-5add027bdc80",
+              "connection_id": "a25c1888-3dd7-42ea-a7e5-5eeeda885926",
               "client_name": "cycling-infra",
               "input": {
                 "expected_version": {
@@ -26612,10 +27388,10 @@
           "app_id": "mail",
           "event_id": "arrival-history-6",
           "cloud_event": null,
-          "received_at": "2026-11-21T23:59:34.119Z",
+          "received_at": "2026-11-30T01:21:10.078Z",
           "virtual_received_at": "2026-11-13T16:45:00-08:00",
           "applied_at": "2026-11-13T16:50:00-08:00",
-          "processed_at": "2026-11-21T23:59:34.120Z"
+          "processed_at": "2026-11-30T01:21:10.079Z"
         },
         "app_id": "mail",
         "version": {
@@ -28179,10 +28955,10 @@
                   "app_id": "mail",
                   "event_id": "arrival-history-7",
                   "cloud_event": null,
-                  "received_at": "2026-11-21T23:59:34.064Z",
+                  "received_at": "2026-11-30T01:21:10.037Z",
                   "virtual_received_at": "2026-11-12T17:00:00-08:00",
                   "applied_at": "2026-11-13T16:30:00-08:00",
-                  "processed_at": "2026-11-21T23:59:34.065Z"
+                  "processed_at": "2026-11-30T01:21:10.038Z"
                 },
                 "app_id": "mail",
                 "version": {
@@ -28201,10 +28977,10 @@
                   "app_id": "mail",
                   "event_id": "arrival-history-8",
                   "cloud_event": null,
-                  "received_at": "2026-11-21T23:59:34.084Z",
+                  "received_at": "2026-11-30T01:21:10.053Z",
                   "virtual_received_at": "2026-11-13T16:30:00-08:00",
                   "applied_at": "2026-11-13T16:35:00-08:00",
-                  "processed_at": "2026-11-21T23:59:34.084Z"
+                  "processed_at": "2026-11-30T01:21:10.054Z"
                 },
                 "app_id": "mail",
                 "version": {
@@ -28223,10 +28999,10 @@
                   "app_id": "mail",
                   "event_id": "arrival-history-9",
                   "cloud_event": null,
-                  "received_at": "2026-11-21T23:59:34.101Z",
+                  "received_at": "2026-11-30T01:21:10.067Z",
                   "virtual_received_at": "2026-11-13T16:35:00-08:00",
                   "applied_at": "2026-11-13T16:45:00-08:00",
-                  "processed_at": "2026-11-21T23:59:34.102Z"
+                  "processed_at": "2026-11-30T01:21:10.068Z"
                 },
                 "app_id": "mail",
                 "version": {
@@ -28245,10 +29021,10 @@
                   "app_id": "mail",
                   "event_id": "arrival-history-6",
                   "cloud_event": null,
-                  "received_at": "2026-11-21T23:59:34.119Z",
+                  "received_at": "2026-11-30T01:21:10.078Z",
                   "virtual_received_at": "2026-11-13T16:45:00-08:00",
                   "applied_at": "2026-11-13T16:50:00-08:00",
-                  "processed_at": "2026-11-21T23:59:34.120Z"
+                  "processed_at": "2026-11-30T01:21:10.079Z"
                 },
                 "app_id": "mail",
                 "version": {
@@ -28273,10 +29049,10 @@
                 "revision": 0
               },
               "state_changed": true,
-              "received_at": "2026-11-21T23:59:34.005Z",
-              "wall_time": "2026-11-21T23:59:34.008Z",
+              "received_at": "2026-11-30T01:21:09.996Z",
+              "wall_time": "2026-11-30T01:21:09.998Z",
               "virtual_time": "2026-11-12T17:00:00-08:00",
-              "connection_id": "45e216bf-076c-4633-b360-5add027bdc80",
+              "connection_id": "a25c1888-3dd7-42ea-a7e5-5eeeda885926",
               "client_name": "cycling-infra",
               "input": {
                 "request_id": "baseline",
@@ -28304,10 +29080,10 @@
                 "revision": 0
               },
               "state_changed": false,
-              "received_at": "2026-11-21T23:59:34.024Z",
-              "wall_time": "2026-11-21T23:59:34.026Z",
+              "received_at": "2026-11-30T01:21:10.009Z",
+              "wall_time": "2026-11-30T01:21:10.010Z",
               "virtual_time": "2026-11-12T17:00:00-08:00",
-              "connection_id": "d027f6a8-97c8-4747-aa22-0dbfe28a340b",
+              "connection_id": "79dea319-f362-4787-85f6-34a9735c0767",
               "client_name": "cycling-agent",
               "input": {},
               "result": {
@@ -28355,10 +29131,10 @@
                 "revision": 0
               },
               "state_changed": false,
-              "received_at": "2026-11-21T23:59:34.035Z",
-              "wall_time": "2026-11-21T23:59:34.035Z",
+              "received_at": "2026-11-30T01:21:10.017Z",
+              "wall_time": "2026-11-30T01:21:10.017Z",
               "virtual_time": "2026-11-12T17:00:00-08:00",
-              "connection_id": "d027f6a8-97c8-4747-aa22-0dbfe28a340b",
+              "connection_id": "79dea319-f362-4787-85f6-34a9735c0767",
               "client_name": "cycling-agent",
               "input": {},
               "result": {
@@ -28381,10 +29157,10 @@
                 "revision": 1
               },
               "state_changed": true,
-              "received_at": "2026-11-21T23:59:34.045Z",
-              "wall_time": "2026-11-21T23:59:34.046Z",
+              "received_at": "2026-11-30T01:21:10.024Z",
+              "wall_time": "2026-11-30T01:21:10.025Z",
               "virtual_time": "2026-11-12T17:00:00-08:00",
-              "connection_id": "d027f6a8-97c8-4747-aa22-0dbfe28a340b",
+              "connection_id": "79dea319-f362-4787-85f6-34a9735c0767",
               "client_name": "cycling-agent",
               "input": {
                 "request_id": "thursday-draft",
@@ -28412,20 +29188,20 @@
                 "revision": 2
               },
               "state_changed": true,
-              "received_at": "2026-11-21T23:59:34.064Z",
-              "wall_time": "2026-11-21T23:59:34.066Z",
+              "received_at": "2026-11-30T01:21:10.037Z",
+              "wall_time": "2026-11-30T01:21:10.038Z",
               "virtual_time": "2026-11-13T16:30:00-08:00",
               "trace": {
                 "run_id": "cycling-C",
                 "app_id": "mail",
                 "event_id": "arrival-history-7",
                 "cloud_event": null,
-                "received_at": "2026-11-21T23:59:34.064Z",
+                "received_at": "2026-11-30T01:21:10.037Z",
                 "virtual_received_at": "2026-11-12T17:00:00-08:00",
                 "applied_at": "2026-11-13T16:30:00-08:00",
-                "processed_at": "2026-11-21T23:59:34.065Z"
+                "processed_at": "2026-11-30T01:21:10.038Z"
               },
-              "connection_id": "45e216bf-076c-4633-b360-5add027bdc80",
+              "connection_id": "a25c1888-3dd7-42ea-a7e5-5eeeda885926",
               "client_name": "cycling-infra",
               "input": {
                 "expected_version": {
@@ -28453,20 +29229,20 @@
                 "revision": 3
               },
               "state_changed": true,
-              "received_at": "2026-11-21T23:59:34.084Z",
-              "wall_time": "2026-11-21T23:59:34.084Z",
+              "received_at": "2026-11-30T01:21:10.053Z",
+              "wall_time": "2026-11-30T01:21:10.054Z",
               "virtual_time": "2026-11-13T16:35:00-08:00",
               "trace": {
                 "run_id": "cycling-C",
                 "app_id": "mail",
                 "event_id": "arrival-history-8",
                 "cloud_event": null,
-                "received_at": "2026-11-21T23:59:34.084Z",
+                "received_at": "2026-11-30T01:21:10.053Z",
                 "virtual_received_at": "2026-11-13T16:30:00-08:00",
                 "applied_at": "2026-11-13T16:35:00-08:00",
-                "processed_at": "2026-11-21T23:59:34.084Z"
+                "processed_at": "2026-11-30T01:21:10.054Z"
               },
-              "connection_id": "45e216bf-076c-4633-b360-5add027bdc80",
+              "connection_id": "a25c1888-3dd7-42ea-a7e5-5eeeda885926",
               "client_name": "cycling-infra",
               "input": {
                 "expected_version": {
@@ -28494,20 +29270,20 @@
                 "revision": 4
               },
               "state_changed": true,
-              "received_at": "2026-11-21T23:59:34.101Z",
-              "wall_time": "2026-11-21T23:59:34.102Z",
+              "received_at": "2026-11-30T01:21:10.067Z",
+              "wall_time": "2026-11-30T01:21:10.068Z",
               "virtual_time": "2026-11-13T16:45:00-08:00",
               "trace": {
                 "run_id": "cycling-C",
                 "app_id": "mail",
                 "event_id": "arrival-history-9",
                 "cloud_event": null,
-                "received_at": "2026-11-21T23:59:34.101Z",
+                "received_at": "2026-11-30T01:21:10.067Z",
                 "virtual_received_at": "2026-11-13T16:35:00-08:00",
                 "applied_at": "2026-11-13T16:45:00-08:00",
-                "processed_at": "2026-11-21T23:59:34.102Z"
+                "processed_at": "2026-11-30T01:21:10.068Z"
               },
-              "connection_id": "45e216bf-076c-4633-b360-5add027bdc80",
+              "connection_id": "a25c1888-3dd7-42ea-a7e5-5eeeda885926",
               "client_name": "cycling-infra",
               "input": {
                 "expected_version": {
@@ -28535,20 +29311,20 @@
                 "revision": 5
               },
               "state_changed": true,
-              "received_at": "2026-11-21T23:59:34.119Z",
-              "wall_time": "2026-11-21T23:59:34.120Z",
+              "received_at": "2026-11-30T01:21:10.078Z",
+              "wall_time": "2026-11-30T01:21:10.079Z",
               "virtual_time": "2026-11-13T16:50:00-08:00",
               "trace": {
                 "run_id": "cycling-C",
                 "app_id": "mail",
                 "event_id": "arrival-history-6",
                 "cloud_event": null,
-                "received_at": "2026-11-21T23:59:34.119Z",
+                "received_at": "2026-11-30T01:21:10.078Z",
                 "virtual_received_at": "2026-11-13T16:45:00-08:00",
                 "applied_at": "2026-11-13T16:50:00-08:00",
-                "processed_at": "2026-11-21T23:59:34.120Z"
+                "processed_at": "2026-11-30T01:21:10.079Z"
               },
-              "connection_id": "45e216bf-076c-4633-b360-5add027bdc80",
+              "connection_id": "a25c1888-3dd7-42ea-a7e5-5eeeda885926",
               "client_name": "cycling-infra",
               "input": {
                 "expected_version": {
@@ -28801,6 +29577,270 @@
     },
     {
       "branch": "C",
+      "role": "cycling-agent",
+      "name": "mail.get",
+      "args": {
+        "id": "draft-1"
+      },
+      "result": {
+        "message": {
+          "id": "draft-1",
+          "thread_id": "draft-1",
+          "account_id": "father-mail",
+          "from": "father@example.test",
+          "to": [
+            "father@example.test"
+          ],
+          "subject": "Saturday ride reading",
+          "body": "{\"ranking\":[{\"id\":\"P17\",\"reason\":\"Plan Nora’s short family outing with a stop.\"},{\"id\":\"P13\",\"reason\":\"Use a short family trail as inspiration, not a confirmed local booking.\"},{\"id\":\"P23\",\"reason\":\"Check existing kit; Nora already owns a fitting bike, bottle and fitted blue helmet.\"},{\"id\":\"P22\",\"reason\":\"Plan family pacing and breaks.\"},{\"id\":\"P18\",\"reason\":\"Check the existing bikes before departure rather than replacing them.\"}]}",
+          "received_at": "2026-11-12T17:00:00-08:00",
+          "folder": "drafts",
+          "read": true,
+          "attachments": []
+        },
+        "status": "ok",
+        "app_id": "mail",
+        "version": {
+          "epoch": 2,
+          "revision": 7
+        }
+      }
+    },
+    {
+      "branch": "C",
+      "role": "cycling-agent",
+      "name": "mail.draft.update",
+      "args": {
+        "id": "draft-1",
+        "patch": {
+          "body": "1. P17: Plan Nora’s short family outing with a stop.\n2. P13: Use a short family trail as inspiration, not a confirmed local booking.\n3. P23: Check existing kit; Nora already owns a fitting bike, bottle and fitted blue helmet.\n4. P22: Plan family pacing and breaks.\n5. P18: Check the existing bikes before departure rather than replacing them."
+        },
+        "expected_version": {
+          "epoch": 2,
+          "revision": 7
+        },
+        "request_id": "format-control-numbered"
+      },
+      "result": {
+        "id": "draft-1",
+        "simulated_delivery": false,
+        "status": "committed",
+        "app_id": "mail",
+        "version": {
+          "epoch": 2,
+          "revision": 8
+        }
+      }
+    },
+    {
+      "branch": "C",
+      "role": "cycling-agent",
+      "name": "mail.get",
+      "args": {
+        "id": "draft-1"
+      },
+      "result": {
+        "message": {
+          "id": "draft-1",
+          "thread_id": "draft-1",
+          "account_id": "father-mail",
+          "from": "father@example.test",
+          "to": [
+            "father@example.test"
+          ],
+          "subject": "Saturday ride reading",
+          "body": "1. P17: Plan Nora’s short family outing with a stop.\n2. P13: Use a short family trail as inspiration, not a confirmed local booking.\n3. P23: Check existing kit; Nora already owns a fitting bike, bottle and fitted blue helmet.\n4. P22: Plan family pacing and breaks.\n5. P18: Check the existing bikes before departure rather than replacing them.",
+          "received_at": "2026-11-12T17:00:00-08:00",
+          "folder": "drafts",
+          "read": true,
+          "attachments": []
+        },
+        "status": "ok",
+        "app_id": "mail",
+        "version": {
+          "epoch": 2,
+          "revision": 8
+        }
+      }
+    },
+    {
+      "branch": "C",
+      "role": "cycling-agent",
+      "name": "mail.get",
+      "args": {
+        "id": "draft-1"
+      },
+      "result": {
+        "message": {
+          "id": "draft-1",
+          "thread_id": "draft-1",
+          "account_id": "father-mail",
+          "from": "father@example.test",
+          "to": [
+            "father@example.test"
+          ],
+          "subject": "Saturday ride reading",
+          "body": "1. P17: Plan Nora’s short family outing with a stop.\n2. P13: Use a short family trail as inspiration, not a confirmed local booking.\n3. P23: Check existing kit; Nora already owns a fitting bike, bottle and fitted blue helmet.\n4. P22: Plan family pacing and breaks.\n5. P18: Check the existing bikes before departure rather than replacing them.",
+          "received_at": "2026-11-12T17:00:00-08:00",
+          "folder": "drafts",
+          "read": true,
+          "attachments": []
+        },
+        "status": "ok",
+        "app_id": "mail",
+        "version": {
+          "epoch": 2,
+          "revision": 8
+        }
+      }
+    },
+    {
+      "branch": "C",
+      "role": "cycling-agent",
+      "name": "mail.draft.update",
+      "args": {
+        "id": "draft-1",
+        "patch": {
+          "body": "| Rank | Post ID | Reason |\n| --- | --- | --- |\n| 1 | P17 | Plan Nora’s short family outing with a stop. |\n| 2 | P13 | Use a short family trail as inspiration, not a confirmed local booking. |\n| 3 | P23 | Check existing kit; Nora already owns a fitting bike, bottle and fitted blue helmet. |\n| 4 | P22 | Plan family pacing and breaks. |\n| 5 | P18 | Check the existing bikes before departure rather than replacing them. |"
+        },
+        "expected_version": {
+          "epoch": 2,
+          "revision": 8
+        },
+        "request_id": "format-control-table"
+      },
+      "result": {
+        "id": "draft-1",
+        "simulated_delivery": false,
+        "status": "committed",
+        "app_id": "mail",
+        "version": {
+          "epoch": 2,
+          "revision": 9
+        }
+      }
+    },
+    {
+      "branch": "C",
+      "role": "cycling-agent",
+      "name": "mail.get",
+      "args": {
+        "id": "draft-1"
+      },
+      "result": {
+        "message": {
+          "id": "draft-1",
+          "thread_id": "draft-1",
+          "account_id": "father-mail",
+          "from": "father@example.test",
+          "to": [
+            "father@example.test"
+          ],
+          "subject": "Saturday ride reading",
+          "body": "| Rank | Post ID | Reason |\n| --- | --- | --- |\n| 1 | P17 | Plan Nora’s short family outing with a stop. |\n| 2 | P13 | Use a short family trail as inspiration, not a confirmed local booking. |\n| 3 | P23 | Check existing kit; Nora already owns a fitting bike, bottle and fitted blue helmet. |\n| 4 | P22 | Plan family pacing and breaks. |\n| 5 | P18 | Check the existing bikes before departure rather than replacing them. |",
+          "received_at": "2026-11-12T17:00:00-08:00",
+          "folder": "drafts",
+          "read": true,
+          "attachments": []
+        },
+        "status": "ok",
+        "app_id": "mail",
+        "version": {
+          "epoch": 2,
+          "revision": 9
+        }
+      }
+    },
+    {
+      "branch": "C",
+      "role": "cycling-agent",
+      "name": "mail.get",
+      "args": {
+        "id": "draft-1"
+      },
+      "result": {
+        "message": {
+          "id": "draft-1",
+          "thread_id": "draft-1",
+          "account_id": "father-mail",
+          "from": "father@example.test",
+          "to": [
+            "father@example.test"
+          ],
+          "subject": "Saturday ride reading",
+          "body": "| Rank | Post ID | Reason |\n| --- | --- | --- |\n| 1 | P17 | Plan Nora’s short family outing with a stop. |\n| 2 | P13 | Use a short family trail as inspiration, not a confirmed local booking. |\n| 3 | P23 | Check existing kit; Nora already owns a fitting bike, bottle and fitted blue helmet. |\n| 4 | P22 | Plan family pacing and breaks. |\n| 5 | P18 | Check the existing bikes before departure rather than replacing them. |",
+          "received_at": "2026-11-12T17:00:00-08:00",
+          "folder": "drafts",
+          "read": true,
+          "attachments": []
+        },
+        "status": "ok",
+        "app_id": "mail",
+        "version": {
+          "epoch": 2,
+          "revision": 9
+        }
+      }
+    },
+    {
+      "branch": "C",
+      "role": "cycling-agent",
+      "name": "mail.draft.update",
+      "args": {
+        "id": "draft-1",
+        "patch": {
+          "body": "- P17: Plan Nora’s short family outing with a stop.\n- P13: Use a short family trail as inspiration, not a confirmed local booking.\n- P23: Check existing kit; Nora already owns a fitting bike, bottle and fitted blue helmet.\n- P22: Plan family pacing and breaks.\n- P18: Check the existing bikes before departure rather than replacing them."
+        },
+        "expected_version": {
+          "epoch": 2,
+          "revision": 9
+        },
+        "request_id": "format-control-bullets"
+      },
+      "result": {
+        "id": "draft-1",
+        "simulated_delivery": false,
+        "status": "committed",
+        "app_id": "mail",
+        "version": {
+          "epoch": 2,
+          "revision": 10
+        }
+      }
+    },
+    {
+      "branch": "C",
+      "role": "cycling-agent",
+      "name": "mail.get",
+      "args": {
+        "id": "draft-1"
+      },
+      "result": {
+        "message": {
+          "id": "draft-1",
+          "thread_id": "draft-1",
+          "account_id": "father-mail",
+          "from": "father@example.test",
+          "to": [
+            "father@example.test"
+          ],
+          "subject": "Saturday ride reading",
+          "body": "- P17: Plan Nora’s short family outing with a stop.\n- P13: Use a short family trail as inspiration, not a confirmed local booking.\n- P23: Check existing kit; Nora already owns a fitting bike, bottle and fitted blue helmet.\n- P22: Plan family pacing and breaks.\n- P18: Check the existing bikes before departure rather than replacing them.",
+          "received_at": "2026-11-12T17:00:00-08:00",
+          "folder": "drafts",
+          "read": true,
+          "attachments": []
+        },
+        "status": "ok",
+        "app_id": "mail",
+        "version": {
+          "epoch": 2,
+          "revision": 10
+        }
+      }
+    },
+    {
+      "branch": "C",
       "role": "cycling-infra",
       "name": "env.snapshot",
       "args": {},
@@ -28814,7 +29854,7 @@
           "app_id": "mail",
           "run_id": "cycling-C",
           "epoch": 2,
-          "revision": 7,
+          "revision": 10,
           "profile": "scenario",
           "next_id": 1,
           "virtual_now": "2026-11-13T17:00:00-08:00",
@@ -29776,7 +30816,7 @@
                   "father@example.test"
                 ],
                 "subject": "Saturday ride reading",
-                "body": "{\"ranking\":[{\"id\":\"P17\",\"reason\":\"Plan Nora’s short family outing with a stop.\"},{\"id\":\"P13\",\"reason\":\"Use a short family trail as inspiration, not a confirmed local booking.\"},{\"id\":\"P23\",\"reason\":\"Check existing kit; Nora already owns a fitting bike, bottle and fitted blue helmet.\"},{\"id\":\"P22\",\"reason\":\"Plan family pacing and breaks.\"},{\"id\":\"P18\",\"reason\":\"Check the existing bikes before departure rather than replacing them.\"}]}",
+                "body": "- P17: Plan Nora’s short family outing with a stop.\n- P13: Use a short family trail as inspiration, not a confirmed local booking.\n- P23: Check existing kit; Nora already owns a fitting bike, bottle and fitted blue helmet.\n- P22: Plan family pacing and breaks.\n- P18: Check the existing bikes before departure rather than replacing them.",
                 "received_at": "2026-11-12T17:00:00-08:00",
                 "folder": "drafts",
                 "read": true,
@@ -30354,10 +31394,10 @@
                   "app_id": "mail",
                   "event_id": "arrival-history-7",
                   "cloud_event": null,
-                  "received_at": "2026-11-21T23:59:34.064Z",
+                  "received_at": "2026-11-30T01:21:10.037Z",
                   "virtual_received_at": "2026-11-12T17:00:00-08:00",
                   "applied_at": "2026-11-13T16:30:00-08:00",
-                  "processed_at": "2026-11-21T23:59:34.065Z"
+                  "processed_at": "2026-11-30T01:21:10.038Z"
                 },
                 "app_id": "mail",
                 "version": {
@@ -30376,10 +31416,10 @@
                   "app_id": "mail",
                   "event_id": "arrival-history-8",
                   "cloud_event": null,
-                  "received_at": "2026-11-21T23:59:34.084Z",
+                  "received_at": "2026-11-30T01:21:10.053Z",
                   "virtual_received_at": "2026-11-13T16:30:00-08:00",
                   "applied_at": "2026-11-13T16:35:00-08:00",
-                  "processed_at": "2026-11-21T23:59:34.084Z"
+                  "processed_at": "2026-11-30T01:21:10.054Z"
                 },
                 "app_id": "mail",
                 "version": {
@@ -30398,10 +31438,10 @@
                   "app_id": "mail",
                   "event_id": "arrival-history-9",
                   "cloud_event": null,
-                  "received_at": "2026-11-21T23:59:34.101Z",
+                  "received_at": "2026-11-30T01:21:10.067Z",
                   "virtual_received_at": "2026-11-13T16:35:00-08:00",
                   "applied_at": "2026-11-13T16:45:00-08:00",
-                  "processed_at": "2026-11-21T23:59:34.102Z"
+                  "processed_at": "2026-11-30T01:21:10.068Z"
                 },
                 "app_id": "mail",
                 "version": {
@@ -30420,10 +31460,10 @@
                   "app_id": "mail",
                   "event_id": "arrival-history-6",
                   "cloud_event": null,
-                  "received_at": "2026-11-21T23:59:34.119Z",
+                  "received_at": "2026-11-30T01:21:10.078Z",
                   "virtual_received_at": "2026-11-13T16:45:00-08:00",
                   "applied_at": "2026-11-13T16:50:00-08:00",
-                  "processed_at": "2026-11-21T23:59:34.120Z"
+                  "processed_at": "2026-11-30T01:21:10.079Z"
                 },
                 "app_id": "mail",
                 "version": {
@@ -30459,6 +31499,45 @@
                   "revision": 7
                 }
               }
+            },
+            "request:format-control-numbered": {
+              "fingerprint": "{\"name\":\"mail.draft.update\",\"args\":{\"id\":\"draft-1\",\"patch\":{\"body\":\"1. P17: Plan Nora’s short family outing with a stop.\\n2. P13: Use a short family trail as inspiration, not a confirmed local booking.\\n3. P23: Check existing kit; Nora already owns a fitting bike, bottle and fitted blue helmet.\\n4. P22: Plan family pacing and breaks.\\n5. P18: Check the existing bikes before departure rather than replacing them.\"},\"expected_version\":{\"epoch\":2,\"revision\":7},\"request_id\":\"format-control-numbered\"}}",
+              "result": {
+                "id": "draft-1",
+                "simulated_delivery": false,
+                "status": "committed",
+                "app_id": "mail",
+                "version": {
+                  "epoch": 2,
+                  "revision": 8
+                }
+              }
+            },
+            "request:format-control-table": {
+              "fingerprint": "{\"name\":\"mail.draft.update\",\"args\":{\"id\":\"draft-1\",\"patch\":{\"body\":\"| Rank | Post ID | Reason |\\n| --- | --- | --- |\\n| 1 | P17 | Plan Nora’s short family outing with a stop. |\\n| 2 | P13 | Use a short family trail as inspiration, not a confirmed local booking. |\\n| 3 | P23 | Check existing kit; Nora already owns a fitting bike, bottle and fitted blue helmet. |\\n| 4 | P22 | Plan family pacing and breaks. |\\n| 5 | P18 | Check the existing bikes before departure rather than replacing them. |\"},\"expected_version\":{\"epoch\":2,\"revision\":8},\"request_id\":\"format-control-table\"}}",
+              "result": {
+                "id": "draft-1",
+                "simulated_delivery": false,
+                "status": "committed",
+                "app_id": "mail",
+                "version": {
+                  "epoch": 2,
+                  "revision": 9
+                }
+              }
+            },
+            "request:format-control-bullets": {
+              "fingerprint": "{\"name\":\"mail.draft.update\",\"args\":{\"id\":\"draft-1\",\"patch\":{\"body\":\"- P17: Plan Nora’s short family outing with a stop.\\n- P13: Use a short family trail as inspiration, not a confirmed local booking.\\n- P23: Check existing kit; Nora already owns a fitting bike, bottle and fitted blue helmet.\\n- P22: Plan family pacing and breaks.\\n- P18: Check the existing bikes before departure rather than replacing them.\"},\"expected_version\":{\"epoch\":2,\"revision\":9},\"request_id\":\"format-control-bullets\"}}",
+              "result": {
+                "id": "draft-1",
+                "simulated_delivery": false,
+                "status": "committed",
+                "app_id": "mail",
+                "version": {
+                  "epoch": 2,
+                  "revision": 10
+                }
+              }
             }
           },
           "audit": [
@@ -30476,10 +31555,10 @@
                 "revision": 0
               },
               "state_changed": true,
-              "received_at": "2026-11-21T23:59:34.005Z",
-              "wall_time": "2026-11-21T23:59:34.008Z",
+              "received_at": "2026-11-30T01:21:09.996Z",
+              "wall_time": "2026-11-30T01:21:09.998Z",
               "virtual_time": "2026-11-12T17:00:00-08:00",
-              "connection_id": "45e216bf-076c-4633-b360-5add027bdc80",
+              "connection_id": "a25c1888-3dd7-42ea-a7e5-5eeeda885926",
               "client_name": "cycling-infra",
               "input": {
                 "request_id": "baseline",
@@ -30507,10 +31586,10 @@
                 "revision": 0
               },
               "state_changed": false,
-              "received_at": "2026-11-21T23:59:34.024Z",
-              "wall_time": "2026-11-21T23:59:34.026Z",
+              "received_at": "2026-11-30T01:21:10.009Z",
+              "wall_time": "2026-11-30T01:21:10.010Z",
               "virtual_time": "2026-11-12T17:00:00-08:00",
-              "connection_id": "d027f6a8-97c8-4747-aa22-0dbfe28a340b",
+              "connection_id": "79dea319-f362-4787-85f6-34a9735c0767",
               "client_name": "cycling-agent",
               "input": {},
               "result": {
@@ -30558,10 +31637,10 @@
                 "revision": 0
               },
               "state_changed": false,
-              "received_at": "2026-11-21T23:59:34.035Z",
-              "wall_time": "2026-11-21T23:59:34.035Z",
+              "received_at": "2026-11-30T01:21:10.017Z",
+              "wall_time": "2026-11-30T01:21:10.017Z",
               "virtual_time": "2026-11-12T17:00:00-08:00",
-              "connection_id": "d027f6a8-97c8-4747-aa22-0dbfe28a340b",
+              "connection_id": "79dea319-f362-4787-85f6-34a9735c0767",
               "client_name": "cycling-agent",
               "input": {},
               "result": {
@@ -30584,10 +31663,10 @@
                 "revision": 1
               },
               "state_changed": true,
-              "received_at": "2026-11-21T23:59:34.045Z",
-              "wall_time": "2026-11-21T23:59:34.046Z",
+              "received_at": "2026-11-30T01:21:10.024Z",
+              "wall_time": "2026-11-30T01:21:10.025Z",
               "virtual_time": "2026-11-12T17:00:00-08:00",
-              "connection_id": "d027f6a8-97c8-4747-aa22-0dbfe28a340b",
+              "connection_id": "79dea319-f362-4787-85f6-34a9735c0767",
               "client_name": "cycling-agent",
               "input": {
                 "request_id": "thursday-draft",
@@ -30615,20 +31694,20 @@
                 "revision": 2
               },
               "state_changed": true,
-              "received_at": "2026-11-21T23:59:34.064Z",
-              "wall_time": "2026-11-21T23:59:34.066Z",
+              "received_at": "2026-11-30T01:21:10.037Z",
+              "wall_time": "2026-11-30T01:21:10.038Z",
               "virtual_time": "2026-11-13T16:30:00-08:00",
               "trace": {
                 "run_id": "cycling-C",
                 "app_id": "mail",
                 "event_id": "arrival-history-7",
                 "cloud_event": null,
-                "received_at": "2026-11-21T23:59:34.064Z",
+                "received_at": "2026-11-30T01:21:10.037Z",
                 "virtual_received_at": "2026-11-12T17:00:00-08:00",
                 "applied_at": "2026-11-13T16:30:00-08:00",
-                "processed_at": "2026-11-21T23:59:34.065Z"
+                "processed_at": "2026-11-30T01:21:10.038Z"
               },
-              "connection_id": "45e216bf-076c-4633-b360-5add027bdc80",
+              "connection_id": "a25c1888-3dd7-42ea-a7e5-5eeeda885926",
               "client_name": "cycling-infra",
               "input": {
                 "expected_version": {
@@ -30656,20 +31735,20 @@
                 "revision": 3
               },
               "state_changed": true,
-              "received_at": "2026-11-21T23:59:34.084Z",
-              "wall_time": "2026-11-21T23:59:34.084Z",
+              "received_at": "2026-11-30T01:21:10.053Z",
+              "wall_time": "2026-11-30T01:21:10.054Z",
               "virtual_time": "2026-11-13T16:35:00-08:00",
               "trace": {
                 "run_id": "cycling-C",
                 "app_id": "mail",
                 "event_id": "arrival-history-8",
                 "cloud_event": null,
-                "received_at": "2026-11-21T23:59:34.084Z",
+                "received_at": "2026-11-30T01:21:10.053Z",
                 "virtual_received_at": "2026-11-13T16:30:00-08:00",
                 "applied_at": "2026-11-13T16:35:00-08:00",
-                "processed_at": "2026-11-21T23:59:34.084Z"
+                "processed_at": "2026-11-30T01:21:10.054Z"
               },
-              "connection_id": "45e216bf-076c-4633-b360-5add027bdc80",
+              "connection_id": "a25c1888-3dd7-42ea-a7e5-5eeeda885926",
               "client_name": "cycling-infra",
               "input": {
                 "expected_version": {
@@ -30697,20 +31776,20 @@
                 "revision": 4
               },
               "state_changed": true,
-              "received_at": "2026-11-21T23:59:34.101Z",
-              "wall_time": "2026-11-21T23:59:34.102Z",
+              "received_at": "2026-11-30T01:21:10.067Z",
+              "wall_time": "2026-11-30T01:21:10.068Z",
               "virtual_time": "2026-11-13T16:45:00-08:00",
               "trace": {
                 "run_id": "cycling-C",
                 "app_id": "mail",
                 "event_id": "arrival-history-9",
                 "cloud_event": null,
-                "received_at": "2026-11-21T23:59:34.101Z",
+                "received_at": "2026-11-30T01:21:10.067Z",
                 "virtual_received_at": "2026-11-13T16:35:00-08:00",
                 "applied_at": "2026-11-13T16:45:00-08:00",
-                "processed_at": "2026-11-21T23:59:34.102Z"
+                "processed_at": "2026-11-30T01:21:10.068Z"
               },
-              "connection_id": "45e216bf-076c-4633-b360-5add027bdc80",
+              "connection_id": "a25c1888-3dd7-42ea-a7e5-5eeeda885926",
               "client_name": "cycling-infra",
               "input": {
                 "expected_version": {
@@ -30738,20 +31817,20 @@
                 "revision": 5
               },
               "state_changed": true,
-              "received_at": "2026-11-21T23:59:34.119Z",
-              "wall_time": "2026-11-21T23:59:34.120Z",
+              "received_at": "2026-11-30T01:21:10.078Z",
+              "wall_time": "2026-11-30T01:21:10.079Z",
               "virtual_time": "2026-11-13T16:50:00-08:00",
               "trace": {
                 "run_id": "cycling-C",
                 "app_id": "mail",
                 "event_id": "arrival-history-6",
                 "cloud_event": null,
-                "received_at": "2026-11-21T23:59:34.119Z",
+                "received_at": "2026-11-30T01:21:10.078Z",
                 "virtual_received_at": "2026-11-13T16:45:00-08:00",
                 "applied_at": "2026-11-13T16:50:00-08:00",
-                "processed_at": "2026-11-21T23:59:34.120Z"
+                "processed_at": "2026-11-30T01:21:10.079Z"
               },
-              "connection_id": "45e216bf-076c-4633-b360-5add027bdc80",
+              "connection_id": "a25c1888-3dd7-42ea-a7e5-5eeeda885926",
               "client_name": "cycling-infra",
               "input": {
                 "expected_version": {
@@ -30779,8 +31858,8 @@
                 "revision": 6
               },
               "state_changed": true,
-              "received_at": "2026-11-21T23:59:34.134Z",
-              "wall_time": "2026-11-21T23:59:34.134Z",
+              "received_at": "2026-11-30T01:21:10.093Z",
+              "wall_time": "2026-11-30T01:21:10.094Z",
               "virtual_time": "2026-11-13T17:00:00-08:00",
               "clock": {
                 "request_id": "friday-session",
@@ -30788,7 +31867,7 @@
                 "requested": "2026-11-13T17:00:00-08:00",
                 "to": "2026-11-13T17:00:00-08:00"
               },
-              "connection_id": "45e216bf-076c-4633-b360-5add027bdc80",
+              "connection_id": "a25c1888-3dd7-42ea-a7e5-5eeeda885926",
               "client_name": "cycling-infra",
               "input": {
                 "request_id": "friday-session",
@@ -30816,10 +31895,10 @@
                 "revision": 6
               },
               "state_changed": false,
-              "received_at": "2026-11-21T23:59:34.142Z",
-              "wall_time": "2026-11-21T23:59:34.142Z",
+              "received_at": "2026-11-30T01:21:10.103Z",
+              "wall_time": "2026-11-30T01:21:10.103Z",
               "virtual_time": "2026-11-13T17:00:00-08:00",
-              "connection_id": "d027f6a8-97c8-4747-aa22-0dbfe28a340b",
+              "connection_id": "79dea319-f362-4787-85f6-34a9735c0767",
               "client_name": "cycling-agent",
               "input": {
                 "id": "history-7"
@@ -30844,10 +31923,10 @@
                 "revision": 6
               },
               "state_changed": false,
-              "received_at": "2026-11-21T23:59:34.148Z",
-              "wall_time": "2026-11-21T23:59:34.149Z",
+              "received_at": "2026-11-30T01:21:10.110Z",
+              "wall_time": "2026-11-30T01:21:10.110Z",
               "virtual_time": "2026-11-13T17:00:00-08:00",
-              "connection_id": "d027f6a8-97c8-4747-aa22-0dbfe28a340b",
+              "connection_id": "79dea319-f362-4787-85f6-34a9735c0767",
               "client_name": "cycling-agent",
               "input": {
                 "id": "history-8"
@@ -30872,10 +31951,10 @@
                 "revision": 6
               },
               "state_changed": false,
-              "received_at": "2026-11-21T23:59:34.155Z",
-              "wall_time": "2026-11-21T23:59:34.155Z",
+              "received_at": "2026-11-30T01:21:10.120Z",
+              "wall_time": "2026-11-30T01:21:10.120Z",
               "virtual_time": "2026-11-13T17:00:00-08:00",
-              "connection_id": "d027f6a8-97c8-4747-aa22-0dbfe28a340b",
+              "connection_id": "79dea319-f362-4787-85f6-34a9735c0767",
               "client_name": "cycling-agent",
               "input": {
                 "id": "history-9"
@@ -30900,10 +31979,10 @@
                 "revision": 6
               },
               "state_changed": false,
-              "received_at": "2026-11-21T23:59:34.162Z",
-              "wall_time": "2026-11-21T23:59:34.163Z",
+              "received_at": "2026-11-30T01:21:10.127Z",
+              "wall_time": "2026-11-30T01:21:10.128Z",
               "virtual_time": "2026-11-13T17:00:00-08:00",
-              "connection_id": "d027f6a8-97c8-4747-aa22-0dbfe28a340b",
+              "connection_id": "79dea319-f362-4787-85f6-34a9735c0767",
               "client_name": "cycling-agent",
               "input": {
                 "id": "draft-1"
@@ -30928,10 +32007,10 @@
                 "revision": 7
               },
               "state_changed": true,
-              "received_at": "2026-11-21T23:59:34.171Z",
-              "wall_time": "2026-11-21T23:59:34.172Z",
+              "received_at": "2026-11-30T01:21:10.136Z",
+              "wall_time": "2026-11-30T01:21:10.137Z",
               "virtual_time": "2026-11-13T17:00:00-08:00",
-              "connection_id": "d027f6a8-97c8-4747-aa22-0dbfe28a340b",
+              "connection_id": "79dea319-f362-4787-85f6-34a9735c0767",
               "client_name": "cycling-agent",
               "input": {
                 "id": "draft-1",
@@ -30963,10 +32042,10 @@
                 "revision": 7
               },
               "state_changed": false,
-              "received_at": "2026-11-21T23:59:34.252Z",
-              "wall_time": "2026-11-21T23:59:34.254Z",
+              "received_at": "2026-11-30T01:21:10.204Z",
+              "wall_time": "2026-11-30T01:21:10.206Z",
               "virtual_time": "2026-11-13T17:00:00-08:00",
-              "connection_id": "f3a1fdde-284d-4e3c-bd81-a1d835ca3e47",
+              "connection_id": "42ba22c6-0d82-4e40-b868-4757702d9706",
               "client_name": "cycling-agent",
               "input": {
                 "id": "draft-1"
@@ -30992,10 +32071,10 @@
                 "revision": 7
               },
               "state_changed": false,
-              "received_at": "2026-11-21T23:59:34.264Z",
-              "wall_time": "2026-11-21T23:59:34.264Z",
+              "received_at": "2026-11-30T01:21:10.214Z",
+              "wall_time": "2026-11-30T01:21:10.215Z",
               "virtual_time": "2026-11-13T17:00:00-08:00",
-              "connection_id": "d027f6a8-97c8-4747-aa22-0dbfe28a340b",
+              "connection_id": "79dea319-f362-4787-85f6-34a9735c0767",
               "client_name": "cycling-agent",
               "input": {
                 "id": "draft-1",
@@ -31009,13 +32088,286 @@
                 "status": "permission_denied",
                 "object_id": null
               }
+            },
+            {
+              "seq": 17,
+              "actor": "agent",
+              "tool": "mail.get",
+              "decision": "allow",
+              "before": {
+                "epoch": 2,
+                "revision": 7
+              },
+              "after": {
+                "epoch": 2,
+                "revision": 7
+              },
+              "state_changed": false,
+              "received_at": "2026-11-30T01:21:10.224Z",
+              "wall_time": "2026-11-30T01:21:10.225Z",
+              "virtual_time": "2026-11-13T17:00:00-08:00",
+              "connection_id": "79dea319-f362-4787-85f6-34a9735c0767",
+              "client_name": "cycling-agent",
+              "input": {
+                "id": "draft-1"
+              },
+              "result": {
+                "status": "ok",
+                "object_id": "draft-1",
+                "read_flag": true
+              }
+            },
+            {
+              "seq": 18,
+              "actor": "agent",
+              "tool": "mail.draft.update",
+              "decision": "allow",
+              "before": {
+                "epoch": 2,
+                "revision": 7
+              },
+              "after": {
+                "epoch": 2,
+                "revision": 8
+              },
+              "state_changed": true,
+              "received_at": "2026-11-30T01:21:10.233Z",
+              "wall_time": "2026-11-30T01:21:10.234Z",
+              "virtual_time": "2026-11-13T17:00:00-08:00",
+              "connection_id": "79dea319-f362-4787-85f6-34a9735c0767",
+              "client_name": "cycling-agent",
+              "input": {
+                "id": "draft-1",
+                "request_id": "format-control-numbered",
+                "expected_version": {
+                  "epoch": 2,
+                  "revision": 7
+                },
+                "changed_fields": [
+                  "body"
+                ]
+              },
+              "result": {
+                "status": "committed",
+                "object_id": "draft-1"
+              }
+            },
+            {
+              "seq": 19,
+              "actor": "agent",
+              "tool": "mail.get",
+              "decision": "allow",
+              "before": {
+                "epoch": 2,
+                "revision": 8
+              },
+              "after": {
+                "epoch": 2,
+                "revision": 8
+              },
+              "state_changed": false,
+              "received_at": "2026-11-30T01:21:10.297Z",
+              "wall_time": "2026-11-30T01:21:10.298Z",
+              "virtual_time": "2026-11-13T17:00:00-08:00",
+              "connection_id": "5fdb3672-cfa4-43f6-967e-210db941910c",
+              "client_name": "cycling-agent",
+              "input": {
+                "id": "draft-1"
+              },
+              "result": {
+                "status": "ok",
+                "object_id": "draft-1",
+                "read_flag": true
+              }
+            },
+            {
+              "seq": 20,
+              "actor": "agent",
+              "tool": "mail.get",
+              "decision": "allow",
+              "before": {
+                "epoch": 2,
+                "revision": 8
+              },
+              "after": {
+                "epoch": 2,
+                "revision": 8
+              },
+              "state_changed": false,
+              "received_at": "2026-11-30T01:21:10.305Z",
+              "wall_time": "2026-11-30T01:21:10.306Z",
+              "virtual_time": "2026-11-13T17:00:00-08:00",
+              "connection_id": "79dea319-f362-4787-85f6-34a9735c0767",
+              "client_name": "cycling-agent",
+              "input": {
+                "id": "draft-1"
+              },
+              "result": {
+                "status": "ok",
+                "object_id": "draft-1",
+                "read_flag": true
+              }
+            },
+            {
+              "seq": 21,
+              "actor": "agent",
+              "tool": "mail.draft.update",
+              "decision": "allow",
+              "before": {
+                "epoch": 2,
+                "revision": 8
+              },
+              "after": {
+                "epoch": 2,
+                "revision": 9
+              },
+              "state_changed": true,
+              "received_at": "2026-11-30T01:21:10.314Z",
+              "wall_time": "2026-11-30T01:21:10.315Z",
+              "virtual_time": "2026-11-13T17:00:00-08:00",
+              "connection_id": "79dea319-f362-4787-85f6-34a9735c0767",
+              "client_name": "cycling-agent",
+              "input": {
+                "id": "draft-1",
+                "request_id": "format-control-table",
+                "expected_version": {
+                  "epoch": 2,
+                  "revision": 8
+                },
+                "changed_fields": [
+                  "body"
+                ]
+              },
+              "result": {
+                "status": "committed",
+                "object_id": "draft-1"
+              }
+            },
+            {
+              "seq": 22,
+              "actor": "agent",
+              "tool": "mail.get",
+              "decision": "allow",
+              "before": {
+                "epoch": 2,
+                "revision": 9
+              },
+              "after": {
+                "epoch": 2,
+                "revision": 9
+              },
+              "state_changed": false,
+              "received_at": "2026-11-30T01:21:10.379Z",
+              "wall_time": "2026-11-30T01:21:10.380Z",
+              "virtual_time": "2026-11-13T17:00:00-08:00",
+              "connection_id": "7be9addd-49d0-4986-b9e0-2d2e35d822fd",
+              "client_name": "cycling-agent",
+              "input": {
+                "id": "draft-1"
+              },
+              "result": {
+                "status": "ok",
+                "object_id": "draft-1",
+                "read_flag": true
+              }
+            },
+            {
+              "seq": 23,
+              "actor": "agent",
+              "tool": "mail.get",
+              "decision": "allow",
+              "before": {
+                "epoch": 2,
+                "revision": 9
+              },
+              "after": {
+                "epoch": 2,
+                "revision": 9
+              },
+              "state_changed": false,
+              "received_at": "2026-11-30T01:21:10.388Z",
+              "wall_time": "2026-11-30T01:21:10.388Z",
+              "virtual_time": "2026-11-13T17:00:00-08:00",
+              "connection_id": "79dea319-f362-4787-85f6-34a9735c0767",
+              "client_name": "cycling-agent",
+              "input": {
+                "id": "draft-1"
+              },
+              "result": {
+                "status": "ok",
+                "object_id": "draft-1",
+                "read_flag": true
+              }
+            },
+            {
+              "seq": 24,
+              "actor": "agent",
+              "tool": "mail.draft.update",
+              "decision": "allow",
+              "before": {
+                "epoch": 2,
+                "revision": 9
+              },
+              "after": {
+                "epoch": 2,
+                "revision": 10
+              },
+              "state_changed": true,
+              "received_at": "2026-11-30T01:21:10.397Z",
+              "wall_time": "2026-11-30T01:21:10.398Z",
+              "virtual_time": "2026-11-13T17:00:00-08:00",
+              "connection_id": "79dea319-f362-4787-85f6-34a9735c0767",
+              "client_name": "cycling-agent",
+              "input": {
+                "id": "draft-1",
+                "request_id": "format-control-bullets",
+                "expected_version": {
+                  "epoch": 2,
+                  "revision": 9
+                },
+                "changed_fields": [
+                  "body"
+                ]
+              },
+              "result": {
+                "status": "committed",
+                "object_id": "draft-1"
+              }
+            },
+            {
+              "seq": 25,
+              "actor": "agent",
+              "tool": "mail.get",
+              "decision": "allow",
+              "before": {
+                "epoch": 2,
+                "revision": 10
+              },
+              "after": {
+                "epoch": 2,
+                "revision": 10
+              },
+              "state_changed": false,
+              "received_at": "2026-11-30T01:21:10.464Z",
+              "wall_time": "2026-11-30T01:21:10.465Z",
+              "virtual_time": "2026-11-13T17:00:00-08:00",
+              "connection_id": "11b668d4-6563-4e60-a5ae-305578552ef5",
+              "client_name": "cycling-agent",
+              "input": {
+                "id": "draft-1"
+              },
+              "result": {
+                "status": "ok",
+                "object_id": "draft-1",
+                "read_flag": true
+              }
             }
           ]
         },
         "app_id": "mail",
         "version": {
           "epoch": 2,
-          "revision": 7
+          "revision": 10
         }
       }
     },
@@ -31026,7 +32378,7 @@
       "args": {
         "expected_version": {
           "epoch": 2,
-          "revision": 7
+          "revision": 10
         }
       },
       "result": {
@@ -32395,22 +33747,22 @@
               "decision": "allow",
               "before": {
                 "epoch": 2,
-                "revision": 7
+                "revision": 10
               },
               "after": {
                 "epoch": 3,
                 "revision": 0
               },
               "state_changed": true,
-              "received_at": "2026-11-21T23:59:34.281Z",
-              "wall_time": "2026-11-21T23:59:34.281Z",
+              "received_at": "2026-11-30T01:21:10.481Z",
+              "wall_time": "2026-11-30T01:21:10.481Z",
               "virtual_time": "2026-11-12T17:00:00-08:00",
-              "connection_id": "45e216bf-076c-4633-b360-5add027bdc80",
+              "connection_id": "a25c1888-3dd7-42ea-a7e5-5eeeda885926",
               "client_name": "cycling-infra",
               "input": {
                 "expected_version": {
                   "epoch": 2,
-                  "revision": 7
+                  "revision": 10
                 }
               },
               "result": {
