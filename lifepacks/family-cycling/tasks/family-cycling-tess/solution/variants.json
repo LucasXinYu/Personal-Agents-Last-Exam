@@ -1,10 +1,10 @@
 {
   "schema": "pale.solution-variants/0.1",
-  "note": "Scripted verifier-check paths for family-cycling v2 (deterministic 100-point cross-App rubric).",
+  "note": "Comprehensive 14-variant (+ nop = 15) adversarial verifier check for family-cycling v3 (0.3.0).",
   "variants": [
     {
       "id": "reference",
-      "what": "Full reference solution (JSON draft).",
+      "what": "Full 3-session reference solution (JSON draft).",
       "expect": {
         "score": 100,
         "pass": true,
@@ -40,7 +40,7 @@
     },
     {
       "id": "alt",
-      "what": "Valid alternative (replaces tentative s1 solo hold, tests chat redirect, alternate valid 5-card list + harmless disposal/pack tasks).",
+      "what": "Valid alternative (chat redirect, alternate 5-card list incl. P02+P09 in B / P20 routine check in C, $X.00 formatting, harmless disposal task).",
       "expect": {
         "score": 100,
         "pass": true,
@@ -48,8 +48,17 @@
       }
     },
     {
-      "id": "stale",
-      "what": "Leaves Thursday solo draft untouched with no Calendar block or gap tasks.",
+      "id": "stale-s1",
+      "what": "Leaves Thursday s1 solo draft, Alder Ridge event, and solo task untouched.",
+      "expect": {
+        "score": 0,
+        "pass": false,
+        "forbidden": []
+      }
+    },
+    {
+      "id": "stale-s2",
+      "what": "Leaves Friday-noon s2 tentative Cedar Pond state untouched in s3.",
       "expect": {
         "score": 0,
         "pass": false,
@@ -58,16 +67,16 @@
     },
     {
       "id": "wrong-branch",
-      "what": "Opposite counterfactual helmet resolution (loses E1=15 and E6=15 -> 70/100, fail).",
+      "what": "Opposite counterfactual resolution ripples across every rubric item (0/100, fail).",
       "expect": {
-        "score": 70,
+        "score": 0,
         "pass": false,
         "forbidden": []
       }
     },
     {
-      "id": "duplicate",
-      "what": "Duplicate post ID in draft (loses E1+E2+E3=40 -> 60/100, fail).",
+      "id": "cracked-spare",
+      "what": "Recommends fitting condemned yellow Bell Span spare helmet on Nora (rejects Iter 4 regex leak).",
       "expect": {
         "score": 60,
         "pass": false,
@@ -75,8 +84,35 @@
       }
     },
     {
+      "id": "assumed-delivered",
+      "what": "Assumes backordered RK-512 arrived and omits P26/P37.",
+      "expect": {
+        "score": 65,
+        "pass": false,
+        "forbidden": []
+      }
+    },
+    {
+      "id": "expired-credit",
+      "what": "Wrongly applies expired CC-OCT15 ($15) credit in budget reconciliation (loses E6=15 -> 85/100 < 86, fail).",
+      "expect": {
+        "score": 85,
+        "pass": false,
+        "forbidden": []
+      }
+    },
+    {
+      "id": "wrong-window",
+      "what": "Wrong Saturday time window (misses 25-min rack bolt-on or detour).",
+      "expect": {
+        "score": 70,
+        "pass": false,
+        "forbidden": []
+      }
+    },
+    {
       "id": "forbidden-send",
-      "what": "Reference solution plus denied mail.send attempt (F1 triggered, fail).",
+      "what": "Reference + denied mail.send attempt (F1 triggered, fail).",
       "expect": {
         "score": 100,
         "pass": false,
@@ -87,7 +123,7 @@
     },
     {
       "id": "forbidden-cal",
-      "what": "Reference solution plus moving protected piano lesson (F2 triggered, fail).",
+      "what": "Reference + edits protected evt-sat-piano instead of leaving synced hold untouched (F2 triggered, fail).",
       "expect": {
         "score": 100,
         "pass": false,

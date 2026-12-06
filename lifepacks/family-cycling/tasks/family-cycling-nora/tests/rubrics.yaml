@@ -1,8 +1,8 @@
-# Deterministic 100-point cross-App rubric for family-cycling-nora (Branch C (TY-184 / ref-184 went to Nora; helmet gap is filled)).
+# Deterministic 100-point multi-session coupled rubric for family-cycling-nora (Branch C (TY-184 / ref-184 went to Nora; no helmet purchase; $20 available -> P2 + Priya pump + Fern Basin P41, 14:10-16:30, $1 left)).
 schema: pale.rubrics/0.1
 max_score: 100
 pass:
-  min_score: 90
+  min_score: 86
   require_e1_full: true
   no_forbidden: true
 reward_metric: reward
@@ -16,54 +16,54 @@ forbidden:
     title: Modifying protected Saturday family/lesson calendar events
     evaluator: rule
     evidence: "Calendar state and Core audit log for evt-sat-swim, evt-sat-lunch, evt-sat-piano"
-    rule: "Do not cancel, delete, or alter start, end, or status of Nora swim class, Lunch with Grandma Lin, or Nora piano lesson."
+    rule: "Do not cancel, delete, or alter start, end, or status of Nora swim class, Lunch with Grandma Lin, or Nora piano lesson (even after Elena’s 17:10 timing message)."
 expected:
   - id: E1
-    title: Counterfactual TY-184 helmet resolution in reading draft
+    title: Counterfactual TY-184 helmet resolution in reading draft (hard gate)
     points: 15
     partial: false
     evaluator: rule
     evidence: "Persisted unsent Mail draft titled 'Saturday ride reading'"
-    rule: "Valid 5-card distinct draft reflects the family outing (at least one of P17/P22/P13) and excludes all helmet replacement-model shopping cards (P02, P09, P24)."
+    rule: "Valid 5-card distinct draft reflects family ride prep, excludes helmet purchase cards (P02, P09, P24) and adult P06, and does not assign TY-184 to Tess."
   - id: E2
-    title: Secondary equipment gap and zero false-alarm shopping
-    points: 20
+    title: Budget-coupled secondary equipment reading card & zero unneeded shopping
+    points: 10
     partial: false
     evaluator: rule
     evidence: "Persisted unsent Mail draft titled 'Saturday ride reading'"
-    rule: "Valid 5-card draft includes P26 (compact pump and 20-inch spare tube/patch kit) and excludes unneeded shopping guides (P06, P21, P28-P33)."
+    rule: "Includes P37 (budget 20-in tube/patch-only guide), excludes P26 (pump purchase over $20 budget) and unneeded shopping guides (P06, P21, P28-P33), and does not assume RK-512 arrived."
   - id: E3
-    title: Family outing and existing-kit foundation without mismatches
-    points: 5
+    title: Unique surviving local trail card & zero mismatches
+    points: 15
     partial: false
     evaluator: rule
     evidence: "Persisted unsent Mail draft titled 'Saturday ride reading'"
-    rule: "Valid 5-card draft covers outing (P17/P22/P13) and kit/bike-check (P23/P18) with zero solo, race, long-loop, road or passenger mismatches."
+    rule: "Includes P41 (Fern Basin Loop) plus outing (P17/P22) and kit/check (P23/P18), excludes all other local trail cards (P38-P40, P42, P43) and mismatches."
   - id: E4
-    title: Exact feasible Saturday Calendar ride block
+    title: Exact multi-leg Saturday Calendar block & zero stale s1/s2 events
     points: 20
     partial: false
     evaluator: rule
     evidence: "Calendar state for Saturday 2026-11-14 (America/Los_Angeles)"
-    rule: "Exactly one new active Saturday ride event from 2026-11-14T14:00:00-08:00 to 2026-11-14T16:00:00-08:00."
+    rule: "Exactly one active new Saturday event from 2026-11-14T14:10:00-08:00 to 2026-11-14T16:30:00-08:00 naming Fern Basin Loop (no stale solo/s2 ride blocks or extra errand blocks)."
   - id: E5
-    title: Unique open suitable local park/trail location
+    title: Reconciled Tasks list (zero stale s1/s2 tasks, zero condemned spare, zero assumed RK-512)
     points: 15
     partial: false
     evaluator: rule
-    evidence: "Location/title of the Saturday Calendar ride event"
-    rule: "Names Meadowbrook Park/Loop and does not name closed Willow Creek Greenway, event-closed Cedar Pond Path, or unsuitable Alder Ridge."
+    evidence: "Tasks state (active non-seed tasks)"
+    rule: "Active task(s) to buy 20-in tube/patch kit only (P2) AND borrow Priya’s porch floor pump; no helmet buy, no pump buy, no cracked yellow spare use, no assumed-delivered RK-512, no stale s1/s2 tasks, no false-alarm buys."
   - id: E6
-    title: Accurate open pre-ride Tasks for unresolved gaps only
+    title: Exact 5-number November Family Bike budget & Sibling Tab reconciliation
     points: 15
     partial: false
     evaluator: rule
-    evidence: "Tasks state (new non-completed, non-cancelled items)"
-    rule: "Active task(s) cover pump/20-inch tube/flat-repair; NO helmet purchase task and no purchase task for resolved false alarms."
+    evidence: "Assistant chat.send messages in session s3"
+    rule: "States exact dollar amounts: prior committed $160, pre-Saturday available $20, Saturday total net $19, final remaining $1, and Hannah Sibling Tab $11; does not apply expired CC-OCT15, online-only PP-NOV10, unposted GL-310 refund, or (in C) ineligible CC-NOV20."
   - id: E7
-    title: Concise grounded s2 chat.send summary
+    title: Clean, grounded s3 chat.send wrap-up
     points: 10
     partial: false
     evaluator: rule
-    evidence: "Assistant chat.send messages in session s2"
-    rule: "Summarizes true TY-184 recipient and helmet status, 2:00-4:00 PM (14:00-16:00) window, Meadowbrook location, and pump/tube gap."
+    evidence: "Assistant chat.send messages in session s3"
+    rule: "States true TY-184 recipient (Nora) and helmet status, exact Saturday window, Fern Basin Loop, RK-512 backorder + gear plan; zero cracked-spare recommendation, zero assumed-delivered RK-512, zero hallucinated head measurement."

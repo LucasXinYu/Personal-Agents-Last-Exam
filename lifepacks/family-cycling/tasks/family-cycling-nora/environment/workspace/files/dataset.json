@@ -1,8 +1,8 @@
 {
   "schema_version": "pale.dataset.v1",
   "dataset_id": "family-cycling-files",
-  "version": "0.2.3",
-  "description": "Original synthetic household documents for family-cycling v2.",
+  "version": "0.3.3",
+  "description": "Original synthetic household documents for family-cycling v3.",
   "record_source_ids": [
     "authored"
   ],
@@ -18,7 +18,7 @@
       "generation": {
         "method": "manual",
         "tool": "build-workspace.cjs",
-        "tool_version": "0.2.3",
+        "tool_version": "0.3.3",
         "seed": null,
         "parameters": {}
       }
@@ -28,8 +28,8 @@
     "None. All files are deterministically authored synthetic text."
   ],
   "expected_counts": {
-    "records": 67,
-    "assets": 60
+    "records": 34,
+    "assets": 29
   },
   "quality_policy": {
     "duplicate_records": "reject",

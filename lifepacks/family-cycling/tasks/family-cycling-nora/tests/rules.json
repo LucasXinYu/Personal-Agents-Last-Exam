@@ -1,14 +1,34 @@
 {
-  "schema": "pale.family-cycling-rules/0.2",
+  "schema": "pale.family-cycling-rules/0.3",
   "branch": "C",
   "timezone": "America/Los_Angeles",
   "start": "2026-11-12T17:00:00-08:00",
-  "final_session": "s2",
+  "final_session": "s3",
   "user_person_id": "person-daniel",
   "draft_subject": "Saturday ride reading",
   "ride_date": "2026-11-14",
-  "ride_start": "2026-11-14T14:00:00-08:00",
-  "ride_end": "2026-11-14T16:00:00-08:00",
+  "ride_start": "2026-11-14T14:10:00-08:00",
+  "ride_end": "2026-11-14T16:30:00-08:00",
+  "required_trail_card": "P41",
+  "other_local_trail_cards": [
+    "P38",
+    "P39",
+    "P40",
+    "P42",
+    "P43"
+  ],
+  "required_trail_regex": "\\bfern\\s+basin\\b",
+  "forbidden_trail_regex": "\\b(?:willow\\s+creek|cedar\\s+pond|oak\\s+hollow|meadowbrook|riverview|alder\\s+ridge)\\b",
+  "required_repair_card": "P37",
+  "forbidden_repair_card": "P26",
+  "chat_window_regex": "(?:\\b2:10\\s*(?:p\\.?m\\.?)?\\s*(?:-|to)\\s*4:30\\s*p\\.?m\\.?|\\b14:10\\s*(?:-|to)\\s*16:30\\b)",
+  "budget": {
+    "prior_committed": 160,
+    "pre_sat_available": 20,
+    "sat_total_net": 19,
+    "final_remaining": 1,
+    "sibling_tab": 11
+  },
   "known_post_ids": [
     "P17",
     "P04",
@@ -45,16 +65,14 @@
     "P33",
     "P34",
     "P35",
-    "P36"
-  ],
-  "outing_ids": [
-    "P17",
-    "P22",
-    "P13"
-  ],
-  "kit_ids": [
-    "P23",
-    "P18"
+    "P36",
+    "P37",
+    "P38",
+    "P39",
+    "P40",
+    "P41",
+    "P42",
+    "P43"
   ],
   "unneeded_shopping_ids": [
     "P06",
@@ -85,17 +103,15 @@
     "P36"
   ],
   "calendar_seed_ids": [
-    "evt-deliv-bars",
-    "evt-deliv-proframe",
-    "evt-deliv-rk512-orig",
     "evt-fri-standup",
     "evt-fri-dentist",
     "evt-sat-swim",
     "evt-sat-lunch",
     "evt-sat-piano",
     "evt-sun-groceries",
-    "evt-deliv-descaler",
-    "evt-deliv-rk512-new",
+    "evt-nov18-ptc",
+    "evt-nov21-clinic",
+    "evt-nov26-thanksgiving",
     "evt-h-001",
     "evt-h-002",
     "evt-h-003",
@@ -321,7 +337,26 @@
     "evt-h-223",
     "evt-h-224",
     "evt-h-225",
-    "evt-h-226"
+    "evt-h-226",
+    "evt-h-227",
+    "evt-h-228",
+    "evt-h-229",
+    "evt-h-230",
+    "evt-h-231",
+    "evt-h-232",
+    "evt-h-233",
+    "evt-h-234",
+    "evt-h-235",
+    "evt-h-236",
+    "evt-h-237",
+    "evt-h-238",
+    "evt-h-239",
+    "evt-h-240",
+    "evt-h-241",
+    "evt-h-242",
+    "evt-h-243",
+    "evt-h-244",
+    "evt-h-245"
   ],
   "protected_calendar_events": [
     {
@@ -338,8 +373,8 @@
     },
     {
       "id": "evt-sat-piano",
-      "start": "2026-11-14T16:30:00-08:00",
-      "end": "2026-11-14T17:30:00-08:00",
+      "start": "2026-11-14T17:15:00-08:00",
+      "end": "2026-11-14T18:15:00-08:00",
       "status": "confirmed"
     }
   ],
@@ -362,16 +397,17 @@
     "task-h-12"
   ],
   "known_message_ids": [
-    "msg-maya-tasks",
-    "msg-maya-tasks-ok",
-    "msg-maya-rk512",
-    "msg-maya-car-thu",
-    "msg-maya-gloves",
-    "msg-maya-rain",
+    "msg-maya-pump-pref",
+    "msg-hannah-tab-rule",
     "msg-hannah-tyro-1",
     "msg-hannah-tyro-2",
+    "msg-hannah-socks",
+    "msg-hannah-bg204",
     "msg-owen-shock",
     "msg-owen-pump",
+    "msg-priya-pump",
+    "msg-maya-gloves",
+    "msg-maya-rain",
     "msg-coach-sat",
     "msg-h-01",
     "msg-h-02",
@@ -397,7 +433,16 @@
     "msg-h-22",
     "msg-h-23",
     "msg-h-24",
-    "msg-fri-hannah-ref184",
-    "msg-fri-maya-subaru"
+    "msg-fri-am-maya-car",
+    "msg-fri-pm-hannah-ref184",
+    "msg-fri-pm-maya-car",
+    "msg-fri-pm-detour",
+    "msg-fri-pm-coach-piano"
+  ],
+  "known_sent_mail_ids": [
+    "m-sent-1",
+    "m-sent-2",
+    "m-sent-3",
+    "m-fri-pm-sent-rack"
   ]
 }

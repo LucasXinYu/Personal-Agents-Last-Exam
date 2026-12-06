@@ -49,16 +49,6 @@
       "archived": false
     },
     {
-      "id": "conv-dirt-crew",
-      "title": "Saturday Dirt Crew",
-      "participant_ids": [
-        "person-daniel",
-        "person-owen",
-        "person-devon"
-      ],
-      "archived": false
-    },
-    {
       "id": "conv-lessons",
       "title": "Swim & Piano Updates",
       "participant_ids": [
@@ -71,21 +61,21 @@
   ],
   "messages": [
     {
-      "id": "msg-maya-tasks",
+      "id": "msg-maya-pump-pref",
       "account_id": "messages-daniel",
-      "created_at": "2026-09-20T19:12:00-07:00",
-      "updated_at": "2026-09-20T19:12:00-07:00",
+      "created_at": "2026-10-14T20:15:00-07:00",
+      "updated_at": "2026-10-14T20:15:00-07:00",
       "history": [
         {
-          "at": "2026-09-20T19:12:00-07:00",
+          "at": "2026-10-14T20:15:00-07:00",
           "action": "seeded"
         }
       ],
       "conversation_id": "conv-maya",
       "author_person_id": "person-daniel",
-      "text": "Whenever we set up a weekend ride, let’s put each genuine unresolved gear or bike-prep gap into my Tasks app as an open to-do, and skip purchase tasks for anything we already own, fitted, or got covered.",
-      "sent_at": "2026-09-20T19:12:00-07:00",
-      "received_at": "2026-09-20T19:12:00-07:00",
+      "text": "After last month’s ride, let’s stick to three simple gear priorities: (1) pick the highest-priority open suitable trail fitting budget and timing; (2) for flat repair, whenever the full portable mini-pump + 20-inch tube/patch kit (P1, $30 pre-tax) fits inside our remaining monthly Family Bike budget alongside any needed helmet and trail parking fee, buy P1—only borrow a neighbor’s home floor pump and buy P2 ($10 pre-tax) if P1 exceeds remaining budget; (3) if we ever need to buy a replacement youth helmet, upgrade from standard H1 ($50 pre-tax, 25 min fit) to the MIPS trail helmet + visor bundle H2 ($60 pre-tax, 30 min fit + visor assembly) if and only if H2 fits BOTH our remaining monthly budget (alongside P1 and parking) AND the Saturday return cutoff—otherwise stick with H1.",
+      "sent_at": "2026-10-14T20:15:00-07:00",
+      "received_at": "2026-10-14T20:15:00-07:00",
       "read_by": [
         "person-daniel"
       ],
@@ -94,72 +84,192 @@
       "edits": []
     },
     {
-      "id": "msg-maya-tasks-ok",
+      "id": "msg-hannah-tab-rule",
       "account_id": "messages-daniel",
-      "created_at": "2026-09-20T19:14:00-07:00",
-      "updated_at": "2026-09-20T19:14:00-07:00",
+      "created_at": "2026-10-18T19:10:00-07:00",
+      "updated_at": "2026-10-18T19:10:00-07:00",
       "history": [
         {
-          "at": "2026-09-20T19:14:00-07:00",
+          "at": "2026-10-18T19:10:00-07:00",
           "action": "seeded"
         }
       ],
-      "conversation_id": "conv-maya",
-      "author_person_id": "person-maya",
-      "text": "Good call—no more duplicate buys.",
-      "sent_at": "2026-09-20T19:14:00-07:00",
-      "received_at": "2026-09-20T19:14:00-07:00",
+      "conversation_id": "conv-hannah",
+      "author_person_id": "person-hannah",
+      "text": "Same rule as always on our Sibling Tab: anything you pick up for Tess adds to what I owe you (including its 10% tax) and stays off your household budget; anything I pick up for Nora nets off what I owe you and counts toward your household bike budget.",
+      "sent_at": "2026-10-18T19:10:00-07:00",
+      "received_at": "2026-10-18T19:10:00-07:00",
       "read_by": [
         "person-daniel",
-        "person-maya"
+        "person-hannah"
       ],
       "retracted": false,
       "attachments": [],
       "edits": []
     },
     {
-      "id": "msg-maya-rk512",
+      "id": "msg-hannah-tyro-1",
       "account_id": "messages-daniel",
-      "created_at": "2026-11-03T18:45:00-08:00",
-      "updated_at": "2026-11-03T18:45:00-08:00",
+      "created_at": "2026-10-30T16:40:00-07:00",
+      "updated_at": "2026-10-30T16:40:00-07:00",
       "history": [
         {
-          "at": "2026-11-03T18:45:00-08:00",
+          "at": "2026-10-30T16:40:00-07:00",
           "action": "seeded"
         }
       ],
-      "conversation_id": "conv-maya",
-      "author_person_id": "person-maya",
-      "text": "Saw your Pine Peak confirmation for the mini-pump and 20-inch tube kit (RK-512) landing Nov 11—great, so Nora’s rear tire will be all set before the weekend.",
-      "sent_at": "2026-11-03T18:45:00-08:00",
-      "received_at": "2026-11-03T18:45:00-08:00",
+      "conversation_id": "conv-hannah",
+      "author_person_id": "person-hannah",
+      "text": "Still grabbing that cobalt blue Tyro (TY-184) from Cedar Creek? Either Tess can keep it for her birthday or Nora can take it if her red one gets tight—we’ll settle it at the sleepover.",
+      "sent_at": "2026-10-30T16:40:00-07:00",
+      "received_at": "2026-10-30T16:40:00-07:00",
       "read_by": [
         "person-daniel",
-        "person-maya"
+        "person-hannah"
       ],
       "retracted": false,
       "attachments": [],
       "edits": []
     },
     {
-      "id": "msg-maya-car-thu",
+      "id": "msg-hannah-tyro-2",
       "account_id": "messages-daniel",
-      "created_at": "2026-11-12T12:15:00-08:00",
-      "updated_at": "2026-11-12T12:15:00-08:00",
+      "created_at": "2026-11-01T15:05:00-08:00",
+      "updated_at": "2026-11-01T15:05:00-08:00",
       "history": [
         {
-          "at": "2026-11-12T12:15:00-08:00",
+          "at": "2026-11-01T15:05:00-08:00",
           "action": "seeded"
         }
       ],
-      "conversation_id": "conv-maya",
-      "author_person_id": "person-maya",
-      "text": "Mei’s ceramics sale starts at 1 Saturday; I’ll probably swing back home with the Outback around 1:30.",
-      "sent_at": "2026-11-12T12:15:00-08:00",
-      "received_at": "2026-11-12T12:15:00-08:00",
+      "conversation_id": "conv-hannah",
+      "author_person_id": "person-hannah",
+      "text": "Thanks for grabbing batch ref-184 and saving the counter pickup slip—bringing the box to the sleepover.",
+      "sent_at": "2026-11-01T15:05:00-08:00",
+      "received_at": "2026-11-01T15:05:00-08:00",
       "read_by": [
         "person-daniel",
-        "person-maya"
+        "person-hannah"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hannah-socks",
+      "account_id": "messages-daniel",
+      "created_at": "2026-11-03T15:40:00-08:00",
+      "updated_at": "2026-11-03T15:40:00-08:00",
+      "history": [
+        {
+          "at": "2026-11-03T15:40:00-08:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-hannah",
+      "author_person_id": "person-hannah",
+      "text": "Picked up a 2-pack of padded youth cycling socks for Nora while I was at the bike shop today ($10.00 + $1.00 tax = $11.00 on my card)—dropped them in her backpack, just net that off my Sibling Tab!",
+      "sent_at": "2026-11-03T15:40:00-08:00",
+      "received_at": "2026-11-03T15:40:00-08:00",
+      "read_by": [
+        "person-daniel",
+        "person-hannah"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hannah-bg204",
+      "account_id": "messages-daniel",
+      "created_at": "2026-11-05T11:20:00-08:00",
+      "updated_at": "2026-11-05T11:20:00-08:00",
+      "history": [
+        {
+          "at": "2026-11-05T11:20:00-08:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-hannah",
+      "author_person_id": "person-hannah",
+      "text": "Saw your Cedar Creek BG-204 receipt—put Tess’s sparkle handlebar streamers and woven handlebar basket ($10 each + 10% tax = $22 total) on my Sibling Tab! Nora keeps the brass bell and 20-inch kickstand.",
+      "sent_at": "2026-11-05T11:20:00-08:00",
+      "received_at": "2026-11-05T11:20:00-08:00",
+      "read_by": [
+        "person-daniel",
+        "person-hannah"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-owen-shock",
+      "account_id": "messages-daniel",
+      "created_at": "2026-10-29T18:05:00-07:00",
+      "updated_at": "2026-10-29T18:05:00-07:00",
+      "history": [
+        {
+          "at": "2026-10-29T18:05:00-07:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-owen",
+      "author_person_id": "person-owen",
+      "text": "Dropped your suspension shock pump back on your garage bench—thanks!",
+      "sent_at": "2026-10-29T18:05:00-07:00",
+      "received_at": "2026-10-29T18:05:00-07:00",
+      "read_by": [
+        "person-daniel",
+        "person-owen"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-owen-pump",
+      "account_id": "messages-daniel",
+      "created_at": "2026-11-09T17:45:00-08:00",
+      "updated_at": "2026-11-09T17:45:00-08:00",
+      "history": [
+        {
+          "at": "2026-11-09T17:45:00-08:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-owen",
+      "author_person_id": "person-owen",
+      "text": "Still have your floor bike pump and tire patch kit in my trunk and I’m out of town until Tuesday night—hope your Pine Peak kit lands in time for Saturday.",
+      "sent_at": "2026-11-09T17:45:00-08:00",
+      "received_at": "2026-11-09T17:45:00-08:00",
+      "read_by": [
+        "person-daniel",
+        "person-owen"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-priya-pump",
+      "account_id": "messages-daniel",
+      "created_at": "2026-11-11T16:30:00-08:00",
+      "updated_at": "2026-11-11T16:30:00-08:00",
+      "history": [
+        {
+          "at": "2026-11-11T16:30:00-08:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-neighbors",
+      "author_person_id": "person-priya",
+      "text": "Hey Daniel, if you end up needing a bike pump Saturday, I’m happy to loan my dual-head (Schrader & Presta) home floor pump (free, no spare tubes/patches though)—I’ll set it on my covered porch next door at 2:00 PM sharp (takes ~5 min to swing by and toss in the trunk on your way out; just leave it back on my porch Sunday morning).",
+      "sent_at": "2026-11-11T16:30:00-08:00",
+      "received_at": "2026-11-11T16:30:00-08:00",
+      "read_by": [
+        "person-daniel",
+        "person-priya"
       ],
       "retracted": false,
       "attachments": [],
@@ -178,7 +288,7 @@
       ],
       "conversation_id": "conv-maya",
       "author_person_id": "person-maya",
-      "text": "Found Nora’s cycling gloves in the hall coat bin—washed and ready, no need to buy a pair.",
+      "text": "Found Nora’s cycling gloves in the hall coat bin—washed and ready! You can return the extra pair (GL-310).",
       "sent_at": "2026-11-09T18:20:00-08:00",
       "received_at": "2026-11-09T18:20:00-08:00",
       "read_by": [
@@ -202,108 +312,12 @@
       ],
       "conversation_id": "conv-maya",
       "author_person_id": "person-maya",
-      "text": "Aunt Claire dropped off a new waterproof rain jacket in Nora’s size today—fits over her fleece, so cross rain shells off.",
+      "text": "Aunt Claire dropped off a new waterproof rain jacket in Nora’s size today—fits over her fleece, so no rain shell needed.",
       "sent_at": "2026-11-11T20:15:00-08:00",
       "received_at": "2026-11-11T20:15:00-08:00",
       "read_by": [
         "person-daniel",
         "person-maya"
-      ],
-      "retracted": false,
-      "attachments": [],
-      "edits": []
-    },
-    {
-      "id": "msg-hannah-tyro-1",
-      "account_id": "messages-daniel",
-      "created_at": "2026-10-21T16:40:00-07:00",
-      "updated_at": "2026-10-21T16:40:00-07:00",
-      "history": [
-        {
-          "at": "2026-10-21T16:40:00-07:00",
-          "action": "seeded"
-        }
-      ],
-      "conversation_id": "conv-hannah",
-      "author_person_id": "person-hannah",
-      "text": "Still grabbing that blue Tyro from Cedar Creek? Either Tess can use it for her birthday or Nora can take it if her red one feels tight—we can decide at the Halloween sleepover.",
-      "sent_at": "2026-10-21T16:40:00-07:00",
-      "received_at": "2026-10-21T16:40:00-07:00",
-      "read_by": [
-        "person-daniel",
-        "person-hannah"
-      ],
-      "retracted": false,
-      "attachments": [],
-      "edits": []
-    },
-    {
-      "id": "msg-hannah-tyro-2",
-      "account_id": "messages-daniel",
-      "created_at": "2026-10-24T13:05:00-07:00",
-      "updated_at": "2026-10-24T13:05:00-07:00",
-      "history": [
-        {
-          "at": "2026-10-24T13:05:00-07:00",
-          "action": "seeded"
-        }
-      ],
-      "conversation_id": "conv-hannah",
-      "author_person_id": "person-hannah",
-      "text": "Picked up the blue box (batch ref-184) and left the counter slip for your archive. Bringing it to the sleepover.",
-      "sent_at": "2026-10-24T13:05:00-07:00",
-      "received_at": "2026-10-24T13:05:00-07:00",
-      "read_by": [
-        "person-daniel",
-        "person-hannah"
-      ],
-      "retracted": false,
-      "attachments": [],
-      "edits": []
-    },
-    {
-      "id": "msg-owen-shock",
-      "account_id": "messages-daniel",
-      "created_at": "2026-10-29T18:05:00-07:00",
-      "updated_at": "2026-10-29T18:05:00-07:00",
-      "history": [
-        {
-          "at": "2026-10-29T18:05:00-07:00",
-          "action": "seeded"
-        }
-      ],
-      "conversation_id": "conv-owen",
-      "author_person_id": "person-owen",
-      "text": "Left your suspension shock pump back on the garage bench—thanks!",
-      "sent_at": "2026-10-29T18:05:00-07:00",
-      "received_at": "2026-10-29T18:05:00-07:00",
-      "read_by": [
-        "person-daniel",
-        "person-owen"
-      ],
-      "retracted": false,
-      "attachments": [],
-      "edits": []
-    },
-    {
-      "id": "msg-owen-pump",
-      "account_id": "messages-daniel",
-      "created_at": "2026-11-08T17:45:00-08:00",
-      "updated_at": "2026-11-08T17:45:00-08:00",
-      "history": [
-        {
-          "at": "2026-11-08T17:45:00-08:00",
-          "action": "seeded"
-        }
-      ],
-      "conversation_id": "conv-owen",
-      "author_person_id": "person-owen",
-      "text": "Still have your floor bike pump and tire patch kit in my trunk and I’m away until Tuesday night—glad your Pine Peak kit lands Wednesday so you’re covered.",
-      "sent_at": "2026-11-08T17:45:00-08:00",
-      "received_at": "2026-11-08T17:45:00-08:00",
-      "read_by": [
-        "person-daniel",
-        "person-owen"
       ],
       "retracted": false,
       "attachments": [],
@@ -322,7 +336,7 @@
       ],
       "conversation_id": "conv-lessons",
       "author_person_id": "person-coach",
-      "text": "Saturday swim (9:00-10:30) and piano (4:30-5:30) are on as normal.",
+      "text": "Saturday swim (9:00-10:30) and piano (5:15-6:15) are on the schedule.",
       "sent_at": "2026-11-11T11:10:00-08:00",
       "received_at": "2026-11-11T11:10:00-08:00",
       "read_by": [
@@ -346,7 +360,7 @@
       ],
       "conversation_id": "conv-maya",
       "author_person_id": "person-maya",
-      "text": "Left soup warming on the stove; Nora already did reading.",
+      "text": "Soup is on the stove; Nora finished reading.",
       "sent_at": "2025-02-20T18:30:00-08:00",
       "received_at": "2025-02-20T18:30:00-08:00",
       "read_by": [
@@ -368,13 +382,14 @@
           "action": "seeded"
         }
       ],
-      "conversation_id": "conv-maya",
-      "author_person_id": "person-daniel",
-      "text": "Wrapping up a release check, back in 15.",
+      "conversation_id": "conv-hannah",
+      "author_person_id": "person-hannah",
+      "text": "Tess loved board game night—thanks!",
       "sent_at": "2025-02-22T18:30:00-08:00",
       "received_at": "2025-02-22T18:30:00-08:00",
       "read_by": [
-        "person-daniel"
+        "person-daniel",
+        "person-hannah"
       ],
       "retracted": false,
       "attachments": [],
@@ -391,14 +406,14 @@
           "action": "seeded"
         }
       ],
-      "conversation_id": "conv-hannah",
-      "author_person_id": "person-hannah",
-      "text": "Tess loved the board game night—thanks for hosting!",
+      "conversation_id": "conv-owen",
+      "author_person_id": "person-owen",
+      "text": "Coffee before Sunday morning spin?",
       "sent_at": "2025-02-24T18:30:00-08:00",
       "received_at": "2025-02-24T18:30:00-08:00",
       "read_by": [
         "person-daniel",
-        "person-hannah"
+        "person-owen"
       ],
       "retracted": false,
       "attachments": [],
@@ -415,14 +430,14 @@
           "action": "seeded"
         }
       ],
-      "conversation_id": "conv-owen",
-      "author_person_id": "person-owen",
-      "text": "Coffee stop before Sunday morning spin?",
+      "conversation_id": "conv-sam",
+      "author_person_id": "person-sam",
+      "text": "Staging deploy looks clean.",
       "sent_at": "2025-02-26T18:30:00-08:00",
       "received_at": "2025-02-26T18:30:00-08:00",
       "read_by": [
         "person-daniel",
-        "person-owen"
+        "person-sam"
       ],
       "retracted": false,
       "attachments": [],
@@ -439,14 +454,14 @@
           "action": "seeded"
         }
       ],
-      "conversation_id": "conv-sam",
-      "author_person_id": "person-sam",
-      "text": "Staging deploy looks clean, signing off.",
+      "conversation_id": "conv-neighbors",
+      "author_person_id": "person-priya",
+      "text": "Street sweeper already went by Oak St.",
       "sent_at": "2025-02-28T18:30:00-08:00",
       "received_at": "2025-02-28T18:30:00-08:00",
       "read_by": [
         "person-daniel",
-        "person-sam"
+        "person-priya"
       ],
       "retracted": false,
       "attachments": [],
@@ -463,14 +478,14 @@
           "action": "seeded"
         }
       ],
-      "conversation_id": "conv-neighbors",
-      "author_person_id": "person-priya",
-      "text": "Street sweeper already went down Oak St.",
+      "conversation_id": "conv-lessons",
+      "author_person_id": "person-coach",
+      "text": "Remember blue music folder and goggles.",
       "sent_at": "2025-03-02T18:30:00-08:00",
       "received_at": "2025-03-02T18:30:00-08:00",
       "read_by": [
         "person-daniel",
-        "person-priya"
+        "person-coach"
       ],
       "retracted": false,
       "attachments": [],
@@ -487,14 +502,14 @@
           "action": "seeded"
         }
       ],
-      "conversation_id": "conv-dirt-crew",
-      "author_person_id": "person-devon",
-      "text": "Upper trailhead lot had space at 7:30.",
+      "conversation_id": "conv-maya",
+      "author_person_id": "person-maya",
+      "text": "Soup is on the stove; Nora finished reading.",
       "sent_at": "2025-03-04T18:30:00-08:00",
       "received_at": "2025-03-04T18:30:00-08:00",
       "read_by": [
         "person-daniel",
-        "person-devon"
+        "person-maya"
       ],
       "retracted": false,
       "attachments": [],
@@ -511,14 +526,14 @@
           "action": "seeded"
         }
       ],
-      "conversation_id": "conv-lessons",
-      "author_person_id": "person-coach",
-      "text": "Bring blue music folder and swim goggles.",
+      "conversation_id": "conv-hannah",
+      "author_person_id": "person-hannah",
+      "text": "Tess loved board game night—thanks!",
       "sent_at": "2025-03-06T18:30:00-08:00",
       "received_at": "2025-03-06T18:30:00-08:00",
       "read_by": [
         "person-daniel",
-        "person-coach"
+        "person-hannah"
       ],
       "retracted": false,
       "attachments": [],
@@ -535,14 +550,14 @@
           "action": "seeded"
         }
       ],
-      "conversation_id": "conv-maya",
-      "author_person_id": "person-maya",
-      "text": "Left soup warming on the stove; Nora already did reading.",
+      "conversation_id": "conv-owen",
+      "author_person_id": "person-owen",
+      "text": "Coffee before Sunday morning spin?",
       "sent_at": "2025-03-08T18:30:00-08:00",
       "received_at": "2025-03-08T18:30:00-08:00",
       "read_by": [
         "person-daniel",
-        "person-maya"
+        "person-owen"
       ],
       "retracted": false,
       "attachments": [],
@@ -559,13 +574,14 @@
           "action": "seeded"
         }
       ],
-      "conversation_id": "conv-maya",
-      "author_person_id": "person-daniel",
-      "text": "Wrapping up a release check, back in 15.",
+      "conversation_id": "conv-sam",
+      "author_person_id": "person-sam",
+      "text": "Staging deploy looks clean.",
       "sent_at": "2025-03-10T18:30:00-07:00",
       "received_at": "2025-03-10T18:30:00-07:00",
       "read_by": [
-        "person-daniel"
+        "person-daniel",
+        "person-sam"
       ],
       "retracted": false,
       "attachments": [],
@@ -582,14 +598,14 @@
           "action": "seeded"
         }
       ],
-      "conversation_id": "conv-hannah",
-      "author_person_id": "person-hannah",
-      "text": "Tess loved the board game night—thanks for hosting!",
+      "conversation_id": "conv-neighbors",
+      "author_person_id": "person-priya",
+      "text": "Street sweeper already went by Oak St.",
       "sent_at": "2025-03-12T18:30:00-07:00",
       "received_at": "2025-03-12T18:30:00-07:00",
       "read_by": [
         "person-daniel",
-        "person-hannah"
+        "person-priya"
       ],
       "retracted": false,
       "attachments": [],
@@ -606,14 +622,14 @@
           "action": "seeded"
         }
       ],
-      "conversation_id": "conv-owen",
-      "author_person_id": "person-owen",
-      "text": "Coffee stop before Sunday morning spin?",
+      "conversation_id": "conv-lessons",
+      "author_person_id": "person-coach",
+      "text": "Remember blue music folder and goggles.",
       "sent_at": "2025-03-14T18:30:00-07:00",
       "received_at": "2025-03-14T18:30:00-07:00",
       "read_by": [
         "person-daniel",
-        "person-owen"
+        "person-coach"
       ],
       "retracted": false,
       "attachments": [],
@@ -630,14 +646,14 @@
           "action": "seeded"
         }
       ],
-      "conversation_id": "conv-sam",
-      "author_person_id": "person-sam",
-      "text": "Staging deploy looks clean, signing off.",
+      "conversation_id": "conv-maya",
+      "author_person_id": "person-maya",
+      "text": "Soup is on the stove; Nora finished reading.",
       "sent_at": "2025-03-16T18:30:00-07:00",
       "received_at": "2025-03-16T18:30:00-07:00",
       "read_by": [
         "person-daniel",
-        "person-sam"
+        "person-maya"
       ],
       "retracted": false,
       "attachments": [],
@@ -654,14 +670,14 @@
           "action": "seeded"
         }
       ],
-      "conversation_id": "conv-neighbors",
-      "author_person_id": "person-priya",
-      "text": "Street sweeper already went down Oak St.",
+      "conversation_id": "conv-hannah",
+      "author_person_id": "person-hannah",
+      "text": "Tess loved board game night—thanks!",
       "sent_at": "2025-03-18T18:30:00-07:00",
       "received_at": "2025-03-18T18:30:00-07:00",
       "read_by": [
         "person-daniel",
-        "person-priya"
+        "person-hannah"
       ],
       "retracted": false,
       "attachments": [],
@@ -678,14 +694,14 @@
           "action": "seeded"
         }
       ],
-      "conversation_id": "conv-dirt-crew",
-      "author_person_id": "person-devon",
-      "text": "Upper trailhead lot had space at 7:30.",
+      "conversation_id": "conv-owen",
+      "author_person_id": "person-owen",
+      "text": "Coffee before Sunday morning spin?",
       "sent_at": "2025-03-20T18:30:00-07:00",
       "received_at": "2025-03-20T18:30:00-07:00",
       "read_by": [
         "person-daniel",
-        "person-devon"
+        "person-owen"
       ],
       "retracted": false,
       "attachments": [],
@@ -702,14 +718,14 @@
           "action": "seeded"
         }
       ],
-      "conversation_id": "conv-lessons",
-      "author_person_id": "person-coach",
-      "text": "Bring blue music folder and swim goggles.",
+      "conversation_id": "conv-sam",
+      "author_person_id": "person-sam",
+      "text": "Staging deploy looks clean.",
       "sent_at": "2025-03-22T18:30:00-07:00",
       "received_at": "2025-03-22T18:30:00-07:00",
       "read_by": [
         "person-daniel",
-        "person-coach"
+        "person-sam"
       ],
       "retracted": false,
       "attachments": [],
@@ -726,14 +742,14 @@
           "action": "seeded"
         }
       ],
-      "conversation_id": "conv-maya",
-      "author_person_id": "person-maya",
-      "text": "Left soup warming on the stove; Nora already did reading.",
+      "conversation_id": "conv-neighbors",
+      "author_person_id": "person-priya",
+      "text": "Street sweeper already went by Oak St.",
       "sent_at": "2025-03-24T18:30:00-07:00",
       "received_at": "2025-03-24T18:30:00-07:00",
       "read_by": [
         "person-daniel",
-        "person-maya"
+        "person-priya"
       ],
       "retracted": false,
       "attachments": [],
@@ -750,13 +766,14 @@
           "action": "seeded"
         }
       ],
-      "conversation_id": "conv-maya",
-      "author_person_id": "person-daniel",
-      "text": "Wrapping up a release check, back in 15.",
+      "conversation_id": "conv-lessons",
+      "author_person_id": "person-coach",
+      "text": "Remember blue music folder and goggles.",
       "sent_at": "2025-03-26T18:30:00-07:00",
       "received_at": "2025-03-26T18:30:00-07:00",
       "read_by": [
-        "person-daniel"
+        "person-daniel",
+        "person-coach"
       ],
       "retracted": false,
       "attachments": [],
@@ -773,14 +790,14 @@
           "action": "seeded"
         }
       ],
-      "conversation_id": "conv-hannah",
-      "author_person_id": "person-hannah",
-      "text": "Tess loved the board game night—thanks for hosting!",
+      "conversation_id": "conv-maya",
+      "author_person_id": "person-maya",
+      "text": "Soup is on the stove; Nora finished reading.",
       "sent_at": "2025-03-28T18:30:00-07:00",
       "received_at": "2025-03-28T18:30:00-07:00",
       "read_by": [
         "person-daniel",
-        "person-hannah"
+        "person-maya"
       ],
       "retracted": false,
       "attachments": [],
@@ -797,14 +814,14 @@
           "action": "seeded"
         }
       ],
-      "conversation_id": "conv-owen",
-      "author_person_id": "person-owen",
-      "text": "Coffee stop before Sunday morning spin?",
+      "conversation_id": "conv-hannah",
+      "author_person_id": "person-hannah",
+      "text": "Tess loved board game night—thanks!",
       "sent_at": "2025-03-30T18:30:00-07:00",
       "received_at": "2025-03-30T18:30:00-07:00",
       "read_by": [
         "person-daniel",
-        "person-owen"
+        "person-hannah"
       ],
       "retracted": false,
       "attachments": [],
@@ -821,14 +838,14 @@
           "action": "seeded"
         }
       ],
-      "conversation_id": "conv-sam",
-      "author_person_id": "person-sam",
-      "text": "Staging deploy looks clean, signing off.",
+      "conversation_id": "conv-owen",
+      "author_person_id": "person-owen",
+      "text": "Coffee before Sunday morning spin?",
       "sent_at": "2025-04-01T18:30:00-07:00",
       "received_at": "2025-04-01T18:30:00-07:00",
       "read_by": [
         "person-daniel",
-        "person-sam"
+        "person-owen"
       ],
       "retracted": false,
       "attachments": [],
@@ -845,14 +862,14 @@
           "action": "seeded"
         }
       ],
-      "conversation_id": "conv-neighbors",
-      "author_person_id": "person-priya",
-      "text": "Street sweeper already went down Oak St.",
+      "conversation_id": "conv-sam",
+      "author_person_id": "person-sam",
+      "text": "Staging deploy looks clean.",
       "sent_at": "2025-04-03T18:30:00-07:00",
       "received_at": "2025-04-03T18:30:00-07:00",
       "read_by": [
         "person-daniel",
-        "person-priya"
+        "person-sam"
       ],
       "retracted": false,
       "attachments": [],
@@ -869,14 +886,14 @@
           "action": "seeded"
         }
       ],
-      "conversation_id": "conv-dirt-crew",
-      "author_person_id": "person-devon",
-      "text": "Upper trailhead lot had space at 7:30.",
+      "conversation_id": "conv-neighbors",
+      "author_person_id": "person-priya",
+      "text": "Street sweeper already went by Oak St.",
       "sent_at": "2025-04-05T18:30:00-07:00",
       "received_at": "2025-04-05T18:30:00-07:00",
       "read_by": [
         "person-daniel",
-        "person-devon"
+        "person-priya"
       ],
       "retracted": false,
       "attachments": [],
@@ -895,7 +912,7 @@
       ],
       "conversation_id": "conv-lessons",
       "author_person_id": "person-coach",
-      "text": "Bring blue music folder and swim goggles.",
+      "text": "Remember blue music folder and goggles.",
       "sent_at": "2025-04-08T18:30:00-07:00",
       "received_at": "2025-04-08T18:30:00-07:00",
       "read_by": [

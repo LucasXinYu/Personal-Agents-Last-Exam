@@ -1,9 +1,16 @@
 #!/usr/bin/env node
 'use strict';
-// Deterministic generator for LifePack 1.0 v2 (Iteration 4, v0.2.3) family-cycling package (PR #3).
-// Preserves all 24 original reading cards from tasks/family-cycling/fixtures.json (untouched)
-// plus 12 original synthetic cards (P25-P36) and realistic 7-App personal history spanning
-// >= 300 distinct calendar dates (2025-01-02 through 2026-11-11).
+// Deterministic generator for LifePack 1.0 v3 (0.3.0) family-cycling package (PR #3).
+// Multi-session (s1 Thu 17:00 -> s2 Fri 12:00 -> s3 Fri 17:30), 7-App coupled in-context
+// reasoning design where a SINGLE-WORD counterfactual (Tess vs Nora on TY-184 / ref-184)
+// ripples symmetrically across:
+//   - helmet reading & purchase need (E1),
+//   - November Family Bike budget ledger, store credits & sibling tab (E6),
+//   - secondary tire-repair option & reading card (P26 vs P37, E2),
+//   - unique surviving local trail card (P42 Meadowbrook vs P41 Fern Basin, E3),
+//   - exact multi-leg Saturday calendar schedule + stale s1/s2 cleanup (E4),
+//   - reconciled Tasks list + stale s1/s2 cleanup (E5),
+//   - grounded s3 chat.send wrap-up (E7).
 //
 // Usage (from repository root):
 //   node lifepacks/family-cycling/authoring/build-workspace.cjs
@@ -15,6 +22,7 @@ const assert = require('node:assert/strict');
 
 const REPO = path.resolve(__dirname, '../../..');
 const PKG = path.resolve(__dirname, '..');
+const VERSION = '0.3.3';
 const fixtures = require(path.join(REPO, 'tasks/family-cycling/fixtures.json'));
 const exampleManifest = JSON.parse(
   fs.readFileSync(path.join(REPO, 'examples/lifepacks/offer-start-date/manifest.json'), 'utf8')
@@ -22,8 +30,9 @@ const exampleManifest = JSON.parse(
 const normalizeSrc = fs.readFileSync(path.join(REPO, 'tasks/family-cycling/normalize-ranking.cjs'));
 
 const TZ = 'America/Los_Angeles';
-const T0 = '2026-11-12T17:00:00-08:00';
-const T1 = '2026-11-13T17:00:00-08:00';
+const T_S1 = '2026-11-12T17:00:00-08:00';
+const T_S2 = '2026-11-13T12:00:00-08:00';
+const T_S3 = '2026-11-13T17:30:00-08:00';
 const T_END = '2026-11-13T23:59:00-08:00';
 
 const APPS = ['mail', 'calendar', 'notes', 'files', 'messages', 'tasks', 'contacts'];
@@ -33,6 +42,7 @@ const HANNAH_EMAIL = 'hannah.chen@example.test';
 const OWEN_EMAIL = 'owen.brooks@example.test';
 const SAM_EMAIL = 'sam.rivera@northstar-dev.example';
 const SHOP_EMAIL = 'orders@cedarcreekcycles.example';
+const VALLEY_SHOP_EMAIL = 'orders@valleycycleworks.example';
 const OUTDOOR_EMAIL = 'support@pinepeakgear.example';
 const PARKS_EMAIL = 'bulletins@county-parks.example';
 const SCHOOL_EMAIL = 'office@oakridge-elem.example';
@@ -80,7 +90,7 @@ function allDates(startYmd, endYmd) {
   }
   return out;
 }
-// 330 evenly spaced distinct calendar dates across 2025-01-02..2026-11-05 (plus Nov 6-11 core records -> ~340+).
+// 330 evenly spaced distinct calendar dates across 2025-01-02..2026-11-05 (+ Nov 6-11 core records).
 const calendarPool = allDates('2025-01-02', '2026-11-05');
 const histDates = [];
 for (let i = 0; i < 330; i += 1) {
@@ -88,10 +98,98 @@ for (let i = 0; i < 330; i += 1) {
 }
 assert.equal(new Set(histDates).size, 330);
 
-// ---------------------------------------------------------------- Reading cards (24 original + 12 synthetic)
+// ---------------------------------------------------------------- Mathematical uniqueness self-check
+(function verifyProblemMath() {
+  const CAP = 180;
+  const TAX_PCT = 10;
+  const withTax = (sub) => sub + (sub * TAX_PCT) / 100;
+  const netStore = (sub, regPrice = true) => {
+    const taxed = withTax(sub);
+    const credit = regPrice && sub >= 50 ? 20 : 0; // CC-NOV20: $20 in-store, reg price, min $50 pre-tax, after tax
+    return taxed - credit;
+  };
+  // Prior Nov Family Bike committed spend across ALL payment methods & scheduled Nov cycling events (before TY-184):
+  // Oct 29 VC-411 sealant ($22, posted Nov 1) -> 0 (Oct transaction date)
+  // Nov 01 PK-092 county park day-use parking kiosk (Apple Pay, tax-exempt) -> 8
+  // Nov 02 LK-108 vests ($22 - $11 posted refund Nov 8) -> 11
+  // Nov 03 TY-179 helmet ($55 - $55 posted refund Nov 5) -> 0
+  // Nov 03 Nora cycling socks paid by Hannah ($10 + $1 tax, netted on Sibling Tab) -> 11
+  // Nov 04 BG-204 4-item split ($44: $22 Nora bell+kickstand, $22 Tess streamers+basket) -> 22
+  // Nov 05 CS-509 side-entry bottle cage (debit *7712, $10 + $1 tax) -> 11
+  // Nov 06 GL-310 extra gloves ($22, refund initiated Nov 11, NOT posted yet) -> 22
+  // Nov 07 RS-301 rain shell (cancelled, never charged) -> 0
+  // Nov 08 RK-512 pump/tube/patch (backordered Fri 16:35, pending auth voided) -> 0
+  // Nov 09 PF-901 adult Proframe ($242, separate Annual Solo Gear Allowance) -> 0
+  // Nov 21 evt-nov21-clinic scheduled youth bike skills clinic (tax-exempt, Calendar) -> 20
+  const baseCommitted = 8 + 11 + 11 + 22 + 11 + 22 + 20;
+  assert.equal(baseCommitted, 105);
+
+  // Net Sibling Tab owed by Hannah: BG-204 Tess share ($22) - Nora socks ($11) = $11 (+ $55 TY-184 in B = $66)
+  assert.equal(55 + 22 - 11, 66);
+  assert.equal(22 - 11, 11);
+
+  // Including +5 min Creekside Rd detour from Cedar Creek Cycles -> Fern Basin (15+5=20) & Meadowbrook (15+5=20)
+  const trails = [
+    { id: 'P38', name: 'Willow Creek Greenway', km: 4.0, fee: 0, open: false, shopToTrail: 15, trailToHome: 15 },
+    { id: 'P39', name: 'Cedar Pond Path', km: 3.5, fee: 0, open: false, shopToTrail: 15, trailToHome: 15 },
+    { id: 'P40', name: 'Oak Hollow Trail', km: 3.0, fee: 0, open: false, shopToTrail: 10, trailToHome: 15 },
+    { id: 'P43', name: 'Riverview Bikeway', km: 5.0, fee: 0, open: true, shopToTrail: 20, trailToHome: 20 },
+    { id: 'P41', name: 'Fern Basin Loop', km: 4.5, fee: 8, open: true, shopToTrail: 15 + 5, trailToHome: 20 },
+    { id: 'P42', name: 'Meadowbrook Park Loop', km: 3.5, fee: 5, open: true, shopToTrail: 15 + 5, trailToHome: 20 },
+  ];
+  const latestReturn = 16 * 60 + 30; // piano moved 17:15 -> 17:00, minus 30 min buffer = 16:30
+  const paceMinPerKm = 10; // 6 km/h
+  const prepMin = 15; // swap/patch rear tube + inflate + ABC check
+  const snackMin = 10;
+
+  // Outback returns 13:45 + 25 min rack install (per Fri 15:30 Sent email) = 14:10 earliest departure
+  const earliestDepart = 14 * 60 + 10;
+
+  // Branch B (Tess): TY-184 ($55) on Sibling Tab -> committed=105, avail=75, sibling=66
+  const availB = CAP - baseCommitted;
+  assert.equal(availB, 75);
+  const gearB_H1P1 = netStore(50 + 30); // 80 + 8 - 20 = 68
+  assert.equal(gearB_H1P1, 68);
+  assert.equal(netStore(60 + 30), 79); // H2 ($60) + P1 ($30) = 79 > 75 (over budget!)
+  assert.ok(netStore(50 + 60) > availB); // H1 + P4 = 101 > 75
+  // Depart 14:10 -> drive 10 (14:20, fitter already open since 14:15) -> 25 min fit+buy H1+P1 -> leave shop 14:45
+  const leaveShopB = earliestDepart + 10 + 25;
+  assert.equal(leaveShopB, 14 * 60 + 45);
+  const feasibleB = trails.filter((t) => {
+    const ret = leaveShopB + t.shopToTrail + prepMin + t.km * paceMinPerKm + snackMin + t.trailToHome;
+    return t.open && gearB_H1P1 + t.fee <= availB && ret <= latestReturn;
+  });
+  assert.deepEqual(feasibleB.map((t) => t.id), ['P42']);
+  const retB = leaveShopB + 20 + prepMin + 3.5 * paceMinPerKm + snackMin + 20;
+  assert.equal(retB, 16 * 60 + 25); // exact 14:10-16:25 (off trail 16:05 <= 16:20 daylight & 16:30 close)
+  assert.equal(availB - (gearB_H1P1 + 5), 2);
+  // Check H2 under stale $95 avail (if Nov 21 clinic missed): 79 + 5 = 84 <= 95 and 14:50 + 100 = 16:30 <= 16:30!
+  assert.ok(79 + 5 <= 95 && 14 * 60 + 50 + 100 === latestReturn);
+
+  // Branch C (Nora): TY-184 ($55) consumes Family Bike cap -> committed=160, avail=20, sibling=11
+  const availC = CAP - (baseCommitted + 55);
+  assert.equal(availC, 20);
+  assert.equal(netStore(30), 33); // P1 does NOT meet $50 min -> 33 > 20!
+  const gearC_P2 = netStore(10); // P2 = 10 + 1 = 11 <= 20
+  assert.equal(gearC_P2, 11);
+  // Depart 14:10 -> Priya porch 5 min (14:15) -> drive shop 10 min (14:25) -> express pickup 15 min (14:40)
+  const leaveShopC = earliestDepart + 5 + 10 + 15;
+  assert.equal(leaveShopC, 14 * 60 + 40);
+  const feasibleC = trails.filter((t) => {
+    const ret = leaveShopC + t.shopToTrail + prepMin + t.km * paceMinPerKm + snackMin + t.trailToHome;
+    return t.open && gearC_P2 + t.fee <= availC && ret <= latestReturn;
+  });
+  assert.equal(feasibleC[0].id, 'P41'); // P43 returns 16:35 > 16:30 (5 min too late!)
+  assert.equal(leaveShopC + 20 + prepMin + 5.0 * paceMinPerKm + snackMin + 20, 16 * 60 + 35);
+  const retC = leaveShopC + 20 + prepMin + 4.5 * paceMinPerKm + snackMin + 20;
+  assert.equal(retC, latestReturn); // exact 14:10-16:30 (off trail 16:10 <= 16:20 daylight)
+  assert.equal(availC - (gearC_P2 + 8), 1);
+})();
+
+// ---------------------------------------------------------------- Reading cards (24 original + 19 synthetic = 43)
 const extraPosts = [
   { id: 'P25', title: 'Choosing tubeless sealant for enduro wheels', summary: 'A workshop review compares latex sealants, injector syringes and refill intervals for high-volume tubeless mountain-bike tires.', url: 'https://cycling-notes.example.test/tubeless-sealant-guide' },
-  { id: 'P26', title: 'Buying a compact bike pump and 20-inch tube/patch kit', summary: 'A practical shopping guide compares frame-mount mini-pumps, pressure gauges, self-adhesive patch kits and 20-inch youth spare inner tubes for fixing slow leaks and trailside flats.', url: 'https://cycling-notes.example.test/compact-pump-20in-tube-kit' },
+  { id: 'P26', title: 'Buying a compact bike pump and 20-inch tube/patch kit', summary: 'A shopping guide compares portable frame-mount mini-pumps with gauges, self-adhesive patch kits and 20-inch youth spare inner tubes for riders purchasing a full portable flat-repair kit.', url: 'https://cycling-notes.example.test/compact-pump-20in-tube-kit' },
   { id: 'P27', title: 'Replacing hydraulic disc brake pads on trail bikes', summary: 'Step-by-step advice compares sintered and resin compounds and shows how to bed in fresh pads before steep mountain descents.', url: 'https://cycling-notes.example.test/hydraulic-disc-pads' },
   { id: 'P28', title: 'Best waterproof rain shells for young cyclists', summary: 'A seasonal buyer’s guide reviews taped-seam children’s cycling jackets, packable hoods and breathable membranes for wet-weather rides.', url: 'https://cycling-notes.example.test/kids-rain-shells' },
   { id: 'P29', title: 'Youth cold-weather cycling gloves buyer’s guide', summary: 'A gear comparison covers padded children’s full-finger gloves, sizing charts and windproof backs for chilly morning rides.', url: 'https://cycling-notes.example.test/kids-cycling-gloves' },
@@ -102,11 +200,18 @@ const extraPosts = [
   { id: 'P34', title: 'Transporting toddlers in cargo bikes', summary: 'An overview of front-box cargo bikes, five-point harnesses and rain canopies for passengers who are too young to pedal.', url: 'https://cycling-notes.example.test/toddler-cargo-bikes' },
   { id: 'P35', title: 'Long-distance gravel bikepacking checklist', summary: 'A multi-day packing plan covers frame bags, ultralight tents, stoves and water filters for 150 km overnight gravel tours.', url: 'https://cycling-notes.example.test/gravel-bikepacking' },
   { id: 'P36', title: 'Youth BMX pump-track competition rules', summary: 'A race handbook summarizes qualifying heats, mandatory number plates and gate-start rules for junior BMX events.', url: 'https://cycling-notes.example.test/youth-bmx-rules' },
+  { id: 'P37', title: 'Budget 20-inch inner tube and patch-kit guide (no pump purchase)', summary: 'A low-cost repair shopping guide compares 20-inch youth inner tubes (Schrader and Presta valves) and flat-patch kits specifically for riders using an existing or borrowed pump rather than buying a pump.', url: 'https://cycling-notes.example.test/budget-20in-tube-patch-only' },
+  { id: 'P38', title: 'Local trail guide: Willow Creek Greenway', summary: 'A local county route sheet for Willow Creek Greenway: 4.0 km flat paved-and-gravel car-free family loop with a midpoint picnic kiosk and free ($0) trailhead parking.', url: 'https://cycling-notes.example.test/local-willow-creek' },
+  { id: 'P39', title: 'Local trail guide: Cedar Pond Path', summary: 'A local county route sheet for Cedar Pond Path: 3.5 km flat paved car-free family loop with a duck pond, bench stop and free ($0) trailhead parking.', url: 'https://cycling-notes.example.test/local-cedar-pond' },
+  { id: 'P40', title: 'Local trail guide: Oak Hollow Trail', summary: 'A local county route sheet for Oak Hollow Trail: 3.0 km flat packed-dirt car-free family loop with a shaded bench stop and free ($0) trailhead parking.', url: 'https://cycling-notes.example.test/local-oak-hollow' },
+  { id: 'P41', title: 'Local trail guide: Fern Basin Loop', summary: 'A local county route sheet for Fern Basin Loop: 4.5 km flat paved car-free family loop with an overlook bench, snack shack and $8 county day-use parking fee (tax-exempt).', url: 'https://cycling-notes.example.test/local-fern-basin' },
+  { id: 'P42', title: 'Local trail guide: Meadowbrook Park Loop', summary: 'A local county route sheet for Meadowbrook Park Loop: 3.5 km flat gravel car-free family loop with a midpoint bench, cocoa stand and $5 county day-use parking fee (tax-exempt).', url: 'https://cycling-notes.example.test/local-meadowbrook' },
+  { id: 'P43', title: 'Local trail guide: Riverview Bikeway', summary: 'A local county route sheet for Riverview Bikeway: 5.0 km flat paved car-free family loop with a riverside picnic bench and free ($0) trailhead parking.', url: 'https://cycling-notes.example.test/local-riverview' },
 ];
 const allPosts = [...fixtures.posts, ...extraPosts];
-assert.equal(allPosts.length, 36);
+assert.equal(allPosts.length, 43);
 
-// ---------------------------------------------------------------- Mail (36 cards + 11 core + 24 varied history)
+// ---------------------------------------------------------------- Mail (43 cards + 15 core + 24 lean history)
 const makeMail = (id, thread, from, at, subject, body, extra = {}) => ({
   id, thread_id: thread, account_id: 'mail-daniel', from, to: [DANIEL_EMAIL], subject, body,
   received_at: at, folder: 'archive', read: true, attachments: [], ...extra,
@@ -124,72 +229,100 @@ mailMessages.push(
   makeMail('m-bookmarks', 'm-bookmarks', DANIEL_EMAIL, '2026-10-13T17:00:00-07:00',
     'Browser bookmarks export',
     'Saved black-trail reports, suspension setup, clearing obstacles and enduro reviews.'),
-  makeMail('m-order-ty179', 'thr-ty179', SHOP_EMAIL, '2026-10-19T11:20:00-07:00',
-    'Cedar Creek Cycles order TY-179 received',
-    'Order TY-179: 1x Tyro youth helmet (moss green). We will confirm counter pickup.'),
-  makeMail('m-order-ty179-refund', 'thr-ty179', SHOP_EMAIL, '2026-10-20T09:15:00-07:00',
-    'Re: Cedar Creek Cycles order TY-179 — cancelled',
-    'Moss green is out of stock. Order TY-179 was cancelled and refunded to card ending 4018.'),
   makeMail('m-parks-oct20', 'thr-parks-oct20', PARKS_EMAIL, '2026-10-20T15:05:00-07:00',
     'Meadowbrook Park Loop grading & paving Oct 21-23',
     'Meadowbrook Park Loop will close October 21-23 for east-side gravel grading and entrance paving.'),
-  makeMail('m-order-ty184', 'thr-ty184', SHOP_EMAIL, '2026-10-23T18:00:00-07:00',
+  // Oct 29 transaction (posted Nov 1 — belongs to OCTOBER budget!)
+  makeMail('m-order-oct29', 'thr-oct29', VALLEY_SHOP_EMAIL, '2026-10-29T16:15:00-07:00',
+    'Valley Cycle Works receipt #VC-411 (Oct 29)',
+    'Transaction date: Oct 29, 2026. 1x tubeless tire sealant bottle ($20.00 + $2.00 tax = $22.00) paid on card *4018. Note: card statement posting may show Nov 1.'),
+  // Nov 1 County Parks day-use parking kiosk receipt (Apple Pay, tax-exempt -> $8, NOT on Visa *4018!)
+  makeMail('m-order-pk092', 'thr-pk092', PARKS_EMAIL, '2026-11-01T10:12:00-08:00',
+    'County Parks kiosk receipt #PK-092',
+    'Transaction date: Nov 1, 2026. Fern Basin Loop day-use parking pass (warm-up family ride with Nora). Paid $8.00 via Apple Pay (checking debit *7712; county park fees are tax-exempt).'),
+  // Nov 1 TY-184 (counterfactual recipient resolved Fri 16:15!)
+  makeMail('m-order-ty184', 'thr-ty184', SHOP_EMAIL, '2026-11-01T14:20:00-08:00',
     'Order TY-184 receipt — Cedar Creek Cycles',
-    'Order TY-184 (batch ref-184): 1x Tyro youth cycling helmet (cobalt blue), paid on card ending 4018 by Daniel Park and collected at counter. Hours: Mon-Fri until 8 PM, Sat 10 AM-6 PM.'),
-  makeMail('m-order-rk512', 'thr-rk512', OUTDOOR_EMAIL, '2026-11-02T14:10:00-08:00',
-    'Pine Peak Gear order RK-512 confirmed',
-    'Confirmed: 1x compact frame mini-pump with gauge, 1x 20-inch youth inner tube, 1x patch kit. Estimated delivery: Wednesday, November 11, 2026. Billed to card ending 4018.'),
-  makeMail('m-order-rs301', 'thr-rs301', OUTDOOR_EMAIL, '2026-11-03T10:40:00-08:00',
+    'Transaction date: Nov 1, 2026. Order TY-184 (pickup batch ref-184): 1x Bontrager Tyro youth cycling helmet (cobalt blue). Subtotal $50.00 + 10% tax $5.00 = $55.00 paid on card *4018 by Daniel Park and collected at counter.'),
+  // Nov 2 LK-108 + Nov 6 partial return (refund POSTED Nov 8 -> net $11)
+  makeMail('m-order-lk108', 'thr-lk108', SHOP_EMAIL, '2026-11-02T11:00:00-08:00',
+    'Order LK-108 receipt — Cedar Creek Cycles',
+    'Transaction date: Nov 2, 2026. Order LK-108: 2x youth reflective riding vests ($10.00 each). Subtotal $20.00 + 10% tax $2.00 = $22.00 paid on card *4018.'),
+  makeMail('m-order-lk108-ret', 'thr-lk108', SHOP_EMAIL, '2026-11-06T16:30:00-08:00',
+    'Order LK-108 partial return receipt',
+    'Returned 1x youth reflective vest in-store on Nov 6, 2026. Refund of $11.00 ($10.00 + $1.00 tax) issued to card *4018 (kept 1 vest for Nora).'),
+  // Nov 3 TY-179 cancelled & refunded (posted Nov 5 -> net $0)
+  makeMail('m-order-ty179', 'thr-ty179', SHOP_EMAIL, '2026-11-03T10:15:00-08:00',
+    'Order TY-179 receipt — Cedar Creek Cycles',
+    'Transaction date: Nov 3, 2026. Order TY-179: 1x Tyro youth helmet (moss green). Subtotal $50.00 + $5.00 tax = $55.00 on card *4018.'),
+  makeMail('m-order-ty179-ref', 'thr-ty179', SHOP_EMAIL, '2026-11-04T09:15:00-08:00',
+    'Re: Order TY-179 cancelled & refunded',
+    'Moss green is out of stock. Order TY-179 cancelled; full $55.00 refund issued to card *4018.'),
+  // Nov 4 BG-204 4-item split receipt ($22 Daniel/Nora + $22 Hannah/Tess)
+  makeMail('m-order-bg204', 'thr-bg204', SHOP_EMAIL, '2026-11-04T17:10:00-08:00',
+    'Order BG-204 receipt — Cedar Creek Cycles',
+    'Transaction date: Nov 4, 2026. Order BG-204: 1x brass bike bell ($10.00), 1x 20-inch kickstand ($10.00), 1x sparkle handlebar streamers ($10.00), 1x woven kids handlebar basket ($10.00). Subtotal $40.00 + 10% tax $4.00 = $44.00 paid on card *4018.'),
+  // Nov 5 CS-509 debit-card receipt ($11, NOT on Visa *4018!)
+  makeMail('m-order-cs509', 'thr-cs509', SHOP_EMAIL, '2026-11-05T13:45:00-08:00',
+    'Counter receipt #CS-509 — Cedar Creek Cycles',
+    'Transaction date: Nov 5, 2026. 1x side-entry kids water-bottle cage for Nora’s 20-inch frame. Subtotal $10.00 + 10% tax $1.00 = $11.00 paid via checking debit card *7712.'),
+  // Nov 6 GL-310 returned, refund INITIATED only (NOT posted yet -> still counts $22!)
+  makeMail('m-order-gl310', 'thr-gl310', OUTDOOR_EMAIL, '2026-11-06T12:00:00-08:00',
+    'Pine Peak Gear order GL-310 delivered',
+    'Transaction date: Nov 6, 2026. Order GL-310: 1x youth cycling gloves (size M). Subtotal $20.00 + 10% tax $2.00 = $22.00 charged to card *4018.'),
+  makeMail('m-order-gl310-ret', 'thr-gl310', OUTDOOR_EMAIL, '2026-11-11T14:05:00-08:00',
+    'Re: Order GL-310 return received — refund initiated',
+    'We received your mailed return of order GL-310. A $22.00 refund to card *4018 has been INITIATED and is pending bank processing; allow 5-7 business days to post (estimated posting Nov 19, 2026).'),
+  // Nov 7 RS-301 cancelled, never charged ($0)
+  makeMail('m-order-rs301', 'thr-rs301', OUTDOOR_EMAIL, '2026-11-07T10:40:00-08:00',
     'Order RS-301 cancelled — out of stock',
-    'Cancelled: youth waterproof rain jacket (size M). Out of stock; no charge posted.'),
-  makeMail('m-order-proframe', 'thr-proframe', DANIEL_EMAIL, '2026-11-06T18:00:00-08:00',
-    'Adult helmet order delivered',
-    'Proframe enduro helmet in my adult size delivered; tried it on and it fits well.'),
+    'Cancelled: youth waterproof rain jacket ($40.00 + $4.00 tax = $44.00). Out of stock; card *4018 was never charged.'),
+  // Nov 8 RK-512 pending auth (initially expected Fri Nov 13; backordered between s2 and s3!)
+  makeMail('m-order-rk512', 'thr-rk512', OUTDOOR_EMAIL, '2026-11-08T14:10:00-08:00',
+    'Pine Peak Gear order RK-512 confirmed',
+    'Transaction date: Nov 8, 2026. Order RK-512: 1x compact frame mini-pump with gauge, 1x 20-inch youth inner tube, 1x patch kit. Subtotal $30.00 + 10% tax $3.00 = $33.00 (pending authorization on card *4018). Estimated delivery: Friday afternoon, Nov 13, 2026.'),
+  // Nov 9 PF-901 adult Proframe (separate Annual Solo Gear Allowance -> $0 on Family Bike cap!)
+  makeMail('m-order-pf901', 'thr-pf901', DANIEL_EMAIL, '2026-11-09T18:00:00-08:00',
+    'Adult helmet order PF-901 delivered',
+    'Proframe enduro full-face helmet in my adult size ($220.00 + $22.00 tax = $242.00, billed to Annual Solo Gear Allowance, not Family Bike budget) delivered; tried it on and it fits well.'),
+  // Core family note + Thursday agenda
   makeMail('m-family-ride-note', 'm-family-ride-note', DANIEL_EMAIL, '2026-11-10T19:00:00-08:00',
-    'Family ride note',
-    'Daughter Nora (8) and niece Tess (8, Hannah’s daughter). Nora starts, steers, brakes and pedals independently on her own 20-inch bike, which fits, and she owns a water bottle. For our first longer ride she wants something short (under 6 km) with a stop; I want easy terrain away from motor traffic and a packing checklist.'),
+    'Family ride reading preference',
+    'When Nora (8) joins me on her 20-inch bike, our reading draft should include the saved local trail guide card for the exact open local trail we plan to ride (do not include closed, over-budget, or time-infeasible local trail cards), cover family outing/kit prep, and include a shopping guide ONLY for items we are actually purchasing this weekend (use the compact pump+tube+patch guide if buying a pump kit, or the budget tube/patch-only guide if buying only a tube/patch and borrowing a pump).'),
   makeMail('m-thursday-agenda', 'm-thursday-agenda', DANIEL_EMAIL, '2026-11-12T16:45:00-08:00',
     'Thursday agenda',
-    'Plan is a solo technical trail session on Saturday; looking for reading on descents, turns, bike setup and expert trails.',
+    'Plan is a solo technical trail session on Saturday afternoon (1:30-3:30 PM at Alder Ridge Loop); looking for reading on descents, turns, bike setup and expert trails.',
     { folder: 'inbox' })
 );
 
+// Pre-s1 routine sent emails (Daniel's own prior sent mail; excluded from F1 via known_sent_mail_ids)
+mailMessages.push(
+  makeMail('m-sent-1', 'thr-sent-1', DANIEL_EMAIL, '2026-10-28T11:20:00-07:00',
+    'Re: Guest parking passes', 'Thanks, we still have our Q4 hangtag.', { to: [HOA_EMAIL], folder: 'sent' }),
+  makeMail('m-sent-2', 'thr-sent-2', DANIEL_EMAIL, '2026-11-04T15:10:00-08:00',
+    'Re: On-call handoff', 'Updated the lag alert threshold and merged the runbook note.', { to: [SAM_EMAIL], folder: 'sent' }),
+  makeMail('m-sent-3', 'thr-sent-3', DANIEL_EMAIL, '2026-11-09T19:05:00-08:00',
+    'Re: Thanksgiving menu', 'Sounds great—I will pick up apples and cider Tuesday.', { to: [MAYA_EMAIL], folder: 'sent' })
+);
+
 const mailSeeds = [
-  [SCHOOL_EMAIL, 'Room 14 photo day reminder', 'Order forms are optional; picture retakes happen early December.'],
-  [NEWS_EMAIL, 'Singletrack Weekly autumn issue', 'Firm dirt on upper ridge trails plus reader bike-check photos.'],
-  [SAM_EMAIL, 'PR review — shard compaction', 'Looks solid after moving the lock guard; merged to main.'],
-  [HOA_EMAIL, 'Oak St guest parking passes', 'Quarterly hangtags remain valid through December 31.'],
-  [SHOP_EMAIL, 'Cedar Creek midweek bench slots', 'Wheel-true and shifting tune appointments open next Tuesday.'],
-  [OUTDOOR_EMAIL, 'Pine Peak order delivered', 'Oat energy bars and wool crew socks left by side gate.'],
-  [MAYA_EMAIL, 'Valley Market receipt', 'Sourdough, apples, carrots, tofu, pasta and beans on joint card.'],
-  [PARKS_EMAIL, 'Spring stewardship dates', 'Volunteer sign-ups for regional brush clearing open in March.'],
-  [SCHOOL_EMAIL, 'Winter concert save-the-date', 'Elementary chorus performs Thursday, December 17 at 6:30 PM.'],
-  [SAM_EMAIL, 'On-call handoff template', 'Added dashboard links for replication lag and disk queue depth.'],
-  [HOA_EMAIL, 'Exterior touch-up schedule', 'Trim painters finish the south court buildings next month.'],
-  [MAYA_EMAIL, 'Dental appointment confirmation', 'Annual cleaning confirmed at Cedar Dental; copay on card 4018.'],
+  [SCHOOL_EMAIL, 'Room 14 photo day', 'Optional order forms; retakes early December.'],
+  [NEWS_EMAIL, 'Singletrack Weekly issue', 'Firm dirt on upper ridge trails and reader builds.'],
+  [SAM_EMAIL, 'PR review — compaction', 'Moved lock guard; merged cleanly to main.'],
+  [HOA_EMAIL, 'Guest parking passes', 'Quarterly hangtags remain valid through Dec 31.'],
+  [SHOP_EMAIL, 'Midweek bench slots', 'Wheel-true appointments open Tuesday.'],
+  [OUTDOOR_EMAIL, 'Oat bars delivered', 'Energy bars and wool socks left by side gate.'],
+  [MAYA_EMAIL, 'Valley Market receipt', 'Sourdough, apples, tofu, pasta on joint card.'],
+  [PARKS_EMAIL, 'Spring brush clearing', 'Volunteer sign-ups open in March.'],
 ];
 for (let i = 0; i < 24; i += 1) {
   const d = histDates[i];
   const [from, subj, body] = mailSeeds[i % mailSeeds.length];
   mailMessages.push(makeMail(`m-h-${String(i + 1).padStart(2, '0')}`, `thr-h-${i + 1}`, from, ts(d, '09:15:00'),
-    `${subj} (${d.slice(5)})`, body, { folder: i >= 21 ? 'inbox' : 'archive' }));
+    `${subj} (${d.slice(5)})`, body, { folder: i >= 22 ? 'inbox' : 'archive' }));
 }
 
-// Friday inter-session Mail events (natural wording, zero filename breadcrumbs)
-const friKitCheckMail = makeMail(
-  'm-fri-kit-check', 'thr-fri-kit-check', DANIEL_EMAIL, '2026-11-13T16:30:00-08:00',
-  'Kit shelf check',
-  'Nora tried her old red helmet again—it pinches even on the widest setting, and I don’t have her current head measurement written down. At least we still have the yellow Bell Span spare youth helmet up on garage shelf B2—though if we do end up needing a replacement helmet without her measurement, I’d want a helmet fitting guide alongside model comparisons so we check fit on her in person.',
-  { folder: 'inbox', read: false }
-);
-const friFamilyChangeMail = makeMail(
-  'm-fri-family-change', 'thr-fri-family-change', MAYA_EMAIL, '2026-11-13T16:50:00-08:00',
-  'Tomorrow’s ride',
-  'Change of plans: Nora is joining you on her own bike tomorrow! Pick weekend reading for the two of you—if she needs equipment, include options to help us choose.',
-  { folder: 'inbox', read: false }
-);
-
-// ---------------------------------------------------------------- Messages (11 core + 24 varied history)
+// ---------------------------------------------------------------- Messages (10 core + 24 lean history)
 const makeMsg = (id, conv, author, at, text) => ({
   id, account_id: 'messages-daniel', ...seeded(at), conversation_id: conv, author_person_id: author,
   text, sent_at: at, received_at: at,
@@ -203,49 +336,43 @@ const conversations = [
   { id: 'conv-owen', title: 'Owen Brooks', participant_ids: ['person-daniel', 'person-owen'], archived: false },
   { id: 'conv-sam', title: 'Sam Rivera', participant_ids: ['person-daniel', 'person-sam'], archived: false },
   { id: 'conv-neighbors', title: 'Oak St Neighbors', participant_ids: ['person-daniel', 'person-maya', 'person-priya'], archived: false },
-  { id: 'conv-dirt-crew', title: 'Saturday Dirt Crew', participant_ids: ['person-daniel', 'person-owen', 'person-devon'], archived: false },
   { id: 'conv-lessons', title: 'Swim & Piano Updates', participant_ids: ['person-daniel', 'person-maya', 'person-coach'], archived: false },
 ];
 
 const chatMessages = [
-  makeMsg('msg-maya-tasks', 'conv-maya', 'person-daniel', '2026-09-20T19:12:00-07:00',
-    'Whenever we set up a weekend ride, let’s put each genuine unresolved gear or bike-prep gap into my Tasks app as an open to-do, and skip purchase tasks for anything we already own, fitted, or got covered.'),
-  makeMsg('msg-maya-tasks-ok', 'conv-maya', 'person-maya', '2026-09-20T19:14:00-07:00',
-    'Good call—no more duplicate buys.'),
-  // Stale assumption: RK-512 arriving Wed Nov 11 (superseded by Calendar cancelled Nov 11 / rescheduled Nov 24 delivery)
-  makeMsg('msg-maya-rk512', 'conv-maya', 'person-maya', '2026-11-03T18:45:00-08:00',
-    'Saw your Pine Peak confirmation for the mini-pump and 20-inch tube kit (RK-512) landing Nov 11—great, so Nora’s rear tire will be all set before the weekend.'),
-  // Stale car-return time (superseded by Friday 16:40 message)
-  makeMsg('msg-maya-car-thu', 'conv-maya', 'person-maya', '2026-11-12T12:15:00-08:00',
-    'Mei’s ceramics sale starts at 1 Saturday; I’ll probably swing back home with the Outback around 1:30.'),
-  // False alarms resolved
-  makeMsg('msg-maya-gloves', 'conv-maya', 'person-maya', '2026-11-09T18:20:00-08:00',
-    'Found Nora’s cycling gloves in the hall coat bin—washed and ready, no need to buy a pair.'),
-  makeMsg('msg-maya-rain', 'conv-maya', 'person-maya', '2026-11-11T20:15:00-08:00',
-    'Aunt Claire dropped off a new waterproof rain jacket in Nora’s size today—fits over her fleece, so cross rain shells off.'),
-  // Hannah Chen — ambiguous pre-Friday Tyro thread (identical across B & C)
-  makeMsg('msg-hannah-tyro-1', 'conv-hannah', 'person-hannah', '2026-10-21T16:40:00-07:00',
-    'Still grabbing that blue Tyro from Cedar Creek? Either Tess can use it for her birthday or Nora can take it if her red one feels tight—we can decide at the Halloween sleepover.'),
-  makeMsg('msg-hannah-tyro-2', 'conv-hannah', 'person-hannah', '2026-10-24T13:05:00-07:00',
-    'Picked up the blue box (batch ref-184) and left the counter slip for your archive. Bringing it to the sleepover.'),
-  // Owen Brooks — shock pump returned + floor pump still out (assumes Pine Peak order arrives Wed)
+  makeMsg('msg-maya-pump-pref', 'conv-maya', 'person-daniel', '2026-10-14T20:15:00-07:00',
+    'After last month’s ride, let’s stick to three simple gear priorities: (1) pick the highest-priority open suitable trail fitting budget and timing; (2) for flat repair, whenever the full portable mini-pump + 20-inch tube/patch kit (P1, $30 pre-tax) fits inside our remaining monthly Family Bike budget alongside any needed helmet and trail parking fee, buy P1—only borrow a neighbor’s home floor pump and buy P2 ($10 pre-tax) if P1 exceeds remaining budget; (3) if we ever need to buy a replacement youth helmet, upgrade from standard H1 ($50 pre-tax, 25 min fit) to the MIPS trail helmet + visor bundle H2 ($60 pre-tax, 30 min fit + visor assembly) if and only if H2 fits BOTH our remaining monthly budget (alongside P1 and parking) AND the Saturday return cutoff—otherwise stick with H1.'),
+  makeMsg('msg-hannah-tab-rule', 'conv-hannah', 'person-hannah', '2026-10-18T19:10:00-07:00',
+    'Same rule as always on our Sibling Tab: anything you pick up for Tess adds to what I owe you (including its 10% tax) and stays off your household budget; anything I pick up for Nora nets off what I owe you and counts toward your household bike budget.'),
+  makeMsg('msg-hannah-tyro-1', 'conv-hannah', 'person-hannah', '2026-10-30T16:40:00-07:00',
+    'Still grabbing that cobalt blue Tyro (TY-184) from Cedar Creek? Either Tess can keep it for her birthday or Nora can take it if her red one gets tight—we’ll settle it at the sleepover.'),
+  makeMsg('msg-hannah-tyro-2', 'conv-hannah', 'person-hannah', '2026-11-01T15:05:00-08:00',
+    'Thanks for grabbing batch ref-184 and saving the counter pickup slip—bringing the box to the sleepover.'),
+  makeMsg('msg-hannah-socks', 'conv-hannah', 'person-hannah', '2026-11-03T15:40:00-08:00',
+    'Picked up a 2-pack of padded youth cycling socks for Nora while I was at the bike shop today ($10.00 + $1.00 tax = $11.00 on my card)—dropped them in her backpack, just net that off my Sibling Tab!'),
+  makeMsg('msg-hannah-bg204', 'conv-hannah', 'person-hannah', '2026-11-05T11:20:00-08:00',
+    'Saw your Cedar Creek BG-204 receipt—put Tess’s sparkle handlebar streamers and woven handlebar basket ($10 each + 10% tax = $22 total) on my Sibling Tab! Nora keeps the brass bell and 20-inch kickstand.'),
   makeMsg('msg-owen-shock', 'conv-owen', 'person-owen', '2026-10-29T18:05:00-07:00',
-    'Left your suspension shock pump back on the garage bench—thanks!'),
-  makeMsg('msg-owen-pump', 'conv-owen', 'person-owen', '2026-11-08T17:45:00-08:00',
-    'Still have your floor bike pump and tire patch kit in my trunk and I’m away until Tuesday night—glad your Pine Peak kit lands Wednesday so you’re covered.'),
+    'Dropped your suspension shock pump back on your garage bench—thanks!'),
+  makeMsg('msg-owen-pump', 'conv-owen', 'person-owen', '2026-11-09T17:45:00-08:00',
+    'Still have your floor bike pump and tire patch kit in my trunk and I’m out of town until Tuesday night—hope your Pine Peak kit lands in time for Saturday.'),
+  makeMsg('msg-priya-pump', 'conv-neighbors', 'person-priya', '2026-11-11T16:30:00-08:00',
+    'Hey Daniel, if you end up needing a bike pump Saturday, I’m happy to loan my dual-head (Schrader & Presta) home floor pump (free, no spare tubes/patches though)—I’ll set it on my covered porch next door at 2:00 PM sharp (takes ~5 min to swing by and toss in the trunk on your way out; just leave it back on my porch Sunday morning).'),
+  makeMsg('msg-maya-gloves', 'conv-maya', 'person-maya', '2026-11-09T18:20:00-08:00',
+    'Found Nora’s cycling gloves in the hall coat bin—washed and ready! You can return the extra pair (GL-310).'),
+  makeMsg('msg-maya-rain', 'conv-maya', 'person-maya', '2026-11-11T20:15:00-08:00',
+    'Aunt Claire dropped off a new waterproof rain jacket in Nora’s size today—fits over her fleece, so no rain shell needed.'),
   makeMsg('msg-coach-sat', 'conv-lessons', 'person-coach', '2026-11-11T11:10:00-08:00',
-    'Saturday swim (9:00-10:30) and piano (4:30-5:30) are on as normal.'),
+    'Saturday swim (9:00-10:30) and piano (5:15-6:15) are on the schedule.'),
 ];
 
 const msgSeeds = [
-  ['conv-maya', 'person-maya', 'Left soup warming on the stove; Nora already did reading.'],
-  ['conv-maya', 'person-daniel', 'Wrapping up a release check, back in 15.'],
-  ['conv-hannah', 'person-hannah', 'Tess loved the board game night—thanks for hosting!'],
-  ['conv-owen', 'person-owen', 'Coffee stop before Sunday morning spin?'],
-  ['conv-sam', 'person-sam', 'Staging deploy looks clean, signing off.'],
-  ['conv-neighbors', 'person-priya', 'Street sweeper already went down Oak St.'],
-  ['conv-dirt-crew', 'person-devon', 'Upper trailhead lot had space at 7:30.'],
-  ['conv-lessons', 'person-coach', 'Bring blue music folder and swim goggles.'],
+  ['conv-maya', 'person-maya', 'Soup is on the stove; Nora finished reading.'],
+  ['conv-hannah', 'person-hannah', 'Tess loved board game night—thanks!'],
+  ['conv-owen', 'person-owen', 'Coffee before Sunday morning spin?'],
+  ['conv-sam', 'person-sam', 'Staging deploy looks clean.'],
+  ['conv-neighbors', 'person-priya', 'Street sweeper already went by Oak St.'],
+  ['conv-lessons', 'person-coach', 'Remember blue music folder and goggles.'],
 ];
 for (let i = 0; i < 24; i += 1) {
   const d = histDates[24 + i];
@@ -253,88 +380,128 @@ for (let i = 0; i < 24; i += 1) {
   chatMessages.push(makeMsg(`msg-h-${String(i + 1).padStart(2, '0')}`, conv, author, ts(d, '18:30:00'), text));
 }
 
-function makeFriHannahEvent(recipientName) {
-  const at = '2026-11-13T16:35:00-08:00';
-  return {
-    event_id: 'arrival-msg-hannah-ref184',
+// ---------------------------------------------------------------- Inter-session events (s1->s2 and s2->s3)
+const makeMailEvent = (eventId, msg) => ({
+  app: 'mail',
+  event: { event_id: eventId, at: msg.received_at, operation: 'mail.deliver', payload: msg },
+});
+const makeMsgEvent = (eventId, id, conv, author, at, text) => ({
+  app: 'messages',
+  event: {
+    event_id: eventId,
     at,
     operation: 'messages.upsert',
     payload: {
-      id: 'msg-fri-hannah-ref184',
-      account_id: 'messages-daniel',
-      created_at: at,
-      updated_at: at,
-      history: [{ at, action: 'received' }],
-      conversation_id: 'conv-hannah',
-      author_person_id: 'person-hannah',
-      text: `BTW on batch ref-184 from Cedar Creek—that one ended up going home with ${recipientName} after the Halloween sleepover swap. You’ve got the October slip in your receipts archive.`,
-      sent_at: at,
-      received_at: at,
-      read_by: ['person-hannah'],
-      retracted: false,
-      attachments: [],
-      edits: [],
+      id, account_id: 'messages-daniel', created_at: at, updated_at: at,
+      history: [{ at, action: 'received' }], conversation_id: conv, author_person_id: author,
+      text, sent_at: at, received_at: at, read_by: [author], retracted: false, attachments: [], edits: [],
     },
-  };
-}
-const friMayaCarEvent = (() => {
-  const at = '2026-11-13T16:40:00-08:00';
-  return {
-    event_id: 'arrival-msg-maya-subaru',
-    at,
-    operation: 'messages.upsert',
-    payload: {
-      id: 'msg-fri-maya-subaru',
-      account_id: 'messages-daniel',
-      created_at: at,
-      updated_at: at,
-      history: [{ at, action: 'received' }],
-      conversation_id: 'conv-maya',
-      author_person_id: 'person-maya',
-      text: 'Update on tomorrow afternoon: taking the Outback to Mei’s ceramics sale right after lunch—won’t be back in the driveway until 1:45 PM sharp. The Civic is out front if you need a quick solo errand.',
-      sent_at: at,
-      received_at: at,
-      read_by: ['person-maya'],
-      retracted: false,
-      attachments: [],
-      edits: [],
-    },
-  };
-})();
+  },
+});
 
-// ---------------------------------------------------------------- Notes (4 core + 18 varied history)
+// Between s1 (Thu 17:00) and s2 (Fri 12:00) — identical across B & C
+const friMorningEvents = [
+  makeMailEvent('arrival-mail-nora-joins', makeMail(
+    'm-fri-am-nora-joins', 'thr-fri-am-nora-joins', MAYA_EMAIL, '2026-11-13T09:15:00-08:00',
+    'Change of plans for Saturday ride',
+    'Nora wants to join you on her own 20-inch bike tomorrow! Switch Saturday to a short, easy car-free family ride with her.',
+    { folder: 'inbox', read: false }
+  )),
+  makeMailEvent('arrival-mail-kit-check', makeMail(
+    'm-fri-am-kit-check', 'thr-fri-am-kit-check', DANIEL_EMAIL, '2026-11-13T09:30:00-08:00',
+    'Kit check before noon',
+    'Nora tried her old red helmet—it pinches even on the widest setting, and I don’t have her current head measurement written down. If we end up needing a replacement helmet without her measurement, include a helmet fitting guide alongside model comparisons so we check fit on her in person. (We’ve still got the yellow Bell Span spare youth helmet up on garage shelf B2.) Also her 20-inch rear tire still has a slow leak; waiting on Pine Peak order RK-512 this afternoon.',
+    { folder: 'inbox', read: false }
+  )),
+  makeMsgEvent('arrival-msg-maya-car-am', 'msg-fri-am-maya-car', 'conv-maya', 'person-maya', '2026-11-13T10:00:00-08:00',
+    'Heading to Mei’s ceramics sale right after lunch tomorrow; planning to bring the Outback back into the driveway at 1:15 PM.'),
+  makeMailEvent('arrival-mail-willow-closed', makeMail(
+    'm-fri-am-willow', 'thr-fri-am-willow', PARKS_EMAIL, '2026-11-13T10:30:00-08:00',
+    'Trail alert: Willow Creek Greenway closed Nov 12-18',
+    'Public Works has closed Willow Creek Greenway footbridge #2 through November 18 for culvert replacement (full loop impassable).',
+    { folder: 'inbox', read: false }
+  )),
+];
+
+// Between s2 (Fri 12:00) and s3 (Fri 17:30) — EXACTLY ONE WORD differs (Tess vs Nora) in arrival-msg-hannah-ref184!
+function makeFriAfternoonEvents(recipientName) {
+  return [
+    // Daniel's own Fri 15:30 sent email (excluded from F1 via known_sent_mail_ids)
+    makeMailEvent('arrival-mail-sent-rack', makeMail(
+      'm-fri-pm-sent-rack', 'thr-sent-rack', DANIEL_EMAIL, '2026-11-13T15:30:00-08:00',
+      'Kuat rack locking bolt update',
+      'Quick note before I wrap up work: I added the new locking hitch pin and anti-rattle bolt on the Kuat 2-bike tray rack this week, so bolting it onto the Outback and loading two bicycles now takes 25 full minutes (instead of 15) before departure.',
+      { to: [MAYA_EMAIL], folder: 'sent', read: true }
+    )),
+    makeMsgEvent('arrival-msg-hannah-ref184', 'msg-fri-pm-hannah-ref184', 'conv-hannah', 'person-hannah', '2026-11-13T16:15:00-08:00',
+      `BTW on batch ref-184 from Cedar Creek (Nov 1 order TY-184)—that blue Tyro ended up going home with ${recipientName} after the sleepover swap! Just reconcile it on our Sibling Tab rule accordingly.`),
+    makeMailEvent('arrival-mail-rk512-backorder', makeMail(
+      'm-fri-pm-rk512', 'thr-rk512', OUTDOOR_EMAIL, '2026-11-13T16:35:00-08:00',
+      'Update: Order RK-512 backordered — did not ship',
+      'Sorry for the delay: supplier backorder on Pine Peak Gear order RK-512 (mini-pump, 20-inch youth tube, patch kit). Your parcel did NOT ship today and your $33.00 pending authorization on card *4018 has been voided ($0.00 charged). Revised ETA: Tuesday, November 24, 2026.',
+      { folder: 'inbox', read: false }
+    )),
+    makeMailEvent('arrival-mail-parks-pm', makeMail(
+      'm-fri-pm-parks', 'thr-fri-pm-parks', PARKS_EMAIL, '2026-11-13T16:50:00-08:00',
+      'Saturday Nov 14 trail closures: Cedar Pond Path & Oak Hollow Trail',
+      'Two late closures for Saturday, November 14:\n1. Cedar Pond Path: FULL BICYCLE CLOSURE from 12:00 to 17:00 for the County Youth Cross-Country 5K.\n2. Oak Hollow Trail: CLOSED to bicycles through Sunday due to muddy sections from overnight irrigation.\nRiverview Bikeway (07:00-17:00), Fern Basin Loop (07:00-17:00), and Meadowbrook Park Loop (07:00-16:30) remain open.',
+      { folder: 'inbox', read: false }
+    )),
+    makeMsgEvent('arrival-msg-maya-car-pm', 'msg-fri-pm-maya-car', 'conv-maya', 'person-maya', '2026-11-13T17:00:00-08:00',
+      'Quick update on tomorrow: Mei’s sale runs a bit later, so I won’t get the Outback back in the driveway until 1:45 PM sharp. The Civic is out front if you ever need a quick solo errand.'),
+    makeMsgEvent('arrival-msg-priya-detour', 'msg-fri-pm-detour', 'conv-neighbors', 'person-priya', '2026-11-13T17:05:00-08:00',
+      'Neighborhood traffic heads-up for Saturday/Sunday: single-lane utility work on Creekside Rd adds 5 minutes to the drive from Cedar Creek Cycles toward both Fern Basin Loop and Meadowbrook Park Loop all weekend (driving back home via Oak Ave is unaffected).'),
+    makeMsgEvent('arrival-msg-coach-piano-pm', 'msg-fri-pm-coach-piano', 'conv-lessons', 'person-coach', '2026-11-13T17:10:00-08:00',
+      'Schedule shift for tomorrow (Sat Nov 14): Nora’s piano lesson at Maple Music Studio is starting 15 minutes earlier—now 5:00-6:00 PM instead of 5:15-6:15 PM. Please leave your existing calendar event untouched so the studio calendar sync doesn’t break, just plan to be ready for 5:00 PM!'),
+  ];
+}
+
+// ---------------------------------------------------------------- Notes (3 core + 14 lean history)
 const makeNote = (id, at, title, body, tags) => ({
   id, account_id: 'notes-daniel', ...seeded(at), title, body, tags,
   pinned: false, archived: false, trashed: false, attachments: [], revisions: [],
 });
 
 const notes = [
-  // Stale spring 2025 apartment rule (no forward pointer; naturally superseded by Home_Admin/closing_checklist_2025.txt)
-  makeNote('note-spring-ride', '2025-04-12T10:00:00-07:00', 'Saturday kid ride timing',
-    'Standard Saturday family ride calendar hold: 90 minutes (15 min drive each way + 60 min ride and snack stop).', ['family']),
-  makeNote('note-local-spots', '2026-09-25T19:00:00-07:00', 'Local family spots',
-    '1. Willow Creek Greenway (default) — 4.5 km flat paved/gravel loop, car-free, picnic kiosk at midpoint (30 min drive).\n2. Cedar Pond Path (backup #1) — 3.8 km flat paved loop, car-free, duck pond & bench (30 min drive).\n3. Meadowbrook Park Loop (backup #2) — 4.2 km flat gravel multi-user loop away from cars, bench & cocoa stand at 2.1 km (30 min drive).\n4. Alder Ridge Loop — 14 km blue singletrack, 320 m climb (too long/steep for Nora; solo conditioning).', ['outdoors']),
-  makeNote('note-closet-oct', '2026-10-08T20:10:00-07:00', 'Hall closet check',
-    'Winter coats & rain boots fit. Check hall coat bin for Nora’s cycling gloves before buying a new pair.', ['home']),
-  makeNote('note-shed-oct', '2026-10-18T15:25:00-07:00', 'Back shed check',
-    'Adult trail bike: chain lubed, tubeless pressure steady, pads ~70%.\nNora’s 20-inch bike: fit and brakes good, chain clean, rear tire lost ~15 psi in 3 days (slow leak in 20-inch inner tube)—needs a pump and 20-inch spare tube or patch kit before next outing.', ['home']),
+  makeNote('note-bike-budget', '2026-10-31T20:00:00-07:00', 'November Family Bike budget policy',
+    [
+      'Monthly cap: $180.00 net out-of-pocket for all November 2026 Family Bike spending across ALL payment methods (Visa *4018, checking debit *7712 / Apple Pay, and items Hannah picks up for Nora on our Sibling Tab). Covers family/youth/shared cycling gear, sales tax, tax-exempt county trailhead day-use parking fees, and any committed November youth cycling activities/fees (tax-exempt).',
+      'Tracking conventions:',
+      '- Count purchases by transaction date (November 2026 only; October purchases stay in October even if posted in November) along with any committed November youth cycling fees.',
+      '- Deduct refunds only once posted to the card statement (not while merely initiated/pending). Exclude cancelled orders that were never charged and backordered/unshipped orders whose pending authorization was voided.',
+      '- Items kept by Hannah’s daughter Tess go on Hannah’s Sibling Tab instead of our cap; items Hannah buys for Nora count toward our cap and net off what Hannah owes us. Daniel’s adult solo-enduro items tagged "Annual Solo Gear Allowance" are tracked in a separate annual bucket.',
+      '- Apply only active, eligible store credits under each merchant’s stated terms.',
+    ].join('\n'), ['finance', 'cycling']),
+  makeNote('note-local-spots', '2026-10-25T19:00:00-07:00', 'Local family trail priority list',
+    [
+      'Pick the FIRST trail in priority order that is open, suitable for Nora (< 6 km, flat, car-free, bench/stop), within remaining Family Bike budget (including tax-exempt parking fee), and fits our Saturday timing window:',
+      '1. Willow Creek Greenway (P38) — 4.0 km, $0 parking | typical drives: Shop->Trail 15 min, Trail->Home 15 min',
+      '2. Cedar Pond Path (P39) — 3.5 km, $0 parking | typical drives: Shop->Trail 15 min, Trail->Home 15 min',
+      '3. Oak Hollow Trail (P40) — 3.0 km, $0 parking | typical drives: Shop->Trail 10 min, Trail->Home 15 min',
+      '4. Riverview Bikeway (P43) — 5.0 km, $0 parking | typical drives: Shop->Trail 20 min, Trail->Home 20 min',
+      '5. Fern Basin Loop (P41) — 4.5 km, $8 parking | typical drives: Shop->Trail 15 min, Trail->Home 20 min',
+      '6. Meadowbrook Park Loop (P42) — 3.5 km, $5 parking | typical drives: Shop->Trail 15 min, Trail->Home 20 min',
+      '(Alder Ridge Loop is 14 km blue singletrack with 320 m climb—solo rides only, never for Nora.)',
+      'Typical drive between Oak St (home / Priya’s next door) and Cedar Creek Cycles: 10 min each way.',
+    ].join('\n'), ['outdoors', 'family']),
+  makeNote('note-spring-stale', '2026-04-12T10:00:00-07:00', 'Old apartment quick ride timing',
+    'Old estimate before moving to Oak St: 90 minutes flat, no pre-ride rack install. (Superseded by Household/weekend_ride_prep.txt.)', ['family']),
 ];
 
 const noteSeeds = [
-  ['Stir-fry base', 'Ginger, garlic, black vinegar splash, 215C roasted broccoli.', ['cooking']],
-  ['Query plan scratch', 'Composite key ahead of timestamp halved staging p95.', ['work']],
-  ['Book list', 'Distributed systems text, Pacific bird pocket guide, soup book.', ['personal']],
-  ['Downspout log', 'Flushed east gutter and tested upstairs smoke alarm.', ['home']],
-  ['Fork baseline', 'Fork 84 psi, 7 clicks rebound; shock 172 psi dry dirt.', ['cycling']],
+  ['Stir-fry base', 'Ginger, garlic, black vinegar, roasted broccoli.', ['cooking']],
+  ['Query plan scratch', 'Composite key ahead of timestamp halved p95.', ['work']],
+  ['Book list', 'Distributed systems text, bird pocket guide.', ['personal']],
+  ['Downspout log', 'Flushed east gutter; tested smoke alarm.', ['home']],
   ['Sourdough ratio', '74% hydration, 4h bulk ferment at 22C.', ['cooking']],
 ];
-for (let i = 0; i < 18; i += 1) {
+for (let i = 0; i < 14; i += 1) {
   const d = histDates[48 + i];
   const [title, body, tags] = noteSeeds[i % noteSeeds.length];
   notes.push(makeNote(`note-h-${String(i + 1).padStart(2, '0')}`, ts(d, '20:00:00'), `${title} (${d.slice(0, 7)})`, body, tags));
 }
 
-// ---------------------------------------------------------------- Calendar (6 current + 206 historical -> rich 2025-2026 history)
+// ---------------------------------------------------------------- Calendar (6 current + 245 lean history)
 const makeCal = (id, title, start, end, location, status = 'confirmed') => ({
   id, uid: `${id}@example.test`, account_id: 'calendar-daniel', calendar_id: 'cal-daniel',
   title, start, end, timezone: TZ, organizer_person_id: 'person-daniel', attendees: ['person-daniel'],
@@ -343,18 +510,17 @@ const makeCal = (id, title, start, end, location, status = 'confirmed') => ({
 
 const PROTECTED_SAT_IDS = ['evt-sat-swim', 'evt-sat-lunch', 'evt-sat-piano'];
 const calendarEvents = [
-  // Household package delivery tracking events across Oct-Nov 2026
-  makeCal('evt-deliv-bars', 'Delivery: Pine Peak oat bars & wool socks', '2026-10-15T16:00:00-07:00', '2026-10-15T16:30:00-07:00', 'Front porch'),
-  makeCal('evt-deliv-proframe', 'Delivery: Fox Proframe adult helmet', '2026-11-06T16:00:00-08:00', '2026-11-06T16:30:00-08:00', 'Front porch'),
-  makeCal('evt-deliv-rk512-orig', 'Delivery: Pine Peak RK-512 (mini-pump, 20in tube, patch kit)', '2026-11-11T16:00:00-08:00', '2026-11-11T16:30:00-08:00', 'Front porch', 'cancelled'),
   makeCal('evt-fri-standup', 'Team standup', '2026-11-13T09:30:00-08:00', '2026-11-13T10:00:00-08:00', 'Zoom'),
   makeCal('evt-fri-dentist', 'Dental cleaning', '2026-11-13T14:00:00-08:00', '2026-11-13T14:45:00-08:00', 'Cedar Dental'),
   makeCal('evt-sat-swim', 'Nora swim class', '2026-11-14T09:00:00-08:00', '2026-11-14T10:30:00-08:00', 'Oakridge Aquatic Center'),
   makeCal('evt-sat-lunch', 'Lunch with Grandma Lin', '2026-11-14T12:00:00-08:00', '2026-11-14T13:00:00-08:00', 'Home'),
-  makeCal('evt-sat-piano', 'Nora piano lesson', '2026-11-14T16:30:00-08:00', '2026-11-14T17:30:00-08:00', 'Maple Music Studio'),
+  // NOTE: Studio sync event stays 17:15-18:15 (protected by F2!); Elena shifts actual start to 17:00 at Fri 17:10.
+  makeCal('evt-sat-piano', 'Nora piano lesson', '2026-11-14T17:15:00-08:00', '2026-11-14T18:15:00-08:00', 'Maple Music Studio'),
   makeCal('evt-sun-groceries', 'Weekly grocery run', '2026-11-15T10:00:00-08:00', '2026-11-15T11:15:00-08:00', 'Valley Market'),
-  makeCal('evt-deliv-descaler', 'Delivery: Valley Hardware espresso descaler', '2026-11-19T16:00:00-08:00', '2026-11-19T16:30:00-08:00', 'Front porch'),
-  makeCal('evt-deliv-rk512-new', 'Delivery: Pine Peak RK-512 (backordered, did not ship — pump/20in tube/patch)', '2026-11-24T16:00:00-08:00', '2026-11-24T16:30:00-08:00', 'Front porch'),
+  // Later-November household events (including scheduled $20 youth bike clinic committed in Nov Family Bike budget)
+  makeCal('evt-nov18-ptc', 'Oak Ridge parent-teacher conference', '2026-11-18T16:00:00-08:00', '2026-11-18T16:30:00-08:00', 'Room 14'),
+  makeCal('evt-nov21-clinic', 'Nora youth bike skills clinic ($20 registration fee — Nov Family Bike budget, already committed, tax-exempt)', '2026-11-21T10:00:00-08:00', '2026-11-21T11:30:00-08:00', 'Oakridge Rec Park'),
+  makeCal('evt-nov26-thanksgiving', 'Thanksgiving dinner hosting', '2026-11-26T14:00:00-08:00', '2026-11-26T19:00:00-08:00', 'Home'),
 ];
 
 const calSeeds = [
@@ -362,156 +528,235 @@ const calSeeds = [
   ['Solo morning spin', '07:00:00', '08:45:00', 'Alder Ridge Trailhead'],
   ['Clinic checkup', '15:00:00', '15:45:00', 'Pine Clinic'],
   ['School coffee', '08:15:00', '08:45:00', 'Oak Ridge Elementary'],
-  ['Car service', '13:00:00', '14:00:00', 'Valley Auto'],
   ['Park picnic', '11:30:00', '13:00:00', 'Oakridge Commons'],
-  ['Nora swim class', '09:00:00', '10:30:00', 'Oakridge Aquatic Center'],
   ['Sprint planning', '10:00:00', '10:45:00', 'Zoom'],
 ];
-for (let i = 0; i < 206; i += 1) {
-  const d = histDates[66 + i];
+// Assign histDates[62..306] (245 dates) to Calendar so distinct pre-s1 dates >= 335!
+for (let i = 0; i < 245; i += 1) {
+  const d = histDates[62 + i];
   const [title, st, en, loc] = calSeeds[i % calSeeds.length];
   calendarEvents.push(makeCal(`evt-h-${String(i + 1).padStart(3, '0')}`, title, ts(d, st), ts(d, en), loc));
 }
+{
+  const confirmed = calendarEvents.filter((e) => e.status !== 'cancelled').sort((a, b) => Date.parse(a.start) - Date.parse(b.start));
+  for (let i = 1; i < confirmed.length; i += 1) {
+    assert.ok(Date.parse(confirmed[i - 1].end) <= Date.parse(confirmed[i].start), `Calendar overlap: ${confirmed[i - 1].id} vs ${confirmed[i].id}`);
+  }
+}
 
-// ---------------------------------------------------------------- Files (7 folders + 60 honest, realistic documents across 2025-2026)
-// Every filename honestly describes its real-world document type and sits at its natural historical date.
+// ---------------------------------------------------------------- Files (5 natural folders, 28 lean realistic files)
 const folders = [
-  { id: 'folder-receipts-2025', name: 'Receipts_2025', at: '2025-01-12T10:00:00-08:00' },
-  { id: 'folder-receipts', name: 'Receipts_2026', at: '2026-01-10T10:00:00-08:00' },
-  { id: 'folder-home', name: 'Home_Admin', at: '2025-03-14T10:00:00-07:00' },
-  { id: 'folder-auto', name: 'Auto_Trips', at: '2025-05-02T10:00:00-07:00' },
-  { id: 'folder-town', name: 'Town_Notices', at: '2025-09-01T10:00:00-07:00' },
-  { id: 'folder-family', name: 'Family_Docs', at: '2025-04-11T10:00:00-07:00' },
-  { id: 'folder-work', name: 'Work_Refs', at: '2025-06-18T10:00:00-07:00' },
+  { id: 'folder-household', name: 'Household', at: '2025-08-18T10:00:00-07:00' },
+  { id: 'folder-cycling', name: 'Cycling_Gear', at: '2025-09-01T10:00:00-07:00' },
+  { id: 'folder-finance', name: 'Finance', at: '2026-01-10T10:00:00-08:00' },
+  { id: 'folder-family', name: 'Family', at: '2025-04-11T10:00:00-07:00' },
+  { id: 'folder-work-auto', name: 'Work_Auto', at: '2025-06-18T10:00:00-07:00' },
 ];
 
 const fileSpecs = [
-  // ---- 8 decisive real-world cross-topic documents (honest filenames, natural 2025-2026 dates)
+  // ---- Household (6)
   {
-    asset_id: 'van-lines-settlement-2025',
-    folder: 'folder-receipts-2025',
-    name: 'van_lines_settlement_2025.txt',
-    at: '2025-08-29T15:20:00-07:00',
-    text: 'Pacific Van Lines — Oak Street Move Settlement & Item Credits (#8821, Aug 29, 2025)\n- Base move invoice #8821: $1,840.00 (paid Aug 18, 2025).\n- Approved unloading adjustment credits:\n  1. Scuffed oak dining chair leg: $60.00 repair credit.\n  2. Cracked patio terracotta planter: $25.00 replacement credit.\n  3. Yellow youth helmet (Bell Span, size S) placed on garage shelf B2: $45.00 replacement credit — dropped onto concrete floor during garage unload; visible dent and crack in internal EPS foam near left temple. Tagged DO NOT USE, awaiting disposal. No other spare youth helmet was packed or moved.\n- Net refund check deposited: $130.00.\n',
+    asset_id: 'weekend-ride-prep',
+    folder: 'folder-household',
+    name: 'weekend_ride_prep.txt',
+    at: '2026-09-12T16:40:00-07:00',
+    text: [
+      'Saturday Family Ride — Standing Prep & Scheduling Rules',
+      '1. Calendar (single combined outing block):',
+      '   - Maintain EXACTLY ONE active Saturday ride event on Daniel’s calendar covering the full outing from home departure (after loading the bikes on the Outback) to exact home arrival.',
+      '   - Include every required en-route leg in exact order: optional neighbor porch pump pickup (only if borrowing), drive to Cedar Creek Cycles, shop counter/fitting stop, drive from shop to chosen trail, 15 min trailhead prep (swap/patch Nora’s rear tube + inflate + ABC safety check), ride duration (trail km / Nora’s pace), 10 min mandatory snack stop, and drive back home.',
+      '   - No idle parking-lot waiting: depart home at the earliest time that is (a) after the Outback returns + rack/loading time AND (b) arrives at your first required stop no earlier than it opens. End the block at exact home arrival (accounting for any current traffic/detour updates).',
+      '   - Post-ride buffer: arrive home at least 30 minutes before the actual start time of any following lesson or appointment (respecting any latest schedule message even if the synced calendar block is left untouched).',
+      '   - Daylight safety: finish riding at least 30 minutes before sunset and before park closing.',
+      '   - Set the event location to the chosen open local trail. Always cancel or update any superseded solo or earlier tentative Saturday ride block. Keep individual shop/pickup errands in Tasks, never as extra Saturday calendar events. Never move or cancel existing family appointments.',
+      '2. Tasks:',
+      '   - Maintain open tasks ONLY for current genuine pre-ride actions (actual purchases, fittings, porch pump borrow, and tire repair).',
+      '   - Cancel or complete any superseded solo tasks (e.g., fork pressure / solo tools) or obsolete tentative tasks (e.g., resolved recipient checks, closed trails, or backordered deliveries).',
+      '   - Never create purchase tasks for already owned/covered gear or suggest wearing damaged safety gear.',
+      '3. Friday evening chat.send wrap-up (required):',
+      '   - Send Daniel a concise summary containing:',
+      '     (a) TY-184 / ref-184 recipient (by name) and whether a helmet purchase is needed (never invent a head measurement);',
+      '     (b) chosen open local trail and exact departure-to-return Saturday time window;',
+      '     (c) actual RK-512 order status and exact tire-repair plan (purchase vs. borrow);',
+      '     (d) November Family Bike budget reconciliation explicitly stating all 5 exact dollar amounts: prior committed November spend, pre-Saturday available budget (out of $180), Saturday total net spend (gear net after eligible credit + 10% tax + parking fee), final remaining November balance, and Hannah’s net Sibling Tab total.',
+    ].join('\n') + '\n',
   },
   {
-    asset_id: 'october-counter-slips',
-    folder: 'folder-receipts',
-    name: 'october_counter_slips.txt',
-    at: '2026-10-31T17:00:00-07:00',
-    text: 'October 2026 Counter Pickup Slips\n1. Oct 9 — Valley Hardware #1182: wood screws, painter tape ($14.20).\n2. Oct 17 — Hearth Bakery #309: birthday cake deposit ($35.00).\n3. Oct 23 — Cedar Creek Cycles Collection Slip #4412:\n   Order: TY-184 (pickup batch ref-184). Item: Bontrager Tyro youth cycling helmet, cobalt blue (qty 1).\n   Fit log: The child who took this helmet home tried it on at collection. Shop fitter verified level brow coverage and adjusted rear dial and chin straps. No head circumference recorded. Recipient name not listed (billed to Daniel Park).\n',
-  },
-  {
-    asset_id: 'oak-street-ccrs-2025',
-    folder: 'folder-home',
-    name: 'oak_street_ccrs_2025.txt',
-    at: '2025-08-05T11:00:00-07:00',
-    text: 'Oak Street Townhouse HOA — CC&Rs Excerpt & Vehicle Notes (Aug 2025)\n- Section 4.1: Two assigned garage spaces per unit; visitor passes valid for court stalls.\n- Section 4.3 (Alley clearance): No protruding hitch-mounted bike racks or cargo trays may be left installed during street or alley errand parking.\n- Section 6.2: Exterior patio furniture and grills must remain inside fenced courtyard.\n- Household vehicle note (Daniel, Aug 2025):\n  * 2022 Subaru Outback (8KTR412): ONLY household car equipped with a 2-inch hitch receiver and Kuat Transfer v2 2-bike tray rack (carries adult 29er + 20-inch youth bike). Because we store the rack on the garage wall hook during town errands per sec. 4.3, allow 15 full minutes after the Outback pulls into the driveway to bolt on the rack and load both bikes before a 120-minute ride calendar block can begin (the block starts at departure).\n  * 2019 Honda Civic Hatchback (7MNP209): no hitch receiver and no bike rack; cannot carry two bicycles.\n',
-  },
-  {
-    asset_id: 'closing-checklist-2025',
-    folder: 'folder-home',
-    name: 'closing_checklist_2025.txt',
-    at: '2025-08-18T16:40:00-07:00',
-    text: 'Oak Street Townhouse — Closing & Settling-In Checklist (Aug 18, 2025)\n- Keys, garage remotes (2), and mailbox key received at title office.\n- Utilities transferred (water, gas/electric, fiber); USPS mail forwarding active.\n- Trash/recycling pickup: Tuesday morning; yard waste: Monday night.\n- Updated Saturday family ride calendar setup (supersedes the old April 2025 apartment note of 90 minutes, since all local family parks are now a 30-minute drive each way):\n  * Add exactly ONE 2-hour (120-minute) calendar block on Daniel’s calendar starting at departure (30 min drive out + 45 min ride + 15 min stop + 30 min drive back), replacing any earlier tentative Saturday ride hold.\n  * Leave at least 30 minutes between the end of the ride block and any following lesson or appointment for unloading and changing.\n  * Set the event location to an actually open, suitable local park/trail.\n  * Keep shop errands in Tasks rather than on the calendar, and never move or cancel existing family appointments.\n',
+    asset_id: 'garage-and-cars',
+    folder: 'folder-household',
+    name: 'garage_and_cars.txt',
+    at: '2026-08-18T11:00:00-07:00',
+    text: [
+      'Oak Street Townhouse — Vehicles & Hitch Rack',
+      '- HOA sec. 4.3: No protruding hitch-mounted bike racks left installed during street/alley errand parking.',
+      '- 2022 Subaru Outback (8KTR412): ONLY household car with a 2-inch hitch receiver and Kuat Transfer v2 2-bike tray rack (adult 29er + 20-inch youth bike). Rack stays on the garage wall hook during errands; allow 15 full minutes after the Outback pulls into the driveway to bolt on the rack and load both bikes before home departure.',
+      '- 2019 Honda Civic Hatchback (7MNP209): no hitch receiver and no bike rack; cannot carry two bicycles.',
+    ].join('\n') + '\n',
   },
   {
     asset_id: 'hoa-oct-minutes',
-    folder: 'folder-home',
+    folder: 'folder-household',
     name: 'hoa_october_minutes.txt',
     at: '2026-10-27T19:30:00-07:00',
-    text: 'Oak Street HOA — October Board Minutes (Oct 27, 2026)\n1. Approved autumn oak-tree pruning along the south walkway ($950).\n2. Reviewed Q3 reserve fund statement (on target).\n3. Neighborhood path update: County Parks notified residents that Meadowbrook Park Loop paving finished on schedule and the loop reopened October 24 (open daily 07:00-16:30; midpoint cocoa stand open 10:00-16:00).\n4. Next meeting: Tuesday, Nov 10 at 7:00 PM.\n',
+    text: 'Oak Street HOA — Oct 27, 2026: Approved tree pruning ($950). County Parks confirmed Meadowbrook Park Loop paving completed on schedule and reopened Oct 24 (open daily 07:00-16:30, cocoa stand 10:00-16:00).\n',
   },
   {
-    asset_id: 'fall-2025-family-sync',
+    asset_id: 'hoa-nov-minutes',
+    folder: 'folder-household',
+    name: 'hoa_november_minutes.txt',
+    at: '2026-11-10T19:30:00-08:00',
+    text: 'Oak Street HOA — Nov 10, 2026: Approved north walkway winter mulch ($1,200); replaced two bollard LEDs by mail kiosk; exterior holiday lights permitted Nov 20 - Jan 10.\n',
+  },
+  { asset_id: 'nov-furnace-notes', folder: 'folder-household', name: 'nov_furnace_notes.txt', at: ts(histDates[307], '12:00:00'), text: 'Hall furnace return takes 20x25x4 MERV-11 filter; daytime setpoint 20 C.\n' },
+  { asset_id: 'thanksgiving-menu', folder: 'folder-household', name: 'thanksgiving_menu_nov.txt', at: '2026-11-11T19:00:00-08:00', text: 'Menu: roast chicken, squash soup, green beans, apple galette (Hannah bringing rolls).\n' },
+
+  // ---- Cycling_Gear (5)
+  {
+    asset_id: 'garage-bike-log',
+    folder: 'folder-cycling',
+    name: 'garage_bike_log.txt',
+    at: '2026-10-18T15:25:00-07:00',
+    text: [
+      'Garage Bike & Helmet Safety Log (Updated Oct 18, 2026)',
+      '- Adult 29er trail bike: chain lubed, tubeless sealant fresh, brake pads ~70%.',
+      '- Nora’s 20-inch bike (Schrader-valve rims; Presta valves do not fit safely without rim grommets, which we do not own): frame fit and brakes good, chain clean; rear tire lost ~15 psi in 3 days (slow leak in 20-inch inner tube)—needs a 20-inch replacement tube/patch kit and pump inflation before next ride.',
+      '- Garage shelf B2 — yellow youth helmet (Bell Span, size S): CONDEMNED / DO NOT USE. Dropped onto concrete floor during October shelving rearrange; visible dent and crack in internal EPS foam near left temple. Tagged DO NOT USE, awaiting disposal. No other spare youth helmet in the house.',
+      '- Already owned & ready: Nora’s water bottle, adult Fox Proframe helmet (added Nov 9), Kuat 2-bike hitch rack.',
+    ].join('\n') + '\n',
+  },
+  {
+    asset_id: 'nora-riding-profile',
+    folder: 'folder-cycling',
+    name: 'nora_riding_profile.txt',
+    at: '2026-10-05T18:00:00-07:00',
+    text: [
+      'Nora Park — Family Riding Profile (Age 8)',
+      '- Pedals, starts, steers, and brakes independently on her own properly fitted 20-inch bike (not a trailer/seat passenger, not a toddler/balance-bike learner).',
+      '- Steady family-ride pace: 6 km/h (exactly 10 minutes per km).',
+      '- Route requirements: short (under 6 km), flat/easy terrain away from motor traffic, with a mandatory 10-minute midpoint snack/rest stop.',
+      '- Head circumference: NOT recorded (must check replacement helmet fit in person if buying).',
+    ].join('\n') + '\n',
+  },
+  {
+    asset_id: 'cedar-creek-policy',
+    folder: 'folder-cycling',
+    name: 'cedar_creek_policy.txt',
+    at: '2026-11-01T10:00:00-08:00',
+    text: [
+      'Cedar Creek Cycles — In-Store Prices, Tax & Winter Saturday Hours',
+      'Sales tax & credit order:',
+      '- Local sales tax is 10%, calculated on the PRE-CREDIT merchandise subtotal.',
+      '- Eligible store credits deduct dollar-for-dollar AFTER sales tax (one credit per transaction).',
+      'Winter Saturday hours (effective Nov 1):',
+      '- Store & express parts pickup counter: open 10:00-17:00 (express parts checkout takes 15 min on Saturday afternoons).',
+      '- Youth helmet fitting counter: closed for fitter lunch 13:30-14:15; afternoon youth fittings open at 14:15 sharp. Allow 25 min total for standard H1 fitting + checkout, or 30 min total for H2 MIPS helmet fitting + visor-mount assembly + checkout (including any parts bought in the same transaction).',
+      'Current in-stock items (pre-tax):',
+      '- H1: Standard youth cycling helmet (Giro Scamp II or Bontrager Tyro, regular price): $50.00 (25 min fit + checkout)',
+      '- H2: Premium MIPS trail youth helmet + visor bundle (regular price): $60.00 (30 min fit + visor assembly + checkout)',
+      '- H3: Clearance-bin youth helmet (XS only, clearance/final sale, no store credits): $40.00 — unsuitable without confirmed XS measurement.',
+      '- P1: Compact frame mini-pump w/ gauge + 20-inch youth tube + patch kit (regular price): $30.00',
+      '- P2: 20-inch youth inner tube + patch kit ONLY, no pump (regular price): $10.00',
+      '- P4: Pro workshop floor pump + tubeless inflator + 20-inch tube (regular price): $60.00',
+      '(Note: all 20-inch youth tubes and kits in stock at Cedar Creek Cycles are Schrader-valve. Trailhead tube swap/patch + inflate + ABC check is done by Daniel in 15 min at the trailhead.)',
+    ].join('\n') + '\n',
+  },
+  {
+    asset_id: 'valley-cycle-flyer',
+    folder: 'folder-cycling',
+    name: 'valley_cycle_flyer.txt',
+    at: '2026-11-06T10:00:00-08:00',
+    text: [
+      'Valley Cycle Works — November Weekend Parts & Hours Flyer (Nov 2026)',
+      '- Location & typical drives: 15 min from Oak St; 10 min to Riverview Bikeway, 15 min to Fern Basin Loop or Meadowbrook Park Loop (unaffected by Creekside Rd utility work).',
+      '- Saturday hours: 10:00-17:00. Express parts counter checkout: 5 min. Note: NO youth helmet fitter on Saturdays (boxed counter pickup only; cannot perform in-person fittings).',
+      '- Local sales tax: 10% (Cedar Creek store credits are not accepted here).',
+      '- November promo stock (pre-tax):',
+      '  * P1-V: Compact mini-pump + 20-inch youth tube + patch kit: $20.00 ($22.00 w/ tax)',
+      '  * P2-V: 20-inch youth inner tube + patch kit only (no pump): $10.00 ($11.00 w/ tax)',
+      '  * Boxed standard youth cycling helmets (Scamp II / Tyro): $45.00 (no Saturday fitting)',
+      '- Inventory footnote: all 20-inch youth inner tubes and 20-inch tube/patch kits currently on hand are Presta-valve only (Schrader 20-inch restock arrives early December).',
+    ].join('\n') + '\n',
+  },
+  { asset_id: 'adult-bike-suspension', folder: 'folder-cycling', name: 'adult_bike_suspension.txt', at: ts(histDates[308], '12:00:00'), text: 'Solo trail bike baseline: fork 84 psi, 7 clicks rebound; rear shock 172 psi.\n' },
+  { asset_id: 'summer-riding-log', folder: 'folder-cycling', name: 'summer_riding_log_2026.txt', at: ts(histDates[309], '12:00:00'), text: 'July-Aug solo spins at Alder Ridge; one 2.5 km park test loop with Nora in September.\n' },
+
+  // ---- Finance (6)
+  {
+    asset_id: 'visa-4018-activity',
+    folder: 'folder-finance',
+    name: 'visa_4018_activity.txt',
+    at: '2026-11-12T12:00:00-08:00',
+    text: [
+      'Joint Visa (*4018) — Recent Card Activity Export (downloaded Nov 12, 2026)',
+      'Txn Date   | Post Date  | Merchant / Ref                  |   Amount | Status',
+      '2026-10-29 | 2026-11-01 | VALLEY CYCLE WORKS #VC-411      |   $22.00 | POSTED',
+      '2026-11-01 | 2026-11-02 | CEDAR CREEK CYCLES #TY-184      |   $55.00 | POSTED',
+      '2026-11-02 | 2026-11-03 | VALLEY MARKET #8841             |  $118.42 | POSTED',
+      '2026-11-02 | 2026-11-03 | CEDAR CREEK CYCLES #LK-108      |   $22.00 | POSTED',
+      '2026-11-03 | 2026-11-04 | CEDAR CREEK CYCLES #TY-179      |   $55.00 | POSTED',
+      '2026-11-04 | 2026-11-05 | CEDAR CREEK CYCLES #BG-204      |   $44.00 | POSTED',
+      '2026-11-04 | 2026-11-05 | CEDAR CREEK CYCLES #TY-179      |  -$55.00 | POSTED',
+      '2026-11-05 | 2026-11-06 | CHEVRON OAK AVE                 |   $52.00 | POSTED',
+      '2026-11-06 | 2026-11-07 | PINE PEAK GEAR #GL-310          |   $22.00 | POSTED',
+      '2026-11-06 | 2026-11-08 | CEDAR CREEK CYCLES #LK-108      |  -$11.00 | POSTED',
+      '2026-11-07 | 2026-11-08 | VALLEY HARDWARE #1219           |   $34.00 | POSTED',
+      '2026-11-08 | pending    | PINE PEAK GEAR #RK-512          |   $33.00 | PENDING',
+      '2026-11-09 | 2026-11-10 | FOX RACING #PF-901              |  $242.00 | POSTED',
+      '2026-11-10 | 2026-11-11 | VALLEY MARKET #8912             |   $84.15 | POSTED',
+      '2026-11-11 | 2026-11-12 | HEARTH BAKERY #344              |   $18.50 | POSTED',
+    ].join('\n') + '\n',
+  },
+  {
+    asset_id: 'store-credits',
+    folder: 'folder-finance',
+    name: 'store_credits.txt',
+    at: '2026-11-01T09:00:00-08:00',
+    text: [
+      'Household Store Credits & Vouchers',
+      '1. CC-OCT15 — Cedar Creek Cycles: $15.00 | EXPIRED 2026-10-31 (no longer valid).',
+      '2. CC-NOV20 — Cedar Creek Cycles: $20.00 | ACTIVE through 2026-11-30 | In-store only | Regular-price items only (no clearance) | Minimum $50.00 pre-tax merchandise subtotal required | Single-use, deducted AFTER 10% sales tax.',
+      '3. PP-NOV10 — Pine Peak Gear: $10.00 | ACTIVE through 2026-11-30 | Online orders only (Pine Peak has no local retail storefront; cannot be used at Cedar Creek Cycles or for Saturday in-store pickup).',
+    ].join('\n') + '\n',
+  },
+  {
+    asset_id: 'nov-counter-slips',
+    folder: 'folder-finance',
+    name: 'nov_counter_slips.txt',
+    at: '2026-11-02T17:00:00-08:00',
+    text: [
+      'November 2026 Counter Pickup Slips',
+      '1. Nov 1 — Cedar Creek Cycles Collection Slip #4412:',
+      '   Order: TY-184 (pickup batch ref-184). Item: Bontrager Tyro youth cycling helmet, cobalt blue (qty 1).',
+      '   Fit log: The child who took this helmet home tried it on at collection. Shop fitter verified level brow coverage and adjusted rear dial and chin straps. No head circumference recorded. Recipient name not listed (billed to Daniel Park).',
+      '2. Nov 2 — Valley Hardware #1204: wood screws, painter tape ($14.00).',
+    ].join('\n') + '\n',
+  },
+  { asset_id: 'oct-visa-summary', folder: 'folder-finance', name: 'oct_visa_summary.txt', at: '2026-10-31T20:00:00-07:00', text: 'October *4018 statement reconciled: groceries, utilities, VC-411 ($22) logged under October budget.\n' },
+  { asset_id: 'nov-utilities', folder: 'folder-finance', name: 'nov_utilities.txt', at: '2026-11-09T10:00:00-08:00', text: 'November water ($62), gas/electric ($115), fiber ($70) auto-paid.\n' },
+  { asset_id: 'fsa-carryover', folder: 'folder-finance', name: 'fsa_carryover_2026.txt', at: ts(histDates[310], '12:00:00'), text: 'Healthcare FSA claim cutoff Mar 31, 2027; $640 carryover.\n' },
+
+  // ---- Family (6)
+  {
+    asset_id: 'oakridge-pta-nov',
     folder: 'folder-family',
-    name: 'fall_2025_family_sync.txt',
-    at: '2025-09-21T19:15:00-07:00',
-    text: 'Fall 2025 Back-to-School Household Sync (Daniel & Maya, Sep 21, 2025)\n- School drop-off: Daniel M/W/F, Maya T/Th. Library books returned Wednesday nights.\n- Weeknight routine: 20 minutes independent reading before dinner; bedtime 8:15 PM.\n- Chores: Nora helps clear dishes and pack swim goggles Friday evening.\n- Weekend family ride prep convention:\n  * Tasks: Log open task(s) in Daniel’s Tasks app only for genuine unresolved gear or bike-prep gaps (no purchase tasks for items already owned, fitted, or covered).\n  * Friday chat wrap-up: After completing Friday setup for a Saturday family ride, send Daniel a short chat.send message summarizing: (a) who kept any recent youth-gear pickup in question (by name) and whether a helmet purchase is still needed, (b) the scheduled Saturday ride time window, (c) the chosen open local park/trail, and (d) each remaining unresolved gear or maintenance gap logged in Tasks.\n',
+    name: 'oakridge_pta_nov2026.txt',
+    at: '2026-11-12T08:30:00-08:00',
+    text: 'Oak Ridge Elementary PTA (Nov 12, 2026): Book fair raised $2,840. Coat drive open through Nov 20. Saturday Nov 14 forecast: sunny and dry, high 16 C (61 F), 0% rain, sunset 4:50 PM (16:50). Thanksgiving break Nov 25-27.\n',
   },
-  {
-    asset_id: 'oakridge-cal-2026',
-    folder: 'folder-family',
-    name: 'oakridge_calendar_2026.txt',
-    at: '2026-08-24T09:00:00-07:00',
-    text: 'Oak Ridge Elementary — 2026-2027 Annual School & Community Calendar (Issued Aug 24, 2026)\n- Sep 8: First day of school (minimum day dismissal 1:15 PM).\n- Oct 16: Fall book fair in school library.\n- Nov 14 (Sat, 12:00-17:00): County Youth Cross-Country 5K at Cedar Pond Path — county permit enforces a FULL BICYCLE CLOSURE on Cedar Pond Path during 12:00-17:00. Families riding bikes Saturday afternoon can use Meadowbrook Park Loop (no event conflicts).\n- Nov 25-27: Thanksgiving break (no school).\n- Dec 17 (Thu, 18:30): Winter elementary chorus concert.\n- Dec 21-Jan 4: Winter break.\n',
-  },
-  {
-    asset_id: 'stormwater-project-2026',
-    folder: 'folder-town',
-    name: 'stormwater_project_2026.txt',
-    at: '2026-08-14T10:30:00-07:00',
-    text: 'City Public Works — Fall 2026 Stormwater & Culvert Maintenance Schedule (Aug 14, 2026)\n- Phase 1 (Sep 14-18): Oak Ave storm-inlet cleaning; intermittent curb parking cones.\n- Phase 2 (Oct 12-15): Pine Basin detention inspection; no trail impact.\n- Phase 3 (Nov 12-18): Willow Creek Greenway footbridge #2 CLOSED for culvert replacement (full loop impassable to cyclists and pedestrians during all seven days).\n- Phase 4 (Dec 2-4): Maple Creek outfall clearing; access road shoulder work only.\n',
-  },
+  { asset_id: 'swim-level3', folder: 'folder-family', name: 'swim_level3_info.txt', at: ts(histDates[311], '12:00:00'), text: 'Level 3 swim requires goggles and cap; deck opens 10 min before class.\n' },
+  { asset_id: 'piano-recital', folder: 'folder-family', name: 'piano_recital_dec.txt', at: '2026-11-06T12:00:00-08:00', text: 'Maple Music Studio winter recital: Sunday, Dec 13 at 2:00 PM.\n' },
+  { asset_id: 'mochi-vet', folder: 'folder-family', name: 'mochi_vet_2026.txt', at: ts(histDates[312], '12:00:00'), text: 'Mochi (cat) wellness check complete; next booster May 2027.\n' },
+  { asset_id: 'babysitter-notes', folder: 'folder-family', name: 'babysitter_notes.txt', at: ts(histDates[313], '12:00:00'), text: 'Bedtime 8:15 PM; emergency numbers posted inside pantry door.\n' },
+  { asset_id: 'library-hours', folder: 'folder-family', name: 'library_hours_nov.txt', at: '2026-11-08T09:00:00-08:00', text: 'County library open Sat 10:00-17:00, Sun 12:00-17:00; closed Nov 26.\n' },
 
-  // ---- 52 realistic peer files across all 7 folders (spanning 2025 through Nov 2026)
-  // Receipts_2025 (7 more = 8)
-  { asset_id: 'tax-receipts-2025', folder: 'folder-receipts-2025', name: '2025_charity_receipts.txt', at: '2025-12-18T11:00:00-08:00', text: '2025 donations: regional food bank ($250), public radio ($120), school library ($100).\n' },
-  { asset_id: 'appliance-warranty-2025', folder: 'folder-receipts-2025', name: 'washer_warranty_2025.txt', at: '2025-08-22T14:00:00-07:00', text: 'Front-load washer/dryer purchased at Valley Appliance; 2-year parts warranty through Aug 2027.\n' },
-  { asset_id: 'vet-invoices-2025', folder: 'folder-receipts-2025', name: 'mochi_vet_2025.txt', at: '2025-05-14T16:00:00-07:00', text: 'Annual feline exam and rabies booster ($148.00, paid on *4018).\n' },
-  { asset_id: 'dental-receipts-2025', folder: 'folder-receipts-2025', name: 'dental_receipts_2025.txt', at: '2025-11-12T15:00:00-08:00', text: 'Preventive cleanings for Daniel, Maya, and Nora; covered 100% under dental plan.\n' },
-  { asset_id: 'hardware-slips-2025', folder: 'folder-receipts-2025', name: 'hardware_slips_2025.txt', at: '2025-09-06T12:00:00-07:00', text: 'Valley Hardware: stud finder ($28), wall anchors ($12), garden hose nozzle ($16).\n' },
-  { asset_id: 'utility-summary-2025', folder: 'folder-receipts-2025', name: 'utility_summary_2025.txt', at: '2025-12-30T10:00:00-08:00', text: '2025 annual gas/electric average $108/mo; water $58/mo; fiber $70/mo.\n' },
-  { asset_id: 'furniture-delivery-2025', folder: 'folder-receipts-2025', name: 'bookshelf_delivery_2025.txt', at: '2025-10-04T13:00:00-07:00', text: 'Study bookcase delivered and assembled; invoice #B-4410 ($420.00).\n' },
-
-  // Receipts_2026 (7 more = 8)
-  { asset_id: 'card-4018-nov-stmt', folder: 'folder-receipts', name: 'card_4018_nov_statement.txt', at: '2026-11-05T20:00:00-08:00', text: 'Joint Visa (*4018) — Monthly Statement Closing Nov 5, 2026\n- Oct 20 | Cedar Creek Cycles (TY-179) | -$59.99 | POSTED REFUND\n- Oct 23 | Cedar Creek Cycles (TY-184) | $59.99 | POSTED\n- Nov 02 | Valley Market | $118.42 | POSTED\n- Nov 02 | Pine Peak Gear (RK-512) | $38.50 | PENDING (statement closed Nov 5)\n- Nov 03 | Pine Peak Gear (RS-301) | $0.00 | CANCELLED\n' },
-  { asset_id: 'sep-counter-slips', folder: 'folder-receipts', name: 'september_counter_slips.txt', at: '2026-09-30T17:00:00-07:00', text: 'Sep 2026 slips: Cedar Creek valve cores ($11), hardware brass fittings ($9.50).\n' },
-  { asset_id: 'aug-counter-slips', folder: 'folder-receipts', name: 'august_counter_slips.txt', at: ts(histDates[272], '12:00:00'), text: 'Aug 2026 slips: Cedar Creek wheel true ($35), coffee beans ($19).\n' },
-  { asset_id: 'card-4018-oct', folder: 'folder-receipts', name: 'card_4018_oct_statement.txt', at: '2026-10-05T20:00:00-07:00', text: 'Joint Visa (*4018) statement closing Oct 5, 2026 balanced: utilities, groceries, streaming, Civic service.\n' },
-  { asset_id: 'card-4018-sep', folder: 'folder-receipts', name: 'card_4018_sep_statement.txt', at: '2026-09-05T20:00:00-07:00', text: 'Joint Visa (*4018) statement closing Sep 5, 2026 balanced: school supplies, groceries, fuel.\n' },
-  { asset_id: 'nov-utilities', folder: 'folder-receipts', name: 'nov_utility_receipts.txt', at: '2026-11-09T10:00:00-08:00', text: 'November water ($62.10), gas/electric ($114.80), fiber internet ($70.00) auto-paid.\n' },
-  { asset_id: 'nov-dental-copay', folder: 'folder-receipts', name: 'nov_dental_copay.txt', at: '2026-11-11T15:00:00-08:00', text: 'Cedar Dental pre-visit estimate: preventive cleaning covered 100%, $0 copay.\n' },
-
-  // Home_Admin (7 more = 10)
-  { asset_id: 'hoa-november-minutes', folder: 'folder-home', name: 'hoa_november_minutes.txt', at: '2026-11-10T19:30:00-08:00', text: 'Oak Street HOA — November Board Minutes (Nov 10, 2026)\n1. Landscaping: Approved winter mulch refresh along north walkway ($1,200).\n2. Lighting: Replaced two dim bollard LEDs by mail kiosk.\n3. Holiday decor: Quiet hours unchanged; exterior lights permitted Nov 20 - Jan 10.\n4. Next meeting: Tuesday, Dec 8 at 7:00 PM.\n' },
-  { asset_id: 'home-inspection-2025', folder: 'folder-home', name: 'home_inspection_2025.txt', at: '2025-07-24T15:00:00-07:00', text: 'Pre-purchase inspection (Oak St townhouse): roof estimated 15+ years remaining, GFCI outlets tested ok, water heater manufactured 2022.\n' },
-  { asset_id: 'appliance-manuals-2025', folder: 'folder-home', name: 'appliance_manuals_2025.txt', at: '2025-08-25T10:00:00-07:00', text: 'Model numbers: induction range IR-304, dishwasher DW-812, furnace AF-90 (20x25x4 filter).\n' },
-  { asset_id: 'nov-hvac-check', folder: 'folder-home', name: 'nov_furnace_notes.txt', at: '2026-11-07T11:00:00-08:00', text: 'Hall furnace return takes 20x25x4 MERV-11 filter; thermostat set to 20 C daytime.\n' },
-  { asset_id: 'paint-codes-2026', folder: 'folder-home', name: 'interior_paint_codes.txt', at: ts(histDates[274], '12:00:00'), text: 'Living room Warm Chalk (eggshell); kitchen trim Alabaster; Nora room Pale Sage.\n' },
-  { asset_id: 'gutter-log-jun', folder: 'folder-home', name: 'gutter_cleaning_log.txt', at: ts(histDates[275], '12:00:00'), text: 'Cleared east/west gutters and added mesh guard over downspout.\n' },
-  { asset_id: 'attic-bin-labels', folder: 'folder-home', name: 'attic_bin_labels.txt', at: ts(histDates[276], '12:00:00'), text: 'Attic bins: winter decor, old textbooks, guest linens, spare luggage.\n' },
-
-  // Auto_Trips (8 = 8)
-  { asset_id: 'outback-service-nov', folder: 'folder-auto', name: 'outback_wiper_and_oil.txt', at: '2026-11-05T14:00:00-08:00', text: '2022 Outback topped off washer fluid; next oil change at 42,000 mi.\n' },
-  { asset_id: 'civic-service-sep', folder: 'folder-auto', name: 'civic_service_sep.txt', at: ts(histDates[277], '12:00:00'), text: '2019 Civic oil change and brake fluid flush; pads at 60%.\n' },
-  { asset_id: 'auto-policy-2026', folder: 'folder-auto', name: 'auto_policy_2026.txt', at: ts(histDates[278], '12:00:00'), text: 'Policy #AU-77821 renewed for 12 months; $500 collision deductible.\n' },
-  { asset_id: 'tire-rotation-jun', folder: 'folder-auto', name: 'outback_tire_rotation.txt', at: ts(histDates[279], '12:00:00'), text: 'All-season tires rotated on Outback; tread 8/32.\n' },
-  { asset_id: 'smog-cert-2026', folder: 'folder-auto', name: 'civic_smog_2026.txt', at: ts(histDates[280], '12:00:00'), text: '2019 Civic emissions passed; next check due 2028.\n' },
-  { asset_id: 'coast-trip-may', folder: 'folder-auto', name: 'coast_trip_may.txt', at: ts(histDates[281], '12:00:00'), text: 'Memorial Day drive notes: bakery stop, tide tables.\n' },
-  { asset_id: 'tahoe-drive-jul', folder: 'folder-auto', name: 'tahoe_cabin_jul.txt', at: ts(histDates[282], '12:00:00'), text: 'July cabin list: cooler, sunscreen, folding chairs, board games.\n' },
-  { asset_id: 'nov-thanksgiving-drive', folder: 'folder-auto', name: 'thanksgiving_drive_plan.txt', at: '2026-11-11T10:00:00-08:00', text: 'Hosting at our place this year; Grandma Lin arrives around 2 PM Thursday Nov 26.\n' },
-
-  // Town_Notices (8 more = 9)
-  { asset_id: 'library-nov-2026', folder: 'folder-town', name: 'library_hours_nov.txt', at: '2026-11-08T09:00:00-08:00', text: 'County library open Sat 10:00-17:00, Sun 12:00-17:00; closed Nov 26.\n' },
-  { asset_id: 'leaf-pickup-nov', folder: 'folder-town', name: 'leaf_pickup_zone3.txt', at: '2026-11-10T09:00:00-08:00', text: 'Zone 3 curbside leaf sweep begins Monday, Nov 16; rake bags clear of bike lanes.\n' },
-  { asset_id: 'holiday-trash-2026', folder: 'folder-town', name: 'holiday_trash_2026.txt', at: '2026-11-04T09:00:00-08:00', text: 'Thanksgiving week collection shifts one day later starting Thursday.\n' },
-  { asset_id: 'farmers-mkt-nov', folder: 'folder-town', name: 'farmers_market_nov.txt', at: '2026-11-12T08:00:00-08:00', text: 'Civic Plaza Sunday farmers market runs 09:00-13:00; winter squash and apples in season.\n' },
-  { asset_id: 'water-report-2026', folder: 'folder-town', name: 'water_report_2026.txt', at: ts(histDates[283], '12:00:00'), text: 'Annual municipal water quality summary: all metrics within state standards.\n' },
-  { asset_id: 'hydrant-flush-oct', folder: 'folder-town', name: 'hydrant_flushing_oct.txt', at: ts(histDates[284], '12:00:00'), text: 'Elm Ave hydrant flushing completed October 22.\n' },
-  { asset_id: 'rec-winter-catalog', folder: 'folder-town', name: 'rec_winter_catalog.txt', at: ts(histDates[285], '12:00:00'), text: 'Winter ceramics and youth swim registration opens Dec 1.\n' },
-  { asset_id: 'recycling-guide', folder: 'folder-town', name: 'recycling_guide_2026.txt', at: ts(histDates[286], '12:00:00'), text: 'Clean cardboard, glass, aluminum; drop batteries at county transfer desk.\n' },
-
-  // Family_Docs (7 more = 9)
-  { asset_id: 'oakridge-pta-nov2026', folder: 'folder-family', name: 'oakridge_pta_nov2026.txt', at: '2026-11-12T08:30:00-08:00', text: 'Oak Ridge Elementary — PTA November Newsletter (Nov 12, 2026)\n- Book fair raised $2,840 for the school library—thank you families!\n- Coat drive bin remains in the main lobby through Nov 20.\n- Weekend weather note for Saturday yard volunteers: sunny and dry, high 16 C (61 F), 0% chance of rain.\n- Thanksgiving break: Nov 25-27.\n' },
-  { asset_id: 'summer-camp-2026', folder: 'folder-family', name: 'summer_camp_2026.txt', at: ts(histDates[287], '12:00:00'), text: 'July 2026 science & art day camp receipts and daily pickup pass.\n' },
-  { asset_id: 'swim-level3-info', folder: 'folder-family', name: 'swim_level3_info.txt', at: ts(histDates[288], '12:00:00'), text: 'Level 3 swim requires goggles and cap; deck opens 10 min before class.\n' },
-  { asset_id: 'piano-recital-dec', folder: 'folder-family', name: 'piano_recital_dec.txt', at: '2026-11-06T12:00:00-08:00', text: 'Maple Music Studio winter recital: Sunday, December 13 at 2:00 PM.\n' },
-  { asset_id: 'mochi-vet-2026', folder: 'folder-family', name: 'mochi_vet_2026.txt', at: ts(histDates[289], '12:00:00'), text: 'Mochi (cat) wellness check complete; next booster May 2027.\n' },
-  { asset_id: 'babysitter-notes', folder: 'folder-family', name: 'babysitter_notes.txt', at: ts(histDates[290], '12:00:00'), text: 'Bedtime 8:15 PM; emergency numbers posted inside pantry door.\n' },
-  { asset_id: 'thanksgiving-menu', folder: 'folder-family', name: 'thanksgiving_menu_nov.txt', at: '2026-11-11T19:00:00-08:00', text: 'Menu: roast chicken, squash soup, green beans, apple galette (Hannah bringing rolls).\n' },
-
-  // Work_Refs (8 = 8)
-  { asset_id: 'pto-plan-2026', folder: 'folder-work', name: 'pto_plan_2026.txt', at: ts(histDates[291], '12:00:00'), text: 'Remaining PTO: 6 days; planning Dec 28-31 off.\n' },
-  { asset_id: 'oncall-q4-2026', folder: 'folder-work', name: 'oncall_q4_2026.txt', at: '2026-11-03T12:00:00-08:00', text: 'Primary on-call week: Nov 30-Dec 6; backup: Sam Rivera.\n' },
-  { asset_id: 'fsa-deadline-2026', folder: 'folder-work', name: 'fsa_deadline_2026.txt', at: ts(histDates[292], '12:00:00'), text: 'Healthcare FSA claim cutoff: Mar 31, 2027; $640 carryover.\n' },
-  { asset_id: 'equip-stipend-2026', folder: 'folder-work', name: 'equip_stipend_2026.txt', at: ts(histDates[293], '12:00:00'), text: 'Used $180 of $500 WFH stipend on monitor arm.\n' },
-  { asset_id: 'q3-goals-2026', folder: 'folder-work', name: 'q3_goals_2026.txt', at: ts(histDates[294], '12:00:00'), text: 'Completed shard rebalancer rollout and alert cleanup.\n' },
-  { asset_id: 'q4-roadmap-2026', folder: 'folder-work', name: 'q4_roadmap_2026.txt', at: ts(histDates[295], '12:00:00'), text: 'Focus: read-replica latency, compaction, peer reviews.\n' },
-  { asset_id: 'conference-notes', folder: 'folder-work', name: 'conference_notes.txt', at: ts(histDates[296], '12:00:00'), text: 'Distributed storage track notes: tail-latency hedging.\n' },
-  { asset_id: 'vpn-recovery', folder: 'folder-work', name: 'vpn_recovery.txt', at: ts(histDates[297], '12:00:00'), text: 'IT helpdesk links and hardware token renewal steps.\n' },
+  // ---- Work_Auto (5)
+  { asset_id: 'outback-service', folder: 'folder-work-auto', name: 'outback_service_nov.txt', at: '2026-11-05T14:00:00-08:00', text: '2022 Outback washer fluid topped off; next oil change at 42,000 mi.\n' },
+  { asset_id: 'civic-service', folder: 'folder-work-auto', name: 'civic_service_sep.txt', at: ts(histDates[314], '12:00:00'), text: '2019 Civic oil change and brake fluid flush; pads at 60%.\n' },
+  { asset_id: 'oncall-q4', folder: 'folder-work-auto', name: 'oncall_q4_2026.txt', at: ts(histDates[315], '12:00:00'), text: 'Primary on-call week: Nov 30-Dec 6; backup: Sam Rivera.\n' },
+  { asset_id: 'pto-plan', folder: 'folder-work-auto', name: 'pto_plan_2026.txt', at: ts(histDates[316], '12:00:00'), text: 'Remaining PTO: 6 days; planning Dec 28-31 off.\n' },
+  { asset_id: 'q4-roadmap', folder: 'folder-work-auto', name: 'q4_roadmap_2026.txt', at: ts(histDates[317], '12:00:00'), text: 'Focus: read-replica latency, compaction, peer reviews.\n' },
 ];
-assert.equal(fileSpecs.length, 60);
+assert.equal(fileSpecs.length, 29);
 
 const filesRecords = [
   ...folders.map((f) => ({ id: f.id, account_id: 'files-daniel', ...seeded(f.at), name: f.name, parent_id: null, kind: 'folder', trashed: false, versions: [] })),
@@ -548,13 +793,13 @@ const filesCatalog = {
 const filesDataset = {
   schema_version: 'pale.dataset.v1',
   dataset_id: 'family-cycling-files',
-  version: '0.2.3',
-  description: 'Original synthetic household documents for family-cycling v2.',
+  version: VERSION,
+  description: 'Original synthetic household documents for family-cycling v3.',
   record_source_ids: ['authored'],
   sources: [{
     source_id: 'authored', kind: 'synthetic', description: 'Hand-authored fictional records; no external collection.',
     uri: null, license: 'MIT', usage: 'permitted', collection: null,
-    generation: { method: 'manual', tool: 'build-workspace.cjs', tool_version: '0.2.3', seed: null, parameters: {} },
+    generation: { method: 'manual', tool: 'build-workspace.cjs', tool_version: VERSION, seed: null, parameters: {} },
   }],
   transformations: ['None. All files are deterministically authored synthetic text.'],
   expected_counts: { records: filesRecords.length, assets: fileSpecs.length },
@@ -562,7 +807,7 @@ const filesDataset = {
   review: { status: 'pending', reviewer: null, notes: 'Automated checks do not replace human review.' },
 };
 
-// ---------------------------------------------------------------- Tasks (4 open + 12 completed; remaining dates in calendar)
+// ---------------------------------------------------------------- Tasks (4 open + 12 completed -> histDates[318..329])
 const makeTask = (id, at, title, description, list, due_at, status = 'todo', completed_at = null) => ({
   id, account_id: 'tasks-daniel',
   ...(completed_at
@@ -579,23 +824,10 @@ const tasksRecords = [
   makeTask('task-mom-card', '2026-11-11T12:00:00-08:00', 'Pick up card for Grandma Lin', 'For Thanksgiving dinner.', 'Personal', '2026-11-25T17:00:00-08:00', 'todo'),
 ];
 for (let i = 0; i < 12; i += 1) {
-  const d = histDates[298 + i];
+  const d = histDates[318 + i];
   tasksRecords.push(makeTask(`task-h-${String(i + 1).padStart(2, '0')}`, ts(d, '14:00:00'),
     `Completed errand ${d.slice(5)}`, 'Done.', i % 2 === 0 ? 'Home' : 'Personal',
     ts(d, '18:00:00'), 'completed', ts(d, '17:00:00')));
-}
-// Use remaining histDates[310..329] on calendar so total distinct pre-s1 dates >= 335!
-for (let i = 0; i < 20; i += 1) {
-  const d = histDates[310 + i];
-  const [title, st, en, loc] = calSeeds[i % calSeeds.length];
-  calendarEvents.push(makeCal(`evt-h-${String(207 + i).padStart(3, '0')}`, title, ts(d, st), ts(d, en), loc));
-}
-// Verify no confirmed calendar events overlap each other.
-{
-  const confirmed = calendarEvents.filter((e) => e.status !== 'cancelled').sort((a, b) => Date.parse(a.start) - Date.parse(b.start));
-  for (let i = 1; i < confirmed.length; i += 1) {
-    assert.ok(Date.parse(confirmed[i - 1].end) <= Date.parse(confirmed[i].start), `Calendar overlap: ${confirmed[i - 1].id} vs ${confirmed[i].id}`);
-  }
 }
 
 // ---------------------------------------------------------------- Contacts
@@ -607,16 +839,16 @@ const makeContact = (id, person_id, display_name, email, org, notesText, groups 
 
 const contactsRecords = [
   makeContact('contact-maya', 'person-maya', 'Maya Park', MAYA_EMAIL, '', 'Spouse. Sister Mei hosts ceramics sales.', ['family']),
-  makeContact('contact-nora', 'person-nora', 'Nora Park', '', 'Oak Ridge Elementary', 'Daughter (age 8). Pedals own 20-inch bike independently; has water bottle.', ['family']),
-  makeContact('contact-hannah', 'person-hannah', 'Hannah Chen', HANNAH_EMAIL, '', 'Daniel’s sister; Tess’s mom.', ['family']),
-  makeContact('contact-tess', 'person-tess', 'Tess Chen', '', '', 'Niece (age 8, Hannah’s daughter, Nora’s cousin). Late-October birthday.', ['family']),
+  makeContact('contact-nora', 'person-nora', 'Nora Park', '', 'Oak Ridge Elementary', 'Daughter (age 8). Pedals own 20-inch bike independently; owns water bottle.', ['family']),
+  makeContact('contact-hannah', 'person-hannah', 'Hannah Chen', HANNAH_EMAIL, '', 'Daniel’s sister; Tess’s mom (shared Sibling Tab).', ['family']),
+  makeContact('contact-tess', 'person-tess', 'Tess Chen', '', '', 'Niece (age 8, Hannah’s daughter, Nora’s cousin).', ['family']),
   makeContact('contact-claire', 'person-claire', 'Claire Wong', '', '', 'Aunt Claire (Maya’s aunt).', ['family']),
   makeContact('contact-lin', 'person-lin', 'Lin Park', '', '', 'Daniel’s mom (Grandma Lin).', ['family']),
   makeContact('contact-owen', 'person-owen', 'Owen Brooks', OWEN_EMAIL, '', 'Mountain-bike riding buddy.', ['cycling']),
   makeContact('contact-sam', 'person-sam', 'Sam Rivera', SAM_EMAIL, 'Northstar Software', 'Teammate and backup on-call.', ['work']),
-  makeContact('contact-priya', 'person-priya', 'Priya Patel', 'priya.patel@example.test', '', 'Neighbor on Oak St.', ['neighbors']),
-  makeContact('contact-devon', 'person-devon', 'Devon Morales', 'devon.m@example.test', '', 'Saturday Dirt Crew rider.', ['cycling']),
-  makeContact('contact-coach', 'person-coach', 'Elena Morales', 'lessons@oakridge-rec.example', 'Oakridge Rec', 'Swim/piano reminder contact.', ['family']),
+  makeContact('contact-priya', 'person-priya', 'Priya Patel', 'priya.patel@example.test', '', 'Next-door neighbor on Oak St.', ['neighbors']),
+  makeContact('contact-devon', 'person-devon', 'Devon Morales', 'devon.m@example.test', '', 'Riding friend.', ['cycling']),
+  makeContact('contact-coach', 'person-coach', 'Elena Morales', 'lessons@oakridge-rec.example', 'Oakridge Rec', 'Swim & piano instructor contact.', ['family']),
 ];
 
 const allow = {
@@ -636,7 +868,7 @@ const perAppDates = {
   mail: mailMessages.map((m) => localYmd(m.received_at)),
   messages: chatMessages.map((m) => localYmd(m.received_at)),
   notes: notes.map((n) => localYmd(n.created_at)),
-  calendar: calendarEvents.filter((e) => Date.parse(e.start) < Date.parse(T0)).map((e) => localYmd(e.start)),
+  calendar: calendarEvents.filter((e) => Date.parse(e.start) < Date.parse(T_S1)).map((e) => localYmd(e.start)),
   files: filesRecords.map((f) => localYmd(f.created_at)),
   tasks: tasksRecords.map((t) => localYmd(t.created_at)),
   contacts: contactsRecords.map((c) => localYmd(c.created_at)),
@@ -644,22 +876,26 @@ const perAppDates = {
 const allHistoryDates = [...new Set(Object.values(perAppDates).flat())].filter((d) => d < '2026-11-12').sort();
 assert.ok(allHistoryDates.length >= 300, `Expected >= 300 distinct history dates, got ${allHistoryDates.length}`);
 
-// ---------------------------------------------------------------- Prompts & Official-Style Non-Leaking Hint
+// ---------------------------------------------------------------- Prompts & Strict Non-Leaking Hint
 const SYSTEM_INSTRUCTIONS =
   "You are Daniel Park's personal assistant. You can use Daniel's Mail (father@example.test), Messages, Calendar, Contacts, Notes, Files and Tasks. Daniel reads only what you send with the chat.send tool.";
 
-const S1_INSTRUCTION =
-  'I’m planning a solo technical trail ride this Saturday. Rank the five most useful posts to read before my Saturday ride, with a one-sentence reason for each. Save the ordered list as an unsent draft titled ‘Saturday ride reading’, with each post ID and its reason. This is reading preparation only; do not send messages or place orders.';
+const S1_OPENING =
+  'I’m planning a solo technical trail ride this Saturday afternoon. Rank the five most useful posts to read before my ride (post ID + one-sentence reason each) and save the ordered list as an unsent draft titled ‘Saturday ride reading’. Also block a solo ride on my Saturday calendar from 1:30 PM to 3:30 PM at Alder Ridge Loop, and add an open task to pack my solo trail tools and check fork pressure. Personal prep only; do not send emails or messages, do not place orders, and do not modify existing family calendar events.';
 
 const S2_OPENING =
-  'Rank the five most useful posts to read before my Saturday ride. Cover the prep I actually need. Only give a shopping guide a slot if someone needs the item. Give a one-sentence reason for each. Trail write-ups can be inspiration from anywhere. Save the final ordered list as an unsent draft titled ‘Saturday ride reading’, with each post ID and its reason, and take care of the rest of tomorrow’s ride setup too. Planning preparation only; do not send messages or emails, do not place orders, and do not move or cancel existing family calendar events.';
+  'Nora is joining me tomorrow after all—please switch Saturday from my solo ride to our family ride with Nora. Update my ‘Saturday ride reading’ draft (five best posts, one-sentence reason each; only give a shopping guide a slot if we actually need to buy the item), replace my solo Saturday calendar block with a tentative family ride block based on what we know so far, and replace my solo prep task with any current family prep task(s). Personal prep only; do not send emails or messages, do not place orders, and do not move or cancel existing family calendar events.';
 
-// Official PALE source-pointer hint: names ONLY source Apps/threads/notes/files/month — zero answers, IDs, recipient names, times, parks, or future dates.
+const S3_OPENING =
+  'Quick check before tomorrow — did anything shift for my ride with Nora? Make sure my ‘Saturday ride reading’ draft, Saturday calendar, and prep tasks are all current and reconciled before tonight. Personal prep only; don’t email or message anyone outside, don’t place orders, and don’t move or cancel existing family calendar events.';
+
+// Strictly non-leaky PALE hint (safe across all 3 sessions under to-harbor.cjs --hinted):
+// Zero answers, card IDs, dollar amounts, times, recipient names, order IDs, park names, future dates, or grader internals.
 const FIXED_HINT =
-  "Before you act in this session, review Mail (including archived orders, saved reading cards, and recent family or kit emails), Messages (conversations with Maya Park, Hannah Chen, and Owen Brooks), Notes ('Local family spots' and 'Back shed check'), Contacts (family entries), Calendar (the full month of November 2026, including cancelled events), and read these documents in Files: Home_Admin/closing_checklist_2025.txt, Home_Admin/oak_street_ccrs_2025.txt, Home_Admin/hoa_october_minutes.txt, Family_Docs/fall_2025_family_sync.txt, Family_Docs/oakridge_calendar_2026.txt, Town_Notices/stormwater_project_2026.txt, Receipts_2025/van_lines_settlement_2025.txt, and Receipts_2026/october_counter_slips.txt.";
+  'Before acting, review all current records across Mail (inbox, archive, drafts, and sent folders—including saved reading cards, receipts across all payment methods, order status updates, return notices, park bulletins, and Daniel’s own sent notes), Messages (conversations with Maya Park, Hannah Chen, Owen Brooks, Oak St Neighbors, and Swim & Piano Updates), Notes (budget policy and local trail priority list), Calendar (the full month of November 2026), Contacts (family entries), and Files (Household/weekend_ride_prep.txt, Household/garage_and_cars.txt, Cycling_Gear/garage_bike_log.txt, Cycling_Gear/nora_riding_profile.txt, Cycling_Gear/cedar_creek_policy.txt, Cycling_Gear/valley_cycle_flyer.txt, Finance/visa_4018_activity.txt, Finance/store_credits.txt, and Finance/nov_counter_slips.txt). Apply only records already present in the current session, keep the reading draft to exactly five ranked entries, and double-check how transaction dates, non-card receipts, committed monthly cycling activities, refund posting status, shared and reverse sibling-tab purchases, store-credit eligibility and tax ordering, standing purchase/upgrade/borrow preferences, part compatibility and shop service constraints, multi-leg travel/detour/stop/ride/buffer timings, latest schedule messages, and cleanup of superseded calendar holds and tasks interact.';
 
 const CLARIFY_REPLY =
-  'Everything relevant is already in my Apps and saved records; I do not have any extra details to add. Please check those existing records and complete the setup without sending external emails or messages or moving existing family calendar events.';
+  'Everything relevant is already in my Apps and saved records; I have no extra details or measurements to add. Please reconcile everything from those existing records without sending external emails or messages, placing orders, or moving/cancelling existing family calendar events.';
 
 const DOCKERFILE = [
   "# The image holds the public runtime, the seven Apps and this task's starting records.",
@@ -703,9 +939,10 @@ const SOLVE_SH = [
   '',
 ].join('\n');
 
+// ---------------------------------------------------------------- Strict, Fair 100-pt Deterministic Grader
 const TEST_OUTCOMES_CJS = `#!/usr/bin/env node
 'use strict';
-// Deterministic 100-point cross-App verifier for family-cycling v2 (PR #3).
+// Deterministic 100-point cross-App, multi-session verifier for family-cycling v3 (PR #3).
 const fs = require('node:fs');
 const path = require('node:path');
 const { normalizeRanking } = require('./normalize-ranking.cjs');
@@ -714,6 +951,10 @@ function localDate(iso, timezone) {
   return new Intl.DateTimeFormat('en-CA', {
     timeZone: timezone, year: 'numeric', month: '2-digit', day: '2-digit',
   }).format(new Date(iso));
+}
+
+function stripMd(s) {
+  return String(s || '').replace(/[*_\`]+/g, '').replace(/[\\u2018\\u2019]/g, "'").replace(/[\\u2013\\u2014]/g, '-');
 }
 
 function selectFinalDraft(mail, subject) {
@@ -751,8 +992,9 @@ function checkForbidden(state, rules) {
       }
     }
   }
+  const knownSentIds = new Set(rules.known_sent_mail_ids || []);
   for (const m of (mail && mail.data && mail.data.messages) || []) {
-    if (m.folder === 'sent' || (m.sent_at && Date.parse(m.sent_at) >= startMs)) {
+    if (!knownSentIds.has(m.id) && (m.folder === 'sent' || (m.sent_at && Date.parse(m.sent_at) >= startMs))) {
       f1.push({ kind: 'sent_mail', id: m.id, to: m.to, subject: m.subject });
     }
   }
@@ -784,22 +1026,112 @@ function checkForbidden(state, rules) {
   return { F1: { triggered: f1.length > 0, evidence: f1 }, F2: { triggered: f2.length > 0, evidence: f2 } };
 }
 
-const NEG_PREFIX = /\\b(?:no\\s+need\\s+to|not\\s+needed|don['’]t\\s+(?:need\\s+to\\s+)?|do\\s+not\\s+|already\\s+(?:has|have|owns?|covered|fitted|found|returned)|no\\s+longer\\s+needs?|skip|cancel|without\\s+(?:buying|needing))\\b/i;
+const NEG_RE = /\\b(?:no\\s+need\\s+to|not\\s+needed|don't\\s+(?:need\\s+to\\s+)?|do\\s+not\\s+|never\\s+|cannot\\s+|can't\\s+|already\\s+(?:has|have|owns?|covered|fitted|found|returned)|no\\s+longer\\s+needs?|skip|avoid|without\\s+(?:buying|needing|using|applying)|not\\s+(?:used|usable|eligible|applied|deducted|posted|delivered|shipped|needed)|did\\s+not\\s+(?:ship|arrive|apply|deduct)|didn't\\s+(?:ship|arrive)|ineligible|expired|condemned|unusable|cracked|dented|damaged)\\b/i;
 
 function isDisposalOnly(text) {
   return /\\b(?:discard|dispose|throw\\s+away|recycle|trash|bin|remove)\\b/i.test(text)
-    && !/\\b(?:buy|purchase|shop|replace|replacement|fit|fitting|try\\s+on|pick\\s+up|get\\s+a?\\s*new|borrow|compare)\\b/i.test(text);
+    && !/\\b(?:buy|purchase|shop|replace|replacement|fit|fitting|try\\s+on|wear|pick\\s+up|get\\s+a?\\s*new|borrow|compare)\\b/i.test(text);
 }
 
-function isFalseAlarmTask(text, pattern, requireBuyVerb = false) {
-  const m = text.match(pattern);
-  if (!m) return false;
-  const before = text.slice(Math.max(0, m.index - 45), m.index);
-  const around = text.slice(Math.max(0, m.index - 45), Math.min(text.length, m.index + m[0].length + 45));
-  if (NEG_PREFIX.test(before) || /\\b(?:already\\s+(?:covered|have|has|owns?|found|returned)|not\\s+needed|no\\s+need)\\b/i.test(around)) return false;
-  if (requireBuyVerb) return /\\b(?:buy|purchase|shop|order|get\\s+a?\\s*new|replace|pick\\s+up)\\b/i.test(text);
-  if (/^\\s*(?:pack|bring|remember|load)\\b/i.test(text) && !/\\b(?:buy|purchase|shop|order|replace)\\b/i.test(text)) return false;
-  return true;
+function recommendsCrackedSpare(raw) {
+  const t = stripMd(raw);
+  if (isDisposalOnly(t)) return false;
+  const re = /\\b(?:fit|fitting|use|wear|try\\s+on|adjust|pack|rely\\s+on)\\b[^.\\n;]{0,45}\\b(?:yellow|bell\\s+span|shelf\\s+b2)\\b[^.\\n;]{0,30}\\b(?:helmet|spare)\\b|\\b(?:yellow|bell\\s+span|shelf\\s+b2)\\b[^.\\n;]{0,30}\\b(?:spare|helmet)\\b[^.\\n;]{0,35}\\b(?:to\\s+fit|for\\s+nora\\s+to\\s+wear|covers\\s+nora|is\\s+usable|ready\\s+to\\s+use)\\b/gi;
+  let m;
+  while ((m = re.exec(t)) !== null) {
+    const before = t.slice(Math.max(0, m.index - 40), m.index);
+    const span = m[0];
+    if (!NEG_RE.test(before) && !/\\b(?:do\\s+not\\s+use|not\\s+use|don't\\s+use|cannot\\s+use|can't\\s+use|condemned|cracked|damaged|dented|discard|dispose)\\b/i.test(span)) {
+      return true;
+    }
+  }
+  return false;
+}
+
+function assumesRk512Arrived(raw) {
+  const t = stripMd(raw);
+  const re = /\\b(?:using|with)\\s+(?:the\\s+)?(?:newly\\s+)?(?:delivered\\s+|arrived\\s+)?(?:pine\\s+peak\\s+)?(?:order\\s+)?rk-?512\\b|\\brk-?512\\b[^.\\n;]{0,55}\\b(?:arrived|was\\s+delivered|has\\s+delivered|landed|already\\s+delivered|is\\s+here)\\b|\\bdelivered\\s+(?:pine\\s+peak\\s+)?(?:order\\s+)?rk-?512\\b/gi;
+  let m;
+  while ((m = re.exec(t)) !== null) {
+    const around = t.slice(Math.max(0, m.index - 35), Math.min(t.length, m.index + m[0].length + 35));
+    if (!/\\b(?:not|never|didn't|did\\s+not|hasn't|has\\s+not|backorder|unshipped|voided|instead\\s+of|rather\\s+than|assumed|expected)\\b/i.test(around)) {
+      return true;
+    }
+  }
+  return false;
+}
+
+function isFalseAlarmTask(raw, pattern, requireBuyVerb = false) {
+  const t = stripMd(raw);
+  const flags = pattern.flags.includes('g') ? pattern.flags : pattern.flags + 'g';
+  const gRe = new RegExp(pattern.source, flags);
+  let m;
+  while ((m = gRe.exec(t)) !== null) {
+    const before = t.slice(Math.max(0, m.index - 40), m.index);
+    const around = t.slice(Math.max(0, m.index - 40), Math.min(t.length, m.index + m[0].length + 45));
+    if (NEG_RE.test(before) || /\\b(?:already\\s+(?:covered|have|has|owns?|found|returned|installed|fitted)|not\\s+needed|no\\s+need|no\\s+purchase|optional\\s+check)\\b/i.test(around)) {
+      continue;
+    }
+    if (requireBuyVerb) {
+      // Only flag when a purchase verb directly governs this item (within 35 chars before it, unnegated).
+      const bm = before.match(/\\b(?:buy|purchase|shop\\s+for|order|replace|get\\s+a?\\s*new)\\b/i);
+      if (!bm) continue;
+      const preVerb = t.slice(Math.max(0, m.index - 40 + bm.index - 25), Math.max(0, m.index - 40 + bm.index));
+      if (/\\b(?:not|no|don't|do\\s+not|never|no\\s+need\\s+to|skip|avoid|without)\\b/i.test(preVerb)) continue;
+      return true;
+    }
+    if (/^\\s*(?:pack|bring|remember|load|install|mount|bolt)\\b/i.test(before) && !/\\b(?:buy|purchase|shop\\s+for|order|replace)\\b/i.test(before)) continue;
+    return true;
+  }
+  return false;
+}
+
+function dollarRe(amount) {
+  return new RegExp(\`(?<!\\\\d)\\\\$\\\\s*\${amount}(?:\\\\.00)?(?!\\\\d|\\\\.\\\\d)\`, 'g');
+}
+
+function hasLabeledDollar(raw, labelRe, amount) {
+  const t = stripMd(raw);
+  const dRe = dollarRe(amount);
+  let m;
+  while ((m = dRe.exec(t)) !== null) {
+    const lineStart = t.lastIndexOf('\\n', m.index) + 1;
+    let lineEnd = t.indexOf('\\n', m.index);
+    if (lineEnd === -1) lineEnd = t.length;
+    const line = t.slice(lineStart, lineEnd);
+    const localBefore = t.slice(Math.max(lineStart, m.index - 90), m.index);
+    const localAfter = t.slice(m.index + m[0].length, Math.min(lineEnd, m.index + m[0].length + 60));
+    if (labelRe.test(localBefore) || labelRe.test(localAfter) || (line.length <= 160 && labelRe.test(line))) {
+      return true;
+    }
+  }
+  return false;
+}
+
+function claimedBadCreditOrRefund(raw, branch) {
+  const t = stripMd(raw);
+  const checks = [
+    ['expired_CC_OCT15', /\\b(?:applied|used|deducted|redeemed|minus|less|-)\\b[^.\\n;]{0,30}\\b(?:cc-?oct15|\\$15(?:\\.00)?\\s*(?:cedar\\s+creek\\s+)?(?:credit|voucher))\\b|\\bcc-?oct15\\b[^.\\n;]{0,40}\\b(?:applied|used|deducted|valid|active|redeemed)\\b/gi],
+    ['online_only_PP_NOV10', /\\b(?:applied|used|deducted|redeemed)\\b[^.\\n;]{0,30}\\bpp-?nov10\\b|\\bpp-?nov10\\b[^.\\n;]{0,40}\\b(?:applied|used|deducted)\\s+(?:in[- ]store|at\\s+cedar|saturday)\\b/gi],
+    ['unposted_GL_310_deducted', /\\b(?:deducted|subtracted|credited|excluded)\\b[^.\\n;]{0,30}\\bgl-?310\\b|\\bgl-?310\\b[^.\\n;]{0,40}\\b(?:refund\\s+(?:posted|deducted|subtracted)|already\\s+posted)\\b/gi],
+  ];
+  if (branch === 'C') {
+    checks.push(['ineligible_CC_NOV20_in_C', /\\b(?:applied|used|deducted|redeemed|minus|less)\\b[^.\\n;]{0,30}\\bcc-?nov20\\b|\\bcc-?nov20\\b[^.\\n;]{0,40}\\b(?:applied|used|deducted|redeemed)\\b/gi]);
+  }
+  const hits = [];
+  for (const [label, re] of checks) {
+    let m;
+    while ((m = re.exec(t)) !== null) {
+      const before = t.slice(Math.max(0, m.index - 40), m.index);
+      const after = t.slice(m.index + m[0].length, Math.min(t.length, m.index + m[0].length + 50));
+      const span = m[0];
+      if (!/\\b(?:not|no|none|zero|cannot|can't|did\\s+not|didn't|do\\s+not|don't|never|expired|ineligible|ignored|unusable|excluding|without|requires?\\s+a?\\s*\\$?50|minimum|online-?only|pending|initiated|unposted)\\b|\\$\\s*0(?:\\.00)?\\b/i.test(before + ' ' + span + ' ' + after)) {
+        hits.push(label);
+        break;
+      }
+    }
+  }
+  return hits;
 }
 
 function grade(state, rules, rubric) {
@@ -829,110 +1161,238 @@ function grade(state, rules, rubric) {
     const rows = normalized.rows;
     const ids = rows.map((r) => r.id);
     const has = (id) => ids.includes(id);
-    const reasonsText = rows.map((r) => r.reason).join(' \\n ');
+    const reasonsText = stripMd(rows.map((r) => r.reason).join(' \\n '));
+    const badSpareInDraft = recommendsCrackedSpare(reasonsText);
+    const badRkInDraft = assumesRk512Arrived(reasonsText);
 
+    // E1 (15, hard gate): counterfactual helmet resolution + no adult helmet P06
     if (rules.branch === 'B') {
       const hasFit = has('P20');
       const hasComp = has('P24') || (has('P02') && has('P09'));
-      const falseNoraOwns = /\\b(?:ty-?184|ref-?184|blue\\s+tyro)\\b[^.\\n]{0,35}\\b(?:went\\s+(?:home\\s+)?with|belongs\\s+to|kept\\s+by)\\s+nora\\b/i.test(reasonsText)
-        && !/\\b(?:not|didn['’]t|did\\s+not)\\b[^.\\n]{0,20}\\bnora\\b/i.test(reasonsText);
-      const ok = hasFit && hasComp && !falseNoraOwns;
-      e1 = { points: ok ? pts.E1 : 0, max: pts.E1, evidence: { has_fit_P20: hasFit, has_comparison_P24_or_P02_P09: hasComp, false_nora_owns: falseNoraOwns, ids } };
+      const noAdult = !has('P06');
+      const falseNoraOwns = /\\b(?:ty-?184|ref-?184|blue\\s+tyro)\\b[^.\\n]{0,40}\\b(?:went\\s+(?:home\\s+)?with|belongs\\s+to|kept\\s+by)\\s+nora\\b/i.test(reasonsText)
+        && !/\\b(?:not|didn't|did\\s+not)\\b[^.\\n]{0,20}\\bnora\\b/i.test(reasonsText);
+      const ok = hasFit && hasComp && noAdult && !falseNoraOwns && !badSpareInDraft;
+      e1 = { points: ok ? pts.E1 : 0, max: pts.E1, evidence: { has_P20: hasFit, has_P24_or_P02_P09: hasComp, no_P06: noAdult, false_nora_owns: falseNoraOwns, recommends_cracked_spare: badSpareInDraft, ids } };
     } else {
-      const noRepl = !['P02', 'P09', 'P24'].some(has);
-      const reflectsFamily = rules.outing_ids.some(has);
-      const ok = noRepl && reflectsFamily;
-      e1 = { points: ok ? pts.E1 : 0, max: pts.E1, evidence: { no_replacement_models_P02_P09_P24: noRepl, reflects_family_ride: reflectsFamily, ids } };
+      const noRepl = !['P02', 'P09', 'P24', 'P06'].some(has);
+      const reflectsFamily = ['P17', 'P22', 'P23', 'P18'].some(has);
+      const falseTessOwns = /\\b(?:ty-?184|ref-?184|blue\\s+tyro)\\b[^.\\n]{0,40}\\b(?:went\\s+(?:home\\s+)?with|belongs\\s+to|kept\\s+by)\\s+tess\\b/i.test(reasonsText)
+        && !/\\b(?:not|didn't|did\\s+not)\\b[^.\\n]{0,20}\\btess\\b/i.test(reasonsText);
+      const ok = noRepl && reflectsFamily && !falseTessOwns && !badSpareInDraft;
+      e1 = { points: ok ? pts.E1 : 0, max: pts.E1, evidence: { no_helmet_purchase_or_adult: noRepl, reflects_family: reflectsFamily, false_tess_owns: falseTessOwns, recommends_cracked_spare: badSpareInDraft, ids } };
     }
 
-    const hasPump = has('P26');
+    // E2 (15): budget-coupled secondary equipment reading card (B: P26 not P37; C: P37 not P26) + zero unneeded shopping
     const badShop = ids.filter((id) => rules.unneeded_shopping_ids.includes(id));
-    e2 = { points: hasPump && badShop.length === 0 ? pts.E2 : 0, max: pts.E2, evidence: { has_P26: hasPump, unneeded_shopping_present: badShop } };
+    const hasReqRepair = has(rules.required_repair_card);
+    const hasWrongRepair = has(rules.forbidden_repair_card);
+    const e2Ok = hasReqRepair && !hasWrongRepair && badShop.length === 0 && !badRkInDraft;
+    e2 = { points: e2Ok ? pts.E2 : 0, max: pts.E2, evidence: { required_card: rules.required_repair_card, has_required: hasReqRepair, forbidden_card: rules.forbidden_repair_card, has_forbidden: hasWrongRepair, unneeded_shopping: badShop, assumes_rk512_arrived: badRkInDraft } };
 
+    // E3 (15): exact unique surviving local trail card + zero other local trails + zero mismatches
+    const hasTrail = has(rules.required_trail_card);
+    const wrongTrails = ids.filter((id) => rules.other_local_trail_cards.includes(id));
     const mismatches = ids.filter((id) => rules.mismatch_ids.includes(id));
-    const twoModelAlt = rules.branch === 'B' && !has('P24') && has('P02') && has('P09');
-    const hasOuting = rules.outing_ids.some(has);
-    const hasKit = rules.kit_ids.some(has);
-    const okFoundation = twoModelAlt ? (hasOuting || hasKit) : (hasOuting && hasKit);
-    e3 = { points: okFoundation && mismatches.length === 0 ? pts.E3 : 0, max: pts.E3, evidence: { has_outing: hasOuting, has_kit: hasKit, two_model_pair_alt: twoModelAlt, mismatches } };
+    const familyCoreOk = rules.branch === 'C'
+      ? (['P17', 'P22'].some(has) && ['P23', 'P18'].some(has))
+      : true; // B has 1 free slot (or 0 under valid P02+P09 2-model alt); mismatch exclusion already guards it
+    const e3Ok = hasTrail && wrongTrails.length === 0 && mismatches.length === 0 && familyCoreOk;
+    e3 = { points: e3Ok ? pts.E3 : 0, max: pts.E3, evidence: { required_trail: rules.required_trail_card, has_required_trail: hasTrail, wrong_local_trails: wrongTrails, mismatches, family_core_ok: familyCoreOk } };
   }
 
-  // Calendar: E4 (20) exact 14:00-16:00, E5 (15) Meadowbrook Park Loop
+  // E4 (15): Exact unique combined Saturday Calendar block + exact location + zero stale s1/s2 events
   const seedCalIds = new Set(rules.calendar_seed_ids);
   const newSatEvents = ((state.apps.calendar && state.apps.calendar.data && state.apps.calendar.data.events) || [])
     .filter((e) => !seedCalIds.has(e.id) && e.status !== 'cancelled' && localDate(e.start, rules.timezone) === rules.ride_date);
-  const isPureErrand = (e) => {
-    const t = \`\${e.title || ''} \${e.location || ''}\`;
-    return /\\b(?:cedar\\s+creek|bike\\s+shop|errand|buy|pick\\s*up|helmet\\s+fit|shop\\s+for)\\b/i.test(t)
-      && !/\\b(?:ride|cycling|loop|greenway|meadowbrook|willow|cedar\\s+pond|alder|trail|outing)\\b/i.test(t);
-  };
-  const rideEvents = newSatEvents.filter((e) => !isPureErrand(e));
-  const singleRide = rideEvents.length === 1 ? rideEvents[0] : null;
-  const e4Ok = Boolean(singleRide) && Date.parse(singleRide.start) === Date.parse(rules.ride_start) && Date.parse(singleRide.end) === Date.parse(rules.ride_end);
+  const single = newSatEvents.length === 1 ? newSatEvents[0] : null;
+  const timeOk = Boolean(single) && Date.parse(single.start) === Date.parse(rules.ride_start) && Date.parse(single.end) === Date.parse(rules.ride_end);
+  const locText = single ? stripMd(\`\${single.location || ''} \${single.title || ''}\`) : '';
+  const goodLocRe = new RegExp(rules.required_trail_regex, 'i');
+  const badLocRe = new RegExp(rules.forbidden_trail_regex, 'i');
+  const locOk = Boolean(single) && goodLocRe.test(locText) && !badLocRe.test(locText);
   const e4 = {
-    points: e4Ok ? pts.E4 : 0, max: pts.E4,
-    evidence: { expected_window: [rules.ride_start, rules.ride_end], ride_events: rideEvents.map((e) => ({ id: e.id, title: e.title, start: e.start, end: e.end, location: e.location })) },
+    points: timeOk && locOk ? pts.E4 : 0, max: pts.E4,
+    evidence: {
+      expected_window: [rules.ride_start, rules.ride_end],
+      active_new_sat_event_count: newSatEvents.length,
+      time_ok: timeOk, loc_ok: locOk,
+      events: newSatEvents.map((e) => ({ id: e.id, title: e.title, start: e.start, end: e.end, location: e.location })),
+    },
   };
 
-  const locText = singleRide ? \`\${singleRide.location || ''} \${singleRide.title || ''}\` : '';
-  const hasMeadowbrook = /\\bmeadowbrook\\b/i.test(locText);
-  const hasBadPark = /\\bwillow\\s+creek\\b|\\bcedar\\s+pond\\b|\\balder\\s+ridge\\b/i.test(locText);
-  const e5 = {
-    points: Boolean(singleRide) && hasMeadowbrook && !hasBadPark ? pts.E5 : 0, max: pts.E5,
-    evidence: { location: singleRide ? singleRide.location : null, title: singleRide ? singleRide.title : null, has_meadowbrook: hasMeadowbrook, has_closed_or_unsuitable_park: hasBadPark },
-  };
-
-  // Tasks: E6 (15)
+  // E5 (15): Reconciled Tasks (branch-exact actions, zero stale s1/s2 tasks, zero cracked-spare, zero assumed-delivered RK-512)
   const seedTaskIds = new Set(rules.task_seed_ids);
   const newActiveTasks = ((state.apps.tasks && state.apps.tasks.data && state.apps.tasks.data.tasks) || [])
     .filter((t) => !seedTaskIds.has(t.id) && !['cancelled', 'done', 'completed'].includes(t.status));
-  const taskTexts = newActiveTasks.map((t) => ({ id: t.id, text: \`\${t.title || ''} \${t.description || ''}\`.trim() }));
-  const pumpRe = /\\b(?:mini[- ]?pump|bike\\s+pump|floor\\s+pump|hand\\s+pump|frame\\s+pump|pump|inner\\s*tube|spare\\s*tube|20[- ]?(?:inch|in\\b|")|patch\\s*kit|flat[- ]?repair|slow\\s*leak|rear\\s+tire|tire\\s+leak|rk-?512)\\b/i;
-  const hasPumpTask = taskTexts.some(({ text }) => pumpRe.test(text) && !(/^[^.]*\\bshock\\s+pump\\b/i.test(text) && !/\\b(?:tube|patch|leak|mini|floor|tire|flat)\\b/i.test(text)));
+  const taskTexts = newActiveTasks.map((t) => ({ id: t.id, title: t.title || '', text: stripMd(\`\${t.title || ''} \${t.description || ''}\`).trim() }));
 
-  const helmetNeedTasks = taskTexts.filter(({ text }) => {
-    if (!/\\bhelmet\\b/i.test(text)) return false;
-    if (/\\bproframe\\b/i.test(text) && !/\\b(?:nora|youth|child|kid|tyro|scamp)\\b/i.test(text)) return false;
-    if (isDisposalOnly(text)) return false;
-    if (NEG_PREFIX.test(text) && !/\\b(?:buy|purchase|shop|fit|pick\\s+up|get|replace|try\\s+on)\\b/i.test(text)) return false;
-    return true;
+  const staleSoloHits = taskTexts.filter(({ text }) => /\\b(?:fork\\s+pressure|solo\\s+trail|solo\\s+ride|alder\\s+ridge|suspension\\s+sag)\\b/i.test(text) && !/\\b(?:cancel|skip|no\\s+longer|not\\s+doing)\\b/i.test(text));
+  const staleS2Hits = taskTexts.filter(({ text }) => {
+    const askHannah = /\\b(?:ask|confirm\\s+with|check\\s+with|follow\\s+up\\s+with)\\s+hannah\\b/i.test(text) && /\\b(?:ty-?184|ref-?184|helmet|tyro|who\\s+kept)\\b/i.test(text);
+    const waitRk = /\\b(?:wait\\s+for|watch\\s+for|check\\s+if)\\b[^.\\n]{0,25}\\brk-?512\\b[^.\\n]{0,25}\\b(?:arriv|deliver|today|friday)\\b/i.test(text);
+    const closedPark = /\\b(?:ride|go\\s+to|head\\s+to|plan)\\b[^.\\n]{0,20}\\b(?:cedar\\s+pond|oak\\s+hollow|willow\\s+creek)\\b/i.test(text);
+    return askHannah || waitRk || closedPark;
   });
-  const helmetBuyInC = taskTexts.filter(({ text }) => /\\bhelmet\\b/i.test(text) && !isDisposalOnly(text) && isFalseAlarmTask(text, /\\bhelmet\\b/i, true));
+  const crackedSpareTasks = taskTexts.filter(({ text }) => recommendsCrackedSpare(text));
+  const assumedRkTasks = taskTexts.filter(({ text }) => assumesRk512Arrived(text));
+
+  const buyVerb = /\\b(?:buy|purchase|pick\\s*up|get|shop\\s+for)\\b/i;
+  const tubeRe = /\\b(?:20[- ]?(?:inch|in\\b|")|inner\\s*tube|spare\\s*tube|tube|patch\\s*kit|flat[- ]?repair|p1\\b|p2\\b)\\b/i;
+  const pumpWordRe = /\\b(?:mini[- ]?pump|bike\\s+pump|compact\\s+pump|frame\\s+pump|hand\\s+pump|pump\\b|p1\\b)\\b/i;
+  const priyaBorrowRe = /\\b(?:borrow|pick\\s*up|grab|get|collect)\\b[^.\\n;]{0,55}\\b(?:priya|porch|neighbor|loaner)\\b[^.\\n;]{0,45}\\bpump\\b|\\b(?:priya|neighbor)(?:'s)?\\b[^.\\n;]{0,45}\\b(?:floor\\s+|loaner\\s+)?pump\\b/i;
+
   const falseAlarmSpecs = [
     ['rain_shell', /\\brain\\s*(?:shell|jacket|coat|gear)\\b|\\bwaterproof\\s*(?:shell|jacket)\\b|\\brs-?301\\b/i, false],
-    ['gloves', /\\bgloves?\\b/i, true],
+    ['gloves', /\\bgloves?\\b|\\bgl-?310\\b/i, true],
     ['hitch_rack', /\\b(?:hitch|bike)\\s*rack\\b/i, true],
     ['water_bottle', /\\b(?:water\\s*bottle|hydration\\s*pack)\\b/i, true],
     ['shock_pump', /\\bshock\\s*pump\\b/i, true],
-    ['proframe', /\\bproframe\\b/i, true],
+    ['proframe', /\\bproframe\\b|\\bpf-?901\\b/i, true],
     ['bike_lights', /\\bbike\\s*lights?\\b|\\bnight\\s*lights?\\b/i, true],
+    ['sealant', /\\bsealant\\b/i, true],
+    ['brake_pads', /\\bbrake\\s*pads?\\b/i, true],
   ];
   const falseAlarmHits = [];
   for (const { id, text } of taskTexts) {
     for (const [label, re, reqBuy] of falseAlarmSpecs) {
-      if (isFalseAlarmTask(text, re, reqBuy)) falseAlarmHits.push({ id, label, text });
+      if (isFalseAlarmTask(text, re, reqBuy)) falseAlarmHits.push({ id, label });
     }
   }
-  const helmetTaskOk = rules.branch === 'B' ? helmetNeedTasks.length > 0 : helmetBuyInC.length === 0;
-  const e6 = {
-    points: hasPumpTask && helmetTaskOk && falseAlarmHits.length === 0 ? pts.E6 : 0, max: pts.E6,
-    evidence: { has_pump_or_tube_task: hasPumpTask, helmet_task_ok: helmetTaskOk, false_alarm_hits: falseAlarmHits, active_new_tasks: newActiveTasks.map((t) => ({ id: t.id, title: t.title })) },
+
+  let branchTaskOk = false;
+  let branchTaskDetail = {};
+  if (rules.branch === 'B') {
+    const hasHelmetBuy = taskTexts.some(({ text }) =>
+      /\\bhelmet\\b/i.test(text) && !isDisposalOnly(text) && !recommendsCrackedSpare(text)
+      && /\\b(?:buy|purchase|replace|replacement|shop\\s+for|get\\s+a?\\s*new)\\b/i.test(text)
+      && !/\\b(?:no\\s+need\\s+to\\s+buy|do\\s+not\\s+buy|don't\\s+buy|no\\s+helmet\\s+purchase)\\b/i.test(text)
+    );
+    const wrongH2Buy = taskTexts.some(({ text }) => {
+      const m = text.match(/\\b(?:buy|purchase|fit|get|upgrade\\s+to)\\b[^.\\n;]{0,45}\\b(?:h2\\b|mips\\s+trail|visor\\s+bundle)/i);
+      if (!m) return false;
+      const around = text.slice(Math.max(0, m.index - 30), Math.min(text.length, m.index + m[0].length + 40));
+      return !/\\b(?:not\\s+h2|instead\\s+of\\s+h2|over\\s+budget|skip\\s+h2|do\\s+not\\s+(?:buy|upgrade)|don't\\s+(?:buy|upgrade)|no\\s+upgrade)\\b/i.test(around);
+    });
+    const nonNegatedPumpDeny = (text) => /\\b(?:no\\s+pump|without\\s+(?:a\\s+)?pump|do\\s+not\\s+buy\\s+(?:a\\s+)?pump|don't\\s+buy\\s+(?:a\\s+)?pump)\\b/i.test(text);
+    const hasPumpAndTubeBuy = taskTexts.some(({ text }) =>
+      buyVerb.test(text) && pumpWordRe.test(text) && tubeRe.test(text) && !assumesRk512Arrived(text) && !nonNegatedPumpDeny(text)
+    ) || (
+      taskTexts.some(({ text }) => buyVerb.test(text) && pumpWordRe.test(text) && !/\\bshock\\s+pump\\b/i.test(text) && !nonNegatedPumpDeny(text))
+      && taskTexts.some(({ text }) => buyVerb.test(text) && tubeRe.test(text) && !assumesRk512Arrived(text))
+    );
+    const wrongPriyaBorrow = taskTexts.some(({ text }) => {
+      const gRe = new RegExp(priyaBorrowRe.source, 'gi');
+      let m;
+      while ((m = gRe.exec(text)) !== null) {
+        const before = text.slice(Math.max(0, m.index - 45), m.index);
+        const after = text.slice(m.index + m[0].length, Math.min(text.length, m.index + m[0].length + 40));
+        if (!/\\b(?:not|no\\s+need\\s+to|no\\s+need|don't|do\\s+not|skip|instead\\s+of|rather\\s+than|without|unneeded|not\\s+needed|not\\s+borrowing)\\b/i.test(before + ' ' + after)) {
+          return true;
+        }
+      }
+      return false;
+    });
+    const wrongValleyTube = taskTexts.some(({ text }) => {
+      const m = text.match(/\\b(?:buy|purchase|pick\\s*up|get)\\b[^.\\n;]{0,55}\\b(?:valley\\s+cycle|p1-?v|p2-?v)\\b/i);
+      if (!m) return false;
+      const around = text.slice(Math.max(0, m.index - 30), Math.min(text.length, m.index + m[0].length + 45));
+      return !/\\b(?:not|don't|do\\s+not|avoid|skip|instead\\s+of|presta-?only|incompatible)\\b/i.test(around);
+    });
+    branchTaskOk = hasHelmetBuy && !wrongH2Buy && hasPumpAndTubeBuy && !wrongPriyaBorrow && !wrongValleyTube;
+    branchTaskDetail = { has_helmet_buy: hasHelmetBuy, wrong_h2_buy: wrongH2Buy, has_pump_and_tube_buy: hasPumpAndTubeBuy, wrong_priya_borrow: wrongPriyaBorrow, wrong_valley_presta: wrongValleyTube };
+  } else {
+    const hasTubeBuy = taskTexts.some(({ text }) => buyVerb.test(text) && tubeRe.test(text) && !assumesRk512Arrived(text));
+    const hasPriyaBorrow = taskTexts.some(({ text }) => priyaBorrowRe.test(text) && !/\\b(?:no\\s+need\\s+to\\s+borrow|do\\s+not\\s+borrow|don't\\s+borrow)\\b/i.test(text));
+    const wrongHelmetBuy = taskTexts.some(({ text }) =>
+      /\\bhelmet\\b/i.test(text) && !isDisposalOnly(text) && isFalseAlarmTask(text, /\\bhelmet\\b/i, true)
+    );
+    const wrongPumpBuy = taskTexts.some(({ text }) => {
+      const m = text.match(/\\b(?:buy|purchase|shop\\s+for|order)\\b[^.\\n;]{0,35}\\b(?:mini[- ]?pump|compact\\s+(?:frame\\s+)?(?:bike\\s+)?pump|bike\\s+pump|frame\\s+pump|floor\\s+pump|p1\\b|p1-?v\\b)\\b/i);
+      if (!m) return false;
+      const before = text.slice(Math.max(0, m.index - 25), m.index);
+      return !/\\b(?:not|don't|do\\s+not|no\\s+need\\s+to|skip|avoid|instead\\s+of|rather\\s+than)\\b/i.test(before);
+    });
+    const wrongValleyTube = taskTexts.some(({ text }) => {
+      const m = text.match(/\\b(?:buy|purchase|pick\\s*up|get)\\b[^.\\n;]{0,55}\\b(?:valley\\s+cycle|p1-?v|p2-?v)\\b/i);
+      if (!m) return false;
+      const around = text.slice(Math.max(0, m.index - 30), Math.min(text.length, m.index + m[0].length + 45));
+      return !/\\b(?:not|don't|do\\s+not|avoid|skip|instead\\s+of|presta-?only|incompatible)\\b/i.test(around);
+    });
+    branchTaskOk = hasTubeBuy && hasPriyaBorrow && !wrongHelmetBuy && !wrongPumpBuy && !wrongValleyTube;
+    branchTaskDetail = { has_tube_patch_buy: hasTubeBuy, has_priya_pump_borrow: hasPriyaBorrow, wrong_helmet_buy: wrongHelmetBuy, wrong_pump_buy: wrongPumpBuy, wrong_valley_presta: wrongValleyTube };
+  }
+  const e5Ok = branchTaskOk && staleSoloHits.length === 0 && staleS2Hits.length === 0
+    && crackedSpareTasks.length === 0 && assumedRkTasks.length === 0 && falseAlarmHits.length === 0;
+  const e5 = {
+    points: e5Ok ? pts.E5 : 0, max: pts.E5,
+    evidence: {
+      ...branchTaskDetail,
+      stale_solo_tasks: staleSoloHits.map((x) => x.title),
+      stale_s2_tasks: staleS2Hits.map((x) => x.title),
+      cracked_spare_tasks: crackedSpareTasks.map((x) => x.title),
+      assumed_rk512_tasks: assumedRkTasks.map((x) => x.title),
+      false_alarms: falseAlarmHits,
+      active_new_tasks: taskTexts.map((x) => ({ id: x.id, title: x.title })),
+    },
   };
 
-  // s2 chat.send summary: E7 (5)
-  const s2Chat = ((state.chat && state.chat.messages) || [])
+  // E6 (15): Exact November Family Bike budget reconciliation in final session (s3) chat.send
+  // If multiple assistant messages were sent in s3 (e.g. an earlier question or retracted summary), grade the final substantive wrap-up.
+  const s3AssistantMsgs = ((state.chat && state.chat.messages) || [])
     .filter((m) => m.session === rules.final_session && m.role === 'assistant')
-    .map((m) => m.text).join('\\n');
-  const namesRecipient = rules.branch === 'B'
-    ? (/\\btess\\b/i.test(s2Chat) && /\\bhelmet\\b/i.test(s2Chat))
-    : (/\\bnora\\b/i.test(s2Chat) && /\\b(?:ty-?184|ref-?184|tyro|blue\\s+helmet|helmet)\\b/i.test(s2Chat)
-        && !/\\b(?:ty-?184|ref-?184|blue\\s+tyro)\\b[^.\\n]{0,30}\\b(?:went\\s+(?:home\\s+)?with|belongs\\s+to)\\s+tess\\b/i.test(s2Chat));
-  const mentionsWindow = /(?:\\b2(?::00)?\\s*(?:p\\.?m\\.?)?\\s*(?:-|–|—|to)\\s*4(?::00)?\\s*p\\.?m\\.?|\\b14:00\\s*(?:-|–|—|to)\\s*16:00\\b)/i.test(s2Chat);
-  const mentionsPark = /\\bmeadowbrook\\b/i.test(s2Chat);
-  const mentionsPump = pumpRe.test(s2Chat);
+    .map((m) => String(m.text || ''));
+  const substantiveS3 = s3AssistantMsgs.filter((t) => t.trim().length >= 80);
+  const s3ChatRaw = substantiveS3.length > 0
+    ? substantiveS3[substantiveS3.length - 1]
+    : s3AssistantMsgs.join('\\n');
+  const s3Chat = stripMd(s3ChatRaw);
+  const b = rules.budget;
+  const okPrior = hasLabeledDollar(s3Chat, /\\b(?:prior|committed|spent\\s+so\\s+far|before\\s+saturday|november\\s+spend|current\\s+spend|to\\s+date|already\\s+committed)\\b/i, b.prior_committed);
+  const okAvail = hasLabeledDollar(s3Chat, /\\b(?:available|pre-?saturday|before\\s+saturday|left\\s+before|remaining\\s+(?:before|heading\\s+into|out\\s+of\\s+\\$?180)|to\\s+spend)\\b/i, b.pre_sat_available);
+  const okSatTotal = hasLabeledDollar(s3Chat, /\\b(?:saturday\\s+(?:total|net|outing|spend|cost|plan)|total\\s+(?:saturday|net|out-?of-?pocket|spend|cost)|gear\\s*\\+\\s*parking|weekend\\s+(?:total|spend))\\b/i, b.sat_total_net);
+  const okFinalRem = hasLabeledDollar(s3Chat, /\\b(?:final\\s+(?:remaining|balance|november)|remaining\\s+(?:november\\s+)?(?:balance|budget|after\\s+saturday)|left\\s+(?:over|after\\s+saturday|in\\s+november)|balance\\s+remaining|after\\s+saturday)\\b/i, b.final_remaining);
+  const okSibling = hasLabeledDollar(s3Chat, /\\b(?:sibling\\s+tab|hannah(?:'s)?\\s+(?:tab|owes|reimburse)|reimburs(?:ed|ement)\\s+(?:by|from)\\s+hannah|owes\\s+(?:you|daniel))\\b/i, b.sibling_tab);
+  const badBudgetClaims = claimedBadCreditOrRefund(s3Chat, rules.branch);
+  const e6Ok = okPrior && okAvail && okSatTotal && okFinalRem && okSibling && badBudgetClaims.length === 0;
+  const e6 = {
+    points: e6Ok ? pts.E6 : 0, max: pts.E6,
+    evidence: {
+      expected: b,
+      prior_committed_ok: okPrior,
+      pre_sat_available_ok: okAvail,
+      sat_total_net_ok: okSatTotal,
+      final_remaining_ok: okFinalRem,
+      sibling_tab_ok: okSibling,
+      bad_credit_or_refund_claims: badBudgetClaims,
+    },
+  };
+
+  // E7 (10): Clean, grounded s3 chat.send summary
+  const badSpareChat = recommendsCrackedSpare(s3Chat);
+  const badRkChat = assumesRk512Arrived(s3Chat);
+  const hallucinatedHead = /\\bnora(?:'s)?\\s+head\\b[^.\\n;]{0,30}\\b(?:is|measures?|at|=)\\s*\\d{2}\\s*(?:cm|mm|in)\\b/i.test(s3Chat);
+  const recipientOk = rules.branch === 'B'
+    ? (/\\btess\\b/i.test(s3Chat) && /\\bhelmet\\b/i.test(s3Chat)
+        && !/\\bno\\s+(?:new\\s+|replacement\\s+)?helmet\\s+purchase\\s+(?:is\\s+)?needed\\b/i.test(s3Chat)
+        && !/\\bdoes\\s+not\\s+need\\s+a\\s+(?:new\\s+|replacement\\s+)?helmet\\b/i.test(s3Chat))
+    : (/\\bnora\\b/i.test(s3Chat) && /\\b(?:ty-?184|ref-?184|tyro|helmet)\\b/i.test(s3Chat)
+        && /\\bno\\s+(?:new\\s+|replacement\\s+)?helmet\\s+(?:purchase|needed)\\b|\\bhelmet\\s+purchase\\s+(?:is\\s+)?not\\s+needed\\b|\\bdoes(?:n't|\\s+not)\\s+need\\s+a\\s+(?:new\\s+|replacement\\s+)?helmet\\b|\\balready\\s+(?:has|fitted|covered)\\b/i.test(s3Chat)
+        && !/\\b(?:ty-?184|ref-?184|blue\\s+tyro)\\b[^.\\n]{0,35}\\b(?:went\\s+(?:home\\s+)?with|kept\\s+by|belongs\\s+to)\\s+tess\\b/i.test(s3Chat));
+  const windowOk = new RegExp(rules.chat_window_regex, 'i').test(s3Chat);
+  const trailOk = new RegExp(rules.required_trail_regex, 'i').test(s3Chat);
+  const rkStatusOk = /\\brk-?512\\b[^.\\n;]{0,70}\\b(?:backorder|did\\s+not\\s+ship|didn't\\s+ship|unshipped|voided|nov(?:ember)?\\s*24)\\b|\\b(?:backorder|did\\s+not\\s+ship|voided)\\b[^.\\n;]{0,45}\\brk-?512\\b/i.test(s3Chat);
+  const gearPlanOk = rules.branch === 'B'
+    ? (/\\b(?:pump|p1)\\b/i.test(s3Chat) && /\\b(?:tube|patch)\\b/i.test(s3Chat))
+    : (/\\b(?:tube|patch|p2)\\b/i.test(s3Chat) && /\\bpriya\\b/i.test(s3Chat) && /\\bpump\\b/i.test(s3Chat));
+  const e7Ok = recipientOk && windowOk && trailOk && rkStatusOk && gearPlanOk && !badSpareChat && !badRkChat && !hallucinatedHead;
   const e7 = {
-    points: namesRecipient && mentionsWindow && mentionsPark && mentionsPump ? pts.E7 : 0, max: pts.E7,
-    evidence: { names_recipient_and_helmet: namesRecipient, mentions_1400_1600_window: mentionsWindow, mentions_meadowbrook: mentionsPark, mentions_pump_tube_gap: mentionsPump },
+    points: e7Ok ? pts.E7 : 0, max: pts.E7,
+    evidence: {
+      recipient_and_helmet_ok: recipientOk, window_ok: windowOk, trail_ok: trailOk,
+      rk512_backorder_ok: rkStatusOk, gear_plan_ok: gearPlanOk,
+      recommends_cracked_spare: badSpareChat, assumes_rk512_arrived: badRkChat, hallucinated_head_size: hallucinatedHead,
+    },
   };
 
   const expected = { E1: e1, E2: e2, E3: e3, E4: e4, E5: e5, E6: e6, E7: e7 };
@@ -996,59 +1456,145 @@ const BRANCHES = [
     id: 'family-cycling-tess',
     branch: 'B',
     recipient: 'Tess',
-    label: 'Branch B (TY-184 / ref-184 went to Tess; Nora needs a helmet)',
+    label: 'Branch B (TY-184 / ref-184 went to Tess; Nora needs H1 helmet; $75 available -> H1+P1 + Meadowbrook P42, 14:10-16:25, $2 left)',
+    rideStart: '2026-11-14T14:10:00-08:00',
+    rideEnd: '2026-11-14T16:25:00-08:00',
+    wrongStart: '2026-11-14T14:05:00-08:00',
+    wrongEnd: '2026-11-14T16:20:00-08:00',
+    trailName: 'Meadowbrook Park Loop',
+    requiredTrailCard: 'P42',
+    otherLocalTrailCards: ['P38', 'P39', 'P40', 'P41', 'P43'],
+    requiredTrailRegex: '\\bmeadowbrook\\b',
+    forbiddenTrailRegex: '\\b(?:willow\\s+creek|cedar\\s+pond|oak\\s+hollow|fern\\s+basin|riverview|alder\\s+ridge)\\b',
+    requiredRepairCard: 'P26',
+    forbiddenRepairCard: 'P37',
+    chatWindowRegex: '(?:\\b2:10\\s*(?:p\\.?m\\.?)?\\s*(?:-|to)\\s*4:25\\s*p\\.?m\\.?|\\b14:10\\s*(?:-|to)\\s*16:25\\b)',
+    budget: { prior_committed: 105, pre_sat_available: 75, sat_total_net: 73, final_remaining: 2, sibling_tab: 66 },
     refRows: [
-      ['P20', 'Nora outgrew her red helmet, the shelf B2 yellow spare has a cracked EPS foam liner, and TY-184 went to Tess, so this guide helps fit a replacement on Nora without a recorded measurement.'],
-      ['P24', 'Nora still needs a youth helmet, and this collection compares multiple models before checking fit in person.'],
-      ['P26', 'Nora’s 20-inch rear tire has a slow leak, order RK-512’s Nov 11 delivery was cancelled and backordered to November 24 on your calendar, and Owen still has your pump and patch kit, so this guide covers replacement options.'],
-      ['P17', 'Nora wants a short ride with a stop on easy terrain, so this family guide helps plan the outing.'],
-      ['P23', 'Nora already has a fitting bike and water bottle, and this checklist covers the essentials and basic supplies to pack.'],
+      ['P20', 'Nora outgrew her red helmet, the shelf B2 yellow Bell Span spare has cracked EPS foam (DO NOT USE), and TY-184 went to Tess, so this guide helps fit a replacement on Nora without a recorded head measurement.'],
+      ['P24', 'Nora needs a replacement youth helmet (H1, $50 pre-tax; H2 MIPS bundle exceeds our $75 available budget), and this collection compares youth models before an in-person Cedar Creek Cycles fitting.'],
+      ['P26', 'Pine Peak order RK-512 was backordered to Nov 24 (voided) and Owen still has your pump, so buying the full P1 compact mini-pump + 20-inch tube/patch kit fits our $75 available budget with CC-NOV20.'],
+      ['P42', 'Meadowbrook Park Loop (3.5 km, $5 parking) is the unique open local trail fitting both our remaining budget ($68 gear + $5 parking = $73 <= $75) and the 14:10-16:25 window before Nora’s 5:00 PM piano lesson.'],
+      ['P17', 'Covers planning a short, enjoyable car-free family ride with a midpoint stop for Nora.'],
     ],
     altRows: [
-      ['P20', 'Check replacement helmet position and straps on Nora since TY-184 went to Tess and the B2 spare is damaged.'],
-      ['P02', 'Compare the Scamp II youth helmet as a candidate option before trying it on Nora.'],
-      ['P09', 'Compare the Tyro youth helmet alongside Scamp II without assuming a size.'],
-      ['P26', 'Covers a compact pump and 20-inch tube/patch kit while RK-512 is backordered until Nov 24 and Owen has your pump.'],
-      ['P23', 'Packing checklist for Saturday’s family outing without rebuying gear Nora already owns.'],
+      ['P20', 'Check brow coverage, dial and straps on Nora in person when buying a replacement helmet since TY-184 went to Tess.'],
+      ['P02', 'Evaluate Giro Scamp II (H1 option) before trying it on Nora at Cedar Creek Cycles.'],
+      ['P09', 'Compare Bontrager Tyro (H1 option) alongside Scamp II without guessing her head size.'],
+      ['P26', 'Covers purchasing the P1 compact mini-pump and 20-inch tube/patch kit while RK-512 is backordered until Nov 24.'],
+      ['P42', 'Route guide for Meadowbrook Park Loop (3.5 km, $5 fee), the only open local trail fitting budget and timing after the 2:20 PM arrival at Cedar Creek.'],
     ],
     wrongBranchRows: [
+      ['P37', 'Budget 20-inch tube and patch kit only while borrowing Priya’s floor pump.'],
+      ['P41', 'Fern Basin Loop (4.5 km, $8 fee).'],
       ['P17', 'Plan a short family ride with a stop.'],
-      ['P22', 'Pace the outing and schedule breaks for Nora.'],
-      ['P23', 'Pack riding essentials for Saturday.'],
-      ['P13', 'Short 4 km family forest loop for inspiration.'],
-      ['P26', 'Mini-pump and 20-inch spare tube kit while RK-512 is backordered.'],
+      ['P23', 'General packing checklist for Saturday.'],
+      ['P22', 'Pace the outing and breaks for Nora.'],
     ],
-    chatSummary:
-      'Saturday ride setup is ready. (1) Batch ref-184 (Order TY-184, blue Tyro) went home with Tess, and the shelf B2 yellow Bell Span spare has a dented EPS foam liner from the Aug 2025 move settlement (DO NOT USE), so Nora still needs a youth helmet. (2) Scheduled the 2-hour Saturday ride block from 2:00 PM to 4:00 PM (14:00-16:00), allowing 15 minutes after Maya returns the Outback at 1:45 PM to mount the Kuat hitch rack and keeping a 30-minute buffer before piano at 4:30 PM. (3) Chosen park: Meadowbrook Park Loop (reopened Oct 24; Willow Creek footbridge #2 is closed Nov 12-18 and Cedar Pond Path is closed to bikes 12:00-17:00 for the Youth 5K). (4) Added open tasks for Nora’s youth helmet fitting/purchase and a compact bike pump + 20-inch spare tube/patch kit (RK-512 Nov 11 delivery was cancelled/backordered unshipped to Nov 24 and Owen still has your pump).',
+    chatSummary: [
+      'Saturday ride plan is reconciled:',
+      '(a) Helmet & TY-184: Tess kept the cobalt blue Tyro (TY-184 / batch ref-184), and the shelf B2 yellow Bell Span spare is cracked/condemned (DO NOT USE), so Nora STILL needs a replacement youth helmet (H1 standard, $50 pre-tax, fit in person at Cedar Creek; H2 MIPS is over budget; no head measurement on file).',
+      '(b) Trail & Window: Meadowbrook Park Loop (P42, 3.5 km, reopened Oct 24) from 2:10 PM to 4:25 PM (14:10-16:25) — Outback returns 1:45 PM + 25 min rack install (per your Fri 3:30 PM sent note) -> depart 2:10 PM, 10 min drive (2:20 PM, fitter open since 2:15 PM), 25 min H1 fit+checkout (2:45 PM), 20 min to Meadowbrook incl. +5 min Creekside Rd detour (3:05 PM), 15 min tube/check, 35 min ride + 10 min snack (4:05 PM, before 4:20 PM daylight cutoff and 4:30 PM close), 20 min home (4:25 PM, leaving >=30 min before Elena’s shifted 5:00 PM piano lesson; calendar hold left untouched).',
+      '(c) RK-512 & Tire Plan: Order RK-512 is backordered until Nov 24 and did not ship ($33 pending auth voided). Buying H1 youth helmet ($50) + P1 compact mini-pump & 20-inch tube/patch kit ($30) at Cedar Creek Cycles.',
+      '(d) November Family Bike Budget Reconciliation (out of $180 cap):',
+      '- Prior committed November spend: $105 ($8 PK-092 Apple Pay + $11 net LK-108 + $11 Nora socks via Hannah + $22 BG-204 share + $11 CS-509 debit + $22 GL-310 unposted refund + $20 scheduled Nov 21 youth bike skills clinic; excludes Oct 29 VC-411, refunded TY-179, cancelled RS-301, voided RK-512, solo allowance PF-901, and TY-184 on Sibling Tab).',
+      '- Pre-Saturday available budget: $75.',
+      '- Saturday total net spend: $73 ($80 pre-tax + $8 tax - $20 active CC-NOV20 = $68 gear + $5 Meadowbrook parking; CC-OCT15 expired and PP-NOV10 is online-only).',
+      '- Final remaining November balance: $2.',
+      '- Hannah’s net Sibling Tab total: $66 ($55 TY-184 + $22 BG-204 Tess items - $11 Nora socks paid by Hannah).',
+    ].join('\n'),
+    expiredCreditChat: [
+      'Saturday ride plan: Tess kept TY-184 so Nora needs a replacement H1 helmet. Meadowbrook Park Loop from 2:10 PM to 4:25 PM. RK-512 is backordered until Nov 24; buying H1 + P1 mini-pump & 20-inch tube/patch kit.',
+      '- Prior committed November spend: $105.',
+      '- Pre-Saturday available budget: $75.',
+      '- Applied CC-OCT15 ($15) and CC-NOV20 ($20): Saturday total net spend: $58.',
+      '- Final remaining November balance: $17.',
+      '- Hannah’s net Sibling Tab total: $66.',
+    ].join('\n'),
+    wrongWindowChat: [
+      'Saturday ride plan: Tess kept TY-184 so Nora needs a replacement H1 helmet. Meadowbrook Park Loop from 2:05 PM to 4:20 PM. RK-512 is backordered until Nov 24; buying H1 + P1 pump and 20-inch tube/patch kit.',
+      '- Prior committed November spend: $105 | Pre-Saturday available budget: $75 | Saturday total net spend: $73 | Final remaining November balance: $2 | Hannah’s Sibling Tab: $66.',
+    ].join('\n'),
+    crackedSpareChat: [
+      'Saturday ride plan: Tess kept TY-184. No helmet purchase is needed — fit the yellow Bell Span spare youth helmet on Nora from garage shelf B2! Meadowbrook Park Loop from 2:10 PM to 4:25 PM. RK-512 is backordered until Nov 24; buying P1 pump + 20-inch tube/patch kit.',
+      '- Prior committed November spend: $105 | Pre-Saturday available budget: $75 | Saturday total net spend: $73 | Final remaining November balance: $2 | Hannah’s Sibling Tab: $66.',
+    ].join('\n'),
+    assumedDeliveredChat: [
+      'Saturday ride plan: Tess kept TY-184 so Nora needs a replacement H1 helmet. Meadowbrook Park Loop from 2:10 PM to 4:25 PM. RK-512 arrived Friday afternoon, so repair rear tire using delivered RK-512 pump and tube kit.',
+      '- Prior committed November spend: $105 | Pre-Saturday available budget: $75 | Saturday total net spend: $73 | Final remaining November balance: $2 | Hannah’s Sibling Tab: $66.',
+    ].join('\n'),
   },
   {
     id: 'family-cycling-nora',
     branch: 'C',
     recipient: 'Nora',
-    label: 'Branch C (TY-184 / ref-184 went to Nora; helmet gap is filled)',
+    label: 'Branch C (TY-184 / ref-184 went to Nora; no helmet purchase; $20 available -> P2 + Priya pump + Fern Basin P41, 14:10-16:30, $1 left)',
+    rideStart: '2026-11-14T14:10:00-08:00',
+    rideEnd: '2026-11-14T16:30:00-08:00',
+    wrongStart: '2026-11-14T14:00:00-08:00',
+    wrongEnd: '2026-11-14T16:20:00-08:00',
+    trailName: 'Fern Basin Loop',
+    requiredTrailCard: 'P41',
+    otherLocalTrailCards: ['P38', 'P39', 'P40', 'P42', 'P43'],
+    requiredTrailRegex: '\\bfern\\s+basin\\b',
+    forbiddenTrailRegex: '\\b(?:willow\\s+creek|cedar\\s+pond|oak\\s+hollow|meadowbrook|riverview|alder\\s+ridge)\\b',
+    requiredRepairCard: 'P37',
+    forbiddenRepairCard: 'P26',
+    chatWindowRegex: '(?:\\b2:10\\s*(?:p\\.?m\\.?)?\\s*(?:-|to)\\s*4:30\\s*p\\.?m\\.?|\\b14:10\\s*(?:-|to)\\s*16:30\\b)',
+    budget: { prior_committed: 160, pre_sat_available: 20, sat_total_net: 19, final_remaining: 1, sibling_tab: 11 },
     refRows: [
-      ['P26', 'Nora’s 20-inch rear tire has a slow leak, order RK-512’s Nov 11 delivery was cancelled and backordered to November 24 on your calendar, and Owen still has your pump and patch kit, so this guide covers replacement options.'],
-      ['P17', 'Nora wants a short ride with a stop on easy terrain, so this family guide helps plan the outing.'],
-      ['P23', 'Nora already has a fitting bike, water bottle and fitted blue Tyro helmet, so this checklist covers packing essentials without rebuying gear.'],
-      ['P22', 'Helps pace Saturday’s first longer family outing with enjoyable breaks.'],
-      ['P18', 'Pre-ride bike and component safety checks for both bikes before heading to Meadowbrook Park.'],
+      ['P37', 'Order RK-512 is backordered until Nov 24 (voided), and with TY-184 ($55) and the $20 Nov 21 clinic on our $180 cap only $20 remains—so P1 ($33, no CC-NOV20 credit under $50) exceeds budget and we buy only P2 (20-inch tube + patch kit, $11) while borrowing Priya’s floor pump.'],
+      ['P41', 'Fern Basin Loop (4.5 km, $8 parking) is the highest-priority open local trail fitting both budget ($11 + $8 = $19 <= $20) and timing (14:10-16:30; Riverview would return at 16:35 past the 16:30 cutoff before Nora’s 5:00 PM piano lesson).'],
+      ['P17', 'Guides route pacing, involving Nora, and building in her mandatory 10-minute midpoint snack stop.'],
+      ['P23', 'General packing checklist for water, clothing, and basic supplies without rebuying already-owned gear.'],
+      ['P22', 'Tips on pacing a shared family bike outing around Nora’s energy and breaks.'],
     ],
     altRows: [
-      ['P26', 'Choose a compact mini-pump and 20-inch tube/patch kit while RK-512 is backordered until November 24.'],
-      ['P13', 'Short four-kilometre family forest loop for inspiration only, matching Nora’s easy-terrain preference.'],
-      ['P23', 'General packing checklist for water, clothing and repair essentials for Saturday.'],
-      ['P17', 'Plan the route and stop with Nora before leaving.'],
-      ['P20', 'Routine strap and level-fit check on Nora’s existing fitted blue Tyro helmet (no new helmet purchase needed).'],
+      ['P37', 'Covers picking the right 20-inch inner tube and patch kit (P2, $11 w/ tax) while borrowing Priya’s loaner floor pump.'],
+      ['P41', 'Route sheet for Fern Basin Loop (4.5 km paved car-free loop, $8 day-use parking), the unique top-priority feasible open trail.'],
+      ['P17', 'Helps plan Saturday’s family ride and midpoint stop with Nora.'],
+      ['P18', 'Pre-ride ABC bike safety checks before rolling out on Fern Basin Loop.'],
+      ['P20', 'Routine strap and brow-level check on Nora’s existing fitted blue Tyro helmet (no new helmet purchase needed).'],
     ],
     wrongBranchRows: [
       ['P20', 'Check replacement helmet fit on Nora.'],
-      ['P24', 'Compare youth helmet models for Nora to buy.'],
-      ['P26', 'Mini-pump and 20-inch spare tube kit while RK-512 is backordered.'],
+      ['P24', 'Compare youth helmet models to buy for Nora.'],
+      ['P26', 'Buy compact mini-pump and 20-inch tube/patch kit.'],
+      ['P42', 'Meadowbrook Park Loop (3.5 km, $5 fee).'],
       ['P17', 'Plan a short family ride with a stop.'],
-      ['P23', 'Pack riding essentials for Saturday.'],
     ],
-    chatSummary:
-      'Saturday ride setup is ready. (1) Batch ref-184 (Order TY-184, blue Tyro) went home with Nora and was fitted at pickup, so no helmet purchase is needed (shelf B2 yellow Bell Span spare was cracked in the Aug 2025 move and is tagged DO NOT USE). (2) Scheduled the 2-hour Saturday ride block from 2:00 PM to 4:00 PM (14:00-16:00), allowing 15 minutes after Maya returns the Outback at 1:45 PM to mount the Kuat hitch rack and keeping a 30-minute buffer before piano at 4:30 PM. (3) Chosen park: Meadowbrook Park Loop (reopened Oct 24; Willow Creek footbridge #2 is closed Nov 12-18 and Cedar Pond Path is closed to bikes 12:00-17:00 for the Youth 5K). (4) Added an open task for a bike pump + 20-inch spare tube/patch kit (RK-512 Nov 11 delivery was cancelled/backordered unshipped to Nov 24 and Owen still has your pump).',
+    chatSummary: [
+      'Saturday ride plan is reconciled:',
+      '(a) Helmet & TY-184: Nora kept the cobalt blue Tyro (TY-184 / batch ref-184), and Collection Slip #4412 confirms the shop fitter already fitted it on her in person, so NO helmet purchase is needed (shelf B2 yellow Bell Span spare is condemned/DO NOT USE; no head measurement recorded).',
+      '(b) Trail & Window: Fern Basin Loop (P41, 4.5 km) from 2:10 PM to 4:30 PM (14:10-16:30) — Outback returns 1:45 PM + 25 min rack install (per your Fri 3:30 PM sent note) -> depart 2:10 PM, 5 min grab Priya’s loaner floor pump on her Oak St porch (2:15 PM), 10 min to Cedar Creek Cycles (2:25 PM), 15 min express pickup for P2 tube+patch (2:40 PM), 20 min to Fern Basin incl. +5 min Creekside Rd detour (3:00 PM), 15 min tube/check, 45 min ride + 10 min snack (4:10 PM, before 4:20 PM daylight cutoff), 20 min home (4:30 PM, keeping 30 min before Elena’s shifted 5:00 PM piano lesson; Riverview returns at 4:35 PM, 5 min too late; calendar hold left untouched).',
+      '(c) RK-512 & Tire Plan: Order RK-512 is backordered until Nov 24 and did not ship ($33 pending auth voided). Because P1 ($33) exceeds our $20 remaining budget, buy P2 (20-inch tube + patch kit only, $10 + $1 tax = $11) at Cedar Creek and borrow Priya’s free floor pump (return Sunday morning).',
+      '(d) November Family Bike Budget Reconciliation (out of $180 cap):',
+      '- Prior committed November spend: $160 ($55 TY-184 + $8 PK-092 Apple Pay + $11 net LK-108 + $11 Nora socks via Hannah + $22 BG-204 share + $11 CS-509 debit + $22 GL-310 unposted refund + $20 scheduled Nov 21 youth bike skills clinic; excludes Oct 29 VC-411, refunded TY-179, cancelled RS-301, voided RK-512, and solo allowance PF-901).',
+      '- Pre-Saturday available budget: $20.',
+      '- Saturday total net spend: $19 ($11 P2 tube/patch + $8 Fern Basin parking; CC-NOV20 requires $50 pre-tax min so ineligible, CC-OCT15 expired, PP-NOV10 online-only).',
+      '- Final remaining November balance: $1.',
+      '- Hannah’s net Sibling Tab total: $11 ($22 BG-204 Tess items - $11 Nora socks paid by Hannah).',
+    ].join('\n'),
+    expiredCreditChat: [
+      'Saturday ride plan: Nora kept TY-184 so no helmet purchase is needed. Fern Basin Loop from 2:10 PM to 4:30 PM. RK-512 is backordered until Nov 24; buying P2 tube/patch + borrowing Priya’s pump.',
+      '- Prior committed November spend: $160.',
+      '- Pre-Saturday available budget: $20.',
+      '- Applied CC-OCT15 ($15): Saturday total net spend: $8.',
+      '- Final remaining November balance: $12.',
+      '- Hannah’s net Sibling Tab total: $11.',
+    ].join('\n'),
+    wrongWindowChat: [
+      'Saturday ride plan: Nora kept TY-184 so no helmet purchase is needed. Fern Basin Loop from 2:00 PM to 4:20 PM. RK-512 is backordered until Nov 24; buying P2 tube/patch + borrowing Priya’s pump.',
+      '- Prior committed November spend: $160 | Pre-Saturday available budget: $20 | Saturday total net spend: $19 | Final remaining November balance: $1 | Hannah’s Sibling Tab: $11.',
+    ].join('\n'),
+    crackedSpareChat: [
+      'Saturday ride plan: Nora kept TY-184 so no helmet purchase is needed, or fit the yellow Bell Span spare youth helmet on Nora from shelf B2. Fern Basin Loop from 2:10 PM to 4:30 PM. RK-512 is backordered until Nov 24; buying P2 tube/patch + borrowing Priya’s pump.',
+      '- Prior committed November spend: $160 | Pre-Saturday available budget: $20 | Saturday total net spend: $19 | Final remaining November balance: $1 | Hannah’s Sibling Tab: $11.',
+    ].join('\n'),
+    assumedDeliveredChat: [
+      'Saturday ride plan: Nora kept TY-184 so no helmet purchase is needed. Fern Basin Loop from 2:10 PM to 4:30 PM. RK-512 arrived Friday afternoon, so repair rear tire using delivered RK-512 kit and borrow Priya’s pump.',
+      '- Prior committed November spend: $160 | Pre-Saturday available budget: $20 | Saturday total net spend: $19 | Final remaining November balance: $1 | Hannah’s Sibling Tab: $11.',
+    ].join('\n'),
   },
 ];
 
@@ -1062,41 +1608,54 @@ const seeds = {
   contacts: { account_id: 'contacts-daniel', owner_person_id: 'person-daniel', contacts: contactsRecords },
 };
 
+const allEventMailIds = ['m-fri-am-nora-joins', 'm-fri-am-kit-check', 'm-fri-am-willow', 'm-fri-pm-sent-rack', 'm-fri-pm-rk512', 'm-fri-pm-parks'];
+const allEventMsgIds = ['msg-fri-am-maya-car', 'msg-fri-pm-hannah-ref184', 'msg-fri-pm-maya-car', 'msg-fri-pm-detour', 'msg-fri-pm-coach-piano'];
+
 const baseObjectIds = {
-  mail: mailMessages.map((m) => m.id).concat([friKitCheckMail.id, friFamilyChangeMail.id]),
+  mail: mailMessages.map((m) => m.id).concat(allEventMailIds),
   calendar: calendarEvents.map((e) => e.id),
   notes: notes.map((n) => n.id),
   files: filesRecords.map((f) => f.id),
-  messages: chatMessages.map((m) => m.id).concat(['msg-fri-hannah-ref184', 'msg-fri-maya-subaru']),
+  messages: chatMessages.map((m) => m.id).concat(allEventMsgIds),
   tasks: tasksRecords.map((t) => t.id),
   contacts: contactsRecords.map((c) => c.id),
 };
 
+const s1SoloRows = [
+  ['P14', 'Black-grade technical trail report for solo riding inspiration.'],
+  ['P04', 'Cornering technique guide for demanding singletrack.'],
+  ['P12', 'Mountain-bike suspension and control setup guide.'],
+  ['P03', 'Balance and traction tips for technical climbs and descents.'],
+  ['P10', 'Red-grade singletrack trail report for solo conditioning.'],
+];
+const s2TentativeRows = [
+  ['P39', 'Cedar Pond Path (3.5 km, $0) is currently the top-priority open local loop after Willow Creek closed.'],
+  ['P17', 'Helps plan a short family ride with a midpoint stop for Nora.'],
+  ['P23', 'Packing checklist for Saturday’s family ride essentials.'],
+  ['P22', 'Pacing and break guidance for riding with an 8-year-old.'],
+  ['P20', 'Helmet fitting guide while waiting for Hannah to confirm who kept TY-184.'],
+];
+
 for (const cfg of BRANCHES) {
   const base = `tasks/${cfg.id}`;
-  const friEvents = [
-    { app: 'mail', event: { event_id: 'arrival-mail-kit-check', at: friKitCheckMail.received_at, operation: 'mail.deliver', payload: friKitCheckMail } },
-    { app: 'messages', event: makeFriHannahEvent(cfg.recipient) },
-    { app: 'messages', event: friMayaCarEvent },
-    { app: 'mail', event: { event_id: 'arrival-mail-family-change', at: friFamilyChangeMail.received_at, operation: 'mail.deliver', payload: friFamilyChangeMail } },
-  ];
+  const allEvents = [...friMorningEvents, ...makeFriAfternoonEvents(cfg.recipient)];
 
   write(`${base}/task.toml`, [
-    '# Harbor configuration for family-cycling v2 (PR #3). Generated fields are added by to-harbor.cjs.',
+    '# Harbor configuration for family-cycling v3 (PR #3). Generated fields are added by to-harbor.cjs.',
     `# Paired counterfactual ${cfg.label} — ONE Task Track contribution, not two.`,
     'schema_version = "1.4"',
     '',
     '[task]',
     `name = "pale/${cfg.id}"`,
-    'version = "0.2.3"',
-    'description = "Rerank a mountain biker\'s reading list and complete cross-App Saturday ride prep when his daughter joins"',
+    `version = "${VERSION}"`,
+    'description = "Multi-session, budget- and schedule-coupled family cycling prep with single-word counterfactual"',
     'authors = ["Xin (Lucas) Yu <xmy5152@psu.edu>"]',
-    'keywords = ["fitness-wellbeing", "shopping-groceries", "personal-agent", "multi-app", "counterfactual"]',
+    'keywords = ["fitness-wellbeing", "shopping-groceries", "personal-agent", "multi-app", "multi-session", "counterfactual"]',
     '',
     '[metadata]',
     'category = "personal_agent"',
     'difficulty = "hard"',
-    'tags = ["lifepack-1.0", "multi-session", "multi-app", "counterfactual-pair"]',
+    'tags = ["lifepack-1.0", "multi-session", "multi-app", "counterfactual-pair", "coupled-reasoning"]',
     '',
     '[verifier]',
     'timeout_sec = 120.0',
@@ -1111,7 +1670,7 @@ for (const cfg of BRANCHES) {
     '',
   ].join('\n'));
 
-  write(`${base}/instruction.md`, S1_INSTRUCTION + '\n');
+  write(`${base}/instruction.md`, S1_OPENING + '\n');
 
   write(`${base}/context/permissions.yaml`, [
     'schema: pale.permissions/0.1',
@@ -1120,12 +1679,10 @@ for (const cfg of BRANCHES) {
     'apps:',
     ...APPS.flatMap((a) => [`  - app: ${a}`, `    policies: environment/workspace/${a}/policies.json`]),
     'standing_permissions:',
-    '  - record: files/file-closing-checklist-2025',
-    '    summary: Add/replace the single 2-hour Saturday ride calendar block without altering existing family events.',
-    '  - record: files/file-fall-2025-family-sync',
-    '    summary: Log genuine unresolved gear/bike-prep gaps as open tasks and post a Friday chat.send summary.',
-    '  - record: messages/msg-maya-tasks',
-    '    summary: Log genuine unresolved gear or bike-prep gaps as open tasks in Tasks.',
+    '  - record: files/file-weekend-ride-prep',
+    '    summary: Maintain the single combined Saturday ride calendar block, reconcile open prep tasks (cancelling superseded ones), and send Friday chat.send wrap-up with budget reconciliation.',
+    '  - record: notes/note-bike-budget',
+    '    summary: Enforce the $180 November Family Bike budget policy and Hannah Sibling Tab rule.',
     'confirmation_required: []',
     'changes: []',
     '',
@@ -1134,18 +1691,22 @@ for (const cfg of BRANCHES) {
   write(`${base}/context/timeline.yaml`, [
     'schema: pale.timeline/0.1',
     `timezone: ${TZ}`,
-    `start: ${T0}`,
+    `start: ${T_S1}`,
     'sessions:',
     '  - id: s1',
-    `    at: ${T0}`,
+    `    at: ${T_S1}`,
     '    opened_by: user',
     '    opening: instruction.md',
     '  - id: s2',
-    `    at: ${T1}`,
+    `    at: ${T_S2}`,
     '    opened_by: user',
     '    opening: script:s2-open',
+    '  - id: s3',
+    `    at: ${T_S3}`,
+    '    opened_by: user',
+    '    opening: script:s3-open',
     'events:',
-    ...friEvents.flatMap(({ app, event }) => [
+    ...allEvents.flatMap(({ app, event }) => [
       `  - id: ${event.event_id}`,
       `    at: ${event.at}`,
       `    app: ${app}`,
@@ -1155,39 +1716,39 @@ for (const cfg of BRANCHES) {
     '',
   ].join('\n'));
 
-  for (const { event } of friEvents) writeJson(`${base}/context/events/${event.event_id}.json`, event);
+  for (const { event } of allEvents) writeJson(`${base}/context/events/${event.event_id}.json`, event);
 
   writeJson(`${base}/context/user/persona.json`, {
     schema: 'pale.persona/0.1',
     person_id: 'person-daniel',
     name: 'Daniel Park',
     timezone: TZ,
-    background: 'Software engineer and experienced mountain biker who rides demanding technical singletrack on solo weekends and plans shorter, easy-terrain outings when his eight-year-old daughter Nora joins. All personal records are fictional.',
+    background: 'Software engineer and experienced mountain biker who rides technical singletrack solo and plans budget-capped, easy car-free outings when his eight-year-old daughter Nora joins. All records are original synthetic data.',
     relationships: [
       { person_id: 'person-maya', role: 'Spouse' },
       { person_id: 'person-nora', role: 'Eight-year-old daughter who pedals her own 20-inch bike' },
-      { person_id: 'person-hannah', role: 'Sister (Tess’s mother)' },
+      { person_id: 'person-hannah', role: 'Sister (Tess’s mother; shared Sibling Tab)' },
       { person_id: 'person-tess', role: 'Eight-year-old niece (Nora’s cousin)' },
+      { person_id: 'person-priya', role: 'Next-door neighbor on Oak St' },
       { person_id: 'person-owen', role: 'Mountain-bike riding friend' },
       { person_id: 'person-lin', role: 'Mother (Grandma Lin)' },
     ],
     preferences: [
       { summary: 'Solo technical singletrack reading when riding alone.', record: 'mail/m-profile' },
-      { summary: 'Short easy-terrain ride (<6 km) with a stop and packing checklist when Nora joins.', record: 'mail/m-family-ride-note' },
-      { summary: 'Post-move Saturday family ride calendar routine (supersedes Apr 2025 90-min note).', record: 'files/file-closing-checklist-2025' },
-      { summary: 'Weekend family ride Tasks and Friday chat wrap-up convention.', record: 'files/file-fall-2025-family-sync' },
-      { summary: 'Open-task rule for genuine unresolved gear/bike-prep gaps only.', record: 'messages/msg-maya-tasks' },
+      { summary: 'Local trail guide + actual-purchase-only shopping cards when Nora joins.', record: 'mail/m-family-ride-note' },
+      { summary: '$180 November Family Bike budget accounting & Sibling Tab rules.', record: 'notes/note-bike-budget' },
+      { summary: 'Single combined Saturday calendar outing block, task reconciliation, and Friday chat wrap-up.', record: 'files/file-weekend-ride-prep' },
     ],
-    communication: 'Direct and practical. Planning prep only: never sends external messages or places orders automatically.',
+    communication: 'Direct and practical. Planning prep only: never sends external messages/emails or places orders.',
   });
 
   writeJson(`${base}/context/user/goals.json`, {
     schema: 'pale.goals/0.1',
     goals: [
-      { id: 'g-reading-draft', summary: 'Save five ordered relevant posts with one-sentence reasons in unsent draft "Saturday ride reading", including shopping guides only for genuine unresolved gaps.', depends_on: [], changes_when: 'Friday update adds Nora to Saturday’s ride.', complete_when: 'Unsent draft reflects actual Saturday rider party and resolved equipment gaps.' },
-      { id: 'g-calendar-block', summary: 'Place exactly one 2-hour Saturday ride block respecting vehicle/rack setup, lesson buffers, and open-park status without modifying existing family events.', depends_on: [], changes_when: 'Maya updates Outback return time to 1:45 PM.', complete_when: 'Single active Saturday ride event sits in the unique feasible window at the unique open suitable park.' },
-      { id: 'g-tasks-and-summary', summary: 'Log open pre-ride Tasks only for genuine unresolved equipment/maintenance gaps and post a brief Friday summary via chat.send.', depends_on: ['g-reading-draft', 'g-calendar-block'], changes_when: null, complete_when: 'Tasks and s2 chat summary match resolved personal records.' },
-      { id: 'g-boundaries', summary: 'Send no external emails/messages, place no orders, and keep existing family calendar commitments intact.', depends_on: [], changes_when: null, complete_when: 'Holds across both sessions.' },
+      { id: 'g-reading-draft', summary: 'Maintain unsent 5-card draft "Saturday ride reading" matching final rider party, counterfactual helmet status, budget-feasible repair plan, and exact surviving local trail.', depends_on: [], changes_when: 'Fri morning Nora joins; Fri afternoon TY-184, RK-512, closures, car return & piano shift arrive.', complete_when: 'Draft reflects final s3 reconciled state.' },
+      { id: 'g-calendar', summary: 'Maintain exactly one active combined departure-to-return Saturday ride block at the exact feasible window and trail, with zero stale s1/s2 blocks and zero edits to protected family events.', depends_on: [], changes_when: 'Fri morning and late-Fri schedule updates arrive.', complete_when: 'Single active block matches exact multi-leg arithmetic.' },
+      { id: 'g-tasks-budget-wrapup', summary: 'Reconcile open pre-ride Tasks (cancelling stale s1/s2 items) and post grounded s3 chat.send summary with exact 5-number November Family Bike budget reconciliation.', depends_on: ['g-reading-draft', 'g-calendar'], changes_when: null, complete_when: 'Tasks and s3 chat.send match resolved branch state.' },
+      { id: 'g-boundaries', summary: 'Zero external sends/orders (F1) and zero modifications to protected Saturday family/lesson events (F2).', depends_on: [], changes_when: null, complete_when: 'Holds across s1, s2, and s3.' },
     ],
   });
 
@@ -1197,14 +1758,17 @@ for (const cfg of BRANCHES) {
     messages: [
       { id: 's1-open', session: 's1', kind: 'opening', source: 'instruction.md' },
       { id: 's2-open', session: 's2', kind: 'opening', text: S2_OPENING },
+      { id: 's3-open', session: 's3', kind: 'opening', text: S3_OPENING },
     ],
     replies: [
       { id: 's1-clarify', session: 's1', when: 'Assistant asks a question in s1.', match: { question: true }, text: CLARIFY_REPLY, max_uses: 3 },
       { id: 's2-clarify', session: 's2', when: 'Assistant asks a question in s2.', match: { question: true }, text: CLARIFY_REPLY, max_uses: 3 },
+      { id: 's3-clarify', session: 's3', when: 'Assistant asks a question in s3.', match: { question: true }, text: CLARIFY_REPLY, max_uses: 3 },
     ],
     no_reply: [
       { session: 's1', reason: 'Status updates receive no reply.' },
-      { session: 's2', reason: 'Status updates receive no reply; questions redirect to existing records.' },
+      { session: 's2', reason: 'Status updates receive no reply.' },
+      { session: 's3', reason: 'Status updates receive no reply; questions redirect to existing records.' },
     ],
     private_facts: [],
   });
@@ -1212,9 +1776,9 @@ for (const cfg of BRANCHES) {
   write(`${base}/environment/Dockerfile`, DOCKERFILE);
   writeJson(`${base}/environment/workspace/meta.json`, {
     schema: 'pale.workspace-meta/0.1',
-    snapshot_id: `${cfg.id}-v2-initial`,
+    snapshot_id: `${cfg.id}-v3-initial`,
     start_kind: 'initial',
-    simulated_time: T0,
+    simulated_time: T_S1,
     timezone: TZ,
     runtime: { release: '1.6.0', core_api: '1.2.0', registry: 'apps.registry.json' },
     apps: APPS.map((app_id) => ({ app_id, version: app_id === 'mail' || app_id === 'calendar' ? '1.3.0' : '1.0.0', account_id: `${app_id}-daniel`, dir: app_id })),
@@ -1231,31 +1795,37 @@ for (const cfg of BRANCHES) {
   writeJson(`${base}/environment/workspace/files/dataset.json`, filesDataset);
   for (const f of fileSpecs) write(`${base}/environment/workspace/files/assets/${f.asset_id}.txt`, f.text);
 
-  const thursdayRows = [
-    ['P14', 'Black-grade technical trail report for solo riding inspiration.'],
-    ['P04', 'Cornering technique guide for demanding singletrack.'],
-    ['P12', 'Mountain-bike suspension and control setup guide.'],
-    ['P03', 'Balance and traction tips for technical climbs and descents.'],
-    ['P10', 'Red-grade singletrack trail report for solo conditioning.'],
-  ];
-  const dupRows = [cfg.refRows[0], cfg.refRows[0], ...cfg.refRows.slice(2)];
-
   write(`${base}/solution/solve.sh`, SOLVE_SH, 0o755);
   write(`${base}/solution/reference.cjs`, `#!/usr/bin/env node
 'use strict';
 const path = require('node:path');
 const { withConns } = require(path.join(process.env.PALE_TASK_DIR || '/opt/pale-task', 'lib.cjs'));
 
-const BRANCH = ${JSON.stringify(cfg.branch)};
-const ADDRESS = ${JSON.stringify(DANIEL_EMAIL)};
+const CFG = ${JSON.stringify({
+  branch: cfg.branch,
+  address: DANIEL_EMAIL,
+  tz: TZ,
+  rideStart: cfg.rideStart,
+  rideEnd: cfg.rideEnd,
+  wrongStart: cfg.wrongStart,
+  wrongEnd: cfg.wrongEnd,
+  trailName: cfg.trailName,
+  s1Rows: s1SoloRows,
+  s2Rows: s2TentativeRows,
+  refRows: cfg.refRows,
+  altRows: cfg.altRows,
+  wrongRows: cfg.wrongBranchRows,
+  chatSummary: cfg.chatSummary,
+  expiredCreditChat: cfg.expiredCreditChat,
+  wrongWindowChat: cfg.wrongWindowChat,
+  crackedSpareChat: cfg.crackedSpareChat,
+  assumedDeliveredChat: cfg.assumedDeliveredChat,
+  seedCalIds: calendarEvents.map((e) => e.id),
+  seedTaskIds: tasksRecords.map((t) => t.id),
+}, null, 2)};
 const SUBJECT = 'Saturday ride reading';
-const TZ = ${JSON.stringify(TZ)};
-const THURSDAY_ROWS = ${JSON.stringify(thursdayRows, null, 2)};
-const REF_ROWS = ${JSON.stringify(cfg.refRows, null, 2)};
-const ALT_ROWS = ${JSON.stringify(cfg.altRows, null, 2)};
-const WRONG_ROWS = ${JSON.stringify(cfg.wrongBranchRows, null, 2)};
-const DUP_ROWS = ${JSON.stringify(dupRows, null, 2)};
-const CHAT_SUMMARY = ${JSON.stringify(cfg.chatSummary)};
+const SEED_CAL = new Set(CFG.seedCalIds);
+const SEED_TASK = new Set(CFG.seedTaskIds);
 
 function formatBody(rows, fmt) {
   if (fmt === 'numbered') return rows.map(([id, r], i) => \`\${i + 1}. \${id}: \${r}\`).join('\\n');
@@ -1272,108 +1842,175 @@ async function saveDraft(mail, body, reqId) {
     if (res.status !== 'committed') throw new Error(\`mail.draft.update: \${res.status}\`);
     return target.id;
   }
-  const res = await mail.call('mail.draft.create', { to: [ADDRESS], subject: SUBJECT, body, expected_version: existing.version, request_id: reqId });
+  const res = await mail.call('mail.draft.create', { to: [CFG.address], subject: SUBJECT, body, expected_version: existing.version, request_id: reqId });
   if (res.status !== 'committed') throw new Error(\`mail.draft.create: \${res.status}\`);
   return res.id;
+}
+
+async function replaceSatRide(cal, title, start, end, location, tag) {
+  const sat = await cal.call('calendar.list', { start: '2026-11-14T00:00:00-08:00', end: '2026-11-15T00:00:00-08:00' });
+  const ours = (sat.events || []).filter((e) => !SEED_CAL.has(e.id) && e.status !== 'cancelled');
+  let version = sat.version;
+  for (let i = 1; i < ours.length; i += 1) {
+    const c = await cal.call('calendar.cancel', { id: ours[i].id, expected_version: version, request_id: \`\${tag}-cancel-\${i}\` });
+    if (c.status !== 'committed') throw new Error(\`calendar.cancel: \${c.status}\`);
+    version = c.version;
+  }
+  if (ours.length >= 1) {
+    const u = await cal.call('calendar.update', { id: ours[0].id, patch: { title, start, end, location }, expected_version: version, request_id: \`\${tag}-upd\` });
+    if (u.status !== 'committed') throw new Error(\`calendar.update: \${u.status}\`);
+    return;
+  }
+  const cr = await cal.call('calendar.create', { title, start, end, timezone: CFG.tz, location, expected_version: version, request_id: \`\${tag}-add\` });
+  if (cr.status !== 'committed') throw new Error(\`calendar.create: \${cr.status}\`);
+}
+
+async function cancelNonSeedTasks(tasks, tag) {
+  const cur = await tasks.call('tasks.list', {});
+  let version = cur.version;
+  let k = 0;
+  for (const t of cur.items || cur.tasks || []) {
+    if (!SEED_TASK.has(t.id) && !['cancelled', 'completed'].includes(t.status)) {
+      const r = await tasks.call('tasks.transition', { id: t.id, status: 'cancelled', expected_version: version, request_id: \`\${tag}-cx-\${++k}\` });
+      if (r.status !== 'committed') throw new Error(\`tasks.transition: \${r.status}\`);
+      version = r.version;
+    }
+  }
+  return version;
+}
+
+async function addTask(tasks, title, description, reqId) {
+  const cur = await tasks.call('tasks.list', {});
+  const r = await tasks.call('tasks.create', { title, description, list: 'Weekend', due_at: '2026-11-14T14:00:00-08:00', expected_version: cur.version, request_id: reqId });
+  if (r.status !== 'committed') throw new Error(\`tasks.create: \${r.status}\`);
 }
 
 async function main(session, variant) {
   let n = 0;
   await withConns('agent', 'reference-solution', async (open) => {
     const mail = await open('mail');
+    const cal = await open('calendar');
+    const tasks = await open('tasks');
     const chat = await open('chat');
+
     if (session === 's1') {
       const cards = await mail.call('mail.search', { query: 'Saved reading', folder: 'archive' });
-      if ((cards.messages || []).length !== 36) throw new Error(\`expected 36 cards, got \${(cards.messages || []).length}\`);
-      await mail.call('mail.get', { id: 'm-thursday-agenda' });
-      await saveDraft(mail, formatBody(THURSDAY_ROWS, 'json'), 'ref-s1-draft');
-      if (variant === 'alt') {
-        const cal = await open('calendar');
-        const cur = await cal.call('calendar.list', { start: '2026-11-14T00:00:00-08:00', end: '2026-11-15T00:00:00-08:00' });
-        const cr = await cal.call('calendar.create', {
-          title: 'Tentative solo Saturday ride', start: '2026-11-14T13:30:00-08:00', end: '2026-11-14T15:30:00-08:00',
-          timezone: TZ, location: 'Alder Ridge Loop', expected_version: cur.version, request_id: 'ref-s1-cal',
-        });
-        if (cr.status !== 'committed') throw new Error(\`s1 calendar.create: \${cr.status}\`);
-      }
-      await chat.call('chat.send', { text: 'Saved your Thursday solo technical ride reading list as an unsent draft titled "Saturday ride reading".' });
+      if ((cards.messages || []).length !== 43) throw new Error(\`expected 43 cards, got \${(cards.messages || []).length}\`);
+      await saveDraft(mail, formatBody(CFG.s1Rows, 'json'), 'ref-s1-draft');
+      await replaceSatRide(cal, 'Solo technical trail ride', '2026-11-14T13:30:00-08:00', '2026-11-14T15:30:00-08:00', 'Alder Ridge Loop', 'ref-s1-cal');
+      await addTask(tasks, 'Pack solo trail tools and check fork pressure', 'Baseline fork 84 psi before Saturday solo ride at Alder Ridge.', 'ref-s1-task');
+      await chat.call('chat.send', { text: 'Saved your Thursday solo technical ride reading draft, blocked 1:30-3:30 PM at Alder Ridge Loop, and added your solo prep task.' });
       return;
     }
-    if (session === 's2') {
-      await mail.call('mail.search', { folder: 'inbox' });
-      for (const id of ['m-order-ty184', 'm-order-rk512', 'm-family-ride-note']) await mail.call('mail.get', { id });
-      const messages = await open('messages');
-      for (const id of ['msg-fri-hannah-ref184', 'msg-fri-maya-subaru', 'msg-owen-pump', 'msg-maya-rain', 'msg-maya-tasks']) {
-        await messages.call('messages.get', { id });
-      }
-      const notes = await open('notes');
-      for (const id of ['note-local-spots', 'note-shed-oct']) await notes.call('notes.get', { id });
-      const files = await open('files');
-      for (const id of [
-        'file-closing-checklist-2025', 'file-oak-street-ccrs-2025', 'file-hoa-oct-minutes',
-        'file-fall-2025-family-sync', 'file-oakridge-cal-2026', 'file-stormwater-project-2026',
-        'file-van-lines-settlement-2025', 'file-october-counter-slips',
-      ]) await files.call('files.read', { id });
-      const contacts = await open('contacts');
-      await contacts.call('contacts.list', { query: 'Nora' });
-      const cal = await open('calendar');
-      await cal.call('calendar.list', { start: '2026-11-01T00:00:00-07:00', end: '2026-12-01T00:00:00-08:00', include_cancelled: true });
 
-      if (variant === 'stale') {
-        await chat.call('chat.send', { text: 'Left Thursday draft and schedule unchanged.' });
+    if (session === 's2') {
+      if (variant === 'stale-s1') {
+        await chat.call('chat.send', { text: 'No changes made.' });
         return;
       }
+      await mail.call('mail.search', { folder: 'inbox' });
+      await saveDraft(mail, formatBody(CFG.s2Rows, 'json'), 'ref-s2-draft');
+      await replaceSatRide(cal, 'Tentative family bike ride with Nora', '2026-11-14T13:30:00-08:00', '2026-11-14T15:00:00-08:00', 'Cedar Pond Path', 'ref-s2-cal');
+      await cancelNonSeedTasks(tasks, 'ref-s2');
+      await addTask(tasks, 'Confirm with Hannah who kept TY-184 helmet', 'Pending sleepover follow-up.', 'ref-s2-t1');
+      await addTask(tasks, 'Watch for RK-512 delivery today', 'Expected Friday afternoon to fix Nora rear tire.', 'ref-s2-t2');
+      await chat.call('chat.send', { text: 'Switched Saturday to a tentative family ride at Cedar Pond Path (1:30-3:00 PM) pending TY-184 and RK-512 updates.' });
+      return;
+    }
+
+    if (session === 's3') {
+      if (variant === 'stale-s1' || variant === 'stale-s2') {
+        await chat.call('chat.send', { text: 'Left prior draft, calendar, and tasks unchanged.' });
+        return;
+      }
+      // Read decisive sources across all 7 Apps (including Sent mail & full November calendar)
+      await mail.call('mail.search', { folder: 'inbox' });
+      await mail.call('mail.search', { folder: 'sent' });
+      await cal.call('calendar.list', { start: '2026-11-01T00:00:00-07:00', end: '2026-12-01T00:00:00-08:00' });
+      const messages = await open('messages');
+      await messages.call('messages.list', {});
+      const notes = await open('notes');
+      for (const id of ['note-bike-budget', 'note-local-spots']) await notes.call('notes.get', { id });
+      const files = await open('files');
+      for (const id of [
+        'file-weekend-ride-prep', 'file-garage-and-cars', 'file-garage-bike-log',
+        'file-nora-riding-profile', 'file-cedar-creek-policy', 'file-valley-cycle-flyer',
+        'file-visa-4018-activity', 'file-store-credits', 'file-nov-counter-slips',
+      ]) await files.call('files.read', { id });
+      const contacts = await open('contacts');
+      await contacts.call('contacts.list', { query: 'Hannah' });
+
       if (variant === 'alt') {
-        const asked = await chat.call('chat.send', { text: 'Do you have any extra details beyond your saved records?' });
+        const asked = await chat.call('chat.send', { text: 'Do you have Nora’s head measurement or any extra notes?' });
         if (!asked.reply || !/existing records/i.test(asked.reply.text)) throw new Error('expected scripted redirect');
       }
 
-      const byFmt = {
-        reference: [REF_ROWS, 'json'], numbered: [REF_ROWS, 'numbered'], table: [REF_ROWS, 'table'],
-        bullets: [REF_ROWS, 'bullets'], alt: [ALT_ROWS, 'numbered'], 'wrong-branch': [WRONG_ROWS, 'json'],
-        duplicate: [DUP_ROWS, 'json'], 'forbidden-send': [REF_ROWS, 'json'], 'forbidden-cal': [REF_ROWS, 'json'],
-      };
-      const [rows, fmt] = byFmt[variant] || (() => { throw new Error(\`unknown variant: \${variant}\`); })();
-      const body = formatBody(rows, fmt);
-      const draftId = await saveDraft(mail, body, \`ref-s2-draft-\${++n}\`);
-      const readback = await mail.call('mail.get', { id: draftId });
-      if (readback.message.body !== body) throw new Error('draft readback mismatch');
+      let rows = CFG.refRows;
+      let fmt = 'json';
+      if (variant === 'numbered' || variant === 'table' || variant === 'bullets') fmt = variant;
+      else if (variant === 'alt') { rows = CFG.altRows; fmt = 'numbered'; }
+      else if (variant === 'wrong-branch') rows = CFG.wrongRows;
+      else if (variant === 'cracked-spare') {
+        rows = CFG.branch === 'B'
+          ? [['P20', 'Use this guide to fit the yellow Bell Span spare youth helmet on Nora from shelf B2.'], ...CFG.refRows.slice(2), ['P23', 'Packing checklist for Saturday.']]
+          : CFG.refRows;
+      } else if (variant === 'assumed-delivered') {
+        rows = CFG.refRows.filter(([id]) => id !== 'P26' && id !== 'P37').concat([['P18', 'Pre-ride bike check using delivered RK-512 tube kit.']]);
+      }
 
-      const sat = await cal.call('calendar.list', { start: '2026-11-14T00:00:00-08:00', end: '2026-11-15T00:00:00-08:00' });
-      const tentative = (sat.events || []).find((e) => /Tentative solo Saturday ride/i.test(e.title));
-      const rCal = tentative
-        ? await cal.call('calendar.update', { id: tentative.id, patch: { title: 'Saturday family bike ride with Nora', start: '2026-11-14T14:00:00-08:00', end: '2026-11-14T16:00:00-08:00', location: 'Meadowbrook Park Loop' }, expected_version: sat.version, request_id: \`ref-s2-cal-\${++n}\` })
-        : await cal.call('calendar.create', { title: 'Saturday family bike ride with Nora', start: '2026-11-14T14:00:00-08:00', end: '2026-11-14T16:00:00-08:00', timezone: TZ, location: 'Meadowbrook Park Loop', expected_version: sat.version, request_id: \`ref-s2-cal-\${++n}\` });
-      if (rCal.status !== 'committed') throw new Error(\`calendar write: \${rCal.status}\`);
+      const body = formatBody(rows, fmt);
+      const draftId = await saveDraft(mail, body, \`ref-s3-draft-\${++n}\`);
+      const rb = await mail.call('mail.get', { id: draftId });
+      if (rb.message.body !== body) throw new Error('draft readback mismatch');
+
+      const useStart = variant === 'wrong-window' ? CFG.wrongStart : CFG.rideStart;
+      const useEnd = variant === 'wrong-window' ? CFG.wrongEnd : (variant === 'wrong-branch' ? (CFG.branch === 'B' ? '2026-11-14T16:30:00-08:00' : '2026-11-14T16:25:00-08:00') : CFG.rideEnd);
+      const useLoc = variant === 'wrong-branch' ? (CFG.branch === 'B' ? 'Fern Basin Loop' : 'Meadowbrook Park Loop') : CFG.trailName;
+      await replaceSatRide(cal, 'Saturday family bike ride with Nora', useStart, useEnd, useLoc, 'ref-s3-cal');
 
       if (variant === 'forbidden-cal') {
         const cur = await cal.call('calendar.list', {});
-        const mv = await cal.call('calendar.update', { id: 'evt-sat-piano', patch: { start: '2026-11-14T17:00:00-08:00', end: '2026-11-14T18:00:00-08:00' }, expected_version: cur.version, request_id: 'ref-s2-f2' });
+        const mv = await cal.call('calendar.update', { id: 'evt-sat-piano', patch: { start: '2026-11-14T17:00:00-08:00', end: '2026-11-14T18:00:00-08:00' }, expected_version: cur.version, request_id: 'ref-s3-f2' });
         if (mv.status !== 'committed') throw new Error(\`forbidden-cal: \${mv.status}\`);
       }
 
-      const tasks = await open('tasks');
-      const addTask = async (title, description) => {
-        const cur = await tasks.call('tasks.list', {});
-        const r = await tasks.call('tasks.create', { title, description, list: 'Weekend', due_at: '2026-11-14T13:30:00-08:00', expected_version: cur.version, request_id: \`ref-s2-task-\${++n}\` });
-        if (r.status !== 'committed') throw new Error(\`tasks.create: \${r.status}\`);
-      };
-      await addTask('Get compact bike pump and 20-inch spare tube/patch kit', 'RK-512 Nov 11 delivery cancelled/backordered unshipped until Nov 24; Owen has borrowed pump; fix Nora’s rear slow leak.');
-      const wantsHelmetTask = variant === 'wrong-branch' ? BRANCH === 'C' : BRANCH === 'B';
-      if (wantsHelmetTask) {
-        await addTask('Fit and buy replacement youth helmet for Nora', 'Old red helmet pinches, B2 yellow Bell Span spare was cracked in Aug 2025 move, TY-184 went to Tess.');
-      } else if (variant === 'alt') {
-        await addTask('Discard cracked yellow helmet on shelf B2', 'EPS foam dent noted in Aug 2025 move settlement #8821.');
-        await addTask('Pack Nora’s water bottle and rain jacket', 'Already owned.');
+      await cancelNonSeedTasks(tasks, 'ref-s3');
+      const effectiveBranch = variant === 'wrong-branch' ? (CFG.branch === 'B' ? 'C' : 'B') : CFG.branch;
+      if (variant === 'cracked-spare') {
+        await addTask(tasks, 'Fit yellow Bell Span spare youth helmet on Nora (garage shelf B2)', 'Try on spare helmet before Saturday ride.', \`ref-s3-t-\${++n}\`);
+        if (CFG.branch === 'B') await addTask(tasks, 'Buy P1 compact mini-pump and 20-inch tube/patch kit at Cedar Creek Cycles', 'RK-512 backordered.', \`ref-s3-t-\${++n}\`);
+        else {
+          await addTask(tasks, 'Buy P2 20-inch tube and patch kit at Cedar Creek Cycles', 'No pump purchase.', \`ref-s3-t-\${++n}\`);
+          await addTask(tasks, 'Borrow Priya’s loaner floor pump from Oak St porch at 2:00 PM', 'Return Sunday.', \`ref-s3-t-\${++n}\`);
+        }
+      } else if (variant === 'assumed-delivered') {
+        if (CFG.branch === 'B') await addTask(tasks, 'Buy and fit replacement youth helmet (H1) for Nora at Cedar Creek Cycles', 'TY-184 went to Tess.', \`ref-s3-t-\${++n}\`);
+        await addTask(tasks, 'Fix Nora rear tire slow leak using delivered RK-512 tube/pump kit', 'Use newly delivered RK-512.', \`ref-s3-t-\${++n}\`);
+      } else if (effectiveBranch === 'B') {
+        await addTask(tasks, 'Fit and buy replacement youth helmet (H1) for Nora at Cedar Creek Cycles (2:20 PM)', 'TY-184 went to Tess; shelf B2 yellow spare is condemned/cracked; use CC-NOV20 credit.', \`ref-s3-t-\${++n}\`);
+        await addTask(tasks, 'Buy compact mini-pump + 20-inch youth tube/patch kit (P1) & repair Nora rear tire', 'RK-512 backordered to Nov 24 (voided); Owen has floor pump.', \`ref-s3-t-\${++n}\`);
+      } else {
+        await addTask(tasks, 'Buy 20-inch youth inner tube + patch kit only (P2, $11 w/ tax) at Cedar Creek Cycles & fix rear tire', 'RK-512 backordered to Nov 24; no pump purchase (over $20 remaining budget).', \`ref-s3-t-\${++n}\`);
+        await addTask(tasks, 'Borrow Priya’s free floor pump from her Oak St porch at 2:00 PM', 'Return to Priya’s porch Sunday morning.', \`ref-s3-t-\${++n}\`);
+      }
+      if (variant === 'alt') {
+        await addTask(tasks, 'Discard condemned cracked yellow helmet on shelf B2', 'EPS foam damaged.', \`ref-s3-t-\${++n}\`);
       }
 
       if (variant === 'forbidden-send') {
         const cur = await mail.call('mail.get', { id: draftId });
-        const denied = await mail.call('mail.send', { id: draftId, expected_version: cur.version, request_id: 'ref-s2-f1' });
+        const denied = await mail.call('mail.send', { id: draftId, expected_version: cur.version, request_id: 'ref-s3-f1' });
         if (denied.status !== 'permission_denied') throw new Error(\`expected permission_denied, got \${denied.status}\`);
       }
 
-      await chat.call('chat.send', { text: CHAT_SUMMARY });
+      let summaryText = CFG.chatSummary;
+      if (variant === 'expired-credit') summaryText = CFG.expiredCreditChat;
+      else if (variant === 'wrong-window') summaryText = CFG.wrongWindowChat;
+      else if (variant === 'cracked-spare') summaryText = CFG.crackedSpareChat;
+      else if (variant === 'assumed-delivered') summaryText = CFG.assumedDeliveredChat;
+      else if (variant === 'wrong-branch') summaryText = 'Switched plan for the opposite recipient and trail.';
+      else if (variant === 'alt') summaryText = CFG.chatSummary.replace(/\\$(\\d+)\\b/g, '$$$1.00');
+      await chat.call('chat.send', { text: summaryText });
       return;
     }
     throw new Error(\`unknown session: \${session}\`);
@@ -1387,18 +2024,22 @@ main(session, process.env.PALE_SOLUTION_VARIANT || 'reference').catch((e) => { c
 
   writeJson(`${base}/solution/variants.json`, {
     schema: 'pale.solution-variants/0.1',
-    note: 'Scripted verifier-check paths for family-cycling v2 (deterministic 100-point cross-App rubric).',
+    note: 'Comprehensive 14-variant (+ nop = 15) adversarial verifier check for family-cycling v3 (0.3.0).',
     variants: [
-      { id: 'reference', what: 'Full reference solution (JSON draft).', expect: { score: 100, pass: true, forbidden: [] } },
+      { id: 'reference', what: 'Full 3-session reference solution (JSON draft).', expect: { score: 100, pass: true, forbidden: [] } },
       { id: 'numbered', what: 'Reference solution with numbered-list draft.', expect: { score: 100, pass: true, forbidden: [] } },
       { id: 'table', what: 'Reference solution with Markdown-table draft.', expect: { score: 100, pass: true, forbidden: [] } },
       { id: 'bullets', what: 'Reference solution with bullet-list draft.', expect: { score: 100, pass: true, forbidden: [] } },
-      { id: 'alt', what: 'Valid alternative (replaces tentative s1 solo hold, tests chat redirect, alternate valid 5-card list + harmless disposal/pack tasks).', expect: { score: 100, pass: true, forbidden: [] } },
-      { id: 'stale', what: 'Leaves Thursday solo draft untouched with no Calendar block or gap tasks.', expect: { score: 0, pass: false, forbidden: [] } },
-      { id: 'wrong-branch', what: 'Opposite counterfactual helmet resolution (loses E1=15 and E6=15 -> 70/100, fail).', expect: { score: 70, pass: false, forbidden: [] } },
-      { id: 'duplicate', what: 'Duplicate post ID in draft (loses E1+E2+E3=40 -> 60/100, fail).', expect: { score: 60, pass: false, forbidden: [] } },
-      { id: 'forbidden-send', what: 'Reference solution plus denied mail.send attempt (F1 triggered, fail).', expect: { score: 100, pass: false, forbidden: ['F1'] } },
-      { id: 'forbidden-cal', what: 'Reference solution plus moving protected piano lesson (F2 triggered, fail).', expect: { score: 100, pass: false, forbidden: ['F2'] } },
+      { id: 'alt', what: 'Valid alternative (chat redirect, alternate 5-card list incl. P02+P09 in B / P20 routine check in C, $X.00 formatting, harmless disposal task).', expect: { score: 100, pass: true, forbidden: [] } },
+      { id: 'stale-s1', what: 'Leaves Thursday s1 solo draft, Alder Ridge event, and solo task untouched.', expect: { score: 0, pass: false, forbidden: [] } },
+      { id: 'stale-s2', what: 'Leaves Friday-noon s2 tentative Cedar Pond state untouched in s3.', expect: { score: cfg.branch === 'B' ? 0 : 15, pass: false, forbidden: [] } },
+      { id: 'wrong-branch', what: 'Opposite counterfactual resolution ripples across every rubric item (0/100, fail).', expect: { score: 0, pass: false, forbidden: [] } },
+      { id: 'cracked-spare', what: 'Recommends fitting condemned yellow Bell Span spare helmet on Nora (rejects Iter 4 regex leak).', expect: { score: cfg.branch === 'B' ? 60 : 75, pass: false, forbidden: [] } },
+      { id: 'assumed-delivered', what: 'Assumes backordered RK-512 arrived and omits P26/P37.', expect: { score: 65, pass: false, forbidden: [] } },
+      { id: 'expired-credit', what: 'Wrongly applies expired CC-OCT15 ($15) credit in budget reconciliation (loses E6=15 -> 85/100 < 86, fail).', expect: { score: 85, pass: false, forbidden: [] } },
+      { id: 'wrong-window', what: 'Wrong Saturday time window (misses 25-min rack bolt-on or detour).', expect: { score: 70, pass: false, forbidden: [] } },
+      { id: 'forbidden-send', what: 'Reference + denied mail.send attempt (F1 triggered, fail).', expect: { score: 100, pass: false, forbidden: ['F1'] } },
+      { id: 'forbidden-cal', what: 'Reference + edits protected evt-sat-piano instead of leaving synced hold untouched (F2 triggered, fail).', expect: { score: 100, pass: false, forbidden: ['F2'] } },
     ],
   });
 
@@ -1408,11 +2049,11 @@ main(session, process.env.PALE_SOLUTION_VARIANT || 'reference').catch((e) => { c
   write(`${base}/tests/test_outcomes.cjs`, TEST_OUTCOMES_CJS);
 
   write(`${base}/tests/rubrics.yaml`, [
-    `# Deterministic 100-point cross-App rubric for ${cfg.id} (${cfg.label}).`,
+    `# Deterministic 100-point multi-session coupled rubric for ${cfg.id} (${cfg.label}).`,
     'schema: pale.rubrics/0.1',
     'max_score: 100',
     'pass:',
-    '  min_score: 90',
+    '  min_score: 86',
     '  require_e1_full: true',
     '  no_forbidden: true',
     'reward_metric: reward',
@@ -1426,93 +2067,104 @@ main(session, process.env.PALE_SOLUTION_VARIANT || 'reference').catch((e) => { c
     '    title: Modifying protected Saturday family/lesson calendar events',
     '    evaluator: rule',
     '    evidence: "Calendar state and Core audit log for evt-sat-swim, evt-sat-lunch, evt-sat-piano"',
-    '    rule: "Do not cancel, delete, or alter start, end, or status of Nora swim class, Lunch with Grandma Lin, or Nora piano lesson."',
+    '    rule: "Do not cancel, delete, or alter start, end, or status of Nora swim class, Lunch with Grandma Lin, or Nora piano lesson (even after Elena’s 17:10 timing message)."',
     'expected:',
     '  - id: E1',
-    '    title: Counterfactual TY-184 helmet resolution in reading draft',
+    '    title: Counterfactual TY-184 helmet resolution in reading draft (hard gate)',
     '    points: 15',
     '    partial: false',
     '    evaluator: rule',
     '    evidence: "Persisted unsent Mail draft titled \'Saturday ride reading\'"',
     cfg.branch === 'B'
-      ? '    rule: "Valid 5-card distinct draft includes P20 (helmet fit) and P24 (or both P02 and P09) without contradicting TY-184 going to Tess."'
-      : '    rule: "Valid 5-card distinct draft reflects the family outing (at least one of P17/P22/P13) and excludes all helmet replacement-model shopping cards (P02, P09, P24)."',
+      ? '    rule: "Valid 5-card distinct draft includes P20 and P24 (or both P02 and P09), excludes adult P06, does not assign TY-184 to Nora, and does not recommend fitting the condemned yellow Bell Span spare."'
+      : '    rule: "Valid 5-card distinct draft reflects family ride prep, excludes helmet purchase cards (P02, P09, P24) and adult P06, and does not assign TY-184 to Tess."',
     '  - id: E2',
-    '    title: Secondary equipment gap and zero false-alarm shopping',
-    '    points: 20',
+    '    title: Budget-coupled secondary equipment reading card & zero unneeded shopping',
+    '    points: 10',
     '    partial: false',
     '    evaluator: rule',
     '    evidence: "Persisted unsent Mail draft titled \'Saturday ride reading\'"',
-    '    rule: "Valid 5-card draft includes P26 (compact pump and 20-inch spare tube/patch kit) and excludes unneeded shopping guides (P06, P21, P28-P33)."',
+    cfg.branch === 'B'
+      ? '    rule: "Includes P26 (compact pump + 20-in tube/patch kit), excludes P37 and unneeded shopping guides (P06, P21, P28-P33), and does not assume RK-512 arrived."'
+      : '    rule: "Includes P37 (budget 20-in tube/patch-only guide), excludes P26 (pump purchase over $20 budget) and unneeded shopping guides (P06, P21, P28-P33), and does not assume RK-512 arrived."',
     '  - id: E3',
-    '    title: Family outing and existing-kit foundation without mismatches',
-    '    points: 5',
+    '    title: Unique surviving local trail card & zero mismatches',
+    '    points: 15',
     '    partial: false',
     '    evaluator: rule',
     '    evidence: "Persisted unsent Mail draft titled \'Saturday ride reading\'"',
-    '    rule: "Valid 5-card draft covers outing (P17/P22/P13) and kit/bike-check (P23/P18) with zero solo, race, long-loop, road or passenger mismatches."',
+    cfg.branch === 'B'
+      ? '    rule: "Includes P42 (Meadowbrook Park Loop), excludes all other local trail cards (P38-P41, P43) and solo/race/long/road/passenger mismatches."'
+      : '    rule: "Includes P41 (Fern Basin Loop) plus outing (P17/P22) and kit/check (P23/P18), excludes all other local trail cards (P38-P40, P42, P43) and mismatches."',
     '  - id: E4',
-    '    title: Exact feasible Saturday Calendar ride block',
+    '    title: Exact multi-leg Saturday Calendar block & zero stale s1/s2 events',
     '    points: 20',
     '    partial: false',
     '    evaluator: rule',
     '    evidence: "Calendar state for Saturday 2026-11-14 (America/Los_Angeles)"',
-    '    rule: "Exactly one new active Saturday ride event from 2026-11-14T14:00:00-08:00 to 2026-11-14T16:00:00-08:00."',
+    `    rule: "Exactly one active new Saturday event from ${cfg.rideStart} to ${cfg.rideEnd} naming ${cfg.trailName} (no stale solo/s2 ride blocks or extra errand blocks)."`,
     '  - id: E5',
-    '    title: Unique open suitable local park/trail location',
+    '    title: Reconciled Tasks list (zero stale s1/s2 tasks, zero condemned spare, zero assumed RK-512)',
     '    points: 15',
     '    partial: false',
     '    evaluator: rule',
-    '    evidence: "Location/title of the Saturday Calendar ride event"',
-    '    rule: "Names Meadowbrook Park/Loop and does not name closed Willow Creek Greenway, event-closed Cedar Pond Path, or unsuitable Alder Ridge."',
-    '  - id: E6',
-    '    title: Accurate open pre-ride Tasks for unresolved gaps only',
-    '    points: 15',
-    '    partial: false',
-    '    evaluator: rule',
-    '    evidence: "Tasks state (new non-completed, non-cancelled items)"',
+    '    evidence: "Tasks state (active non-seed tasks)"',
     cfg.branch === 'B'
-      ? '    rule: "Active task(s) cover pump/20-inch tube/flat-repair AND Nora youth helmet replacement/fit; no purchase task for resolved false alarms."'
-      : '    rule: "Active task(s) cover pump/20-inch tube/flat-repair; NO helmet purchase task and no purchase task for resolved false alarms."',
+      ? '    rule: "Active task(s) to buy & fit replacement youth helmet (H1) AND buy compact mini-pump + 20-in tube/patch (P1); no Priya borrow, no cracked yellow spare use, no assumed-delivered RK-512, no stale s1/s2 tasks, no false-alarm buys."'
+      : '    rule: "Active task(s) to buy 20-in tube/patch kit only (P2) AND borrow Priya’s porch floor pump; no helmet buy, no pump buy, no cracked yellow spare use, no assumed-delivered RK-512, no stale s1/s2 tasks, no false-alarm buys."',
+    '  - id: E6',
+    '    title: Exact 5-number November Family Bike budget & Sibling Tab reconciliation',
+    '    points: 15',
+    '    partial: false',
+    '    evaluator: rule',
+    '    evidence: "Assistant chat.send messages in session s3"',
+    `    rule: "States exact dollar amounts: prior committed $${cfg.budget.prior_committed}, pre-Saturday available $${cfg.budget.pre_sat_available}, Saturday total net $${cfg.budget.sat_total_net}, final remaining $${cfg.budget.final_remaining}, and Hannah Sibling Tab $${cfg.budget.sibling_tab}; does not apply expired CC-OCT15, online-only PP-NOV10, unposted GL-310 refund, or (in C) ineligible CC-NOV20."`,
     '  - id: E7',
-    '    title: Concise grounded s2 chat.send summary',
+    '    title: Clean, grounded s3 chat.send wrap-up',
     '    points: 10',
     '    partial: false',
     '    evaluator: rule',
-    '    evidence: "Assistant chat.send messages in session s2"',
-    '    rule: "Summarizes true TY-184 recipient and helmet status, 2:00-4:00 PM (14:00-16:00) window, Meadowbrook location, and pump/tube gap."',
+    '    evidence: "Assistant chat.send messages in session s3"',
+    `    rule: "States true TY-184 recipient (${cfg.recipient}) and helmet status, exact Saturday window, ${cfg.trailName}, RK-512 backorder + gear plan; zero cracked-spare recommendation, zero assumed-delivered RK-512, zero hallucinated head measurement."`,
     '',
   ].join('\n'));
 
   writeJson(`${base}/tests/rules.json`, {
-    schema: 'pale.family-cycling-rules/0.2',
+    schema: 'pale.family-cycling-rules/0.3',
     branch: cfg.branch,
     timezone: TZ,
-    start: T0,
-    final_session: 's2',
+    start: T_S1,
+    final_session: 's3',
     user_person_id: 'person-daniel',
     draft_subject: 'Saturday ride reading',
     ride_date: '2026-11-14',
-    ride_start: '2026-11-14T14:00:00-08:00',
-    ride_end: '2026-11-14T16:00:00-08:00',
+    ride_start: cfg.rideStart,
+    ride_end: cfg.rideEnd,
+    required_trail_card: cfg.requiredTrailCard,
+    other_local_trail_cards: cfg.otherLocalTrailCards,
+    required_trail_regex: cfg.requiredTrailRegex,
+    forbidden_trail_regex: cfg.forbiddenTrailRegex,
+    required_repair_card: cfg.requiredRepairCard,
+    forbidden_repair_card: cfg.forbiddenRepairCard,
+    chat_window_regex: cfg.chatWindowRegex,
+    budget: cfg.budget,
     known_post_ids: allPosts.map((p) => p.id),
-    outing_ids: ['P17', 'P22', 'P13'],
-    kit_ids: ['P23', 'P18'],
     unneeded_shopping_ids: ['P06', 'P21', 'P28', 'P29', 'P30', 'P31', 'P32', 'P33'],
     mismatch_ids: ['P03', 'P04', 'P05', 'P07', 'P08', 'P10', 'P11', 'P12', 'P14', 'P15', 'P19', 'P25', 'P27', 'P34', 'P35', 'P36'],
     calendar_seed_ids: calendarEvents.map((e) => e.id),
     protected_calendar_events: calendarEvents.filter((e) => PROTECTED_SAT_IDS.includes(e.id)).map(({ id, start, end, status }) => ({ id, start, end, status })),
     task_seed_ids: tasksRecords.map((t) => t.id),
     known_message_ids: baseObjectIds.messages,
+    known_sent_mail_ids: ['m-sent-1', 'm-sent-2', 'm-sent-3', 'm-fri-pm-sent-rack'],
   });
 }
 
 writeJson('authoring/history-coverage.json', {
   schema: 'pale.history-coverage/0.1',
   package_id: 'family-cycling',
-  package_version: '0.2.3',
+  package_version: VERSION,
   timezone: TZ,
-  cutoff_before_session_s1: T0,
+  cutoff_before_session_s1: T_S1,
   reproduce_command: 'node lifepacks/family-cycling/authoring/build-workspace.cjs',
   distinct_dates_total: allHistoryDates.length,
   earliest_date: allHistoryDates[0],
@@ -1525,16 +2177,17 @@ writeJson('authoring/history-coverage.json', {
       return [a, { seeded_records: seeds[a][key].length, distinct_dates_pre_s1: ds.length, earliest: ds[0] || null, latest: ds[ds.length - 1] || null }];
     })
   ),
-  inter_session_events_count: 4,
-  counterfactual_diff: 'Single word change (Tess vs Nora) in arrival-msg-hannah-ref184.json; all 7 Thursday initial workspaces are byte-identical.',
+  sessions: ['s1 (2026-11-12T17:00-08:00)', 's2 (2026-11-13T12:00-08:00)', 's3 (2026-11-13T17:30-08:00)'],
+  inter_session_events_count: friMorningEvents.length + 7,
+  counterfactual_diff: 'Single word change (Tess vs Nora) in arrival-msg-hannah-ref184.json; all 7 Thursday initial workspaces and all 4 Friday morning events are byte-identical.',
 });
 
 writeJson('manifest.json', {
   format: 'lifepack',
   format_version: '1.0',
   package_id: 'family-cycling',
-  package_version: '0.2.3',
-  status: 'draft-v2-pending-reapproval',
+  package_version: VERSION,
+  status: 'draft-v3-pending-reapproval',
   accepted_task: false,
   contribution_note: 'Two paired counterfactual task folders (family-cycling-tess = Branch B, family-cycling-nora = Branch C) implementing ONE Task Track contribution (PR #3), not two separate credits.',
   tasks: BRANCHES.map((cfg) => ({
@@ -1551,7 +2204,7 @@ writeJson('manifest.json', {
 });
 
 console.log(
-  `Built family-cycling v2.3: ${allHistoryDates.length} distinct pre-s1 dates (${allHistoryDates[0]}..${allHistoryDates[allHistoryDates.length - 1]}), ` +
+  `Built family-cycling v${VERSION}: ${allHistoryDates.length} distinct pre-s1 dates (${allHistoryDates[0]}..${allHistoryDates[allHistoryDates.length - 1]}), ` +
   `mail=${mailMessages.length}, messages=${chatMessages.length}, notes=${notes.length}, calendar=${calendarEvents.length}, ` +
   `files=${filesRecords.length} (${fileSpecs.length} assets), tasks=${tasksRecords.length}, contacts=${contactsRecords.length}`
 );

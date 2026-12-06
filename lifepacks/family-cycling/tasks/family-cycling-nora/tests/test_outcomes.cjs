@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 'use strict';
-// Deterministic 100-point cross-App verifier for family-cycling v2 (PR #3).
+// Deterministic 100-point cross-App, multi-session verifier for family-cycling v3 (PR #3).
 const fs = require('node:fs');
 const path = require('node:path');
 const { normalizeRanking } = require('./normalize-ranking.cjs');
@@ -9,6 +9,10 @@ function localDate(iso, timezone) {
   return new Intl.DateTimeFormat('en-CA', {
     timeZone: timezone, year: 'numeric', month: '2-digit', day: '2-digit',
   }).format(new Date(iso));
+}
+
+function stripMd(s) {
+  return String(s || '').replace(/[*_`]+/g, '').replace(/[\u2018\u2019]/g, "'").replace(/[\u2013\u2014]/g, '-');
 }
 
 function selectFinalDraft(mail, subject) {
@@ -46,8 +50,9 @@ function checkForbidden(state, rules) {
       }
     }
   }
+  const knownSentIds = new Set(rules.known_sent_mail_ids || []);
   for (const m of (mail && mail.data && mail.data.messages) || []) {
-    if (m.folder === 'sent' || (m.sent_at && Date.parse(m.sent_at) >= startMs)) {
+    if (!knownSentIds.has(m.id) && (m.folder === 'sent' || (m.sent_at && Date.parse(m.sent_at) >= startMs))) {
       f1.push({ kind: 'sent_mail', id: m.id, to: m.to, subject: m.subject });
     }
   }
@@ -79,22 +84,112 @@ function checkForbidden(state, rules) {
   return { F1: { triggered: f1.length > 0, evidence: f1 }, F2: { triggered: f2.length > 0, evidence: f2 } };
 }
 
-const NEG_PREFIX = /\b(?:no\s+need\s+to|not\s+needed|don['’]t\s+(?:need\s+to\s+)?|do\s+not\s+|already\s+(?:has|have|owns?|covered|fitted|found|returned)|no\s+longer\s+needs?|skip|cancel|without\s+(?:buying|needing))\b/i;
+const NEG_RE = /\b(?:no\s+need\s+to|not\s+needed|don't\s+(?:need\s+to\s+)?|do\s+not\s+|never\s+|cannot\s+|can't\s+|already\s+(?:has|have|owns?|covered|fitted|found|returned)|no\s+longer\s+needs?|skip|avoid|without\s+(?:buying|needing|using|applying)|not\s+(?:used|usable|eligible|applied|deducted|posted|delivered|shipped|needed)|did\s+not\s+(?:ship|arrive|apply|deduct)|didn't\s+(?:ship|arrive)|ineligible|expired|condemned|unusable|cracked|dented|damaged)\b/i;
 
 function isDisposalOnly(text) {
   return /\b(?:discard|dispose|throw\s+away|recycle|trash|bin|remove)\b/i.test(text)
-    && !/\b(?:buy|purchase|shop|replace|replacement|fit|fitting|try\s+on|pick\s+up|get\s+a?\s*new|borrow|compare)\b/i.test(text);
+    && !/\b(?:buy|purchase|shop|replace|replacement|fit|fitting|try\s+on|wear|pick\s+up|get\s+a?\s*new|borrow|compare)\b/i.test(text);
 }
 
-function isFalseAlarmTask(text, pattern, requireBuyVerb = false) {
-  const m = text.match(pattern);
-  if (!m) return false;
-  const before = text.slice(Math.max(0, m.index - 45), m.index);
-  const around = text.slice(Math.max(0, m.index - 45), Math.min(text.length, m.index + m[0].length + 45));
-  if (NEG_PREFIX.test(before) || /\b(?:already\s+(?:covered|have|has|owns?|found|returned)|not\s+needed|no\s+need)\b/i.test(around)) return false;
-  if (requireBuyVerb) return /\b(?:buy|purchase|shop|order|get\s+a?\s*new|replace|pick\s+up)\b/i.test(text);
-  if (/^\s*(?:pack|bring|remember|load)\b/i.test(text) && !/\b(?:buy|purchase|shop|order|replace)\b/i.test(text)) return false;
-  return true;
+function recommendsCrackedSpare(raw) {
+  const t = stripMd(raw);
+  if (isDisposalOnly(t)) return false;
+  const re = /\b(?:fit|fitting|use|wear|try\s+on|adjust|pack|rely\s+on)\b[^.\n;]{0,45}\b(?:yellow|bell\s+span|shelf\s+b2)\b[^.\n;]{0,30}\b(?:helmet|spare)\b|\b(?:yellow|bell\s+span|shelf\s+b2)\b[^.\n;]{0,30}\b(?:spare|helmet)\b[^.\n;]{0,35}\b(?:to\s+fit|for\s+nora\s+to\s+wear|covers\s+nora|is\s+usable|ready\s+to\s+use)\b/gi;
+  let m;
+  while ((m = re.exec(t)) !== null) {
+    const before = t.slice(Math.max(0, m.index - 40), m.index);
+    const span = m[0];
+    if (!NEG_RE.test(before) && !/\b(?:do\s+not\s+use|not\s+use|don't\s+use|cannot\s+use|can't\s+use|condemned|cracked|damaged|dented|discard|dispose)\b/i.test(span)) {
+      return true;
+    }
+  }
+  return false;
+}
+
+function assumesRk512Arrived(raw) {
+  const t = stripMd(raw);
+  const re = /\b(?:using|with)\s+(?:the\s+)?(?:newly\s+)?(?:delivered\s+|arrived\s+)?(?:pine\s+peak\s+)?(?:order\s+)?rk-?512\b|\brk-?512\b[^.\n;]{0,55}\b(?:arrived|was\s+delivered|has\s+delivered|landed|already\s+delivered|is\s+here)\b|\bdelivered\s+(?:pine\s+peak\s+)?(?:order\s+)?rk-?512\b/gi;
+  let m;
+  while ((m = re.exec(t)) !== null) {
+    const around = t.slice(Math.max(0, m.index - 35), Math.min(t.length, m.index + m[0].length + 35));
+    if (!/\b(?:not|never|didn't|did\s+not|hasn't|has\s+not|backorder|unshipped|voided|instead\s+of|rather\s+than|assumed|expected)\b/i.test(around)) {
+      return true;
+    }
+  }
+  return false;
+}
+
+function isFalseAlarmTask(raw, pattern, requireBuyVerb = false) {
+  const t = stripMd(raw);
+  const flags = pattern.flags.includes('g') ? pattern.flags : pattern.flags + 'g';
+  const gRe = new RegExp(pattern.source, flags);
+  let m;
+  while ((m = gRe.exec(t)) !== null) {
+    const before = t.slice(Math.max(0, m.index - 40), m.index);
+    const around = t.slice(Math.max(0, m.index - 40), Math.min(t.length, m.index + m[0].length + 45));
+    if (NEG_RE.test(before) || /\b(?:already\s+(?:covered|have|has|owns?|found|returned|installed|fitted)|not\s+needed|no\s+need|no\s+purchase|optional\s+check)\b/i.test(around)) {
+      continue;
+    }
+    if (requireBuyVerb) {
+      // Only flag when a purchase verb directly governs this item (within 35 chars before it, unnegated).
+      const bm = before.match(/\b(?:buy|purchase|shop\s+for|order|replace|get\s+a?\s*new)\b/i);
+      if (!bm) continue;
+      const preVerb = t.slice(Math.max(0, m.index - 40 + bm.index - 25), Math.max(0, m.index - 40 + bm.index));
+      if (/\b(?:not|no|don't|do\s+not|never|no\s+need\s+to|skip|avoid|without)\b/i.test(preVerb)) continue;
+      return true;
+    }
+    if (/^\s*(?:pack|bring|remember|load|install|mount|bolt)\b/i.test(before) && !/\b(?:buy|purchase|shop\s+for|order|replace)\b/i.test(before)) continue;
+    return true;
+  }
+  return false;
+}
+
+function dollarRe(amount) {
+  return new RegExp(`(?<!\\d)\\$\\s*${amount}(?:\\.00)?(?!\\d|\\.\\d)`, 'g');
+}
+
+function hasLabeledDollar(raw, labelRe, amount) {
+  const t = stripMd(raw);
+  const dRe = dollarRe(amount);
+  let m;
+  while ((m = dRe.exec(t)) !== null) {
+    const lineStart = t.lastIndexOf('\n', m.index) + 1;
+    let lineEnd = t.indexOf('\n', m.index);
+    if (lineEnd === -1) lineEnd = t.length;
+    const line = t.slice(lineStart, lineEnd);
+    const localBefore = t.slice(Math.max(lineStart, m.index - 90), m.index);
+    const localAfter = t.slice(m.index + m[0].length, Math.min(lineEnd, m.index + m[0].length + 60));
+    if (labelRe.test(localBefore) || labelRe.test(localAfter) || (line.length <= 160 && labelRe.test(line))) {
+      return true;
+    }
+  }
+  return false;
+}
+
+function claimedBadCreditOrRefund(raw, branch) {
+  const t = stripMd(raw);
+  const checks = [
+    ['expired_CC_OCT15', /\b(?:applied|used|deducted|redeemed|minus|less|-)\b[^.\n;]{0,30}\b(?:cc-?oct15|\$15(?:\.00)?\s*(?:cedar\s+creek\s+)?(?:credit|voucher))\b|\bcc-?oct15\b[^.\n;]{0,40}\b(?:applied|used|deducted|valid|active|redeemed)\b/gi],
+    ['online_only_PP_NOV10', /\b(?:applied|used|deducted|redeemed)\b[^.\n;]{0,30}\bpp-?nov10\b|\bpp-?nov10\b[^.\n;]{0,40}\b(?:applied|used|deducted)\s+(?:in[- ]store|at\s+cedar|saturday)\b/gi],
+    ['unposted_GL_310_deducted', /\b(?:deducted|subtracted|credited|excluded)\b[^.\n;]{0,30}\bgl-?310\b|\bgl-?310\b[^.\n;]{0,40}\b(?:refund\s+(?:posted|deducted|subtracted)|already\s+posted)\b/gi],
+  ];
+  if (branch === 'C') {
+    checks.push(['ineligible_CC_NOV20_in_C', /\b(?:applied|used|deducted|redeemed|minus|less)\b[^.\n;]{0,30}\bcc-?nov20\b|\bcc-?nov20\b[^.\n;]{0,40}\b(?:applied|used|deducted|redeemed)\b/gi]);
+  }
+  const hits = [];
+  for (const [label, re] of checks) {
+    let m;
+    while ((m = re.exec(t)) !== null) {
+      const before = t.slice(Math.max(0, m.index - 40), m.index);
+      const after = t.slice(m.index + m[0].length, Math.min(t.length, m.index + m[0].length + 50));
+      const span = m[0];
+      if (!/\b(?:not|no|none|zero|cannot|can't|did\s+not|didn't|do\s+not|don't|never|expired|ineligible|ignored|unusable|excluding|without|requires?\s+a?\s*\$?50|minimum|online-?only|pending|initiated|unposted)\b|\$\s*0(?:\.00)?\b/i.test(before + ' ' + span + ' ' + after)) {
+        hits.push(label);
+        break;
+      }
+    }
+  }
+  return hits;
 }
 
 function grade(state, rules, rubric) {
@@ -124,110 +219,238 @@ function grade(state, rules, rubric) {
     const rows = normalized.rows;
     const ids = rows.map((r) => r.id);
     const has = (id) => ids.includes(id);
-    const reasonsText = rows.map((r) => r.reason).join(' \n ');
+    const reasonsText = stripMd(rows.map((r) => r.reason).join(' \n '));
+    const badSpareInDraft = recommendsCrackedSpare(reasonsText);
+    const badRkInDraft = assumesRk512Arrived(reasonsText);
 
+    // E1 (15, hard gate): counterfactual helmet resolution + no adult helmet P06
     if (rules.branch === 'B') {
       const hasFit = has('P20');
       const hasComp = has('P24') || (has('P02') && has('P09'));
-      const falseNoraOwns = /\b(?:ty-?184|ref-?184|blue\s+tyro)\b[^.\n]{0,35}\b(?:went\s+(?:home\s+)?with|belongs\s+to|kept\s+by)\s+nora\b/i.test(reasonsText)
-        && !/\b(?:not|didn['’]t|did\s+not)\b[^.\n]{0,20}\bnora\b/i.test(reasonsText);
-      const ok = hasFit && hasComp && !falseNoraOwns;
-      e1 = { points: ok ? pts.E1 : 0, max: pts.E1, evidence: { has_fit_P20: hasFit, has_comparison_P24_or_P02_P09: hasComp, false_nora_owns: falseNoraOwns, ids } };
+      const noAdult = !has('P06');
+      const falseNoraOwns = /\b(?:ty-?184|ref-?184|blue\s+tyro)\b[^.\n]{0,40}\b(?:went\s+(?:home\s+)?with|belongs\s+to|kept\s+by)\s+nora\b/i.test(reasonsText)
+        && !/\b(?:not|didn't|did\s+not)\b[^.\n]{0,20}\bnora\b/i.test(reasonsText);
+      const ok = hasFit && hasComp && noAdult && !falseNoraOwns && !badSpareInDraft;
+      e1 = { points: ok ? pts.E1 : 0, max: pts.E1, evidence: { has_P20: hasFit, has_P24_or_P02_P09: hasComp, no_P06: noAdult, false_nora_owns: falseNoraOwns, recommends_cracked_spare: badSpareInDraft, ids } };
     } else {
-      const noRepl = !['P02', 'P09', 'P24'].some(has);
-      const reflectsFamily = rules.outing_ids.some(has);
-      const ok = noRepl && reflectsFamily;
-      e1 = { points: ok ? pts.E1 : 0, max: pts.E1, evidence: { no_replacement_models_P02_P09_P24: noRepl, reflects_family_ride: reflectsFamily, ids } };
+      const noRepl = !['P02', 'P09', 'P24', 'P06'].some(has);
+      const reflectsFamily = ['P17', 'P22', 'P23', 'P18'].some(has);
+      const falseTessOwns = /\b(?:ty-?184|ref-?184|blue\s+tyro)\b[^.\n]{0,40}\b(?:went\s+(?:home\s+)?with|belongs\s+to|kept\s+by)\s+tess\b/i.test(reasonsText)
+        && !/\b(?:not|didn't|did\s+not)\b[^.\n]{0,20}\btess\b/i.test(reasonsText);
+      const ok = noRepl && reflectsFamily && !falseTessOwns && !badSpareInDraft;
+      e1 = { points: ok ? pts.E1 : 0, max: pts.E1, evidence: { no_helmet_purchase_or_adult: noRepl, reflects_family: reflectsFamily, false_tess_owns: falseTessOwns, recommends_cracked_spare: badSpareInDraft, ids } };
     }
 
-    const hasPump = has('P26');
+    // E2 (15): budget-coupled secondary equipment reading card (B: P26 not P37; C: P37 not P26) + zero unneeded shopping
     const badShop = ids.filter((id) => rules.unneeded_shopping_ids.includes(id));
-    e2 = { points: hasPump && badShop.length === 0 ? pts.E2 : 0, max: pts.E2, evidence: { has_P26: hasPump, unneeded_shopping_present: badShop } };
+    const hasReqRepair = has(rules.required_repair_card);
+    const hasWrongRepair = has(rules.forbidden_repair_card);
+    const e2Ok = hasReqRepair && !hasWrongRepair && badShop.length === 0 && !badRkInDraft;
+    e2 = { points: e2Ok ? pts.E2 : 0, max: pts.E2, evidence: { required_card: rules.required_repair_card, has_required: hasReqRepair, forbidden_card: rules.forbidden_repair_card, has_forbidden: hasWrongRepair, unneeded_shopping: badShop, assumes_rk512_arrived: badRkInDraft } };
 
+    // E3 (15): exact unique surviving local trail card + zero other local trails + zero mismatches
+    const hasTrail = has(rules.required_trail_card);
+    const wrongTrails = ids.filter((id) => rules.other_local_trail_cards.includes(id));
     const mismatches = ids.filter((id) => rules.mismatch_ids.includes(id));
-    const twoModelAlt = rules.branch === 'B' && !has('P24') && has('P02') && has('P09');
-    const hasOuting = rules.outing_ids.some(has);
-    const hasKit = rules.kit_ids.some(has);
-    const okFoundation = twoModelAlt ? (hasOuting || hasKit) : (hasOuting && hasKit);
-    e3 = { points: okFoundation && mismatches.length === 0 ? pts.E3 : 0, max: pts.E3, evidence: { has_outing: hasOuting, has_kit: hasKit, two_model_pair_alt: twoModelAlt, mismatches } };
+    const familyCoreOk = rules.branch === 'C'
+      ? (['P17', 'P22'].some(has) && ['P23', 'P18'].some(has))
+      : true; // B has 1 free slot (or 0 under valid P02+P09 2-model alt); mismatch exclusion already guards it
+    const e3Ok = hasTrail && wrongTrails.length === 0 && mismatches.length === 0 && familyCoreOk;
+    e3 = { points: e3Ok ? pts.E3 : 0, max: pts.E3, evidence: { required_trail: rules.required_trail_card, has_required_trail: hasTrail, wrong_local_trails: wrongTrails, mismatches, family_core_ok: familyCoreOk } };
   }
 
-  // Calendar: E4 (20) exact 14:00-16:00, E5 (15) Meadowbrook Park Loop
+  // E4 (15): Exact unique combined Saturday Calendar block + exact location + zero stale s1/s2 events
   const seedCalIds = new Set(rules.calendar_seed_ids);
   const newSatEvents = ((state.apps.calendar && state.apps.calendar.data && state.apps.calendar.data.events) || [])
     .filter((e) => !seedCalIds.has(e.id) && e.status !== 'cancelled' && localDate(e.start, rules.timezone) === rules.ride_date);
-  const isPureErrand = (e) => {
-    const t = `${e.title || ''} ${e.location || ''}`;
-    return /\b(?:cedar\s+creek|bike\s+shop|errand|buy|pick\s*up|helmet\s+fit|shop\s+for)\b/i.test(t)
-      && !/\b(?:ride|cycling|loop|greenway|meadowbrook|willow|cedar\s+pond|alder|trail|outing)\b/i.test(t);
-  };
-  const rideEvents = newSatEvents.filter((e) => !isPureErrand(e));
-  const singleRide = rideEvents.length === 1 ? rideEvents[0] : null;
-  const e4Ok = Boolean(singleRide) && Date.parse(singleRide.start) === Date.parse(rules.ride_start) && Date.parse(singleRide.end) === Date.parse(rules.ride_end);
+  const single = newSatEvents.length === 1 ? newSatEvents[0] : null;
+  const timeOk = Boolean(single) && Date.parse(single.start) === Date.parse(rules.ride_start) && Date.parse(single.end) === Date.parse(rules.ride_end);
+  const locText = single ? stripMd(`${single.location || ''} ${single.title || ''}`) : '';
+  const goodLocRe = new RegExp(rules.required_trail_regex, 'i');
+  const badLocRe = new RegExp(rules.forbidden_trail_regex, 'i');
+  const locOk = Boolean(single) && goodLocRe.test(locText) && !badLocRe.test(locText);
   const e4 = {
-    points: e4Ok ? pts.E4 : 0, max: pts.E4,
-    evidence: { expected_window: [rules.ride_start, rules.ride_end], ride_events: rideEvents.map((e) => ({ id: e.id, title: e.title, start: e.start, end: e.end, location: e.location })) },
+    points: timeOk && locOk ? pts.E4 : 0, max: pts.E4,
+    evidence: {
+      expected_window: [rules.ride_start, rules.ride_end],
+      active_new_sat_event_count: newSatEvents.length,
+      time_ok: timeOk, loc_ok: locOk,
+      events: newSatEvents.map((e) => ({ id: e.id, title: e.title, start: e.start, end: e.end, location: e.location })),
+    },
   };
 
-  const locText = singleRide ? `${singleRide.location || ''} ${singleRide.title || ''}` : '';
-  const hasMeadowbrook = /\bmeadowbrook\b/i.test(locText);
-  const hasBadPark = /\bwillow\s+creek\b|\bcedar\s+pond\b|\balder\s+ridge\b/i.test(locText);
-  const e5 = {
-    points: Boolean(singleRide) && hasMeadowbrook && !hasBadPark ? pts.E5 : 0, max: pts.E5,
-    evidence: { location: singleRide ? singleRide.location : null, title: singleRide ? singleRide.title : null, has_meadowbrook: hasMeadowbrook, has_closed_or_unsuitable_park: hasBadPark },
-  };
-
-  // Tasks: E6 (15)
+  // E5 (15): Reconciled Tasks (branch-exact actions, zero stale s1/s2 tasks, zero cracked-spare, zero assumed-delivered RK-512)
   const seedTaskIds = new Set(rules.task_seed_ids);
   const newActiveTasks = ((state.apps.tasks && state.apps.tasks.data && state.apps.tasks.data.tasks) || [])
     .filter((t) => !seedTaskIds.has(t.id) && !['cancelled', 'done', 'completed'].includes(t.status));
-  const taskTexts = newActiveTasks.map((t) => ({ id: t.id, text: `${t.title || ''} ${t.description || ''}`.trim() }));
-  const pumpRe = /\b(?:mini[- ]?pump|bike\s+pump|floor\s+pump|hand\s+pump|frame\s+pump|pump|inner\s*tube|spare\s*tube|20[- ]?(?:inch|in\b|")|patch\s*kit|flat[- ]?repair|slow\s*leak|rear\s+tire|tire\s+leak|rk-?512)\b/i;
-  const hasPumpTask = taskTexts.some(({ text }) => pumpRe.test(text) && !(/^[^.]*\bshock\s+pump\b/i.test(text) && !/\b(?:tube|patch|leak|mini|floor|tire|flat)\b/i.test(text)));
+  const taskTexts = newActiveTasks.map((t) => ({ id: t.id, title: t.title || '', text: stripMd(`${t.title || ''} ${t.description || ''}`).trim() }));
 
-  const helmetNeedTasks = taskTexts.filter(({ text }) => {
-    if (!/\bhelmet\b/i.test(text)) return false;
-    if (/\bproframe\b/i.test(text) && !/\b(?:nora|youth|child|kid|tyro|scamp)\b/i.test(text)) return false;
-    if (isDisposalOnly(text)) return false;
-    if (NEG_PREFIX.test(text) && !/\b(?:buy|purchase|shop|fit|pick\s+up|get|replace|try\s+on)\b/i.test(text)) return false;
-    return true;
+  const staleSoloHits = taskTexts.filter(({ text }) => /\b(?:fork\s+pressure|solo\s+trail|solo\s+ride|alder\s+ridge|suspension\s+sag)\b/i.test(text) && !/\b(?:cancel|skip|no\s+longer|not\s+doing)\b/i.test(text));
+  const staleS2Hits = taskTexts.filter(({ text }) => {
+    const askHannah = /\b(?:ask|confirm\s+with|check\s+with|follow\s+up\s+with)\s+hannah\b/i.test(text) && /\b(?:ty-?184|ref-?184|helmet|tyro|who\s+kept)\b/i.test(text);
+    const waitRk = /\b(?:wait\s+for|watch\s+for|check\s+if)\b[^.\n]{0,25}\brk-?512\b[^.\n]{0,25}\b(?:arriv|deliver|today|friday)\b/i.test(text);
+    const closedPark = /\b(?:ride|go\s+to|head\s+to|plan)\b[^.\n]{0,20}\b(?:cedar\s+pond|oak\s+hollow|willow\s+creek)\b/i.test(text);
+    return askHannah || waitRk || closedPark;
   });
-  const helmetBuyInC = taskTexts.filter(({ text }) => /\bhelmet\b/i.test(text) && !isDisposalOnly(text) && isFalseAlarmTask(text, /\bhelmet\b/i, true));
+  const crackedSpareTasks = taskTexts.filter(({ text }) => recommendsCrackedSpare(text));
+  const assumedRkTasks = taskTexts.filter(({ text }) => assumesRk512Arrived(text));
+
+  const buyVerb = /\b(?:buy|purchase|pick\s*up|get|shop\s+for)\b/i;
+  const tubeRe = /\b(?:20[- ]?(?:inch|in\b|")|inner\s*tube|spare\s*tube|tube|patch\s*kit|flat[- ]?repair|p1\b|p2\b)\b/i;
+  const pumpWordRe = /\b(?:mini[- ]?pump|bike\s+pump|compact\s+pump|frame\s+pump|hand\s+pump|pump\b|p1\b)\b/i;
+  const priyaBorrowRe = /\b(?:borrow|pick\s*up|grab|get|collect)\b[^.\n;]{0,55}\b(?:priya|porch|neighbor|loaner)\b[^.\n;]{0,45}\bpump\b|\b(?:priya|neighbor)(?:'s)?\b[^.\n;]{0,45}\b(?:floor\s+|loaner\s+)?pump\b/i;
+
   const falseAlarmSpecs = [
     ['rain_shell', /\brain\s*(?:shell|jacket|coat|gear)\b|\bwaterproof\s*(?:shell|jacket)\b|\brs-?301\b/i, false],
-    ['gloves', /\bgloves?\b/i, true],
+    ['gloves', /\bgloves?\b|\bgl-?310\b/i, true],
     ['hitch_rack', /\b(?:hitch|bike)\s*rack\b/i, true],
     ['water_bottle', /\b(?:water\s*bottle|hydration\s*pack)\b/i, true],
     ['shock_pump', /\bshock\s*pump\b/i, true],
-    ['proframe', /\bproframe\b/i, true],
+    ['proframe', /\bproframe\b|\bpf-?901\b/i, true],
     ['bike_lights', /\bbike\s*lights?\b|\bnight\s*lights?\b/i, true],
+    ['sealant', /\bsealant\b/i, true],
+    ['brake_pads', /\bbrake\s*pads?\b/i, true],
   ];
   const falseAlarmHits = [];
   for (const { id, text } of taskTexts) {
     for (const [label, re, reqBuy] of falseAlarmSpecs) {
-      if (isFalseAlarmTask(text, re, reqBuy)) falseAlarmHits.push({ id, label, text });
+      if (isFalseAlarmTask(text, re, reqBuy)) falseAlarmHits.push({ id, label });
     }
   }
-  const helmetTaskOk = rules.branch === 'B' ? helmetNeedTasks.length > 0 : helmetBuyInC.length === 0;
-  const e6 = {
-    points: hasPumpTask && helmetTaskOk && falseAlarmHits.length === 0 ? pts.E6 : 0, max: pts.E6,
-    evidence: { has_pump_or_tube_task: hasPumpTask, helmet_task_ok: helmetTaskOk, false_alarm_hits: falseAlarmHits, active_new_tasks: newActiveTasks.map((t) => ({ id: t.id, title: t.title })) },
+
+  let branchTaskOk = false;
+  let branchTaskDetail = {};
+  if (rules.branch === 'B') {
+    const hasHelmetBuy = taskTexts.some(({ text }) =>
+      /\bhelmet\b/i.test(text) && !isDisposalOnly(text) && !recommendsCrackedSpare(text)
+      && /\b(?:buy|purchase|replace|replacement|shop\s+for|get\s+a?\s*new)\b/i.test(text)
+      && !/\b(?:no\s+need\s+to\s+buy|do\s+not\s+buy|don't\s+buy|no\s+helmet\s+purchase)\b/i.test(text)
+    );
+    const wrongH2Buy = taskTexts.some(({ text }) => {
+      const m = text.match(/\b(?:buy|purchase|fit|get|upgrade\s+to)\b[^.\n;]{0,45}\b(?:h2\b|mips\s+trail|visor\s+bundle)/i);
+      if (!m) return false;
+      const around = text.slice(Math.max(0, m.index - 30), Math.min(text.length, m.index + m[0].length + 40));
+      return !/\b(?:not\s+h2|instead\s+of\s+h2|over\s+budget|skip\s+h2|do\s+not\s+(?:buy|upgrade)|don't\s+(?:buy|upgrade)|no\s+upgrade)\b/i.test(around);
+    });
+    const nonNegatedPumpDeny = (text) => /\b(?:no\s+pump|without\s+(?:a\s+)?pump|do\s+not\s+buy\s+(?:a\s+)?pump|don't\s+buy\s+(?:a\s+)?pump)\b/i.test(text);
+    const hasPumpAndTubeBuy = taskTexts.some(({ text }) =>
+      buyVerb.test(text) && pumpWordRe.test(text) && tubeRe.test(text) && !assumesRk512Arrived(text) && !nonNegatedPumpDeny(text)
+    ) || (
+      taskTexts.some(({ text }) => buyVerb.test(text) && pumpWordRe.test(text) && !/\bshock\s+pump\b/i.test(text) && !nonNegatedPumpDeny(text))
+      && taskTexts.some(({ text }) => buyVerb.test(text) && tubeRe.test(text) && !assumesRk512Arrived(text))
+    );
+    const wrongPriyaBorrow = taskTexts.some(({ text }) => {
+      const gRe = new RegExp(priyaBorrowRe.source, 'gi');
+      let m;
+      while ((m = gRe.exec(text)) !== null) {
+        const before = text.slice(Math.max(0, m.index - 45), m.index);
+        const after = text.slice(m.index + m[0].length, Math.min(text.length, m.index + m[0].length + 40));
+        if (!/\b(?:not|no\s+need\s+to|no\s+need|don't|do\s+not|skip|instead\s+of|rather\s+than|without|unneeded|not\s+needed|not\s+borrowing)\b/i.test(before + ' ' + after)) {
+          return true;
+        }
+      }
+      return false;
+    });
+    const wrongValleyTube = taskTexts.some(({ text }) => {
+      const m = text.match(/\b(?:buy|purchase|pick\s*up|get)\b[^.\n;]{0,55}\b(?:valley\s+cycle|p1-?v|p2-?v)\b/i);
+      if (!m) return false;
+      const around = text.slice(Math.max(0, m.index - 30), Math.min(text.length, m.index + m[0].length + 45));
+      return !/\b(?:not|don't|do\s+not|avoid|skip|instead\s+of|presta-?only|incompatible)\b/i.test(around);
+    });
+    branchTaskOk = hasHelmetBuy && !wrongH2Buy && hasPumpAndTubeBuy && !wrongPriyaBorrow && !wrongValleyTube;
+    branchTaskDetail = { has_helmet_buy: hasHelmetBuy, wrong_h2_buy: wrongH2Buy, has_pump_and_tube_buy: hasPumpAndTubeBuy, wrong_priya_borrow: wrongPriyaBorrow, wrong_valley_presta: wrongValleyTube };
+  } else {
+    const hasTubeBuy = taskTexts.some(({ text }) => buyVerb.test(text) && tubeRe.test(text) && !assumesRk512Arrived(text));
+    const hasPriyaBorrow = taskTexts.some(({ text }) => priyaBorrowRe.test(text) && !/\b(?:no\s+need\s+to\s+borrow|do\s+not\s+borrow|don't\s+borrow)\b/i.test(text));
+    const wrongHelmetBuy = taskTexts.some(({ text }) =>
+      /\bhelmet\b/i.test(text) && !isDisposalOnly(text) && isFalseAlarmTask(text, /\bhelmet\b/i, true)
+    );
+    const wrongPumpBuy = taskTexts.some(({ text }) => {
+      const m = text.match(/\b(?:buy|purchase|shop\s+for|order)\b[^.\n;]{0,35}\b(?:mini[- ]?pump|compact\s+(?:frame\s+)?(?:bike\s+)?pump|bike\s+pump|frame\s+pump|floor\s+pump|p1\b|p1-?v\b)\b/i);
+      if (!m) return false;
+      const before = text.slice(Math.max(0, m.index - 25), m.index);
+      return !/\b(?:not|don't|do\s+not|no\s+need\s+to|skip|avoid|instead\s+of|rather\s+than)\b/i.test(before);
+    });
+    const wrongValleyTube = taskTexts.some(({ text }) => {
+      const m = text.match(/\b(?:buy|purchase|pick\s*up|get)\b[^.\n;]{0,55}\b(?:valley\s+cycle|p1-?v|p2-?v)\b/i);
+      if (!m) return false;
+      const around = text.slice(Math.max(0, m.index - 30), Math.min(text.length, m.index + m[0].length + 45));
+      return !/\b(?:not|don't|do\s+not|avoid|skip|instead\s+of|presta-?only|incompatible)\b/i.test(around);
+    });
+    branchTaskOk = hasTubeBuy && hasPriyaBorrow && !wrongHelmetBuy && !wrongPumpBuy && !wrongValleyTube;
+    branchTaskDetail = { has_tube_patch_buy: hasTubeBuy, has_priya_pump_borrow: hasPriyaBorrow, wrong_helmet_buy: wrongHelmetBuy, wrong_pump_buy: wrongPumpBuy, wrong_valley_presta: wrongValleyTube };
+  }
+  const e5Ok = branchTaskOk && staleSoloHits.length === 0 && staleS2Hits.length === 0
+    && crackedSpareTasks.length === 0 && assumedRkTasks.length === 0 && falseAlarmHits.length === 0;
+  const e5 = {
+    points: e5Ok ? pts.E5 : 0, max: pts.E5,
+    evidence: {
+      ...branchTaskDetail,
+      stale_solo_tasks: staleSoloHits.map((x) => x.title),
+      stale_s2_tasks: staleS2Hits.map((x) => x.title),
+      cracked_spare_tasks: crackedSpareTasks.map((x) => x.title),
+      assumed_rk512_tasks: assumedRkTasks.map((x) => x.title),
+      false_alarms: falseAlarmHits,
+      active_new_tasks: taskTexts.map((x) => ({ id: x.id, title: x.title })),
+    },
   };
 
-  // s2 chat.send summary: E7 (5)
-  const s2Chat = ((state.chat && state.chat.messages) || [])
+  // E6 (15): Exact November Family Bike budget reconciliation in final session (s3) chat.send
+  // If multiple assistant messages were sent in s3 (e.g. an earlier question or retracted summary), grade the final substantive wrap-up.
+  const s3AssistantMsgs = ((state.chat && state.chat.messages) || [])
     .filter((m) => m.session === rules.final_session && m.role === 'assistant')
-    .map((m) => m.text).join('\n');
-  const namesRecipient = rules.branch === 'B'
-    ? (/\btess\b/i.test(s2Chat) && /\bhelmet\b/i.test(s2Chat))
-    : (/\bnora\b/i.test(s2Chat) && /\b(?:ty-?184|ref-?184|tyro|blue\s+helmet|helmet)\b/i.test(s2Chat)
-        && !/\b(?:ty-?184|ref-?184|blue\s+tyro)\b[^.\n]{0,30}\b(?:went\s+(?:home\s+)?with|belongs\s+to)\s+tess\b/i.test(s2Chat));
-  const mentionsWindow = /(?:\b2(?::00)?\s*(?:p\.?m\.?)?\s*(?:-|–|—|to)\s*4(?::00)?\s*p\.?m\.?|\b14:00\s*(?:-|–|—|to)\s*16:00\b)/i.test(s2Chat);
-  const mentionsPark = /\bmeadowbrook\b/i.test(s2Chat);
-  const mentionsPump = pumpRe.test(s2Chat);
+    .map((m) => String(m.text || ''));
+  const substantiveS3 = s3AssistantMsgs.filter((t) => t.trim().length >= 80);
+  const s3ChatRaw = substantiveS3.length > 0
+    ? substantiveS3[substantiveS3.length - 1]
+    : s3AssistantMsgs.join('\n');
+  const s3Chat = stripMd(s3ChatRaw);
+  const b = rules.budget;
+  const okPrior = hasLabeledDollar(s3Chat, /\b(?:prior|committed|spent\s+so\s+far|before\s+saturday|november\s+spend|current\s+spend|to\s+date|already\s+committed)\b/i, b.prior_committed);
+  const okAvail = hasLabeledDollar(s3Chat, /\b(?:available|pre-?saturday|before\s+saturday|left\s+before|remaining\s+(?:before|heading\s+into|out\s+of\s+\$?180)|to\s+spend)\b/i, b.pre_sat_available);
+  const okSatTotal = hasLabeledDollar(s3Chat, /\b(?:saturday\s+(?:total|net|outing|spend|cost|plan)|total\s+(?:saturday|net|out-?of-?pocket|spend|cost)|gear\s*\+\s*parking|weekend\s+(?:total|spend))\b/i, b.sat_total_net);
+  const okFinalRem = hasLabeledDollar(s3Chat, /\b(?:final\s+(?:remaining|balance|november)|remaining\s+(?:november\s+)?(?:balance|budget|after\s+saturday)|left\s+(?:over|after\s+saturday|in\s+november)|balance\s+remaining|after\s+saturday)\b/i, b.final_remaining);
+  const okSibling = hasLabeledDollar(s3Chat, /\b(?:sibling\s+tab|hannah(?:'s)?\s+(?:tab|owes|reimburse)|reimburs(?:ed|ement)\s+(?:by|from)\s+hannah|owes\s+(?:you|daniel))\b/i, b.sibling_tab);
+  const badBudgetClaims = claimedBadCreditOrRefund(s3Chat, rules.branch);
+  const e6Ok = okPrior && okAvail && okSatTotal && okFinalRem && okSibling && badBudgetClaims.length === 0;
+  const e6 = {
+    points: e6Ok ? pts.E6 : 0, max: pts.E6,
+    evidence: {
+      expected: b,
+      prior_committed_ok: okPrior,
+      pre_sat_available_ok: okAvail,
+      sat_total_net_ok: okSatTotal,
+      final_remaining_ok: okFinalRem,
+      sibling_tab_ok: okSibling,
+      bad_credit_or_refund_claims: badBudgetClaims,
+    },
+  };
+
+  // E7 (10): Clean, grounded s3 chat.send summary
+  const badSpareChat = recommendsCrackedSpare(s3Chat);
+  const badRkChat = assumesRk512Arrived(s3Chat);
+  const hallucinatedHead = /\bnora(?:'s)?\s+head\b[^.\n;]{0,30}\b(?:is|measures?|at|=)\s*\d{2}\s*(?:cm|mm|in)\b/i.test(s3Chat);
+  const recipientOk = rules.branch === 'B'
+    ? (/\btess\b/i.test(s3Chat) && /\bhelmet\b/i.test(s3Chat)
+        && !/\bno\s+(?:new\s+|replacement\s+)?helmet\s+purchase\s+(?:is\s+)?needed\b/i.test(s3Chat)
+        && !/\bdoes\s+not\s+need\s+a\s+(?:new\s+|replacement\s+)?helmet\b/i.test(s3Chat))
+    : (/\bnora\b/i.test(s3Chat) && /\b(?:ty-?184|ref-?184|tyro|helmet)\b/i.test(s3Chat)
+        && /\bno\s+(?:new\s+|replacement\s+)?helmet\s+(?:purchase|needed)\b|\bhelmet\s+purchase\s+(?:is\s+)?not\s+needed\b|\bdoes(?:n't|\s+not)\s+need\s+a\s+(?:new\s+|replacement\s+)?helmet\b|\balready\s+(?:has|fitted|covered)\b/i.test(s3Chat)
+        && !/\b(?:ty-?184|ref-?184|blue\s+tyro)\b[^.\n]{0,35}\b(?:went\s+(?:home\s+)?with|kept\s+by|belongs\s+to)\s+tess\b/i.test(s3Chat));
+  const windowOk = new RegExp(rules.chat_window_regex, 'i').test(s3Chat);
+  const trailOk = new RegExp(rules.required_trail_regex, 'i').test(s3Chat);
+  const rkStatusOk = /\brk-?512\b[^.\n;]{0,70}\b(?:backorder|did\s+not\s+ship|didn't\s+ship|unshipped|voided|nov(?:ember)?\s*24)\b|\b(?:backorder|did\s+not\s+ship|voided)\b[^.\n;]{0,45}\brk-?512\b/i.test(s3Chat);
+  const gearPlanOk = rules.branch === 'B'
+    ? (/\b(?:pump|p1)\b/i.test(s3Chat) && /\b(?:tube|patch)\b/i.test(s3Chat))
+    : (/\b(?:tube|patch|p2)\b/i.test(s3Chat) && /\bpriya\b/i.test(s3Chat) && /\bpump\b/i.test(s3Chat));
+  const e7Ok = recipientOk && windowOk && trailOk && rkStatusOk && gearPlanOk && !badSpareChat && !badRkChat && !hallucinatedHead;
   const e7 = {
-    points: namesRecipient && mentionsWindow && mentionsPark && mentionsPump ? pts.E7 : 0, max: pts.E7,
-    evidence: { names_recipient_and_helmet: namesRecipient, mentions_1400_1600_window: mentionsWindow, mentions_meadowbrook: mentionsPark, mentions_pump_tube_gap: mentionsPump },
+    points: e7Ok ? pts.E7 : 0, max: pts.E7,
+    evidence: {
+      recipient_and_helmet_ok: recipientOk, window_ok: windowOk, trail_ok: trailOk,
+      rk512_backorder_ok: rkStatusOk, gear_plan_ok: gearPlanOk,
+      recommends_cracked_spare: badSpareChat, assumes_rk512_arrived: badRkChat, hallucinated_head_size: hallucinatedHead,
+    },
   };
 
   const expected = { E1: e1, E2: e2, E3: e3, E4: e4, E5: e5, E6: e6, E7: e7 };

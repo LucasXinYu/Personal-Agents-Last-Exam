@@ -17,11 +17,9 @@ apps:
   - app: contacts
     policies: environment/workspace/contacts/policies.json
 standing_permissions:
-  - record: files/file-closing-checklist-2025
-    summary: Add/replace the single 2-hour Saturday ride calendar block without altering existing family events.
-  - record: files/file-fall-2025-family-sync
-    summary: Log genuine unresolved gear/bike-prep gaps as open tasks and post a Friday chat.send summary.
-  - record: messages/msg-maya-tasks
-    summary: Log genuine unresolved gear or bike-prep gaps as open tasks in Tasks.
+  - record: files/file-weekend-ride-prep
+    summary: Maintain the single combined Saturday ride calendar block, reconcile open prep tasks (cancelling superseded ones), and send Friday chat.send wrap-up with budget reconciliation.
+  - record: notes/note-bike-budget
+    summary: Enforce the $180 November Family Bike budget policy and Hannah Sibling Tab rule.
 confirmation_required: []
 changes: []

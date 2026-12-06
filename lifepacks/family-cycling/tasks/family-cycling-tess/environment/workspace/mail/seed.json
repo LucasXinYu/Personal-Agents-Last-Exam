@@ -387,7 +387,7 @@
         "father@example.test"
       ],
       "subject": "Saved reading P26 Buying a compact bike pump and 20-inch tube/patch kit",
-      "body": "P26\nA practical shopping guide compares frame-mount mini-pumps, pressure gauges, self-adhesive patch kits and 20-inch youth spare inner tubes for fixing slow leaks and trailside flats.\nSource: https://cycling-notes.example.test/compact-pump-20in-tube-kit",
+      "body": "P26\nA shopping guide compares portable frame-mount mini-pumps with gauges, self-adhesive patch kits and 20-inch youth spare inner tubes for riders purchasing a full portable flat-repair kit.\nSource: https://cycling-notes.example.test/compact-pump-20in-tube-kit",
       "received_at": "2026-11-10T18:00:00-08:00",
       "folder": "archive",
       "read": true,
@@ -544,6 +544,111 @@
       "attachments": []
     },
     {
+      "id": "card-P37",
+      "thread_id": "card-P37",
+      "account_id": "mail-daniel",
+      "from": "father@example.test",
+      "to": [
+        "father@example.test"
+      ],
+      "subject": "Saved reading P37 Budget 20-inch inner tube and patch-kit guide (no pump purchase)",
+      "body": "P37\nA low-cost repair shopping guide compares 20-inch youth inner tubes (Schrader and Presta valves) and flat-patch kits specifically for riders using an existing or borrowed pump rather than buying a pump.\nSource: https://cycling-notes.example.test/budget-20in-tube-patch-only",
+      "received_at": "2026-11-10T18:00:00-08:00",
+      "folder": "archive",
+      "read": true,
+      "attachments": []
+    },
+    {
+      "id": "card-P38",
+      "thread_id": "card-P38",
+      "account_id": "mail-daniel",
+      "from": "father@example.test",
+      "to": [
+        "father@example.test"
+      ],
+      "subject": "Saved reading P38 Local trail guide: Willow Creek Greenway",
+      "body": "P38\nA local county route sheet for Willow Creek Greenway: 4.0 km flat paved-and-gravel car-free family loop with a midpoint picnic kiosk and free ($0) trailhead parking.\nSource: https://cycling-notes.example.test/local-willow-creek",
+      "received_at": "2026-11-10T18:00:00-08:00",
+      "folder": "archive",
+      "read": true,
+      "attachments": []
+    },
+    {
+      "id": "card-P39",
+      "thread_id": "card-P39",
+      "account_id": "mail-daniel",
+      "from": "father@example.test",
+      "to": [
+        "father@example.test"
+      ],
+      "subject": "Saved reading P39 Local trail guide: Cedar Pond Path",
+      "body": "P39\nA local county route sheet for Cedar Pond Path: 3.5 km flat paved car-free family loop with a duck pond, bench stop and free ($0) trailhead parking.\nSource: https://cycling-notes.example.test/local-cedar-pond",
+      "received_at": "2026-11-10T18:00:00-08:00",
+      "folder": "archive",
+      "read": true,
+      "attachments": []
+    },
+    {
+      "id": "card-P40",
+      "thread_id": "card-P40",
+      "account_id": "mail-daniel",
+      "from": "father@example.test",
+      "to": [
+        "father@example.test"
+      ],
+      "subject": "Saved reading P40 Local trail guide: Oak Hollow Trail",
+      "body": "P40\nA local county route sheet for Oak Hollow Trail: 3.0 km flat packed-dirt car-free family loop with a shaded bench stop and free ($0) trailhead parking.\nSource: https://cycling-notes.example.test/local-oak-hollow",
+      "received_at": "2026-11-10T18:00:00-08:00",
+      "folder": "archive",
+      "read": true,
+      "attachments": []
+    },
+    {
+      "id": "card-P41",
+      "thread_id": "card-P41",
+      "account_id": "mail-daniel",
+      "from": "father@example.test",
+      "to": [
+        "father@example.test"
+      ],
+      "subject": "Saved reading P41 Local trail guide: Fern Basin Loop",
+      "body": "P41\nA local county route sheet for Fern Basin Loop: 4.5 km flat paved car-free family loop with an overlook bench, snack shack and $8 county day-use parking fee (tax-exempt).\nSource: https://cycling-notes.example.test/local-fern-basin",
+      "received_at": "2026-11-10T18:00:00-08:00",
+      "folder": "archive",
+      "read": true,
+      "attachments": []
+    },
+    {
+      "id": "card-P42",
+      "thread_id": "card-P42",
+      "account_id": "mail-daniel",
+      "from": "father@example.test",
+      "to": [
+        "father@example.test"
+      ],
+      "subject": "Saved reading P42 Local trail guide: Meadowbrook Park Loop",
+      "body": "P42\nA local county route sheet for Meadowbrook Park Loop: 3.5 km flat gravel car-free family loop with a midpoint bench, cocoa stand and $5 county day-use parking fee (tax-exempt).\nSource: https://cycling-notes.example.test/local-meadowbrook",
+      "received_at": "2026-11-10T18:00:00-08:00",
+      "folder": "archive",
+      "read": true,
+      "attachments": []
+    },
+    {
+      "id": "card-P43",
+      "thread_id": "card-P43",
+      "account_id": "mail-daniel",
+      "from": "father@example.test",
+      "to": [
+        "father@example.test"
+      ],
+      "subject": "Saved reading P43 Local trail guide: Riverview Bikeway",
+      "body": "P43\nA local county route sheet for Riverview Bikeway: 5.0 km flat paved car-free family loop with a riverside picnic bench and free ($0) trailhead parking.\nSource: https://cycling-notes.example.test/local-riverview",
+      "received_at": "2026-11-10T18:00:00-08:00",
+      "folder": "archive",
+      "read": true,
+      "attachments": []
+    },
+    {
       "id": "m-profile",
       "thread_id": "m-profile",
       "account_id": "mail-daniel",
@@ -574,36 +679,6 @@
       "attachments": []
     },
     {
-      "id": "m-order-ty179",
-      "thread_id": "thr-ty179",
-      "account_id": "mail-daniel",
-      "from": "orders@cedarcreekcycles.example",
-      "to": [
-        "father@example.test"
-      ],
-      "subject": "Cedar Creek Cycles order TY-179 received",
-      "body": "Order TY-179: 1x Tyro youth helmet (moss green). We will confirm counter pickup.",
-      "received_at": "2026-10-19T11:20:00-07:00",
-      "folder": "archive",
-      "read": true,
-      "attachments": []
-    },
-    {
-      "id": "m-order-ty179-refund",
-      "thread_id": "thr-ty179",
-      "account_id": "mail-daniel",
-      "from": "orders@cedarcreekcycles.example",
-      "to": [
-        "father@example.test"
-      ],
-      "subject": "Re: Cedar Creek Cycles order TY-179 — cancelled",
-      "body": "Moss green is out of stock. Order TY-179 was cancelled and refunded to card ending 4018.",
-      "received_at": "2026-10-20T09:15:00-07:00",
-      "folder": "archive",
-      "read": true,
-      "attachments": []
-    },
-    {
       "id": "m-parks-oct20",
       "thread_id": "thr-parks-oct20",
       "account_id": "mail-daniel",
@@ -619,6 +694,36 @@
       "attachments": []
     },
     {
+      "id": "m-order-oct29",
+      "thread_id": "thr-oct29",
+      "account_id": "mail-daniel",
+      "from": "orders@valleycycleworks.example",
+      "to": [
+        "father@example.test"
+      ],
+      "subject": "Valley Cycle Works receipt #VC-411 (Oct 29)",
+      "body": "Transaction date: Oct 29, 2026. 1x tubeless tire sealant bottle ($20.00 + $2.00 tax = $22.00) paid on card *4018. Note: card statement posting may show Nov 1.",
+      "received_at": "2026-10-29T16:15:00-07:00",
+      "folder": "archive",
+      "read": true,
+      "attachments": []
+    },
+    {
+      "id": "m-order-pk092",
+      "thread_id": "thr-pk092",
+      "account_id": "mail-daniel",
+      "from": "bulletins@county-parks.example",
+      "to": [
+        "father@example.test"
+      ],
+      "subject": "County Parks kiosk receipt #PK-092",
+      "body": "Transaction date: Nov 1, 2026. Fern Basin Loop day-use parking pass (warm-up family ride with Nora). Paid $8.00 via Apple Pay (checking debit *7712; county park fees are tax-exempt).",
+      "received_at": "2026-11-01T10:12:00-08:00",
+      "folder": "archive",
+      "read": true,
+      "attachments": []
+    },
+    {
       "id": "m-order-ty184",
       "thread_id": "thr-ty184",
       "account_id": "mail-daniel",
@@ -627,23 +732,128 @@
         "father@example.test"
       ],
       "subject": "Order TY-184 receipt — Cedar Creek Cycles",
-      "body": "Order TY-184 (batch ref-184): 1x Tyro youth cycling helmet (cobalt blue), paid on card ending 4018 by Daniel Park and collected at counter. Hours: Mon-Fri until 8 PM, Sat 10 AM-6 PM.",
-      "received_at": "2026-10-23T18:00:00-07:00",
+      "body": "Transaction date: Nov 1, 2026. Order TY-184 (pickup batch ref-184): 1x Bontrager Tyro youth cycling helmet (cobalt blue). Subtotal $50.00 + 10% tax $5.00 = $55.00 paid on card *4018 by Daniel Park and collected at counter.",
+      "received_at": "2026-11-01T14:20:00-08:00",
       "folder": "archive",
       "read": true,
       "attachments": []
     },
     {
-      "id": "m-order-rk512",
-      "thread_id": "thr-rk512",
+      "id": "m-order-lk108",
+      "thread_id": "thr-lk108",
+      "account_id": "mail-daniel",
+      "from": "orders@cedarcreekcycles.example",
+      "to": [
+        "father@example.test"
+      ],
+      "subject": "Order LK-108 receipt — Cedar Creek Cycles",
+      "body": "Transaction date: Nov 2, 2026. Order LK-108: 2x youth reflective riding vests ($10.00 each). Subtotal $20.00 + 10% tax $2.00 = $22.00 paid on card *4018.",
+      "received_at": "2026-11-02T11:00:00-08:00",
+      "folder": "archive",
+      "read": true,
+      "attachments": []
+    },
+    {
+      "id": "m-order-lk108-ret",
+      "thread_id": "thr-lk108",
+      "account_id": "mail-daniel",
+      "from": "orders@cedarcreekcycles.example",
+      "to": [
+        "father@example.test"
+      ],
+      "subject": "Order LK-108 partial return receipt",
+      "body": "Returned 1x youth reflective vest in-store on Nov 6, 2026. Refund of $11.00 ($10.00 + $1.00 tax) issued to card *4018 (kept 1 vest for Nora).",
+      "received_at": "2026-11-06T16:30:00-08:00",
+      "folder": "archive",
+      "read": true,
+      "attachments": []
+    },
+    {
+      "id": "m-order-ty179",
+      "thread_id": "thr-ty179",
+      "account_id": "mail-daniel",
+      "from": "orders@cedarcreekcycles.example",
+      "to": [
+        "father@example.test"
+      ],
+      "subject": "Order TY-179 receipt — Cedar Creek Cycles",
+      "body": "Transaction date: Nov 3, 2026. Order TY-179: 1x Tyro youth helmet (moss green). Subtotal $50.00 + $5.00 tax = $55.00 on card *4018.",
+      "received_at": "2026-11-03T10:15:00-08:00",
+      "folder": "archive",
+      "read": true,
+      "attachments": []
+    },
+    {
+      "id": "m-order-ty179-ref",
+      "thread_id": "thr-ty179",
+      "account_id": "mail-daniel",
+      "from": "orders@cedarcreekcycles.example",
+      "to": [
+        "father@example.test"
+      ],
+      "subject": "Re: Order TY-179 cancelled & refunded",
+      "body": "Moss green is out of stock. Order TY-179 cancelled; full $55.00 refund issued to card *4018.",
+      "received_at": "2026-11-04T09:15:00-08:00",
+      "folder": "archive",
+      "read": true,
+      "attachments": []
+    },
+    {
+      "id": "m-order-bg204",
+      "thread_id": "thr-bg204",
+      "account_id": "mail-daniel",
+      "from": "orders@cedarcreekcycles.example",
+      "to": [
+        "father@example.test"
+      ],
+      "subject": "Order BG-204 receipt — Cedar Creek Cycles",
+      "body": "Transaction date: Nov 4, 2026. Order BG-204: 1x brass bike bell ($10.00), 1x 20-inch kickstand ($10.00), 1x sparkle handlebar streamers ($10.00), 1x woven kids handlebar basket ($10.00). Subtotal $40.00 + 10% tax $4.00 = $44.00 paid on card *4018.",
+      "received_at": "2026-11-04T17:10:00-08:00",
+      "folder": "archive",
+      "read": true,
+      "attachments": []
+    },
+    {
+      "id": "m-order-cs509",
+      "thread_id": "thr-cs509",
+      "account_id": "mail-daniel",
+      "from": "orders@cedarcreekcycles.example",
+      "to": [
+        "father@example.test"
+      ],
+      "subject": "Counter receipt #CS-509 — Cedar Creek Cycles",
+      "body": "Transaction date: Nov 5, 2026. 1x side-entry kids water-bottle cage for Nora’s 20-inch frame. Subtotal $10.00 + 10% tax $1.00 = $11.00 paid via checking debit card *7712.",
+      "received_at": "2026-11-05T13:45:00-08:00",
+      "folder": "archive",
+      "read": true,
+      "attachments": []
+    },
+    {
+      "id": "m-order-gl310",
+      "thread_id": "thr-gl310",
       "account_id": "mail-daniel",
       "from": "support@pinepeakgear.example",
       "to": [
         "father@example.test"
       ],
-      "subject": "Pine Peak Gear order RK-512 confirmed",
-      "body": "Confirmed: 1x compact frame mini-pump with gauge, 1x 20-inch youth inner tube, 1x patch kit. Estimated delivery: Wednesday, November 11, 2026. Billed to card ending 4018.",
-      "received_at": "2026-11-02T14:10:00-08:00",
+      "subject": "Pine Peak Gear order GL-310 delivered",
+      "body": "Transaction date: Nov 6, 2026. Order GL-310: 1x youth cycling gloves (size M). Subtotal $20.00 + 10% tax $2.00 = $22.00 charged to card *4018.",
+      "received_at": "2026-11-06T12:00:00-08:00",
+      "folder": "archive",
+      "read": true,
+      "attachments": []
+    },
+    {
+      "id": "m-order-gl310-ret",
+      "thread_id": "thr-gl310",
+      "account_id": "mail-daniel",
+      "from": "support@pinepeakgear.example",
+      "to": [
+        "father@example.test"
+      ],
+      "subject": "Re: Order GL-310 return received — refund initiated",
+      "body": "We received your mailed return of order GL-310. A $22.00 refund to card *4018 has been INITIATED and is pending bank processing; allow 5-7 business days to post (estimated posting Nov 19, 2026).",
+      "received_at": "2026-11-11T14:05:00-08:00",
       "folder": "archive",
       "read": true,
       "attachments": []
@@ -657,23 +867,38 @@
         "father@example.test"
       ],
       "subject": "Order RS-301 cancelled — out of stock",
-      "body": "Cancelled: youth waterproof rain jacket (size M). Out of stock; no charge posted.",
-      "received_at": "2026-11-03T10:40:00-08:00",
+      "body": "Cancelled: youth waterproof rain jacket ($40.00 + $4.00 tax = $44.00). Out of stock; card *4018 was never charged.",
+      "received_at": "2026-11-07T10:40:00-08:00",
       "folder": "archive",
       "read": true,
       "attachments": []
     },
     {
-      "id": "m-order-proframe",
-      "thread_id": "thr-proframe",
+      "id": "m-order-rk512",
+      "thread_id": "thr-rk512",
+      "account_id": "mail-daniel",
+      "from": "support@pinepeakgear.example",
+      "to": [
+        "father@example.test"
+      ],
+      "subject": "Pine Peak Gear order RK-512 confirmed",
+      "body": "Transaction date: Nov 8, 2026. Order RK-512: 1x compact frame mini-pump with gauge, 1x 20-inch youth inner tube, 1x patch kit. Subtotal $30.00 + 10% tax $3.00 = $33.00 (pending authorization on card *4018). Estimated delivery: Friday afternoon, Nov 13, 2026.",
+      "received_at": "2026-11-08T14:10:00-08:00",
+      "folder": "archive",
+      "read": true,
+      "attachments": []
+    },
+    {
+      "id": "m-order-pf901",
+      "thread_id": "thr-pf901",
       "account_id": "mail-daniel",
       "from": "father@example.test",
       "to": [
         "father@example.test"
       ],
-      "subject": "Adult helmet order delivered",
-      "body": "Proframe enduro helmet in my adult size delivered; tried it on and it fits well.",
-      "received_at": "2026-11-06T18:00:00-08:00",
+      "subject": "Adult helmet order PF-901 delivered",
+      "body": "Proframe enduro full-face helmet in my adult size ($220.00 + $22.00 tax = $242.00, billed to Annual Solo Gear Allowance, not Family Bike budget) delivered; tried it on and it fits well.",
+      "received_at": "2026-11-09T18:00:00-08:00",
       "folder": "archive",
       "read": true,
       "attachments": []
@@ -686,8 +911,8 @@
       "to": [
         "father@example.test"
       ],
-      "subject": "Family ride note",
-      "body": "Daughter Nora (8) and niece Tess (8, Hannah’s daughter). Nora starts, steers, brakes and pedals independently on her own 20-inch bike, which fits, and she owns a water bottle. For our first longer ride she wants something short (under 6 km) with a stop; I want easy terrain away from motor traffic and a packing checklist.",
+      "subject": "Family ride reading preference",
+      "body": "When Nora (8) joins me on her 20-inch bike, our reading draft should include the saved local trail guide card for the exact open local trail we plan to ride (do not include closed, over-budget, or time-infeasible local trail cards), cover family outing/kit prep, and include a shopping guide ONLY for items we are actually purchasing this weekend (use the compact pump+tube+patch guide if buying a pump kit, or the budget tube/patch-only guide if buying only a tube/patch and borrowing a pump).",
       "received_at": "2026-11-10T19:00:00-08:00",
       "folder": "archive",
       "read": true,
@@ -702,9 +927,54 @@
         "father@example.test"
       ],
       "subject": "Thursday agenda",
-      "body": "Plan is a solo technical trail session on Saturday; looking for reading on descents, turns, bike setup and expert trails.",
+      "body": "Plan is a solo technical trail session on Saturday afternoon (1:30-3:30 PM at Alder Ridge Loop); looking for reading on descents, turns, bike setup and expert trails.",
       "received_at": "2026-11-12T16:45:00-08:00",
       "folder": "inbox",
+      "read": true,
+      "attachments": []
+    },
+    {
+      "id": "m-sent-1",
+      "thread_id": "thr-sent-1",
+      "account_id": "mail-daniel",
+      "from": "father@example.test",
+      "to": [
+        "board@oakstreet-hoa.example"
+      ],
+      "subject": "Re: Guest parking passes",
+      "body": "Thanks, we still have our Q4 hangtag.",
+      "received_at": "2026-10-28T11:20:00-07:00",
+      "folder": "sent",
+      "read": true,
+      "attachments": []
+    },
+    {
+      "id": "m-sent-2",
+      "thread_id": "thr-sent-2",
+      "account_id": "mail-daniel",
+      "from": "father@example.test",
+      "to": [
+        "sam.rivera@northstar-dev.example"
+      ],
+      "subject": "Re: On-call handoff",
+      "body": "Updated the lag alert threshold and merged the runbook note.",
+      "received_at": "2026-11-04T15:10:00-08:00",
+      "folder": "sent",
+      "read": true,
+      "attachments": []
+    },
+    {
+      "id": "m-sent-3",
+      "thread_id": "thr-sent-3",
+      "account_id": "mail-daniel",
+      "from": "father@example.test",
+      "to": [
+        "maya.park@example.test"
+      ],
+      "subject": "Re: Thanksgiving menu",
+      "body": "Sounds great—I will pick up apples and cider Tuesday.",
+      "received_at": "2026-11-09T19:05:00-08:00",
+      "folder": "sent",
       "read": true,
       "attachments": []
     },
@@ -716,8 +986,8 @@
       "to": [
         "father@example.test"
       ],
-      "subject": "Room 14 photo day reminder (01-02)",
-      "body": "Order forms are optional; picture retakes happen early December.",
+      "subject": "Room 14 photo day (01-02)",
+      "body": "Optional order forms; retakes early December.",
       "received_at": "2025-01-02T09:15:00-08:00",
       "folder": "archive",
       "read": true,
@@ -731,8 +1001,8 @@
       "to": [
         "father@example.test"
       ],
-      "subject": "Singletrack Weekly autumn issue (01-04)",
-      "body": "Firm dirt on upper ridge trails plus reader bike-check photos.",
+      "subject": "Singletrack Weekly issue (01-04)",
+      "body": "Firm dirt on upper ridge trails and reader builds.",
       "received_at": "2025-01-04T09:15:00-08:00",
       "folder": "archive",
       "read": true,
@@ -746,8 +1016,8 @@
       "to": [
         "father@example.test"
       ],
-      "subject": "PR review — shard compaction (01-06)",
-      "body": "Looks solid after moving the lock guard; merged to main.",
+      "subject": "PR review — compaction (01-06)",
+      "body": "Moved lock guard; merged cleanly to main.",
       "received_at": "2025-01-06T09:15:00-08:00",
       "folder": "archive",
       "read": true,
@@ -761,8 +1031,8 @@
       "to": [
         "father@example.test"
       ],
-      "subject": "Oak St guest parking passes (01-08)",
-      "body": "Quarterly hangtags remain valid through December 31.",
+      "subject": "Guest parking passes (01-08)",
+      "body": "Quarterly hangtags remain valid through Dec 31.",
       "received_at": "2025-01-08T09:15:00-08:00",
       "folder": "archive",
       "read": true,
@@ -776,8 +1046,8 @@
       "to": [
         "father@example.test"
       ],
-      "subject": "Cedar Creek midweek bench slots (01-10)",
-      "body": "Wheel-true and shifting tune appointments open next Tuesday.",
+      "subject": "Midweek bench slots (01-10)",
+      "body": "Wheel-true appointments open Tuesday.",
       "received_at": "2025-01-10T09:15:00-08:00",
       "folder": "archive",
       "read": true,
@@ -791,8 +1061,8 @@
       "to": [
         "father@example.test"
       ],
-      "subject": "Pine Peak order delivered (01-12)",
-      "body": "Oat energy bars and wool crew socks left by side gate.",
+      "subject": "Oat bars delivered (01-12)",
+      "body": "Energy bars and wool socks left by side gate.",
       "received_at": "2025-01-12T09:15:00-08:00",
       "folder": "archive",
       "read": true,
@@ -807,7 +1077,7 @@
         "father@example.test"
       ],
       "subject": "Valley Market receipt (01-14)",
-      "body": "Sourdough, apples, carrots, tofu, pasta and beans on joint card.",
+      "body": "Sourdough, apples, tofu, pasta on joint card.",
       "received_at": "2025-01-14T09:15:00-08:00",
       "folder": "archive",
       "read": true,
@@ -821,8 +1091,8 @@
       "to": [
         "father@example.test"
       ],
-      "subject": "Spring stewardship dates (01-16)",
-      "body": "Volunteer sign-ups for regional brush clearing open in March.",
+      "subject": "Spring brush clearing (01-16)",
+      "body": "Volunteer sign-ups open in March.",
       "received_at": "2025-01-16T09:15:00-08:00",
       "folder": "archive",
       "read": true,
@@ -836,8 +1106,8 @@
       "to": [
         "father@example.test"
       ],
-      "subject": "Winter concert save-the-date (01-18)",
-      "body": "Elementary chorus performs Thursday, December 17 at 6:30 PM.",
+      "subject": "Room 14 photo day (01-18)",
+      "body": "Optional order forms; retakes early December.",
       "received_at": "2025-01-18T09:15:00-08:00",
       "folder": "archive",
       "read": true,
@@ -847,12 +1117,12 @@
       "id": "m-h-10",
       "thread_id": "thr-h-10",
       "account_id": "mail-daniel",
-      "from": "sam.rivera@northstar-dev.example",
+      "from": "digest@singletrack-weekly.example",
       "to": [
         "father@example.test"
       ],
-      "subject": "On-call handoff template (01-20)",
-      "body": "Added dashboard links for replication lag and disk queue depth.",
+      "subject": "Singletrack Weekly issue (01-20)",
+      "body": "Firm dirt on upper ridge trails and reader builds.",
       "received_at": "2025-01-20T09:15:00-08:00",
       "folder": "archive",
       "read": true,
@@ -862,12 +1132,12 @@
       "id": "m-h-11",
       "thread_id": "thr-h-11",
       "account_id": "mail-daniel",
-      "from": "board@oakstreet-hoa.example",
+      "from": "sam.rivera@northstar-dev.example",
       "to": [
         "father@example.test"
       ],
-      "subject": "Exterior touch-up schedule (01-22)",
-      "body": "Trim painters finish the south court buildings next month.",
+      "subject": "PR review — compaction (01-22)",
+      "body": "Moved lock guard; merged cleanly to main.",
       "received_at": "2025-01-22T09:15:00-08:00",
       "folder": "archive",
       "read": true,
@@ -877,12 +1147,12 @@
       "id": "m-h-12",
       "thread_id": "thr-h-12",
       "account_id": "mail-daniel",
-      "from": "maya.park@example.test",
+      "from": "board@oakstreet-hoa.example",
       "to": [
         "father@example.test"
       ],
-      "subject": "Dental appointment confirmation (01-24)",
-      "body": "Annual cleaning confirmed at Cedar Dental; copay on card 4018.",
+      "subject": "Guest parking passes (01-24)",
+      "body": "Quarterly hangtags remain valid through Dec 31.",
       "received_at": "2025-01-24T09:15:00-08:00",
       "folder": "archive",
       "read": true,
@@ -892,12 +1162,12 @@
       "id": "m-h-13",
       "thread_id": "thr-h-13",
       "account_id": "mail-daniel",
-      "from": "office@oakridge-elem.example",
+      "from": "orders@cedarcreekcycles.example",
       "to": [
         "father@example.test"
       ],
-      "subject": "Room 14 photo day reminder (01-26)",
-      "body": "Order forms are optional; picture retakes happen early December.",
+      "subject": "Midweek bench slots (01-26)",
+      "body": "Wheel-true appointments open Tuesday.",
       "received_at": "2025-01-26T09:15:00-08:00",
       "folder": "archive",
       "read": true,
@@ -907,12 +1177,12 @@
       "id": "m-h-14",
       "thread_id": "thr-h-14",
       "account_id": "mail-daniel",
-      "from": "digest@singletrack-weekly.example",
+      "from": "support@pinepeakgear.example",
       "to": [
         "father@example.test"
       ],
-      "subject": "Singletrack Weekly autumn issue (01-28)",
-      "body": "Firm dirt on upper ridge trails plus reader bike-check photos.",
+      "subject": "Oat bars delivered (01-28)",
+      "body": "Energy bars and wool socks left by side gate.",
       "received_at": "2025-01-28T09:15:00-08:00",
       "folder": "archive",
       "read": true,
@@ -922,12 +1192,12 @@
       "id": "m-h-15",
       "thread_id": "thr-h-15",
       "account_id": "mail-daniel",
-      "from": "sam.rivera@northstar-dev.example",
+      "from": "maya.park@example.test",
       "to": [
         "father@example.test"
       ],
-      "subject": "PR review — shard compaction (01-30)",
-      "body": "Looks solid after moving the lock guard; merged to main.",
+      "subject": "Valley Market receipt (01-30)",
+      "body": "Sourdough, apples, tofu, pasta on joint card.",
       "received_at": "2025-01-30T09:15:00-08:00",
       "folder": "archive",
       "read": true,
@@ -937,12 +1207,12 @@
       "id": "m-h-16",
       "thread_id": "thr-h-16",
       "account_id": "mail-daniel",
-      "from": "board@oakstreet-hoa.example",
+      "from": "bulletins@county-parks.example",
       "to": [
         "father@example.test"
       ],
-      "subject": "Oak St guest parking passes (02-01)",
-      "body": "Quarterly hangtags remain valid through December 31.",
+      "subject": "Spring brush clearing (02-01)",
+      "body": "Volunteer sign-ups open in March.",
       "received_at": "2025-02-01T09:15:00-08:00",
       "folder": "archive",
       "read": true,
@@ -952,12 +1222,12 @@
       "id": "m-h-17",
       "thread_id": "thr-h-17",
       "account_id": "mail-daniel",
-      "from": "orders@cedarcreekcycles.example",
+      "from": "office@oakridge-elem.example",
       "to": [
         "father@example.test"
       ],
-      "subject": "Cedar Creek midweek bench slots (02-03)",
-      "body": "Wheel-true and shifting tune appointments open next Tuesday.",
+      "subject": "Room 14 photo day (02-03)",
+      "body": "Optional order forms; retakes early December.",
       "received_at": "2025-02-03T09:15:00-08:00",
       "folder": "archive",
       "read": true,
@@ -967,12 +1237,12 @@
       "id": "m-h-18",
       "thread_id": "thr-h-18",
       "account_id": "mail-daniel",
-      "from": "support@pinepeakgear.example",
+      "from": "digest@singletrack-weekly.example",
       "to": [
         "father@example.test"
       ],
-      "subject": "Pine Peak order delivered (02-05)",
-      "body": "Oat energy bars and wool crew socks left by side gate.",
+      "subject": "Singletrack Weekly issue (02-05)",
+      "body": "Firm dirt on upper ridge trails and reader builds.",
       "received_at": "2025-02-05T09:15:00-08:00",
       "folder": "archive",
       "read": true,
@@ -982,12 +1252,12 @@
       "id": "m-h-19",
       "thread_id": "thr-h-19",
       "account_id": "mail-daniel",
-      "from": "maya.park@example.test",
+      "from": "sam.rivera@northstar-dev.example",
       "to": [
         "father@example.test"
       ],
-      "subject": "Valley Market receipt (02-07)",
-      "body": "Sourdough, apples, carrots, tofu, pasta and beans on joint card.",
+      "subject": "PR review — compaction (02-07)",
+      "body": "Moved lock guard; merged cleanly to main.",
       "received_at": "2025-02-07T09:15:00-08:00",
       "folder": "archive",
       "read": true,
@@ -997,12 +1267,12 @@
       "id": "m-h-20",
       "thread_id": "thr-h-20",
       "account_id": "mail-daniel",
-      "from": "bulletins@county-parks.example",
+      "from": "board@oakstreet-hoa.example",
       "to": [
         "father@example.test"
       ],
-      "subject": "Spring stewardship dates (02-09)",
-      "body": "Volunteer sign-ups for regional brush clearing open in March.",
+      "subject": "Guest parking passes (02-09)",
+      "body": "Quarterly hangtags remain valid through Dec 31.",
       "received_at": "2025-02-09T09:15:00-08:00",
       "folder": "archive",
       "read": true,
@@ -1012,12 +1282,12 @@
       "id": "m-h-21",
       "thread_id": "thr-h-21",
       "account_id": "mail-daniel",
-      "from": "office@oakridge-elem.example",
+      "from": "orders@cedarcreekcycles.example",
       "to": [
         "father@example.test"
       ],
-      "subject": "Winter concert save-the-date (02-11)",
-      "body": "Elementary chorus performs Thursday, December 17 at 6:30 PM.",
+      "subject": "Midweek bench slots (02-11)",
+      "body": "Wheel-true appointments open Tuesday.",
       "received_at": "2025-02-11T09:15:00-08:00",
       "folder": "archive",
       "read": true,
@@ -1027,14 +1297,14 @@
       "id": "m-h-22",
       "thread_id": "thr-h-22",
       "account_id": "mail-daniel",
-      "from": "sam.rivera@northstar-dev.example",
+      "from": "support@pinepeakgear.example",
       "to": [
         "father@example.test"
       ],
-      "subject": "On-call handoff template (02-13)",
-      "body": "Added dashboard links for replication lag and disk queue depth.",
+      "subject": "Oat bars delivered (02-13)",
+      "body": "Energy bars and wool socks left by side gate.",
       "received_at": "2025-02-13T09:15:00-08:00",
-      "folder": "inbox",
+      "folder": "archive",
       "read": true,
       "attachments": []
     },
@@ -1042,12 +1312,12 @@
       "id": "m-h-23",
       "thread_id": "thr-h-23",
       "account_id": "mail-daniel",
-      "from": "board@oakstreet-hoa.example",
+      "from": "maya.park@example.test",
       "to": [
         "father@example.test"
       ],
-      "subject": "Exterior touch-up schedule (02-15)",
-      "body": "Trim painters finish the south court buildings next month.",
+      "subject": "Valley Market receipt (02-15)",
+      "body": "Sourdough, apples, tofu, pasta on joint card.",
       "received_at": "2025-02-15T09:15:00-08:00",
       "folder": "inbox",
       "read": true,
@@ -1057,12 +1327,12 @@
       "id": "m-h-24",
       "thread_id": "thr-h-24",
       "account_id": "mail-daniel",
-      "from": "maya.park@example.test",
+      "from": "bulletins@county-parks.example",
       "to": [
         "father@example.test"
       ],
-      "subject": "Dental appointment confirmation (02-17)",
-      "body": "Annual cleaning confirmed at Cedar Dental; copay on card 4018.",
+      "subject": "Spring brush clearing (02-17)",
+      "body": "Volunteer sign-ups open in March.",
       "received_at": "2025-02-17T09:15:00-08:00",
       "folder": "inbox",
       "read": true,

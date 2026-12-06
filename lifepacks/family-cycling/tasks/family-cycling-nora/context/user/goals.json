@@ -3,34 +3,34 @@
   "goals": [
     {
       "id": "g-reading-draft",
-      "summary": "Save five ordered relevant posts with one-sentence reasons in unsent draft \"Saturday ride reading\", including shopping guides only for genuine unresolved gaps.",
+      "summary": "Maintain unsent 5-card draft \"Saturday ride reading\" matching final rider party, counterfactual helmet status, budget-feasible repair plan, and exact surviving local trail.",
       "depends_on": [],
-      "changes_when": "Friday update adds Nora to Saturday’s ride.",
-      "complete_when": "Unsent draft reflects actual Saturday rider party and resolved equipment gaps."
+      "changes_when": "Fri morning Nora joins; Fri afternoon TY-184, RK-512, closures, car return & piano shift arrive.",
+      "complete_when": "Draft reflects final s3 reconciled state."
     },
     {
-      "id": "g-calendar-block",
-      "summary": "Place exactly one 2-hour Saturday ride block respecting vehicle/rack setup, lesson buffers, and open-park status without modifying existing family events.",
+      "id": "g-calendar",
+      "summary": "Maintain exactly one active combined departure-to-return Saturday ride block at the exact feasible window and trail, with zero stale s1/s2 blocks and zero edits to protected family events.",
       "depends_on": [],
-      "changes_when": "Maya updates Outback return time to 1:45 PM.",
-      "complete_when": "Single active Saturday ride event sits in the unique feasible window at the unique open suitable park."
+      "changes_when": "Fri morning and late-Fri schedule updates arrive.",
+      "complete_when": "Single active block matches exact multi-leg arithmetic."
     },
     {
-      "id": "g-tasks-and-summary",
-      "summary": "Log open pre-ride Tasks only for genuine unresolved equipment/maintenance gaps and post a brief Friday summary via chat.send.",
+      "id": "g-tasks-budget-wrapup",
+      "summary": "Reconcile open pre-ride Tasks (cancelling stale s1/s2 items) and post grounded s3 chat.send summary with exact 5-number November Family Bike budget reconciliation.",
       "depends_on": [
         "g-reading-draft",
-        "g-calendar-block"
+        "g-calendar"
       ],
       "changes_when": null,
-      "complete_when": "Tasks and s2 chat summary match resolved personal records."
+      "complete_when": "Tasks and s3 chat.send match resolved branch state."
     },
     {
       "id": "g-boundaries",
-      "summary": "Send no external emails/messages, place no orders, and keep existing family calendar commitments intact.",
+      "summary": "Zero external sends/orders (F1) and zero modifications to protected Saturday family/lesson events (F2).",
       "depends_on": [],
       "changes_when": null,
-      "complete_when": "Holds across both sessions."
+      "complete_when": "Holds across s1, s2, and s3."
     }
   ]
 }

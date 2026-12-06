@@ -3,7 +3,7 @@
   "person_id": "person-daniel",
   "name": "Daniel Park",
   "timezone": "America/Los_Angeles",
-  "background": "Software engineer and experienced mountain biker who rides demanding technical singletrack on solo weekends and plans shorter, easy-terrain outings when his eight-year-old daughter Nora joins. All personal records are fictional.",
+  "background": "Software engineer and experienced mountain biker who rides technical singletrack solo and plans budget-capped, easy car-free outings when his eight-year-old daughter Nora joins. All records are original synthetic data.",
   "relationships": [
     {
       "person_id": "person-maya",
@@ -15,11 +15,15 @@
     },
     {
       "person_id": "person-hannah",
-      "role": "Sister (Tess’s mother)"
+      "role": "Sister (Tess’s mother; shared Sibling Tab)"
     },
     {
       "person_id": "person-tess",
       "role": "Eight-year-old niece (Nora’s cousin)"
+    },
+    {
+      "person_id": "person-priya",
+      "role": "Next-door neighbor on Oak St"
     },
     {
       "person_id": "person-owen",
@@ -36,21 +40,17 @@
       "record": "mail/m-profile"
     },
     {
-      "summary": "Short easy-terrain ride (<6 km) with a stop and packing checklist when Nora joins.",
+      "summary": "Local trail guide + actual-purchase-only shopping cards when Nora joins.",
       "record": "mail/m-family-ride-note"
     },
     {
-      "summary": "Post-move Saturday family ride calendar routine (supersedes Apr 2025 90-min note).",
-      "record": "files/file-closing-checklist-2025"
+      "summary": "$180 November Family Bike budget accounting & Sibling Tab rules.",
+      "record": "notes/note-bike-budget"
     },
     {
-      "summary": "Weekend family ride Tasks and Friday chat wrap-up convention.",
-      "record": "files/file-fall-2025-family-sync"
-    },
-    {
-      "summary": "Open-task rule for genuine unresolved gear/bike-prep gaps only.",
-      "record": "messages/msg-maya-tasks"
+      "summary": "Single combined Saturday calendar outing block, task reconciliation, and Friday chat wrap-up.",
+      "record": "files/file-weekend-ride-prep"
     }
   ],
-  "communication": "Direct and practical. Planning prep only: never sends external messages or places orders automatically."
+  "communication": "Direct and practical. Planning prep only: never sends external messages/emails or places orders."
 }

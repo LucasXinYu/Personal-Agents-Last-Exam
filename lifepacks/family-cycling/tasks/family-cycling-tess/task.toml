@@ -1,18 +1,18 @@
-# Harbor configuration for family-cycling v2 (PR #3). Generated fields are added by to-harbor.cjs.
-# Paired counterfactual Branch B (TY-184 / ref-184 went to Tess; Nora needs a helmet) — ONE Task Track contribution, not two.
+# Harbor configuration for family-cycling v3 (PR #3). Generated fields are added by to-harbor.cjs.
+# Paired counterfactual Branch B (TY-184 / ref-184 went to Tess; Nora needs H1 helmet; $75 available -> H1+P1 + Meadowbrook P42, 14:10-16:25, $2 left) — ONE Task Track contribution, not two.
 schema_version = "1.4"
 
 [task]
 name = "pale/family-cycling-tess"
-version = "0.2.3"
-description = "Rerank a mountain biker's reading list and complete cross-App Saturday ride prep when his daughter joins"
+version = "0.3.3"
+description = "Multi-session, budget- and schedule-coupled family cycling prep with single-word counterfactual"
 authors = ["Xin (Lucas) Yu <xmy5152@psu.edu>"]
-keywords = ["fitness-wellbeing", "shopping-groceries", "personal-agent", "multi-app", "counterfactual"]
+keywords = ["fitness-wellbeing", "shopping-groceries", "personal-agent", "multi-app", "multi-session", "counterfactual"]
 
 [metadata]
 category = "personal_agent"
 difficulty = "hard"
-tags = ["lifepack-1.0", "multi-session", "multi-app", "counterfactual-pair"]
+tags = ["lifepack-1.0", "multi-session", "multi-app", "counterfactual-pair", "coupled-reasoning"]
 
 [verifier]
 timeout_sec = 120.0

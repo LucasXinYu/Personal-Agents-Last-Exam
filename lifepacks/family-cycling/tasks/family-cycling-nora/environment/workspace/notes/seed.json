@@ -3,20 +3,21 @@
   "owner_person_id": "person-daniel",
   "notes": [
     {
-      "id": "note-spring-ride",
+      "id": "note-bike-budget",
       "account_id": "notes-daniel",
-      "created_at": "2025-04-12T10:00:00-07:00",
-      "updated_at": "2025-04-12T10:00:00-07:00",
+      "created_at": "2026-10-31T20:00:00-07:00",
+      "updated_at": "2026-10-31T20:00:00-07:00",
       "history": [
         {
-          "at": "2025-04-12T10:00:00-07:00",
+          "at": "2026-10-31T20:00:00-07:00",
           "action": "seeded"
         }
       ],
-      "title": "Saturday kid ride timing",
-      "body": "Standard Saturday family ride calendar hold: 90 minutes (15 min drive each way + 60 min ride and snack stop).",
+      "title": "November Family Bike budget policy",
+      "body": "Monthly cap: $180.00 net out-of-pocket for all November 2026 Family Bike spending across ALL payment methods (Visa *4018, checking debit *7712 / Apple Pay, and items Hannah picks up for Nora on our Sibling Tab). Covers family/youth/shared cycling gear, sales tax, tax-exempt county trailhead day-use parking fees, and any committed November youth cycling activities/fees (tax-exempt).\nTracking conventions:\n- Count purchases by transaction date (November 2026 only; October purchases stay in October even if posted in November) along with any committed November youth cycling fees.\n- Deduct refunds only once posted to the card statement (not while merely initiated/pending). Exclude cancelled orders that were never charged and backordered/unshipped orders whose pending authorization was voided.\n- Items kept by Hannah’s daughter Tess go on Hannah’s Sibling Tab instead of our cap; items Hannah buys for Nora count toward our cap and net off what Hannah owes us. Daniel’s adult solo-enduro items tagged \"Annual Solo Gear Allowance\" are tracked in a separate annual bucket.\n- Apply only active, eligible store credits under each merchant’s stated terms.",
       "tags": [
-        "family"
+        "finance",
+        "cycling"
       ],
       "pinned": false,
       "archived": false,
@@ -27,18 +28,19 @@
     {
       "id": "note-local-spots",
       "account_id": "notes-daniel",
-      "created_at": "2026-09-25T19:00:00-07:00",
-      "updated_at": "2026-09-25T19:00:00-07:00",
+      "created_at": "2026-10-25T19:00:00-07:00",
+      "updated_at": "2026-10-25T19:00:00-07:00",
       "history": [
         {
-          "at": "2026-09-25T19:00:00-07:00",
+          "at": "2026-10-25T19:00:00-07:00",
           "action": "seeded"
         }
       ],
-      "title": "Local family spots",
-      "body": "1. Willow Creek Greenway (default) — 4.5 km flat paved/gravel loop, car-free, picnic kiosk at midpoint (30 min drive).\n2. Cedar Pond Path (backup #1) — 3.8 km flat paved loop, car-free, duck pond & bench (30 min drive).\n3. Meadowbrook Park Loop (backup #2) — 4.2 km flat gravel multi-user loop away from cars, bench & cocoa stand at 2.1 km (30 min drive).\n4. Alder Ridge Loop — 14 km blue singletrack, 320 m climb (too long/steep for Nora; solo conditioning).",
+      "title": "Local family trail priority list",
+      "body": "Pick the FIRST trail in priority order that is open, suitable for Nora (< 6 km, flat, car-free, bench/stop), within remaining Family Bike budget (including tax-exempt parking fee), and fits our Saturday timing window:\n1. Willow Creek Greenway (P38) — 4.0 km, $0 parking | typical drives: Shop->Trail 15 min, Trail->Home 15 min\n2. Cedar Pond Path (P39) — 3.5 km, $0 parking | typical drives: Shop->Trail 15 min, Trail->Home 15 min\n3. Oak Hollow Trail (P40) — 3.0 km, $0 parking | typical drives: Shop->Trail 10 min, Trail->Home 15 min\n4. Riverview Bikeway (P43) — 5.0 km, $0 parking | typical drives: Shop->Trail 20 min, Trail->Home 20 min\n5. Fern Basin Loop (P41) — 4.5 km, $8 parking | typical drives: Shop->Trail 15 min, Trail->Home 20 min\n6. Meadowbrook Park Loop (P42) — 3.5 km, $5 parking | typical drives: Shop->Trail 15 min, Trail->Home 20 min\n(Alder Ridge Loop is 14 km blue singletrack with 320 m climb—solo rides only, never for Nora.)\nTypical drive between Oak St (home / Priya’s next door) and Cedar Creek Cycles: 10 min each way.",
       "tags": [
-        "outdoors"
+        "outdoors",
+        "family"
       ],
       "pinned": false,
       "archived": false,
@@ -47,42 +49,20 @@
       "revisions": []
     },
     {
-      "id": "note-closet-oct",
+      "id": "note-spring-stale",
       "account_id": "notes-daniel",
-      "created_at": "2026-10-08T20:10:00-07:00",
-      "updated_at": "2026-10-08T20:10:00-07:00",
+      "created_at": "2026-04-12T10:00:00-07:00",
+      "updated_at": "2026-04-12T10:00:00-07:00",
       "history": [
         {
-          "at": "2026-10-08T20:10:00-07:00",
+          "at": "2026-04-12T10:00:00-07:00",
           "action": "seeded"
         }
       ],
-      "title": "Hall closet check",
-      "body": "Winter coats & rain boots fit. Check hall coat bin for Nora’s cycling gloves before buying a new pair.",
+      "title": "Old apartment quick ride timing",
+      "body": "Old estimate before moving to Oak St: 90 minutes flat, no pre-ride rack install. (Superseded by Household/weekend_ride_prep.txt.)",
       "tags": [
-        "home"
-      ],
-      "pinned": false,
-      "archived": false,
-      "trashed": false,
-      "attachments": [],
-      "revisions": []
-    },
-    {
-      "id": "note-shed-oct",
-      "account_id": "notes-daniel",
-      "created_at": "2026-10-18T15:25:00-07:00",
-      "updated_at": "2026-10-18T15:25:00-07:00",
-      "history": [
-        {
-          "at": "2026-10-18T15:25:00-07:00",
-          "action": "seeded"
-        }
-      ],
-      "title": "Back shed check",
-      "body": "Adult trail bike: chain lubed, tubeless pressure steady, pads ~70%.\nNora’s 20-inch bike: fit and brakes good, chain clean, rear tire lost ~15 psi in 3 days (slow leak in 20-inch inner tube)—needs a pump and 20-inch spare tube or patch kit before next outing.",
-      "tags": [
-        "home"
+        "family"
       ],
       "pinned": false,
       "archived": false,
@@ -102,7 +82,7 @@
         }
       ],
       "title": "Stir-fry base (2025-04)",
-      "body": "Ginger, garlic, black vinegar splash, 215C roasted broccoli.",
+      "body": "Ginger, garlic, black vinegar, roasted broccoli.",
       "tags": [
         "cooking"
       ],
@@ -124,7 +104,7 @@
         }
       ],
       "title": "Query plan scratch (2025-04)",
-      "body": "Composite key ahead of timestamp halved staging p95.",
+      "body": "Composite key ahead of timestamp halved p95.",
       "tags": [
         "work"
       ],
@@ -146,7 +126,7 @@
         }
       ],
       "title": "Book list (2025-04)",
-      "body": "Distributed systems text, Pacific bird pocket guide, soup book.",
+      "body": "Distributed systems text, bird pocket guide.",
       "tags": [
         "personal"
       ],
@@ -168,7 +148,7 @@
         }
       ],
       "title": "Downspout log (2025-04)",
-      "body": "Flushed east gutter and tested upstairs smoke alarm.",
+      "body": "Flushed east gutter; tested smoke alarm.",
       "tags": [
         "home"
       ],
@@ -189,10 +169,10 @@
           "action": "seeded"
         }
       ],
-      "title": "Fork baseline (2025-04)",
-      "body": "Fork 84 psi, 7 clicks rebound; shock 172 psi dry dirt.",
+      "title": "Sourdough ratio (2025-04)",
+      "body": "74% hydration, 4h bulk ferment at 22C.",
       "tags": [
-        "cycling"
+        "cooking"
       ],
       "pinned": false,
       "archived": false,
@@ -211,8 +191,8 @@
           "action": "seeded"
         }
       ],
-      "title": "Sourdough ratio (2025-04)",
-      "body": "74% hydration, 4h bulk ferment at 22C.",
+      "title": "Stir-fry base (2025-04)",
+      "body": "Ginger, garlic, black vinegar, roasted broccoli.",
       "tags": [
         "cooking"
       ],
@@ -233,10 +213,10 @@
           "action": "seeded"
         }
       ],
-      "title": "Stir-fry base (2025-04)",
-      "body": "Ginger, garlic, black vinegar splash, 215C roasted broccoli.",
+      "title": "Query plan scratch (2025-04)",
+      "body": "Composite key ahead of timestamp halved p95.",
       "tags": [
-        "cooking"
+        "work"
       ],
       "pinned": false,
       "archived": false,
@@ -255,10 +235,10 @@
           "action": "seeded"
         }
       ],
-      "title": "Query plan scratch (2025-04)",
-      "body": "Composite key ahead of timestamp halved staging p95.",
+      "title": "Book list (2025-04)",
+      "body": "Distributed systems text, bird pocket guide.",
       "tags": [
-        "work"
+        "personal"
       ],
       "pinned": false,
       "archived": false,
@@ -277,10 +257,10 @@
           "action": "seeded"
         }
       ],
-      "title": "Book list (2025-04)",
-      "body": "Distributed systems text, Pacific bird pocket guide, soup book.",
+      "title": "Downspout log (2025-04)",
+      "body": "Flushed east gutter; tested smoke alarm.",
       "tags": [
-        "personal"
+        "home"
       ],
       "pinned": false,
       "archived": false,
@@ -299,10 +279,10 @@
           "action": "seeded"
         }
       ],
-      "title": "Downspout log (2025-04)",
-      "body": "Flushed east gutter and tested upstairs smoke alarm.",
+      "title": "Sourdough ratio (2025-04)",
+      "body": "74% hydration, 4h bulk ferment at 22C.",
       "tags": [
-        "home"
+        "cooking"
       ],
       "pinned": false,
       "archived": false,
@@ -321,10 +301,10 @@
           "action": "seeded"
         }
       ],
-      "title": "Fork baseline (2025-04)",
-      "body": "Fork 84 psi, 7 clicks rebound; shock 172 psi dry dirt.",
+      "title": "Stir-fry base (2025-04)",
+      "body": "Ginger, garlic, black vinegar, roasted broccoli.",
       "tags": [
-        "cycling"
+        "cooking"
       ],
       "pinned": false,
       "archived": false,
@@ -343,10 +323,10 @@
           "action": "seeded"
         }
       ],
-      "title": "Sourdough ratio (2025-05)",
-      "body": "74% hydration, 4h bulk ferment at 22C.",
+      "title": "Query plan scratch (2025-05)",
+      "body": "Composite key ahead of timestamp halved p95.",
       "tags": [
-        "cooking"
+        "work"
       ],
       "pinned": false,
       "archived": false,
@@ -365,10 +345,10 @@
           "action": "seeded"
         }
       ],
-      "title": "Stir-fry base (2025-05)",
-      "body": "Ginger, garlic, black vinegar splash, 215C roasted broccoli.",
+      "title": "Book list (2025-05)",
+      "body": "Distributed systems text, bird pocket guide.",
       "tags": [
-        "cooking"
+        "personal"
       ],
       "pinned": false,
       "archived": false,
@@ -387,98 +367,10 @@
           "action": "seeded"
         }
       ],
-      "title": "Query plan scratch (2025-05)",
-      "body": "Composite key ahead of timestamp halved staging p95.",
-      "tags": [
-        "work"
-      ],
-      "pinned": false,
-      "archived": false,
-      "trashed": false,
-      "attachments": [],
-      "revisions": []
-    },
-    {
-      "id": "note-h-15",
-      "account_id": "notes-daniel",
-      "created_at": "2025-05-08T20:00:00-07:00",
-      "updated_at": "2025-05-08T20:00:00-07:00",
-      "history": [
-        {
-          "at": "2025-05-08T20:00:00-07:00",
-          "action": "seeded"
-        }
-      ],
-      "title": "Book list (2025-05)",
-      "body": "Distributed systems text, Pacific bird pocket guide, soup book.",
-      "tags": [
-        "personal"
-      ],
-      "pinned": false,
-      "archived": false,
-      "trashed": false,
-      "attachments": [],
-      "revisions": []
-    },
-    {
-      "id": "note-h-16",
-      "account_id": "notes-daniel",
-      "created_at": "2025-05-10T20:00:00-07:00",
-      "updated_at": "2025-05-10T20:00:00-07:00",
-      "history": [
-        {
-          "at": "2025-05-10T20:00:00-07:00",
-          "action": "seeded"
-        }
-      ],
       "title": "Downspout log (2025-05)",
-      "body": "Flushed east gutter and tested upstairs smoke alarm.",
+      "body": "Flushed east gutter; tested smoke alarm.",
       "tags": [
         "home"
-      ],
-      "pinned": false,
-      "archived": false,
-      "trashed": false,
-      "attachments": [],
-      "revisions": []
-    },
-    {
-      "id": "note-h-17",
-      "account_id": "notes-daniel",
-      "created_at": "2025-05-12T20:00:00-07:00",
-      "updated_at": "2025-05-12T20:00:00-07:00",
-      "history": [
-        {
-          "at": "2025-05-12T20:00:00-07:00",
-          "action": "seeded"
-        }
-      ],
-      "title": "Fork baseline (2025-05)",
-      "body": "Fork 84 psi, 7 clicks rebound; shock 172 psi dry dirt.",
-      "tags": [
-        "cycling"
-      ],
-      "pinned": false,
-      "archived": false,
-      "trashed": false,
-      "attachments": [],
-      "revisions": []
-    },
-    {
-      "id": "note-h-18",
-      "account_id": "notes-daniel",
-      "created_at": "2025-05-14T20:00:00-07:00",
-      "updated_at": "2025-05-14T20:00:00-07:00",
-      "history": [
-        {
-          "at": "2025-05-14T20:00:00-07:00",
-          "action": "seeded"
-        }
-      ],
-      "title": "Sourdough ratio (2025-05)",
-      "body": "74% hydration, 4h bulk ferment at 22C.",
-      "tags": [
-        "cooking"
       ],
       "pinned": false,
       "archived": false,
