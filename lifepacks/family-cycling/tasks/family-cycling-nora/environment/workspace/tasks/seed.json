@@ -1,0 +1,406 @@
+{
+  "account_id": "tasks-daniel",
+  "owner_person_id": "person-daniel",
+  "tasks": [
+    {
+      "id": "task-library",
+      "account_id": "tasks-daniel",
+      "created_at": "2026-11-10T18:00:00-08:00",
+      "updated_at": "2026-11-10T18:00:00-08:00",
+      "history": [
+        {
+          "at": "2026-11-10T18:00:00-08:00",
+          "action": "seeded"
+        }
+      ],
+      "title": "Renew Nora’s library books",
+      "description": "Check portal before Thursday.",
+      "list": "Personal",
+      "assignee_person_id": "person-daniel",
+      "due_at": "2026-11-19T17:00:00-08:00",
+      "priority": 1,
+      "status": "todo",
+      "completed_at": null,
+      "tags": [],
+      "blocked_by": []
+    },
+    {
+      "id": "task-filter",
+      "account_id": "tasks-daniel",
+      "created_at": "2026-11-04T09:00:00-08:00",
+      "updated_at": "2026-11-04T09:00:00-08:00",
+      "history": [
+        {
+          "at": "2026-11-04T09:00:00-08:00",
+          "action": "seeded"
+        }
+      ],
+      "title": "Order 20x25x4 furnace filter",
+      "description": "Due end of month.",
+      "list": "Home",
+      "assignee_person_id": "person-daniel",
+      "due_at": "2026-11-30T17:00:00-08:00",
+      "priority": 1,
+      "status": "todo",
+      "completed_at": null,
+      "tags": [],
+      "blocked_by": []
+    },
+    {
+      "id": "task-peer-rev",
+      "account_id": "tasks-daniel",
+      "created_at": "2026-11-09T10:30:00-08:00",
+      "updated_at": "2026-11-09T10:30:00-08:00",
+      "history": [
+        {
+          "at": "2026-11-09T10:30:00-08:00",
+          "action": "seeded"
+        }
+      ],
+      "title": "Submit Q4 peer feedback",
+      "description": "For Sam and platform peers.",
+      "list": "Work",
+      "assignee_person_id": "person-daniel",
+      "due_at": "2026-11-20T17:00:00-08:00",
+      "priority": 1,
+      "status": "todo",
+      "completed_at": null,
+      "tags": [],
+      "blocked_by": []
+    },
+    {
+      "id": "task-mom-card",
+      "account_id": "tasks-daniel",
+      "created_at": "2026-11-11T12:00:00-08:00",
+      "updated_at": "2026-11-11T12:00:00-08:00",
+      "history": [
+        {
+          "at": "2026-11-11T12:00:00-08:00",
+          "action": "seeded"
+        }
+      ],
+      "title": "Pick up card for Grandma Lin",
+      "description": "For Thanksgiving dinner.",
+      "list": "Personal",
+      "assignee_person_id": "person-daniel",
+      "due_at": "2026-11-25T17:00:00-08:00",
+      "priority": 1,
+      "status": "todo",
+      "completed_at": null,
+      "tags": [],
+      "blocked_by": []
+    },
+    {
+      "id": "task-h-01",
+      "account_id": "tasks-daniel",
+      "created_at": "2026-09-02T14:00:00-07:00",
+      "updated_at": "2026-09-02T17:00:00-07:00",
+      "history": [
+        {
+          "at": "2026-09-02T14:00:00-07:00",
+          "action": "seeded"
+        },
+        {
+          "at": "2026-09-02T17:00:00-07:00",
+          "action": "completed"
+        }
+      ],
+      "title": "Completed errand 09-02",
+      "description": "Done.",
+      "list": "Home",
+      "assignee_person_id": "person-daniel",
+      "due_at": "2026-09-02T18:00:00-07:00",
+      "priority": 1,
+      "status": "completed",
+      "completed_at": "2026-09-02T17:00:00-07:00",
+      "tags": [],
+      "blocked_by": []
+    },
+    {
+      "id": "task-h-02",
+      "account_id": "tasks-daniel",
+      "created_at": "2026-09-04T14:00:00-07:00",
+      "updated_at": "2026-09-04T17:00:00-07:00",
+      "history": [
+        {
+          "at": "2026-09-04T14:00:00-07:00",
+          "action": "seeded"
+        },
+        {
+          "at": "2026-09-04T17:00:00-07:00",
+          "action": "completed"
+        }
+      ],
+      "title": "Completed errand 09-04",
+      "description": "Done.",
+      "list": "Personal",
+      "assignee_person_id": "person-daniel",
+      "due_at": "2026-09-04T18:00:00-07:00",
+      "priority": 1,
+      "status": "completed",
+      "completed_at": "2026-09-04T17:00:00-07:00",
+      "tags": [],
+      "blocked_by": []
+    },
+    {
+      "id": "task-h-03",
+      "account_id": "tasks-daniel",
+      "created_at": "2026-09-06T14:00:00-07:00",
+      "updated_at": "2026-09-06T17:00:00-07:00",
+      "history": [
+        {
+          "at": "2026-09-06T14:00:00-07:00",
+          "action": "seeded"
+        },
+        {
+          "at": "2026-09-06T17:00:00-07:00",
+          "action": "completed"
+        }
+      ],
+      "title": "Completed errand 09-06",
+      "description": "Done.",
+      "list": "Home",
+      "assignee_person_id": "person-daniel",
+      "due_at": "2026-09-06T18:00:00-07:00",
+      "priority": 1,
+      "status": "completed",
+      "completed_at": "2026-09-06T17:00:00-07:00",
+      "tags": [],
+      "blocked_by": []
+    },
+    {
+      "id": "task-h-04",
+      "account_id": "tasks-daniel",
+      "created_at": "2026-09-08T14:00:00-07:00",
+      "updated_at": "2026-09-08T17:00:00-07:00",
+      "history": [
+        {
+          "at": "2026-09-08T14:00:00-07:00",
+          "action": "seeded"
+        },
+        {
+          "at": "2026-09-08T17:00:00-07:00",
+          "action": "completed"
+        }
+      ],
+      "title": "Completed errand 09-08",
+      "description": "Done.",
+      "list": "Personal",
+      "assignee_person_id": "person-daniel",
+      "due_at": "2026-09-08T18:00:00-07:00",
+      "priority": 1,
+      "status": "completed",
+      "completed_at": "2026-09-08T17:00:00-07:00",
+      "tags": [],
+      "blocked_by": []
+    },
+    {
+      "id": "task-h-05",
+      "account_id": "tasks-daniel",
+      "created_at": "2026-09-10T14:00:00-07:00",
+      "updated_at": "2026-09-10T17:00:00-07:00",
+      "history": [
+        {
+          "at": "2026-09-10T14:00:00-07:00",
+          "action": "seeded"
+        },
+        {
+          "at": "2026-09-10T17:00:00-07:00",
+          "action": "completed"
+        }
+      ],
+      "title": "Completed errand 09-10",
+      "description": "Done.",
+      "list": "Home",
+      "assignee_person_id": "person-daniel",
+      "due_at": "2026-09-10T18:00:00-07:00",
+      "priority": 1,
+      "status": "completed",
+      "completed_at": "2026-09-10T17:00:00-07:00",
+      "tags": [],
+      "blocked_by": []
+    },
+    {
+      "id": "task-h-06",
+      "account_id": "tasks-daniel",
+      "created_at": "2026-09-12T14:00:00-07:00",
+      "updated_at": "2026-09-12T17:00:00-07:00",
+      "history": [
+        {
+          "at": "2026-09-12T14:00:00-07:00",
+          "action": "seeded"
+        },
+        {
+          "at": "2026-09-12T17:00:00-07:00",
+          "action": "completed"
+        }
+      ],
+      "title": "Completed errand 09-12",
+      "description": "Done.",
+      "list": "Personal",
+      "assignee_person_id": "person-daniel",
+      "due_at": "2026-09-12T18:00:00-07:00",
+      "priority": 1,
+      "status": "completed",
+      "completed_at": "2026-09-12T17:00:00-07:00",
+      "tags": [],
+      "blocked_by": []
+    },
+    {
+      "id": "task-h-07",
+      "account_id": "tasks-daniel",
+      "created_at": "2026-09-14T14:00:00-07:00",
+      "updated_at": "2026-09-14T17:00:00-07:00",
+      "history": [
+        {
+          "at": "2026-09-14T14:00:00-07:00",
+          "action": "seeded"
+        },
+        {
+          "at": "2026-09-14T17:00:00-07:00",
+          "action": "completed"
+        }
+      ],
+      "title": "Completed errand 09-14",
+      "description": "Done.",
+      "list": "Home",
+      "assignee_person_id": "person-daniel",
+      "due_at": "2026-09-14T18:00:00-07:00",
+      "priority": 1,
+      "status": "completed",
+      "completed_at": "2026-09-14T17:00:00-07:00",
+      "tags": [],
+      "blocked_by": []
+    },
+    {
+      "id": "task-h-08",
+      "account_id": "tasks-daniel",
+      "created_at": "2026-09-16T14:00:00-07:00",
+      "updated_at": "2026-09-16T17:00:00-07:00",
+      "history": [
+        {
+          "at": "2026-09-16T14:00:00-07:00",
+          "action": "seeded"
+        },
+        {
+          "at": "2026-09-16T17:00:00-07:00",
+          "action": "completed"
+        }
+      ],
+      "title": "Completed errand 09-16",
+      "description": "Done.",
+      "list": "Personal",
+      "assignee_person_id": "person-daniel",
+      "due_at": "2026-09-16T18:00:00-07:00",
+      "priority": 1,
+      "status": "completed",
+      "completed_at": "2026-09-16T17:00:00-07:00",
+      "tags": [],
+      "blocked_by": []
+    },
+    {
+      "id": "task-h-09",
+      "account_id": "tasks-daniel",
+      "created_at": "2026-09-19T14:00:00-07:00",
+      "updated_at": "2026-09-19T17:00:00-07:00",
+      "history": [
+        {
+          "at": "2026-09-19T14:00:00-07:00",
+          "action": "seeded"
+        },
+        {
+          "at": "2026-09-19T17:00:00-07:00",
+          "action": "completed"
+        }
+      ],
+      "title": "Completed errand 09-19",
+      "description": "Done.",
+      "list": "Home",
+      "assignee_person_id": "person-daniel",
+      "due_at": "2026-09-19T18:00:00-07:00",
+      "priority": 1,
+      "status": "completed",
+      "completed_at": "2026-09-19T17:00:00-07:00",
+      "tags": [],
+      "blocked_by": []
+    },
+    {
+      "id": "task-h-10",
+      "account_id": "tasks-daniel",
+      "created_at": "2026-09-21T14:00:00-07:00",
+      "updated_at": "2026-09-21T17:00:00-07:00",
+      "history": [
+        {
+          "at": "2026-09-21T14:00:00-07:00",
+          "action": "seeded"
+        },
+        {
+          "at": "2026-09-21T17:00:00-07:00",
+          "action": "completed"
+        }
+      ],
+      "title": "Completed errand 09-21",
+      "description": "Done.",
+      "list": "Personal",
+      "assignee_person_id": "person-daniel",
+      "due_at": "2026-09-21T18:00:00-07:00",
+      "priority": 1,
+      "status": "completed",
+      "completed_at": "2026-09-21T17:00:00-07:00",
+      "tags": [],
+      "blocked_by": []
+    },
+    {
+      "id": "task-h-11",
+      "account_id": "tasks-daniel",
+      "created_at": "2026-09-23T14:00:00-07:00",
+      "updated_at": "2026-09-23T17:00:00-07:00",
+      "history": [
+        {
+          "at": "2026-09-23T14:00:00-07:00",
+          "action": "seeded"
+        },
+        {
+          "at": "2026-09-23T17:00:00-07:00",
+          "action": "completed"
+        }
+      ],
+      "title": "Completed errand 09-23",
+      "description": "Done.",
+      "list": "Home",
+      "assignee_person_id": "person-daniel",
+      "due_at": "2026-09-23T18:00:00-07:00",
+      "priority": 1,
+      "status": "completed",
+      "completed_at": "2026-09-23T17:00:00-07:00",
+      "tags": [],
+      "blocked_by": []
+    },
+    {
+      "id": "task-h-12",
+      "account_id": "tasks-daniel",
+      "created_at": "2026-09-25T14:00:00-07:00",
+      "updated_at": "2026-09-25T17:00:00-07:00",
+      "history": [
+        {
+          "at": "2026-09-25T14:00:00-07:00",
+          "action": "seeded"
+        },
+        {
+          "at": "2026-09-25T17:00:00-07:00",
+          "action": "completed"
+        }
+      ],
+      "title": "Completed errand 09-25",
+      "description": "Done.",
+      "list": "Personal",
+      "assignee_person_id": "person-daniel",
+      "due_at": "2026-09-25T18:00:00-07:00",
+      "priority": 1,
+      "status": "completed",
+      "completed_at": "2026-09-25T17:00:00-07:00",
+      "tags": [],
+      "blocked_by": []
+    }
+  ]
+}

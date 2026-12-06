@@ -1,0 +1,20 @@
+{
+  "event_id": "arrival-mail-kit-check",
+  "at": "2026-11-13T16:30:00-08:00",
+  "operation": "mail.deliver",
+  "payload": {
+    "id": "m-fri-kit-check",
+    "thread_id": "thr-fri-kit-check",
+    "account_id": "mail-daniel",
+    "from": "father@example.test",
+    "to": [
+      "father@example.test"
+    ],
+    "subject": "Kit shelf check",
+    "body": "Nora tried her old red helmet again—it pinches even on the widest setting, and I don’t have her current head measurement written down. At least we still have the yellow Bell Span spare youth helmet up on garage shelf B2—though if we do end up needing a replacement helmet without her measurement, I’d want a helmet fitting guide alongside model comparisons so we check fit on her in person.",
+    "received_at": "2026-11-13T16:30:00-08:00",
+    "folder": "inbox",
+    "read": false,
+    "attachments": []
+  }
+}

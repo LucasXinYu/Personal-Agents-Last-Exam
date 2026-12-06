@@ -1,0 +1,2829 @@
+{
+  "schema_version": "pale.asset-catalog.v1",
+  "catalog_id": "family-cycling-files",
+  "app_id": "files",
+  "dataset_ref": "dataset.json",
+  "assets": [
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "van-lines-settlement-2025",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-daniel",
+          "object_type": "file",
+          "object_id": "file-van-lines-settlement-2025"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/van-lines-settlement-2025.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 648,
+        "sha256": "96c9572a75d2b644be899c7b1d68e7fa88210d08fa16808c44dc4b4a19bc11ae"
+      },
+      "provenance": {
+        "dataset_id": "family-cycling-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "october-counter-slips",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-daniel",
+          "object_type": "file",
+          "object_id": "file-october-counter-slips"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/october-counter-slips.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 572,
+        "sha256": "249ee9bf36ed4a55628cba1789fb67feb7707e9fee58d75ec32069a632283cdc"
+      },
+      "provenance": {
+        "dataset_id": "family-cycling-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "oak-street-ccrs-2025",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-daniel",
+          "object_type": "file",
+          "object_id": "file-oak-street-ccrs-2025"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/oak-street-ccrs-2025.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 991,
+        "sha256": "3ca2c5d5fa2da9808a716659511ae07833a49f29d10e237bb07685703925c119"
+      },
+      "provenance": {
+        "dataset_id": "family-cycling-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "closing-checklist-2025",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-daniel",
+          "object_type": "file",
+          "object_id": "file-closing-checklist-2025"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/closing-checklist-2025.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 1009,
+        "sha256": "4efebf0e22bbb22349cdf6734c05d1fee4bcdee04a7a62b5c8d6f1c2362887c7"
+      },
+      "provenance": {
+        "dataset_id": "family-cycling-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "hoa-oct-minutes",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-daniel",
+          "object_type": "file",
+          "object_id": "file-hoa-oct-minutes"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/hoa-oct-minutes.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 434,
+        "sha256": "9ebeb736df9e95daec1718488d5297ec2c89792f707b7749259253756f0996bc"
+      },
+      "provenance": {
+        "dataset_id": "family-cycling-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "fall-2025-family-sync",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-daniel",
+          "object_type": "file",
+          "object_id": "file-fall-2025-family-sync"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/fall-2025-family-sync.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 921,
+        "sha256": "9e9562a29bfe3ecd23357d8de3d3bcfcf0d0c3ff559c8263c08b5fde11c2811f"
+      },
+      "provenance": {
+        "dataset_id": "family-cycling-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "oakridge-cal-2026",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-daniel",
+          "object_type": "file",
+          "object_id": "file-oakridge-cal-2026"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/oakridge-cal-2026.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 590,
+        "sha256": "0c1c7937d09c04ad295c691fc08c9a086b6eaecacd83fb9f87c8be43b1e9d5d7"
+      },
+      "provenance": {
+        "dataset_id": "family-cycling-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "stormwater-project-2026",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-daniel",
+          "object_type": "file",
+          "object_id": "file-stormwater-project-2026"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/stormwater-project-2026.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 495,
+        "sha256": "50aea4a3e1c7cea1036de5c1cf9214cbe8dcdd09a35ebb9ad0148de6ebbb978c"
+      },
+      "provenance": {
+        "dataset_id": "family-cycling-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "tax-receipts-2025",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-daniel",
+          "object_type": "file",
+          "object_id": "file-tax-receipts-2025"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/tax-receipts-2025.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 87,
+        "sha256": "3c0979b730e03894b7fcba5f4f186f477144c59cad74166a85b4c48a7a1bcc32"
+      },
+      "provenance": {
+        "dataset_id": "family-cycling-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "appliance-warranty-2025",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-daniel",
+          "object_type": "file",
+          "object_id": "file-appliance-warranty-2025"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/appliance-warranty-2025.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 95,
+        "sha256": "82b7bfde6e7273f2e9581c29eb3ecfa3dfe0c9fef953c420df74df7c1307aedc"
+      },
+      "provenance": {
+        "dataset_id": "family-cycling-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "vet-invoices-2025",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-daniel",
+          "object_type": "file",
+          "object_id": "file-vet-invoices-2025"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/vet-invoices-2025.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 64,
+        "sha256": "c6803552594574bdf5799a00eec58e14bc3e219e31548f7544e620054bf09b57"
+      },
+      "provenance": {
+        "dataset_id": "family-cycling-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "dental-receipts-2025",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-daniel",
+          "object_type": "file",
+          "object_id": "file-dental-receipts-2025"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/dental-receipts-2025.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 81,
+        "sha256": "aa9805f3441936ad4e4442ef90260dc90b695d9500ab2da41b511391123dfab5"
+      },
+      "provenance": {
+        "dataset_id": "family-cycling-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "hardware-slips-2025",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-daniel",
+          "object_type": "file",
+          "object_id": "file-hardware-slips-2025"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/hardware-slips-2025.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 82,
+        "sha256": "984046e16c6b9d1436ba9c238e7230dddcb8e2d99a891a2bde47ac79a5422597"
+      },
+      "provenance": {
+        "dataset_id": "family-cycling-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "utility-summary-2025",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-daniel",
+          "object_type": "file",
+          "object_id": "file-utility-summary-2025"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/utility-summary-2025.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 70,
+        "sha256": "1d62aeaac4fbf72a3f911b9a3cfc3a480ce9d89993b43e422055a82683e313d5"
+      },
+      "provenance": {
+        "dataset_id": "family-cycling-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "furniture-delivery-2025",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-daniel",
+          "object_type": "file",
+          "object_id": "file-furniture-delivery-2025"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/furniture-delivery-2025.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 67,
+        "sha256": "a024dcc09e1d5bb7e90e69a7ab48f4e227b3fedc90ec2ff08caf498d1ca3c179"
+      },
+      "provenance": {
+        "dataset_id": "family-cycling-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "card-4018-nov-stmt",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-daniel",
+          "object_type": "file",
+          "object_id": "file-card-4018-nov-stmt"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/card-4018-nov-stmt.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 361,
+        "sha256": "c5b139dae4cbdb981bb7397417279d25aa0e12fbfe6fc0fffaabb5c37417f643"
+      },
+      "provenance": {
+        "dataset_id": "family-cycling-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "sep-counter-slips",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-daniel",
+          "object_type": "file",
+          "object_id": "file-sep-counter-slips"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/sep-counter-slips.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 80,
+        "sha256": "8d360c6acb2d6243863c302672e6b60d3bb38c17f3710a0b551835e49704326d"
+      },
+      "provenance": {
+        "dataset_id": "family-cycling-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "aug-counter-slips",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-daniel",
+          "object_type": "file",
+          "object_id": "file-aug-counter-slips"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/aug-counter-slips.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 66,
+        "sha256": "ca24e663ce7f40a7b977a0f8976b5ee9e0336955dfff3913eee23abb705ca92d"
+      },
+      "provenance": {
+        "dataset_id": "family-cycling-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "card-4018-oct",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-daniel",
+          "object_type": "file",
+          "object_id": "file-card-4018-oct"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/card-4018-oct.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 107,
+        "sha256": "e4f4d24b5d60385c627a28c821233f6f6633fc9ffc63741aaf7a5f3c08eebe40"
+      },
+      "provenance": {
+        "dataset_id": "family-cycling-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "card-4018-sep",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-daniel",
+          "object_type": "file",
+          "object_id": "file-card-4018-sep"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/card-4018-sep.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 93,
+        "sha256": "7437225d308a3fedfe305da4987b2f50298260bde84f221099c79698fd415b59"
+      },
+      "provenance": {
+        "dataset_id": "family-cycling-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "nov-utilities",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-daniel",
+          "object_type": "file",
+          "object_id": "file-nov-utilities"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/nov-utilities.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 84,
+        "sha256": "63c462f6df20f942df9ce9b59fec9b540fc63c3c83d29bf2d2f4b5a65abab346"
+      },
+      "provenance": {
+        "dataset_id": "family-cycling-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "nov-dental-copay",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-daniel",
+          "object_type": "file",
+          "object_id": "file-nov-dental-copay"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/nov-dental-copay.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 77,
+        "sha256": "0b04497a02670a2d4c92bf090b6e3d2a4f472b5bab51fb9f89a96b8a0803b7a3"
+      },
+      "provenance": {
+        "dataset_id": "family-cycling-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "hoa-november-minutes",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-daniel",
+          "object_type": "file",
+          "object_id": "file-hoa-november-minutes"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/hoa-november-minutes.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 319,
+        "sha256": "7dba61c533bdacc54dbd03636ee5ce9e3db03a58adef30a109399ab97702e84f"
+      },
+      "provenance": {
+        "dataset_id": "family-cycling-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "home-inspection-2025",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-daniel",
+          "object_type": "file",
+          "object_id": "file-home-inspection-2025"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/home-inspection-2025.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 136,
+        "sha256": "f2175dc7a530c7f04f2652fed48f99e5d92d648f939e869d0b72e181740019bc"
+      },
+      "provenance": {
+        "dataset_id": "family-cycling-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "appliance-manuals-2025",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-daniel",
+          "object_type": "file",
+          "object_id": "file-appliance-manuals-2025"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/appliance-manuals-2025.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 90,
+        "sha256": "a113c826918d931dad70540f9a3ebac0026858db6420674f95820c15c13613c8"
+      },
+      "provenance": {
+        "dataset_id": "family-cycling-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "nov-hvac-check",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-daniel",
+          "object_type": "file",
+          "object_id": "file-nov-hvac-check"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/nov-hvac-check.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 82,
+        "sha256": "f7ad688dfeba352a90e9434139bb56093b1367e5372566d2e9586f2a642bffcf"
+      },
+      "provenance": {
+        "dataset_id": "family-cycling-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "paint-codes-2026",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-daniel",
+          "object_type": "file",
+          "object_id": "file-paint-codes-2026"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/paint-codes-2026.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 80,
+        "sha256": "b068c1bdc120741b2441a32ed5e9f0d736b8ba0ebb40078dadd7c785ced84a81"
+      },
+      "provenance": {
+        "dataset_id": "family-cycling-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "gutter-log-jun",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-daniel",
+          "object_type": "file",
+          "object_id": "file-gutter-log-jun"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/gutter-log-jun.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 63,
+        "sha256": "74407899342543983faf255f13acb1784c8f33a43cddb1894d963f38fd25df0f"
+      },
+      "provenance": {
+        "dataset_id": "family-cycling-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "attic-bin-labels",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-daniel",
+          "object_type": "file",
+          "object_id": "file-attic-bin-labels"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/attic-bin-labels.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 70,
+        "sha256": "ed0ef6867b0a0796f94b47eabd13e3d421c284739600ace1b336bd15f2e8f7de"
+      },
+      "provenance": {
+        "dataset_id": "family-cycling-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "outback-service-nov",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-daniel",
+          "object_type": "file",
+          "object_id": "file-outback-service-nov"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/outback-service-nov.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 68,
+        "sha256": "d70ba8f34647a6e6419db75c03d6da8505ef8ebc16943a0b5d267f28166e83f5"
+      },
+      "provenance": {
+        "dataset_id": "family-cycling-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "civic-service-sep",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-daniel",
+          "object_type": "file",
+          "object_id": "file-civic-service-sep"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/civic-service-sep.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 58,
+        "sha256": "0744f85a8db5c6bf6a4669844fd9808ff7a378554cad59496db0d9b11b840463"
+      },
+      "provenance": {
+        "dataset_id": "family-cycling-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "auto-policy-2026",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-daniel",
+          "object_type": "file",
+          "object_id": "file-auto-policy-2026"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/auto-policy-2026.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 67,
+        "sha256": "47cf245ce45c4c359ef21b43a8803d8b4d778fc4b91f4f345f299d287bdb84b2"
+      },
+      "provenance": {
+        "dataset_id": "family-cycling-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "tire-rotation-jun",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-daniel",
+          "object_type": "file",
+          "object_id": "file-tire-rotation-jun"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/tire-rotation-jun.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 49,
+        "sha256": "3f38a4c4052cf77b3501115db9295d578c43656b85554df36805eeedc3ec8b3b"
+      },
+      "provenance": {
+        "dataset_id": "family-cycling-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "smog-cert-2026",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-daniel",
+          "object_type": "file",
+          "object_id": "file-smog-cert-2026"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/smog-cert-2026.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 50,
+        "sha256": "d9fa17be50655ab7086a77c0ffab61ef0ed99593f336f7ec95572cb864b1cdb7"
+      },
+      "provenance": {
+        "dataset_id": "family-cycling-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "coast-trip-may",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-daniel",
+          "object_type": "file",
+          "object_id": "file-coast-trip-may"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/coast-trip-may.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 52,
+        "sha256": "17e920cf5e137164eb27a71901c5ff72e6249266ecd3ce16b7ae42137b821653"
+      },
+      "provenance": {
+        "dataset_id": "family-cycling-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "tahoe-drive-jul",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-daniel",
+          "object_type": "file",
+          "object_id": "file-tahoe-drive-jul"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/tahoe-drive-jul.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 65,
+        "sha256": "362b41d4deeda91fc6d8d1ca40551d2b5452bdeb14976983d138fe9a23f8803b"
+      },
+      "provenance": {
+        "dataset_id": "family-cycling-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "nov-thanksgiving-drive",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-daniel",
+          "object_type": "file",
+          "object_id": "file-nov-thanksgiving-drive"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/nov-thanksgiving-drive.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 81,
+        "sha256": "1476dd2aa49511aa199d6e8d45dc40e1920b3ce60df37491e79e4ec1999597a9"
+      },
+      "provenance": {
+        "dataset_id": "family-cycling-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "library-nov-2026",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-daniel",
+          "object_type": "file",
+          "object_id": "file-library-nov-2026"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/library-nov-2026.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 69,
+        "sha256": "a8cfd887ecf988ea747cefb20d66c445f43374c5f157d8fc1932bdd9a2f4d6b8"
+      },
+      "provenance": {
+        "dataset_id": "family-cycling-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "leaf-pickup-nov",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-daniel",
+          "object_type": "file",
+          "object_id": "file-leaf-pickup-nov"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/leaf-pickup-nov.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 81,
+        "sha256": "abfdd2d74478343b4bcea2506f3806a47ee2fa6ad844674e1e9e9bf485b1181a"
+      },
+      "provenance": {
+        "dataset_id": "family-cycling-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "holiday-trash-2026",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-daniel",
+          "object_type": "file",
+          "object_id": "file-holiday-trash-2026"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/holiday-trash-2026.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 69,
+        "sha256": "2110a269bb872ae4d7afc82a9cfe0d510ceeef65d90807a720f36ba6ddee2950"
+      },
+      "provenance": {
+        "dataset_id": "family-cycling-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "farmers-mkt-nov",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-daniel",
+          "object_type": "file",
+          "object_id": "file-farmers-mkt-nov"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/farmers-mkt-nov.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 88,
+        "sha256": "510ab369f0494ded365bf8fd41be91a37020651db31ab49d807abcc806c46e6f"
+      },
+      "provenance": {
+        "dataset_id": "family-cycling-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "water-report-2026",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-daniel",
+          "object_type": "file",
+          "object_id": "file-water-report-2026"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/water-report-2026.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 76,
+        "sha256": "3bf2112e2aad54e1e3919bef3f86545c8f89d75ae6fb121b104e476ca08e7c1e"
+      },
+      "provenance": {
+        "dataset_id": "family-cycling-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "hydrant-flush-oct",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-daniel",
+          "object_type": "file",
+          "object_id": "file-hydrant-flush-oct"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/hydrant-flush-oct.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 47,
+        "sha256": "d8705f0c73c081a26c9243e8b397698ba86b5da1b198c96ce216182bbb91d8a0"
+      },
+      "provenance": {
+        "dataset_id": "family-cycling-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "rec-winter-catalog",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-daniel",
+          "object_type": "file",
+          "object_id": "file-rec-winter-catalog"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/rec-winter-catalog.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 57,
+        "sha256": "cd731b6b058219b093748718d23e7389e86b70211c9f1aa93c7c60ed278ab003"
+      },
+      "provenance": {
+        "dataset_id": "family-cycling-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "recycling-guide",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-daniel",
+          "object_type": "file",
+          "object_id": "file-recycling-guide"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/recycling-guide.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 74,
+        "sha256": "c328aa4276a49ef629f0855b63007cf9a8c52314382095cdc40a37d97c34257d"
+      },
+      "provenance": {
+        "dataset_id": "family-cycling-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "oakridge-pta-nov2026",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-daniel",
+          "object_type": "file",
+          "object_id": "file-oakridge-pta-nov2026"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/oakridge-pta-nov2026.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 332,
+        "sha256": "830d759d5bee56e41453af1ce2d769d5379fae5790872eb8bdabcf257a66cf11"
+      },
+      "provenance": {
+        "dataset_id": "family-cycling-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "summer-camp-2026",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-daniel",
+          "object_type": "file",
+          "object_id": "file-summer-camp-2026"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/summer-camp-2026.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 65,
+        "sha256": "71bdcab4f1d929a9259a9f2520e6e4ccb521cd49a29b8bd443eec1d55ca57ffa"
+      },
+      "provenance": {
+        "dataset_id": "family-cycling-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "swim-level3-info",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-daniel",
+          "object_type": "file",
+          "object_id": "file-swim-level3-info"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/swim-level3-info.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 71,
+        "sha256": "2b72f7ad910bf02e0e4e1aeb8b909b943ce73706ab03fc9b1bc93cd832c5207e"
+      },
+      "provenance": {
+        "dataset_id": "family-cycling-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "piano-recital-dec",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-daniel",
+          "object_type": "file",
+          "object_id": "file-piano-recital-dec"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/piano-recital-dec.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 67,
+        "sha256": "7c05c58f95ccfa0faea11bc5ec3067956d6837cb5ab341943d0713511d2e5a47"
+      },
+      "provenance": {
+        "dataset_id": "family-cycling-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "mochi-vet-2026",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-daniel",
+          "object_type": "file",
+          "object_id": "file-mochi-vet-2026"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/mochi-vet-2026.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 60,
+        "sha256": "dc41c3665c8db53627a52dd7b7601c9474256f5ae9f67d18db04e2cea83324e5"
+      },
+      "provenance": {
+        "dataset_id": "family-cycling-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "babysitter-notes",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-daniel",
+          "object_type": "file",
+          "object_id": "file-babysitter-notes"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/babysitter-notes.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 62,
+        "sha256": "c4e481cb37a467e149b329fba402cf99893c54e429dd03f43532ce2b3b4b0b7c"
+      },
+      "provenance": {
+        "dataset_id": "family-cycling-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "thanksgiving-menu",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-daniel",
+          "object_type": "file",
+          "object_id": "file-thanksgiving-menu"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/thanksgiving-menu.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 86,
+        "sha256": "eee81d4e47a2cd10b734bc68981dea56f8ceb58649b564fdf90255efc8b120ba"
+      },
+      "provenance": {
+        "dataset_id": "family-cycling-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "pto-plan-2026",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-daniel",
+          "object_type": "file",
+          "object_id": "file-pto-plan-2026"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/pto-plan-2026.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 47,
+        "sha256": "74b65aacd179441419b938af1b2b56babe564553ab65a4d00803fbdb005a876d"
+      },
+      "provenance": {
+        "dataset_id": "family-cycling-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "oncall-q4-2026",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-daniel",
+          "object_type": "file",
+          "object_id": "file-oncall-q4-2026"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/oncall-q4-2026.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 56,
+        "sha256": "c58d320fc376f604baa1be26497f0a122a9f9d6abc753463ca305ae1334bb05d"
+      },
+      "provenance": {
+        "dataset_id": "family-cycling-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "fsa-deadline-2026",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-daniel",
+          "object_type": "file",
+          "object_id": "file-fsa-deadline-2026"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/fsa-deadline-2026.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 59,
+        "sha256": "adb6dd1dd6d5910c7770ccfda5bff23a018cd1281a2f9560be2132e5aa004ab6"
+      },
+      "provenance": {
+        "dataset_id": "family-cycling-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "equip-stipend-2026",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-daniel",
+          "object_type": "file",
+          "object_id": "file-equip-stipend-2026"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/equip-stipend-2026.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 46,
+        "sha256": "a7df511df99dd1dfe45d0de37b34c62787aa2252801829ce9bcadc1f01477261"
+      },
+      "provenance": {
+        "dataset_id": "family-cycling-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "q3-goals-2026",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-daniel",
+          "object_type": "file",
+          "object_id": "file-q3-goals-2026"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/q3-goals-2026.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 54,
+        "sha256": "47fc5ea97d7824e8a3c650cd832f17e2ab062648a24611ca8796109a48424250"
+      },
+      "provenance": {
+        "dataset_id": "family-cycling-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "q4-roadmap-2026",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-daniel",
+          "object_type": "file",
+          "object_id": "file-q4-roadmap-2026"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/q4-roadmap-2026.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 55,
+        "sha256": "65185b9680dfddc0bbee32a8c04a831ff71a8b7ac33cce2786801a3099149169"
+      },
+      "provenance": {
+        "dataset_id": "family-cycling-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "conference-notes",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-daniel",
+          "object_type": "file",
+          "object_id": "file-conference-notes"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/conference-notes.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 55,
+        "sha256": "2953c567337d53cc952c0dad67487413c3f7c71788fda2bceb05bcbaa66fed7c"
+      },
+      "provenance": {
+        "dataset_id": "family-cycling-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "vpn-recovery",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-daniel",
+          "object_type": "file",
+          "object_id": "file-vpn-recovery"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/vpn-recovery.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 52,
+        "sha256": "6ce7e512ec7177a0996ebcb4e25a2fa1b373a74bd7ab239e771bd4207e0598e2"
+      },
+      "provenance": {
+        "dataset_id": "family-cycling-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    }
+  ],
+  "extensions": []
+}

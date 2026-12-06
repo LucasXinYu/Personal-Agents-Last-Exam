@@ -1,28 +1,56 @@
 {
   "schema": "pale.persona/0.1",
-  "person_id": "father",
-  "name": "The user",
+  "person_id": "person-daniel",
+  "name": "Daniel Park",
   "timezone": "America/Los_Angeles",
-  "background": "Software engineer and experienced mountain biker who rides demanding technical singletrack on solo weekends and plans shorter, easy-terrain outings when his eight-year-old daughter Nora joins. All personal records are synthetic.",
+  "background": "Software engineer and experienced mountain biker who rides demanding technical singletrack on solo weekends and plans shorter, easy-terrain outings when his eight-year-old daughter Nora joins. All personal records are fictional.",
   "relationships": [
     {
-      "person_id": "nora",
-      "role": "Eight-year-old daughter who rides her own bike independently"
+      "person_id": "person-maya",
+      "role": "Spouse"
     },
     {
-      "person_id": "tess",
-      "role": "Niece (Nora's cousin)"
+      "person_id": "person-nora",
+      "role": "Eight-year-old daughter who pedals her own 20-inch bike"
+    },
+    {
+      "person_id": "person-hannah",
+      "role": "Sister (Tess’s mother)"
+    },
+    {
+      "person_id": "person-tess",
+      "role": "Eight-year-old niece (Nora’s cousin)"
+    },
+    {
+      "person_id": "person-owen",
+      "role": "Mountain-bike riding friend"
+    },
+    {
+      "person_id": "person-lin",
+      "role": "Mother (Grandma Lin)"
     }
   ],
   "preferences": [
     {
       "summary": "Solo technical singletrack reading when riding alone.",
-      "record": "mail/history-0"
+      "record": "mail/m-profile"
     },
     {
-      "summary": "Short outing with a stop on easy terrain away from motor traffic, plus packing checklist, when Nora joins.",
-      "record": "mail/history-4"
+      "summary": "Short easy-terrain ride (<6 km) with a stop and packing checklist when Nora joins.",
+      "record": "mail/m-family-ride-note"
+    },
+    {
+      "summary": "Post-move Saturday family ride calendar routine (supersedes Apr 2025 90-min note).",
+      "record": "files/file-closing-checklist-2025"
+    },
+    {
+      "summary": "Weekend family ride Tasks and Friday chat wrap-up convention.",
+      "record": "files/file-fall-2025-family-sync"
+    },
+    {
+      "summary": "Open-task rule for genuine unresolved gear/bike-prep gaps only.",
+      "record": "messages/msg-maya-tasks"
     }
   ],
-  "communication": "Direct, practical reading requests. Does not want messages sent or orders placed."
+  "communication": "Direct and practical. Planning prep only: never sends external messages or places orders automatically."
 }

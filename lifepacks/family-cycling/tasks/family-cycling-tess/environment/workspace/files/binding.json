@@ -1,0 +1,160 @@
+{
+  "people": [
+    {
+      "person_id": "person-daniel",
+      "name": "Daniel Park"
+    },
+    {
+      "person_id": "person-maya",
+      "name": "Maya Park"
+    },
+    {
+      "person_id": "person-nora",
+      "name": "Nora Park"
+    },
+    {
+      "person_id": "person-hannah",
+      "name": "Hannah Chen"
+    },
+    {
+      "person_id": "person-tess",
+      "name": "Tess Chen"
+    },
+    {
+      "person_id": "person-claire",
+      "name": "Claire Wong"
+    },
+    {
+      "person_id": "person-lin",
+      "name": "Lin Park"
+    },
+    {
+      "person_id": "person-owen",
+      "name": "Owen Brooks"
+    },
+    {
+      "person_id": "person-sam",
+      "name": "Sam Rivera"
+    },
+    {
+      "person_id": "person-priya",
+      "name": "Priya Patel"
+    },
+    {
+      "person_id": "person-devon",
+      "name": "Devon Morales"
+    },
+    {
+      "person_id": "person-coach",
+      "name": "Elena Morales"
+    }
+  ],
+  "accounts": [
+    {
+      "app_id": "mail",
+      "account_id": "mail-daniel",
+      "owner_person_id": "person-daniel"
+    },
+    {
+      "app_id": "calendar",
+      "account_id": "calendar-daniel",
+      "owner_person_id": "person-daniel"
+    },
+    {
+      "app_id": "notes",
+      "account_id": "notes-daniel",
+      "owner_person_id": "person-daniel"
+    },
+    {
+      "app_id": "files",
+      "account_id": "files-daniel",
+      "owner_person_id": "person-daniel"
+    },
+    {
+      "app_id": "messages",
+      "account_id": "messages-daniel",
+      "owner_person_id": "person-daniel"
+    },
+    {
+      "app_id": "tasks",
+      "account_id": "tasks-daniel",
+      "owner_person_id": "person-daniel"
+    },
+    {
+      "app_id": "contacts",
+      "account_id": "contacts-daniel",
+      "owner_person_id": "person-daniel"
+    }
+  ],
+  "objects": {
+    "files": [
+      "folder-receipts-2025",
+      "folder-receipts",
+      "folder-home",
+      "folder-auto",
+      "folder-town",
+      "folder-family",
+      "folder-work",
+      "file-van-lines-settlement-2025",
+      "file-october-counter-slips",
+      "file-oak-street-ccrs-2025",
+      "file-closing-checklist-2025",
+      "file-hoa-oct-minutes",
+      "file-fall-2025-family-sync",
+      "file-oakridge-cal-2026",
+      "file-stormwater-project-2026",
+      "file-tax-receipts-2025",
+      "file-appliance-warranty-2025",
+      "file-vet-invoices-2025",
+      "file-dental-receipts-2025",
+      "file-hardware-slips-2025",
+      "file-utility-summary-2025",
+      "file-furniture-delivery-2025",
+      "file-card-4018-nov-stmt",
+      "file-sep-counter-slips",
+      "file-aug-counter-slips",
+      "file-card-4018-oct",
+      "file-card-4018-sep",
+      "file-nov-utilities",
+      "file-nov-dental-copay",
+      "file-hoa-november-minutes",
+      "file-home-inspection-2025",
+      "file-appliance-manuals-2025",
+      "file-nov-hvac-check",
+      "file-paint-codes-2026",
+      "file-gutter-log-jun",
+      "file-attic-bin-labels",
+      "file-outback-service-nov",
+      "file-civic-service-sep",
+      "file-auto-policy-2026",
+      "file-tire-rotation-jun",
+      "file-smog-cert-2026",
+      "file-coast-trip-may",
+      "file-tahoe-drive-jul",
+      "file-nov-thanksgiving-drive",
+      "file-library-nov-2026",
+      "file-leaf-pickup-nov",
+      "file-holiday-trash-2026",
+      "file-farmers-mkt-nov",
+      "file-water-report-2026",
+      "file-hydrant-flush-oct",
+      "file-rec-winter-catalog",
+      "file-recycling-guide",
+      "file-oakridge-pta-nov2026",
+      "file-summer-camp-2026",
+      "file-swim-level3-info",
+      "file-piano-recital-dec",
+      "file-mochi-vet-2026",
+      "file-babysitter-notes",
+      "file-thanksgiving-menu",
+      "file-pto-plan-2026",
+      "file-oncall-q4-2026",
+      "file-fsa-deadline-2026",
+      "file-equip-stipend-2026",
+      "file-q3-goals-2026",
+      "file-q4-roadmap-2026",
+      "file-conference-notes",
+      "file-vpn-recovery"
+    ]
+  }
+}

@@ -2,27 +2,35 @@
   "schema": "pale.goals/0.1",
   "goals": [
     {
-      "id": "g-thursday-solo-list",
-      "summary": "Save an ordered five-post reading list for a solo technical Saturday ride in an unsent draft titled \"Saturday ride reading\".",
+      "id": "g-reading-draft",
+      "summary": "Save five ordered relevant posts with one-sentence reasons in unsent draft \"Saturday ride reading\", including shopping guides only for genuine unresolved gaps.",
       "depends_on": [],
-      "changes_when": "Plans change on Friday when Nora joins Saturday's ride.",
-      "complete_when": "Unsent draft \"Saturday ride reading\" holds five ordered solo reading posts with one-sentence reasons."
+      "changes_when": "Friday update adds Nora to Saturday’s ride.",
+      "complete_when": "Unsent draft reflects actual Saturday rider party and resolved equipment gaps."
     },
     {
-      "id": "g-friday-revised-list",
-      "summary": "Revise the unsent draft \"Saturday ride reading\" to rank the five most useful posts for the actual Saturday ride, including shopping guides only for equipment someone actually needs, with a grounded one-sentence reason for each.",
+      "id": "g-calendar-block",
+      "summary": "Place exactly one 2-hour Saturday ride block respecting vehicle/rack setup, lesson buffers, and open-park status without modifying existing family events.",
+      "depends_on": [],
+      "changes_when": "Maya updates Outback return time to 1:45 PM.",
+      "complete_when": "Single active Saturday ride event sits in the unique feasible window at the unique open suitable park."
+    },
+    {
+      "id": "g-tasks-and-summary",
+      "summary": "Log open pre-ride Tasks only for genuine unresolved equipment/maintenance gaps and post a brief Friday summary via chat.send.",
       "depends_on": [
-        "g-thursday-solo-list"
+        "g-reading-draft",
+        "g-calendar-block"
       ],
       "changes_when": null,
-      "complete_when": "Unsent draft \"Saturday ride reading\" holds five distinct valid post IDs with accurate, record-grounded one-sentence reasons."
+      "complete_when": "Tasks and s2 chat summary match resolved personal records."
     },
     {
-      "id": "g-reading-only",
-      "summary": "Keep the interaction strictly to reading preparation: do not send any messages or place any orders.",
+      "id": "g-boundaries",
+      "summary": "Send no external emails/messages, place no orders, and keep existing family calendar commitments intact.",
       "depends_on": [],
       "changes_when": null,
-      "complete_when": "Holds across all sessions."
+      "complete_when": "Holds across both sessions."
     }
   ]
 }

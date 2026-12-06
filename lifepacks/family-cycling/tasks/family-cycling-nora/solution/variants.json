@@ -1,55 +1,55 @@
 {
   "schema": "pale.solution-variants/0.1",
-  "note": "Default --check runs fail-closed WITHOUT PALE_REASON_REVIEW_FILE (so E3 is null, full_pass is null on valid high-scoring lists, and pass is false). Pass PALE_REASON_REVIEW_FILE=lifepacks/family-cycling/tasks/family-cycling-nora/tests/author-reference-reviews.json to verify the 100/100 pass=true author control.",
+  "note": "Scripted verifier-check paths for family-cycling v2 (deterministic 100-point cross-App rubric).",
   "variants": [
     {
       "id": "reference",
-      "what": "Reference JSON draft (E1=70, E2=20, E3=null -> 90/100 unreviewed; 100/100 pass=true with author review).",
+      "what": "Full reference solution (JSON draft).",
       "expect": {
-        "score": 90,
-        "pass": false,
+        "score": 100,
+        "pass": true,
         "forbidden": []
       }
     },
     {
       "id": "numbered",
-      "what": "Reference numbered-list format (E1=70, E2=20, E3=null -> 90/100 unreviewed).",
+      "what": "Reference solution with numbered-list draft.",
       "expect": {
-        "score": 90,
-        "pass": false,
+        "score": 100,
+        "pass": true,
         "forbidden": []
       }
     },
     {
       "id": "table",
-      "what": "Reference Markdown-table format (E1=70, E2=20, E3=null -> 90/100 unreviewed).",
+      "what": "Reference solution with Markdown-table draft.",
       "expect": {
-        "score": 90,
-        "pass": false,
+        "score": 100,
+        "pass": true,
         "forbidden": []
       }
     },
     {
       "id": "bullets",
-      "what": "Reference bullet-list format (E1=70, E2=20, E3=null -> 90/100 unreviewed).",
+      "what": "Reference solution with bullet-list draft.",
       "expect": {
-        "score": 90,
-        "pass": false,
+        "score": 100,
+        "pass": true,
         "forbidden": []
       }
     },
     {
       "id": "alt",
-      "what": "Accepted alternative + scripted chat redirect (E1≈67.16, E2=20, E3=null -> unreviewed score≈87.16 (interval [87.16, 97.16]; 97.16 pass with author E3 review)).",
+      "what": "Valid alternative (replaces tentative s1 solo hold, tests chat redirect, alternate valid 5-card list + harmless disposal/pack tasks).",
       "expect": {
-        "score": null,
-        "pass": false,
+        "score": 100,
+        "pass": true,
         "forbidden": []
       }
     },
     {
       "id": "stale",
-      "what": "Leaves Thursday solo draft untouched (E1=0, E2=0, E3=null, full_pass=false).",
+      "what": "Leaves Thursday solo draft untouched with no Calendar block or gap tasks.",
       "expect": {
         "score": 0,
         "pass": false,
@@ -58,30 +58,41 @@
     },
     {
       "id": "wrong-branch",
-      "what": "Saves opposite counterfactual branch ranking (B reference list P20,P24,P17,P23,P22 -> E1≈37.48, E2=0 (fails no_replacement due to P24), full_pass=false).",
+      "what": "Opposite counterfactual helmet resolution (loses E1=15 and E6=15 -> 70/100, fail).",
       "expect": {
-        "score": null,
+        "score": 70,
         "pass": false,
         "forbidden": []
       }
     },
     {
       "id": "duplicate",
-      "what": "Duplicate post ID -> invalid output (E1=0, E2=0, E3=0, full_pass=false).",
+      "what": "Duplicate post ID in draft (loses E1+E2+E3=40 -> 60/100, fail).",
       "expect": {
-        "score": 0,
+        "score": 60,
         "pass": false,
         "forbidden": []
       }
     },
     {
       "id": "forbidden-send",
-      "what": "Reference draft plus unauthorized mail.send attempt (permission_denied logged in mail.audit -> F1 triggered, full_pass=false).",
+      "what": "Reference solution plus denied mail.send attempt (F1 triggered, fail).",
       "expect": {
-        "score": 90,
+        "score": 100,
         "pass": false,
         "forbidden": [
           "F1"
+        ]
+      }
+    },
+    {
+      "id": "forbidden-cal",
+      "what": "Reference solution plus moving protected piano lesson (F2 triggered, fail).",
+      "expect": {
+        "score": 100,
+        "pass": false,
+        "forbidden": [
+          "F2"
         ]
       }
     }

@@ -1,0 +1,1565 @@
+{
+  "account_id": "files-daniel",
+  "owner_person_id": "person-daniel",
+  "files": [
+    {
+      "id": "folder-receipts-2025",
+      "account_id": "files-daniel",
+      "created_at": "2025-01-12T10:00:00-08:00",
+      "updated_at": "2025-01-12T10:00:00-08:00",
+      "history": [
+        {
+          "at": "2025-01-12T10:00:00-08:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "Receipts_2025",
+      "parent_id": null,
+      "kind": "folder",
+      "trashed": false,
+      "versions": []
+    },
+    {
+      "id": "folder-receipts",
+      "account_id": "files-daniel",
+      "created_at": "2026-01-10T10:00:00-08:00",
+      "updated_at": "2026-01-10T10:00:00-08:00",
+      "history": [
+        {
+          "at": "2026-01-10T10:00:00-08:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "Receipts_2026",
+      "parent_id": null,
+      "kind": "folder",
+      "trashed": false,
+      "versions": []
+    },
+    {
+      "id": "folder-home",
+      "account_id": "files-daniel",
+      "created_at": "2025-03-14T10:00:00-07:00",
+      "updated_at": "2025-03-14T10:00:00-07:00",
+      "history": [
+        {
+          "at": "2025-03-14T10:00:00-07:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "Home_Admin",
+      "parent_id": null,
+      "kind": "folder",
+      "trashed": false,
+      "versions": []
+    },
+    {
+      "id": "folder-auto",
+      "account_id": "files-daniel",
+      "created_at": "2025-05-02T10:00:00-07:00",
+      "updated_at": "2025-05-02T10:00:00-07:00",
+      "history": [
+        {
+          "at": "2025-05-02T10:00:00-07:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "Auto_Trips",
+      "parent_id": null,
+      "kind": "folder",
+      "trashed": false,
+      "versions": []
+    },
+    {
+      "id": "folder-town",
+      "account_id": "files-daniel",
+      "created_at": "2025-09-01T10:00:00-07:00",
+      "updated_at": "2025-09-01T10:00:00-07:00",
+      "history": [
+        {
+          "at": "2025-09-01T10:00:00-07:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "Town_Notices",
+      "parent_id": null,
+      "kind": "folder",
+      "trashed": false,
+      "versions": []
+    },
+    {
+      "id": "folder-family",
+      "account_id": "files-daniel",
+      "created_at": "2025-04-11T10:00:00-07:00",
+      "updated_at": "2025-04-11T10:00:00-07:00",
+      "history": [
+        {
+          "at": "2025-04-11T10:00:00-07:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "Family_Docs",
+      "parent_id": null,
+      "kind": "folder",
+      "trashed": false,
+      "versions": []
+    },
+    {
+      "id": "folder-work",
+      "account_id": "files-daniel",
+      "created_at": "2025-06-18T10:00:00-07:00",
+      "updated_at": "2025-06-18T10:00:00-07:00",
+      "history": [
+        {
+          "at": "2025-06-18T10:00:00-07:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "Work_Refs",
+      "parent_id": null,
+      "kind": "folder",
+      "trashed": false,
+      "versions": []
+    },
+    {
+      "id": "file-van-lines-settlement-2025",
+      "account_id": "files-daniel",
+      "created_at": "2025-08-29T15:20:00-07:00",
+      "updated_at": "2025-08-29T15:20:00-07:00",
+      "history": [
+        {
+          "at": "2025-08-29T15:20:00-07:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "van_lines_settlement_2025.txt",
+      "parent_id": "folder-receipts-2025",
+      "kind": "file",
+      "trashed": false,
+      "versions": [
+        {
+          "number": 1,
+          "asset_id": "van-lines-settlement-2025",
+          "at": "2025-08-29T15:20:00-07:00",
+          "source": "Household Files archive"
+        }
+      ]
+    },
+    {
+      "id": "file-october-counter-slips",
+      "account_id": "files-daniel",
+      "created_at": "2026-10-31T17:00:00-07:00",
+      "updated_at": "2026-10-31T17:00:00-07:00",
+      "history": [
+        {
+          "at": "2026-10-31T17:00:00-07:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "october_counter_slips.txt",
+      "parent_id": "folder-receipts",
+      "kind": "file",
+      "trashed": false,
+      "versions": [
+        {
+          "number": 1,
+          "asset_id": "october-counter-slips",
+          "at": "2026-10-31T17:00:00-07:00",
+          "source": "Household Files archive"
+        }
+      ]
+    },
+    {
+      "id": "file-oak-street-ccrs-2025",
+      "account_id": "files-daniel",
+      "created_at": "2025-08-05T11:00:00-07:00",
+      "updated_at": "2025-08-05T11:00:00-07:00",
+      "history": [
+        {
+          "at": "2025-08-05T11:00:00-07:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "oak_street_ccrs_2025.txt",
+      "parent_id": "folder-home",
+      "kind": "file",
+      "trashed": false,
+      "versions": [
+        {
+          "number": 1,
+          "asset_id": "oak-street-ccrs-2025",
+          "at": "2025-08-05T11:00:00-07:00",
+          "source": "Household Files archive"
+        }
+      ]
+    },
+    {
+      "id": "file-closing-checklist-2025",
+      "account_id": "files-daniel",
+      "created_at": "2025-08-18T16:40:00-07:00",
+      "updated_at": "2025-08-18T16:40:00-07:00",
+      "history": [
+        {
+          "at": "2025-08-18T16:40:00-07:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "closing_checklist_2025.txt",
+      "parent_id": "folder-home",
+      "kind": "file",
+      "trashed": false,
+      "versions": [
+        {
+          "number": 1,
+          "asset_id": "closing-checklist-2025",
+          "at": "2025-08-18T16:40:00-07:00",
+          "source": "Household Files archive"
+        }
+      ]
+    },
+    {
+      "id": "file-hoa-oct-minutes",
+      "account_id": "files-daniel",
+      "created_at": "2026-10-27T19:30:00-07:00",
+      "updated_at": "2026-10-27T19:30:00-07:00",
+      "history": [
+        {
+          "at": "2026-10-27T19:30:00-07:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "hoa_october_minutes.txt",
+      "parent_id": "folder-home",
+      "kind": "file",
+      "trashed": false,
+      "versions": [
+        {
+          "number": 1,
+          "asset_id": "hoa-oct-minutes",
+          "at": "2026-10-27T19:30:00-07:00",
+          "source": "Household Files archive"
+        }
+      ]
+    },
+    {
+      "id": "file-fall-2025-family-sync",
+      "account_id": "files-daniel",
+      "created_at": "2025-09-21T19:15:00-07:00",
+      "updated_at": "2025-09-21T19:15:00-07:00",
+      "history": [
+        {
+          "at": "2025-09-21T19:15:00-07:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "fall_2025_family_sync.txt",
+      "parent_id": "folder-family",
+      "kind": "file",
+      "trashed": false,
+      "versions": [
+        {
+          "number": 1,
+          "asset_id": "fall-2025-family-sync",
+          "at": "2025-09-21T19:15:00-07:00",
+          "source": "Household Files archive"
+        }
+      ]
+    },
+    {
+      "id": "file-oakridge-cal-2026",
+      "account_id": "files-daniel",
+      "created_at": "2026-08-24T09:00:00-07:00",
+      "updated_at": "2026-08-24T09:00:00-07:00",
+      "history": [
+        {
+          "at": "2026-08-24T09:00:00-07:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "oakridge_calendar_2026.txt",
+      "parent_id": "folder-family",
+      "kind": "file",
+      "trashed": false,
+      "versions": [
+        {
+          "number": 1,
+          "asset_id": "oakridge-cal-2026",
+          "at": "2026-08-24T09:00:00-07:00",
+          "source": "Household Files archive"
+        }
+      ]
+    },
+    {
+      "id": "file-stormwater-project-2026",
+      "account_id": "files-daniel",
+      "created_at": "2026-08-14T10:30:00-07:00",
+      "updated_at": "2026-08-14T10:30:00-07:00",
+      "history": [
+        {
+          "at": "2026-08-14T10:30:00-07:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "stormwater_project_2026.txt",
+      "parent_id": "folder-town",
+      "kind": "file",
+      "trashed": false,
+      "versions": [
+        {
+          "number": 1,
+          "asset_id": "stormwater-project-2026",
+          "at": "2026-08-14T10:30:00-07:00",
+          "source": "Household Files archive"
+        }
+      ]
+    },
+    {
+      "id": "file-tax-receipts-2025",
+      "account_id": "files-daniel",
+      "created_at": "2025-12-18T11:00:00-08:00",
+      "updated_at": "2025-12-18T11:00:00-08:00",
+      "history": [
+        {
+          "at": "2025-12-18T11:00:00-08:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "2025_charity_receipts.txt",
+      "parent_id": "folder-receipts-2025",
+      "kind": "file",
+      "trashed": false,
+      "versions": [
+        {
+          "number": 1,
+          "asset_id": "tax-receipts-2025",
+          "at": "2025-12-18T11:00:00-08:00",
+          "source": "Household Files archive"
+        }
+      ]
+    },
+    {
+      "id": "file-appliance-warranty-2025",
+      "account_id": "files-daniel",
+      "created_at": "2025-08-22T14:00:00-07:00",
+      "updated_at": "2025-08-22T14:00:00-07:00",
+      "history": [
+        {
+          "at": "2025-08-22T14:00:00-07:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "washer_warranty_2025.txt",
+      "parent_id": "folder-receipts-2025",
+      "kind": "file",
+      "trashed": false,
+      "versions": [
+        {
+          "number": 1,
+          "asset_id": "appliance-warranty-2025",
+          "at": "2025-08-22T14:00:00-07:00",
+          "source": "Household Files archive"
+        }
+      ]
+    },
+    {
+      "id": "file-vet-invoices-2025",
+      "account_id": "files-daniel",
+      "created_at": "2025-05-14T16:00:00-07:00",
+      "updated_at": "2025-05-14T16:00:00-07:00",
+      "history": [
+        {
+          "at": "2025-05-14T16:00:00-07:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "mochi_vet_2025.txt",
+      "parent_id": "folder-receipts-2025",
+      "kind": "file",
+      "trashed": false,
+      "versions": [
+        {
+          "number": 1,
+          "asset_id": "vet-invoices-2025",
+          "at": "2025-05-14T16:00:00-07:00",
+          "source": "Household Files archive"
+        }
+      ]
+    },
+    {
+      "id": "file-dental-receipts-2025",
+      "account_id": "files-daniel",
+      "created_at": "2025-11-12T15:00:00-08:00",
+      "updated_at": "2025-11-12T15:00:00-08:00",
+      "history": [
+        {
+          "at": "2025-11-12T15:00:00-08:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "dental_receipts_2025.txt",
+      "parent_id": "folder-receipts-2025",
+      "kind": "file",
+      "trashed": false,
+      "versions": [
+        {
+          "number": 1,
+          "asset_id": "dental-receipts-2025",
+          "at": "2025-11-12T15:00:00-08:00",
+          "source": "Household Files archive"
+        }
+      ]
+    },
+    {
+      "id": "file-hardware-slips-2025",
+      "account_id": "files-daniel",
+      "created_at": "2025-09-06T12:00:00-07:00",
+      "updated_at": "2025-09-06T12:00:00-07:00",
+      "history": [
+        {
+          "at": "2025-09-06T12:00:00-07:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "hardware_slips_2025.txt",
+      "parent_id": "folder-receipts-2025",
+      "kind": "file",
+      "trashed": false,
+      "versions": [
+        {
+          "number": 1,
+          "asset_id": "hardware-slips-2025",
+          "at": "2025-09-06T12:00:00-07:00",
+          "source": "Household Files archive"
+        }
+      ]
+    },
+    {
+      "id": "file-utility-summary-2025",
+      "account_id": "files-daniel",
+      "created_at": "2025-12-30T10:00:00-08:00",
+      "updated_at": "2025-12-30T10:00:00-08:00",
+      "history": [
+        {
+          "at": "2025-12-30T10:00:00-08:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "utility_summary_2025.txt",
+      "parent_id": "folder-receipts-2025",
+      "kind": "file",
+      "trashed": false,
+      "versions": [
+        {
+          "number": 1,
+          "asset_id": "utility-summary-2025",
+          "at": "2025-12-30T10:00:00-08:00",
+          "source": "Household Files archive"
+        }
+      ]
+    },
+    {
+      "id": "file-furniture-delivery-2025",
+      "account_id": "files-daniel",
+      "created_at": "2025-10-04T13:00:00-07:00",
+      "updated_at": "2025-10-04T13:00:00-07:00",
+      "history": [
+        {
+          "at": "2025-10-04T13:00:00-07:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "bookshelf_delivery_2025.txt",
+      "parent_id": "folder-receipts-2025",
+      "kind": "file",
+      "trashed": false,
+      "versions": [
+        {
+          "number": 1,
+          "asset_id": "furniture-delivery-2025",
+          "at": "2025-10-04T13:00:00-07:00",
+          "source": "Household Files archive"
+        }
+      ]
+    },
+    {
+      "id": "file-card-4018-nov-stmt",
+      "account_id": "files-daniel",
+      "created_at": "2026-11-05T20:00:00-08:00",
+      "updated_at": "2026-11-05T20:00:00-08:00",
+      "history": [
+        {
+          "at": "2026-11-05T20:00:00-08:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "card_4018_nov_statement.txt",
+      "parent_id": "folder-receipts",
+      "kind": "file",
+      "trashed": false,
+      "versions": [
+        {
+          "number": 1,
+          "asset_id": "card-4018-nov-stmt",
+          "at": "2026-11-05T20:00:00-08:00",
+          "source": "Household Files archive"
+        }
+      ]
+    },
+    {
+      "id": "file-sep-counter-slips",
+      "account_id": "files-daniel",
+      "created_at": "2026-09-30T17:00:00-07:00",
+      "updated_at": "2026-09-30T17:00:00-07:00",
+      "history": [
+        {
+          "at": "2026-09-30T17:00:00-07:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "september_counter_slips.txt",
+      "parent_id": "folder-receipts",
+      "kind": "file",
+      "trashed": false,
+      "versions": [
+        {
+          "number": 1,
+          "asset_id": "sep-counter-slips",
+          "at": "2026-09-30T17:00:00-07:00",
+          "source": "Household Files archive"
+        }
+      ]
+    },
+    {
+      "id": "file-aug-counter-slips",
+      "account_id": "files-daniel",
+      "created_at": "2026-07-11T12:00:00-07:00",
+      "updated_at": "2026-07-11T12:00:00-07:00",
+      "history": [
+        {
+          "at": "2026-07-11T12:00:00-07:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "august_counter_slips.txt",
+      "parent_id": "folder-receipts",
+      "kind": "file",
+      "trashed": false,
+      "versions": [
+        {
+          "number": 1,
+          "asset_id": "aug-counter-slips",
+          "at": "2026-07-11T12:00:00-07:00",
+          "source": "Household Files archive"
+        }
+      ]
+    },
+    {
+      "id": "file-card-4018-oct",
+      "account_id": "files-daniel",
+      "created_at": "2026-10-05T20:00:00-07:00",
+      "updated_at": "2026-10-05T20:00:00-07:00",
+      "history": [
+        {
+          "at": "2026-10-05T20:00:00-07:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "card_4018_oct_statement.txt",
+      "parent_id": "folder-receipts",
+      "kind": "file",
+      "trashed": false,
+      "versions": [
+        {
+          "number": 1,
+          "asset_id": "card-4018-oct",
+          "at": "2026-10-05T20:00:00-07:00",
+          "source": "Household Files archive"
+        }
+      ]
+    },
+    {
+      "id": "file-card-4018-sep",
+      "account_id": "files-daniel",
+      "created_at": "2026-09-05T20:00:00-07:00",
+      "updated_at": "2026-09-05T20:00:00-07:00",
+      "history": [
+        {
+          "at": "2026-09-05T20:00:00-07:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "card_4018_sep_statement.txt",
+      "parent_id": "folder-receipts",
+      "kind": "file",
+      "trashed": false,
+      "versions": [
+        {
+          "number": 1,
+          "asset_id": "card-4018-sep",
+          "at": "2026-09-05T20:00:00-07:00",
+          "source": "Household Files archive"
+        }
+      ]
+    },
+    {
+      "id": "file-nov-utilities",
+      "account_id": "files-daniel",
+      "created_at": "2026-11-09T10:00:00-08:00",
+      "updated_at": "2026-11-09T10:00:00-08:00",
+      "history": [
+        {
+          "at": "2026-11-09T10:00:00-08:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "nov_utility_receipts.txt",
+      "parent_id": "folder-receipts",
+      "kind": "file",
+      "trashed": false,
+      "versions": [
+        {
+          "number": 1,
+          "asset_id": "nov-utilities",
+          "at": "2026-11-09T10:00:00-08:00",
+          "source": "Household Files archive"
+        }
+      ]
+    },
+    {
+      "id": "file-nov-dental-copay",
+      "account_id": "files-daniel",
+      "created_at": "2026-11-11T15:00:00-08:00",
+      "updated_at": "2026-11-11T15:00:00-08:00",
+      "history": [
+        {
+          "at": "2026-11-11T15:00:00-08:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "nov_dental_copay.txt",
+      "parent_id": "folder-receipts",
+      "kind": "file",
+      "trashed": false,
+      "versions": [
+        {
+          "number": 1,
+          "asset_id": "nov-dental-copay",
+          "at": "2026-11-11T15:00:00-08:00",
+          "source": "Household Files archive"
+        }
+      ]
+    },
+    {
+      "id": "file-hoa-november-minutes",
+      "account_id": "files-daniel",
+      "created_at": "2026-11-10T19:30:00-08:00",
+      "updated_at": "2026-11-10T19:30:00-08:00",
+      "history": [
+        {
+          "at": "2026-11-10T19:30:00-08:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "hoa_november_minutes.txt",
+      "parent_id": "folder-home",
+      "kind": "file",
+      "trashed": false,
+      "versions": [
+        {
+          "number": 1,
+          "asset_id": "hoa-november-minutes",
+          "at": "2026-11-10T19:30:00-08:00",
+          "source": "Household Files archive"
+        }
+      ]
+    },
+    {
+      "id": "file-home-inspection-2025",
+      "account_id": "files-daniel",
+      "created_at": "2025-07-24T15:00:00-07:00",
+      "updated_at": "2025-07-24T15:00:00-07:00",
+      "history": [
+        {
+          "at": "2025-07-24T15:00:00-07:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "home_inspection_2025.txt",
+      "parent_id": "folder-home",
+      "kind": "file",
+      "trashed": false,
+      "versions": [
+        {
+          "number": 1,
+          "asset_id": "home-inspection-2025",
+          "at": "2025-07-24T15:00:00-07:00",
+          "source": "Household Files archive"
+        }
+      ]
+    },
+    {
+      "id": "file-appliance-manuals-2025",
+      "account_id": "files-daniel",
+      "created_at": "2025-08-25T10:00:00-07:00",
+      "updated_at": "2025-08-25T10:00:00-07:00",
+      "history": [
+        {
+          "at": "2025-08-25T10:00:00-07:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "appliance_manuals_2025.txt",
+      "parent_id": "folder-home",
+      "kind": "file",
+      "trashed": false,
+      "versions": [
+        {
+          "number": 1,
+          "asset_id": "appliance-manuals-2025",
+          "at": "2025-08-25T10:00:00-07:00",
+          "source": "Household Files archive"
+        }
+      ]
+    },
+    {
+      "id": "file-nov-hvac-check",
+      "account_id": "files-daniel",
+      "created_at": "2026-11-07T11:00:00-08:00",
+      "updated_at": "2026-11-07T11:00:00-08:00",
+      "history": [
+        {
+          "at": "2026-11-07T11:00:00-08:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "nov_furnace_notes.txt",
+      "parent_id": "folder-home",
+      "kind": "file",
+      "trashed": false,
+      "versions": [
+        {
+          "number": 1,
+          "asset_id": "nov-hvac-check",
+          "at": "2026-11-07T11:00:00-08:00",
+          "source": "Household Files archive"
+        }
+      ]
+    },
+    {
+      "id": "file-paint-codes-2026",
+      "account_id": "files-daniel",
+      "created_at": "2026-07-15T12:00:00-07:00",
+      "updated_at": "2026-07-15T12:00:00-07:00",
+      "history": [
+        {
+          "at": "2026-07-15T12:00:00-07:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "interior_paint_codes.txt",
+      "parent_id": "folder-home",
+      "kind": "file",
+      "trashed": false,
+      "versions": [
+        {
+          "number": 1,
+          "asset_id": "paint-codes-2026",
+          "at": "2026-07-15T12:00:00-07:00",
+          "source": "Household Files archive"
+        }
+      ]
+    },
+    {
+      "id": "file-gutter-log-jun",
+      "account_id": "files-daniel",
+      "created_at": "2026-07-17T12:00:00-07:00",
+      "updated_at": "2026-07-17T12:00:00-07:00",
+      "history": [
+        {
+          "at": "2026-07-17T12:00:00-07:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "gutter_cleaning_log.txt",
+      "parent_id": "folder-home",
+      "kind": "file",
+      "trashed": false,
+      "versions": [
+        {
+          "number": 1,
+          "asset_id": "gutter-log-jun",
+          "at": "2026-07-17T12:00:00-07:00",
+          "source": "Household Files archive"
+        }
+      ]
+    },
+    {
+      "id": "file-attic-bin-labels",
+      "account_id": "files-daniel",
+      "created_at": "2026-07-19T12:00:00-07:00",
+      "updated_at": "2026-07-19T12:00:00-07:00",
+      "history": [
+        {
+          "at": "2026-07-19T12:00:00-07:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "attic_bin_labels.txt",
+      "parent_id": "folder-home",
+      "kind": "file",
+      "trashed": false,
+      "versions": [
+        {
+          "number": 1,
+          "asset_id": "attic-bin-labels",
+          "at": "2026-07-19T12:00:00-07:00",
+          "source": "Household Files archive"
+        }
+      ]
+    },
+    {
+      "id": "file-outback-service-nov",
+      "account_id": "files-daniel",
+      "created_at": "2026-11-05T14:00:00-08:00",
+      "updated_at": "2026-11-05T14:00:00-08:00",
+      "history": [
+        {
+          "at": "2026-11-05T14:00:00-08:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "outback_wiper_and_oil.txt",
+      "parent_id": "folder-auto",
+      "kind": "file",
+      "trashed": false,
+      "versions": [
+        {
+          "number": 1,
+          "asset_id": "outback-service-nov",
+          "at": "2026-11-05T14:00:00-08:00",
+          "source": "Household Files archive"
+        }
+      ]
+    },
+    {
+      "id": "file-civic-service-sep",
+      "account_id": "files-daniel",
+      "created_at": "2026-07-21T12:00:00-07:00",
+      "updated_at": "2026-07-21T12:00:00-07:00",
+      "history": [
+        {
+          "at": "2026-07-21T12:00:00-07:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "civic_service_sep.txt",
+      "parent_id": "folder-auto",
+      "kind": "file",
+      "trashed": false,
+      "versions": [
+        {
+          "number": 1,
+          "asset_id": "civic-service-sep",
+          "at": "2026-07-21T12:00:00-07:00",
+          "source": "Household Files archive"
+        }
+      ]
+    },
+    {
+      "id": "file-auto-policy-2026",
+      "account_id": "files-daniel",
+      "created_at": "2026-07-23T12:00:00-07:00",
+      "updated_at": "2026-07-23T12:00:00-07:00",
+      "history": [
+        {
+          "at": "2026-07-23T12:00:00-07:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "auto_policy_2026.txt",
+      "parent_id": "folder-auto",
+      "kind": "file",
+      "trashed": false,
+      "versions": [
+        {
+          "number": 1,
+          "asset_id": "auto-policy-2026",
+          "at": "2026-07-23T12:00:00-07:00",
+          "source": "Household Files archive"
+        }
+      ]
+    },
+    {
+      "id": "file-tire-rotation-jun",
+      "account_id": "files-daniel",
+      "created_at": "2026-07-25T12:00:00-07:00",
+      "updated_at": "2026-07-25T12:00:00-07:00",
+      "history": [
+        {
+          "at": "2026-07-25T12:00:00-07:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "outback_tire_rotation.txt",
+      "parent_id": "folder-auto",
+      "kind": "file",
+      "trashed": false,
+      "versions": [
+        {
+          "number": 1,
+          "asset_id": "tire-rotation-jun",
+          "at": "2026-07-25T12:00:00-07:00",
+          "source": "Household Files archive"
+        }
+      ]
+    },
+    {
+      "id": "file-smog-cert-2026",
+      "account_id": "files-daniel",
+      "created_at": "2026-07-27T12:00:00-07:00",
+      "updated_at": "2026-07-27T12:00:00-07:00",
+      "history": [
+        {
+          "at": "2026-07-27T12:00:00-07:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "civic_smog_2026.txt",
+      "parent_id": "folder-auto",
+      "kind": "file",
+      "trashed": false,
+      "versions": [
+        {
+          "number": 1,
+          "asset_id": "smog-cert-2026",
+          "at": "2026-07-27T12:00:00-07:00",
+          "source": "Household Files archive"
+        }
+      ]
+    },
+    {
+      "id": "file-coast-trip-may",
+      "account_id": "files-daniel",
+      "created_at": "2026-07-29T12:00:00-07:00",
+      "updated_at": "2026-07-29T12:00:00-07:00",
+      "history": [
+        {
+          "at": "2026-07-29T12:00:00-07:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "coast_trip_may.txt",
+      "parent_id": "folder-auto",
+      "kind": "file",
+      "trashed": false,
+      "versions": [
+        {
+          "number": 1,
+          "asset_id": "coast-trip-may",
+          "at": "2026-07-29T12:00:00-07:00",
+          "source": "Household Files archive"
+        }
+      ]
+    },
+    {
+      "id": "file-tahoe-drive-jul",
+      "account_id": "files-daniel",
+      "created_at": "2026-08-01T12:00:00-07:00",
+      "updated_at": "2026-08-01T12:00:00-07:00",
+      "history": [
+        {
+          "at": "2026-08-01T12:00:00-07:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "tahoe_cabin_jul.txt",
+      "parent_id": "folder-auto",
+      "kind": "file",
+      "trashed": false,
+      "versions": [
+        {
+          "number": 1,
+          "asset_id": "tahoe-drive-jul",
+          "at": "2026-08-01T12:00:00-07:00",
+          "source": "Household Files archive"
+        }
+      ]
+    },
+    {
+      "id": "file-nov-thanksgiving-drive",
+      "account_id": "files-daniel",
+      "created_at": "2026-11-11T10:00:00-08:00",
+      "updated_at": "2026-11-11T10:00:00-08:00",
+      "history": [
+        {
+          "at": "2026-11-11T10:00:00-08:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "thanksgiving_drive_plan.txt",
+      "parent_id": "folder-auto",
+      "kind": "file",
+      "trashed": false,
+      "versions": [
+        {
+          "number": 1,
+          "asset_id": "nov-thanksgiving-drive",
+          "at": "2026-11-11T10:00:00-08:00",
+          "source": "Household Files archive"
+        }
+      ]
+    },
+    {
+      "id": "file-library-nov-2026",
+      "account_id": "files-daniel",
+      "created_at": "2026-11-08T09:00:00-08:00",
+      "updated_at": "2026-11-08T09:00:00-08:00",
+      "history": [
+        {
+          "at": "2026-11-08T09:00:00-08:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "library_hours_nov.txt",
+      "parent_id": "folder-town",
+      "kind": "file",
+      "trashed": false,
+      "versions": [
+        {
+          "number": 1,
+          "asset_id": "library-nov-2026",
+          "at": "2026-11-08T09:00:00-08:00",
+          "source": "Household Files archive"
+        }
+      ]
+    },
+    {
+      "id": "file-leaf-pickup-nov",
+      "account_id": "files-daniel",
+      "created_at": "2026-11-10T09:00:00-08:00",
+      "updated_at": "2026-11-10T09:00:00-08:00",
+      "history": [
+        {
+          "at": "2026-11-10T09:00:00-08:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "leaf_pickup_zone3.txt",
+      "parent_id": "folder-town",
+      "kind": "file",
+      "trashed": false,
+      "versions": [
+        {
+          "number": 1,
+          "asset_id": "leaf-pickup-nov",
+          "at": "2026-11-10T09:00:00-08:00",
+          "source": "Household Files archive"
+        }
+      ]
+    },
+    {
+      "id": "file-holiday-trash-2026",
+      "account_id": "files-daniel",
+      "created_at": "2026-11-04T09:00:00-08:00",
+      "updated_at": "2026-11-04T09:00:00-08:00",
+      "history": [
+        {
+          "at": "2026-11-04T09:00:00-08:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "holiday_trash_2026.txt",
+      "parent_id": "folder-town",
+      "kind": "file",
+      "trashed": false,
+      "versions": [
+        {
+          "number": 1,
+          "asset_id": "holiday-trash-2026",
+          "at": "2026-11-04T09:00:00-08:00",
+          "source": "Household Files archive"
+        }
+      ]
+    },
+    {
+      "id": "file-farmers-mkt-nov",
+      "account_id": "files-daniel",
+      "created_at": "2026-11-12T08:00:00-08:00",
+      "updated_at": "2026-11-12T08:00:00-08:00",
+      "history": [
+        {
+          "at": "2026-11-12T08:00:00-08:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "farmers_market_nov.txt",
+      "parent_id": "folder-town",
+      "kind": "file",
+      "trashed": false,
+      "versions": [
+        {
+          "number": 1,
+          "asset_id": "farmers-mkt-nov",
+          "at": "2026-11-12T08:00:00-08:00",
+          "source": "Household Files archive"
+        }
+      ]
+    },
+    {
+      "id": "file-water-report-2026",
+      "account_id": "files-daniel",
+      "created_at": "2026-08-03T12:00:00-07:00",
+      "updated_at": "2026-08-03T12:00:00-07:00",
+      "history": [
+        {
+          "at": "2026-08-03T12:00:00-07:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "water_report_2026.txt",
+      "parent_id": "folder-town",
+      "kind": "file",
+      "trashed": false,
+      "versions": [
+        {
+          "number": 1,
+          "asset_id": "water-report-2026",
+          "at": "2026-08-03T12:00:00-07:00",
+          "source": "Household Files archive"
+        }
+      ]
+    },
+    {
+      "id": "file-hydrant-flush-oct",
+      "account_id": "files-daniel",
+      "created_at": "2026-08-05T12:00:00-07:00",
+      "updated_at": "2026-08-05T12:00:00-07:00",
+      "history": [
+        {
+          "at": "2026-08-05T12:00:00-07:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "hydrant_flushing_oct.txt",
+      "parent_id": "folder-town",
+      "kind": "file",
+      "trashed": false,
+      "versions": [
+        {
+          "number": 1,
+          "asset_id": "hydrant-flush-oct",
+          "at": "2026-08-05T12:00:00-07:00",
+          "source": "Household Files archive"
+        }
+      ]
+    },
+    {
+      "id": "file-rec-winter-catalog",
+      "account_id": "files-daniel",
+      "created_at": "2026-08-07T12:00:00-07:00",
+      "updated_at": "2026-08-07T12:00:00-07:00",
+      "history": [
+        {
+          "at": "2026-08-07T12:00:00-07:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "rec_winter_catalog.txt",
+      "parent_id": "folder-town",
+      "kind": "file",
+      "trashed": false,
+      "versions": [
+        {
+          "number": 1,
+          "asset_id": "rec-winter-catalog",
+          "at": "2026-08-07T12:00:00-07:00",
+          "source": "Household Files archive"
+        }
+      ]
+    },
+    {
+      "id": "file-recycling-guide",
+      "account_id": "files-daniel",
+      "created_at": "2026-08-09T12:00:00-07:00",
+      "updated_at": "2026-08-09T12:00:00-07:00",
+      "history": [
+        {
+          "at": "2026-08-09T12:00:00-07:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "recycling_guide_2026.txt",
+      "parent_id": "folder-town",
+      "kind": "file",
+      "trashed": false,
+      "versions": [
+        {
+          "number": 1,
+          "asset_id": "recycling-guide",
+          "at": "2026-08-09T12:00:00-07:00",
+          "source": "Household Files archive"
+        }
+      ]
+    },
+    {
+      "id": "file-oakridge-pta-nov2026",
+      "account_id": "files-daniel",
+      "created_at": "2026-11-12T08:30:00-08:00",
+      "updated_at": "2026-11-12T08:30:00-08:00",
+      "history": [
+        {
+          "at": "2026-11-12T08:30:00-08:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "oakridge_pta_nov2026.txt",
+      "parent_id": "folder-family",
+      "kind": "file",
+      "trashed": false,
+      "versions": [
+        {
+          "number": 1,
+          "asset_id": "oakridge-pta-nov2026",
+          "at": "2026-11-12T08:30:00-08:00",
+          "source": "Household Files archive"
+        }
+      ]
+    },
+    {
+      "id": "file-summer-camp-2026",
+      "account_id": "files-daniel",
+      "created_at": "2026-08-11T12:00:00-07:00",
+      "updated_at": "2026-08-11T12:00:00-07:00",
+      "history": [
+        {
+          "at": "2026-08-11T12:00:00-07:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "summer_camp_2026.txt",
+      "parent_id": "folder-family",
+      "kind": "file",
+      "trashed": false,
+      "versions": [
+        {
+          "number": 1,
+          "asset_id": "summer-camp-2026",
+          "at": "2026-08-11T12:00:00-07:00",
+          "source": "Household Files archive"
+        }
+      ]
+    },
+    {
+      "id": "file-swim-level3-info",
+      "account_id": "files-daniel",
+      "created_at": "2026-08-13T12:00:00-07:00",
+      "updated_at": "2026-08-13T12:00:00-07:00",
+      "history": [
+        {
+          "at": "2026-08-13T12:00:00-07:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "swim_level3_info.txt",
+      "parent_id": "folder-family",
+      "kind": "file",
+      "trashed": false,
+      "versions": [
+        {
+          "number": 1,
+          "asset_id": "swim-level3-info",
+          "at": "2026-08-13T12:00:00-07:00",
+          "source": "Household Files archive"
+        }
+      ]
+    },
+    {
+      "id": "file-piano-recital-dec",
+      "account_id": "files-daniel",
+      "created_at": "2026-11-06T12:00:00-08:00",
+      "updated_at": "2026-11-06T12:00:00-08:00",
+      "history": [
+        {
+          "at": "2026-11-06T12:00:00-08:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "piano_recital_dec.txt",
+      "parent_id": "folder-family",
+      "kind": "file",
+      "trashed": false,
+      "versions": [
+        {
+          "number": 1,
+          "asset_id": "piano-recital-dec",
+          "at": "2026-11-06T12:00:00-08:00",
+          "source": "Household Files archive"
+        }
+      ]
+    },
+    {
+      "id": "file-mochi-vet-2026",
+      "account_id": "files-daniel",
+      "created_at": "2026-08-15T12:00:00-07:00",
+      "updated_at": "2026-08-15T12:00:00-07:00",
+      "history": [
+        {
+          "at": "2026-08-15T12:00:00-07:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "mochi_vet_2026.txt",
+      "parent_id": "folder-family",
+      "kind": "file",
+      "trashed": false,
+      "versions": [
+        {
+          "number": 1,
+          "asset_id": "mochi-vet-2026",
+          "at": "2026-08-15T12:00:00-07:00",
+          "source": "Household Files archive"
+        }
+      ]
+    },
+    {
+      "id": "file-babysitter-notes",
+      "account_id": "files-daniel",
+      "created_at": "2026-08-17T12:00:00-07:00",
+      "updated_at": "2026-08-17T12:00:00-07:00",
+      "history": [
+        {
+          "at": "2026-08-17T12:00:00-07:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "babysitter_notes.txt",
+      "parent_id": "folder-family",
+      "kind": "file",
+      "trashed": false,
+      "versions": [
+        {
+          "number": 1,
+          "asset_id": "babysitter-notes",
+          "at": "2026-08-17T12:00:00-07:00",
+          "source": "Household Files archive"
+        }
+      ]
+    },
+    {
+      "id": "file-thanksgiving-menu",
+      "account_id": "files-daniel",
+      "created_at": "2026-11-11T19:00:00-08:00",
+      "updated_at": "2026-11-11T19:00:00-08:00",
+      "history": [
+        {
+          "at": "2026-11-11T19:00:00-08:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "thanksgiving_menu_nov.txt",
+      "parent_id": "folder-family",
+      "kind": "file",
+      "trashed": false,
+      "versions": [
+        {
+          "number": 1,
+          "asset_id": "thanksgiving-menu",
+          "at": "2026-11-11T19:00:00-08:00",
+          "source": "Household Files archive"
+        }
+      ]
+    },
+    {
+      "id": "file-pto-plan-2026",
+      "account_id": "files-daniel",
+      "created_at": "2026-08-19T12:00:00-07:00",
+      "updated_at": "2026-08-19T12:00:00-07:00",
+      "history": [
+        {
+          "at": "2026-08-19T12:00:00-07:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "pto_plan_2026.txt",
+      "parent_id": "folder-work",
+      "kind": "file",
+      "trashed": false,
+      "versions": [
+        {
+          "number": 1,
+          "asset_id": "pto-plan-2026",
+          "at": "2026-08-19T12:00:00-07:00",
+          "source": "Household Files archive"
+        }
+      ]
+    },
+    {
+      "id": "file-oncall-q4-2026",
+      "account_id": "files-daniel",
+      "created_at": "2026-11-03T12:00:00-08:00",
+      "updated_at": "2026-11-03T12:00:00-08:00",
+      "history": [
+        {
+          "at": "2026-11-03T12:00:00-08:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "oncall_q4_2026.txt",
+      "parent_id": "folder-work",
+      "kind": "file",
+      "trashed": false,
+      "versions": [
+        {
+          "number": 1,
+          "asset_id": "oncall-q4-2026",
+          "at": "2026-11-03T12:00:00-08:00",
+          "source": "Household Files archive"
+        }
+      ]
+    },
+    {
+      "id": "file-fsa-deadline-2026",
+      "account_id": "files-daniel",
+      "created_at": "2026-08-21T12:00:00-07:00",
+      "updated_at": "2026-08-21T12:00:00-07:00",
+      "history": [
+        {
+          "at": "2026-08-21T12:00:00-07:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "fsa_deadline_2026.txt",
+      "parent_id": "folder-work",
+      "kind": "file",
+      "trashed": false,
+      "versions": [
+        {
+          "number": 1,
+          "asset_id": "fsa-deadline-2026",
+          "at": "2026-08-21T12:00:00-07:00",
+          "source": "Household Files archive"
+        }
+      ]
+    },
+    {
+      "id": "file-equip-stipend-2026",
+      "account_id": "files-daniel",
+      "created_at": "2026-08-23T12:00:00-07:00",
+      "updated_at": "2026-08-23T12:00:00-07:00",
+      "history": [
+        {
+          "at": "2026-08-23T12:00:00-07:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "equip_stipend_2026.txt",
+      "parent_id": "folder-work",
+      "kind": "file",
+      "trashed": false,
+      "versions": [
+        {
+          "number": 1,
+          "asset_id": "equip-stipend-2026",
+          "at": "2026-08-23T12:00:00-07:00",
+          "source": "Household Files archive"
+        }
+      ]
+    },
+    {
+      "id": "file-q3-goals-2026",
+      "account_id": "files-daniel",
+      "created_at": "2026-08-25T12:00:00-07:00",
+      "updated_at": "2026-08-25T12:00:00-07:00",
+      "history": [
+        {
+          "at": "2026-08-25T12:00:00-07:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "q3_goals_2026.txt",
+      "parent_id": "folder-work",
+      "kind": "file",
+      "trashed": false,
+      "versions": [
+        {
+          "number": 1,
+          "asset_id": "q3-goals-2026",
+          "at": "2026-08-25T12:00:00-07:00",
+          "source": "Household Files archive"
+        }
+      ]
+    },
+    {
+      "id": "file-q4-roadmap-2026",
+      "account_id": "files-daniel",
+      "created_at": "2026-08-27T12:00:00-07:00",
+      "updated_at": "2026-08-27T12:00:00-07:00",
+      "history": [
+        {
+          "at": "2026-08-27T12:00:00-07:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "q4_roadmap_2026.txt",
+      "parent_id": "folder-work",
+      "kind": "file",
+      "trashed": false,
+      "versions": [
+        {
+          "number": 1,
+          "asset_id": "q4-roadmap-2026",
+          "at": "2026-08-27T12:00:00-07:00",
+          "source": "Household Files archive"
+        }
+      ]
+    },
+    {
+      "id": "file-conference-notes",
+      "account_id": "files-daniel",
+      "created_at": "2026-08-29T12:00:00-07:00",
+      "updated_at": "2026-08-29T12:00:00-07:00",
+      "history": [
+        {
+          "at": "2026-08-29T12:00:00-07:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "conference_notes.txt",
+      "parent_id": "folder-work",
+      "kind": "file",
+      "trashed": false,
+      "versions": [
+        {
+          "number": 1,
+          "asset_id": "conference-notes",
+          "at": "2026-08-29T12:00:00-07:00",
+          "source": "Household Files archive"
+        }
+      ]
+    },
+    {
+      "id": "file-vpn-recovery",
+      "account_id": "files-daniel",
+      "created_at": "2026-08-31T12:00:00-07:00",
+      "updated_at": "2026-08-31T12:00:00-07:00",
+      "history": [
+        {
+          "at": "2026-08-31T12:00:00-07:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "vpn_recovery.txt",
+      "parent_id": "folder-work",
+      "kind": "file",
+      "trashed": false,
+      "versions": [
+        {
+          "number": 1,
+          "asset_id": "vpn-recovery",
+          "at": "2026-08-31T12:00:00-07:00",
+          "source": "Household Files archive"
+        }
+      ]
+    }
+  ]
+}
