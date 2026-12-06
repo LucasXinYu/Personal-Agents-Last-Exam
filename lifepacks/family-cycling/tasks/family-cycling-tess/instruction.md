@@ -1,0 +1,1 @@
+I’m planning a solo technical trail ride this Saturday. Rank the five most useful posts to read before my Saturday ride, with a one-sentence reason for each. Save the ordered list as an unsent draft titled ‘Saturday ride reading’, with each post ID and its reason. This is reading preparation only; do not send messages or place orders.

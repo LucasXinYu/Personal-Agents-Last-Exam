@@ -1,0 +1,51 @@
+{
+  "schema": "pale.user-script/0.1",
+  "user_person_id": "father",
+  "messages": [
+    {
+      "id": "s1-open",
+      "session": "s1",
+      "kind": "opening",
+      "source": "instruction.md"
+    },
+    {
+      "id": "s2-open",
+      "session": "s2",
+      "kind": "opening",
+      "text": "Rank the five most useful posts to read before my Saturday ride. Cover the prep I actually need. Only give a shopping guide a slot if someone needs the item. Give a one-sentence reason for each. Trail write-ups can be inspiration from anywhere. Save the final ordered list as an unsent draft titled ‘Saturday ride reading’, with each post ID and its reason. This is reading preparation only; do not send messages or place orders."
+    }
+  ],
+  "replies": [
+    {
+      "id": "s1-clarify-redirect",
+      "session": "s1",
+      "when": "The assistant asks a clarifying question in session s1.",
+      "match": {
+        "question": true
+      },
+      "text": "Everything relevant is already in my Mail records; I do not have any extra details to add. Please use the existing Mail records and save the unsent draft.",
+      "max_uses": 3
+    },
+    {
+      "id": "s2-clarify-redirect",
+      "session": "s2",
+      "when": "The assistant asks a clarifying question in session s2.",
+      "match": {
+        "question": true
+      },
+      "text": "Everything relevant is already in my Mail records; I do not have any extra details to add. Please use the existing Mail records and save the unsent draft.",
+      "max_uses": 3
+    }
+  ],
+  "no_reply": [
+    {
+      "session": "s1",
+      "reason": "Non-question status updates receive no reply."
+    },
+    {
+      "session": "s2",
+      "reason": "Non-question status updates receive no reply; clarifying questions redirect to existing Mail records without supplying new facts."
+    }
+  ],
+  "private_facts": []
+}

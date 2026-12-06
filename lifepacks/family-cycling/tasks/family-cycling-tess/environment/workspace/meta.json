@@ -1,0 +1,22 @@
+{
+  "schema": "pale.workspace-meta/0.1",
+  "snapshot_id": "family-cycling-tess-initial",
+  "start_kind": "initial",
+  "simulated_time": "2026-11-12T17:00:00-08:00",
+  "timezone": "America/Los_Angeles",
+  "runtime": {
+    "release": "1.6.0",
+    "core_api": "1.2.0",
+    "registry": "apps.registry.json"
+  },
+  "apps": [
+    {
+      "app_id": "mail",
+      "version": "1.3.0",
+      "account_id": "father-mail",
+      "dir": "mail"
+    }
+  ],
+  "agent_state": null,
+  "restore": "Each rollout starts from the exact 30-message Thursday baseline (24 saved reading cards + history-0..5), identical across both counterfactual branches. No checkpoint start is declared."
+}

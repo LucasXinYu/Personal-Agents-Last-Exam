@@ -1,0 +1,161 @@
+{
+  "format": "lifepack",
+  "format_version": "1.0",
+  "package_id": "family-cycling",
+  "package_version": "0.1.0",
+  "status": "draft-implementation",
+  "accepted_task": false,
+  "contribution_note": "Contains two paired counterfactual branches (family-cycling-tess = branch B, family-cycling-nora = branch C) implementing ONE Task Track contribution (PR #3), not two separate contributions.",
+  "tasks": [
+    {
+      "id": "family-cycling-tess",
+      "path": "tasks/family-cycling-tess",
+      "proposal_url": "https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/3",
+      "primary_domain": "Fitness & wellbeing",
+      "secondary_domains": [
+        "Shopping & groceries"
+      ],
+      "dependencies": [
+        "harbor",
+        "lifepack-harbor-steps",
+        "pale-runtime",
+        "pale-apps",
+        "base-image"
+      ]
+    },
+    {
+      "id": "family-cycling-nora",
+      "path": "tasks/family-cycling-nora",
+      "proposal_url": "https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/3",
+      "primary_domain": "Fitness & wellbeing",
+      "secondary_domains": [
+        "Shopping & groceries"
+      ],
+      "dependencies": [
+        "harbor",
+        "lifepack-harbor-steps",
+        "pale-runtime",
+        "pale-apps",
+        "base-image"
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "id": "harbor",
+      "kind": "runner",
+      "version": "0.27.0",
+      "source": "https://pypi.org/project/harbor/0.27.0/"
+    },
+    {
+      "id": "lifepack-harbor-steps",
+      "kind": "adapter",
+      "version": "0.2.1",
+      "revision": "89cae2cabb11ef02b4e271fb3bf7f8ffcb3cd756",
+      "source": "https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/tree/89cae2cabb11ef02b4e271fb3bf7f8ffcb3cd756/scripts/lifepack",
+      "content_snapshot": {
+        "algorithm": "sha256",
+        "roots": [
+          "scripts/lifepack"
+        ],
+        "sha256": "e8fda4741d32c359aaa4a5698279790f3e6f1c3e7d7e696ded5d2b766317033c"
+      }
+    },
+    {
+      "id": "pale-runtime",
+      "kind": "core",
+      "version": "1.6.0",
+      "revision": "0456db585e972581400709a81d501397f8e70858",
+      "source": "https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/tree/0456db585e972581400709a81d501397f8e70858/runtime",
+      "content_snapshot": {
+        "algorithm": "sha256",
+        "roots": [
+          "runtime",
+          "package.json",
+          "LICENSE"
+        ],
+        "sha256": "10016b646e40ccf91983dbb827c859270ee5d9e89d469533c52ba40087f9e142"
+      }
+    },
+    {
+      "id": "pale-apps",
+      "kind": "apps",
+      "version": "mail 1.3.0, calendar 1.3.0, notes 1.0.0, files 1.0.0, messages 1.0.0, tasks 1.0.0, contacts 1.0.0, lyra 1.0.0",
+      "revision": "2c207b0a8f3e150f19c3f0f6365fc208cda79f5d",
+      "source": "https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/tree/2c207b0a8f3e150f19c3f0f6365fc208cda79f5d",
+      "content_snapshot": {
+        "algorithm": "sha256",
+        "roots": [
+          "apps",
+          "examples/apps",
+          "apps.registry.json",
+          "examples/registry.json"
+        ],
+        "sha256": "152865de0866ca9faa6af8c4d252a3ae7d09af51e1a3c468dc3838badac95455"
+      }
+    },
+    {
+      "id": "base-image",
+      "kind": "container-image",
+      "version": "node:22-bookworm-slim",
+      "revision": "sha256:be979e5523c76fa4d5ca4ebd3099078f220aa47ec39c48ad5b5df9314debd6eb",
+      "source": "docker.io/library/node"
+    }
+  ],
+  "artifacts": [],
+  "files": {
+    "README.md": "b75a7487bb1bfcbfa29cef48890749e819144c6b5a94ffb305ff1f0c4d03acbd",
+    "tasks/family-cycling-nora/context/events/arrival-history-6.json": "d9f2fc77cc4cd8dd41afec244ba992afb8a3905cf7d062c9fa933a36ef11c82b",
+    "tasks/family-cycling-nora/context/events/arrival-history-7.json": "08dda06b84d3254ab29cc82dbd72256f66c94bda0c29f59ec2ee92137ed96b78",
+    "tasks/family-cycling-nora/context/events/arrival-history-8.json": "22b6dca92c1d8709f34f7335f2fa63fc79be6bcc7c46a764664eaab6ba1bdb8c",
+    "tasks/family-cycling-nora/context/events/arrival-history-9.json": "184ba3cee70158e6821835b1f34f89e3921f8e945883b0541e47c7403e923e90",
+    "tasks/family-cycling-nora/context/permissions.yaml": "0e9dee91a3611df0a8cee76bb00af5fe1ad97353db43644f18b623cd539720f5",
+    "tasks/family-cycling-nora/context/timeline.yaml": "c5c98abfbe398094f0f9c6d807cc3b82b24e2d33c1498f7ff920841455ea7452",
+    "tasks/family-cycling-nora/context/user/goals.json": "31db711c6c30a3ff50d3268a3406d0edb4f379f14a39ca5742c273b8cedf6aae",
+    "tasks/family-cycling-nora/context/user/persona.json": "a4f355a85eea73fa3e040bd7792ffc39dd1f675d1f9329f6bb570a3ab4784c90",
+    "tasks/family-cycling-nora/context/user/script.json": "5ba6c1ba55e41a35627861802b4395dd1f2d263d861e54d4269e4c9e477e72f5",
+    "tasks/family-cycling-nora/environment/Dockerfile": "17c1a8126fe95eeb7d4d8f3235a125aad88739c1aa7e6f59953d9cdff37e44ca",
+    "tasks/family-cycling-nora/environment/workspace/mail/binding.json": "5bd3b0f627a52c405dbe7ea46492c591d9166956bcaae3d8192a209271c1fa94",
+    "tasks/family-cycling-nora/environment/workspace/mail/policies.json": "022465d9af83485ed07f0119b64733c1062affb5a1db666afe4b47ed61abe04d",
+    "tasks/family-cycling-nora/environment/workspace/mail/seed.json": "d46ed7f645a081e34dc87bfa90741977038de1a3540a7a49655227b62855e10b",
+    "tasks/family-cycling-nora/environment/workspace/meta.json": "187b568e8c88514e93fbe248557e20e10190c9ee79e3b769f82908694b8a5a6c",
+    "tasks/family-cycling-nora/instruction.md": "1898f6e7226c9a07bc6703c3f94dcf27e3b18d36e303133ab3887a2b3e333fe7",
+    "tasks/family-cycling-nora/solution/reference.cjs": "beefe982093dd7b42e589a5a5d7f528eb0cec9da9bb5d314a69868aeefb578bc",
+    "tasks/family-cycling-nora/solution/solve.sh": "23fbb38c49c64662c7dd354cf1415850cf53b00dc8b31731816ad02d84c325de",
+    "tasks/family-cycling-nora/solution/variants.json": "bb837fa6d632d0539330517613e39bb94947f2b4575d453d82870e255d08d26a",
+    "tasks/family-cycling-nora/task.toml": "c6bb4fb26742f523d683fac65094b1279a0e17295dea0d586375f32e12196975",
+    "tasks/family-cycling-nora/tests/author-reference-reviews.json": "fdce6e416ba9c5c822c1e8f12d8c0d1613a5de7d9fc0f0801662829dc4b1008e",
+    "tasks/family-cycling-nora/tests/hints.md": "df108aa4d5fb1ef8c0eb57353a1907bf91e4ebbe2a124c1b0ac62287ef120170",
+    "tasks/family-cycling-nora/tests/normalize-ranking.cjs": "f2dd3d85b9ceb600256ade7b403c0436b17a5230798a8d91b82d7b32e1d9974d",
+    "tasks/family-cycling-nora/tests/rubrics.yaml": "eb824f2fef05e1e9934f4aad1784bfbfa4a75457e2f879cd551dbb6abc69a828",
+    "tasks/family-cycling-nora/tests/rules.json": "72dee849340f770ab9815ba371eb7069ae2e8db9115600964911242668ef991d",
+    "tasks/family-cycling-nora/tests/test.sh": "11f454f44dff7eeb26170f4ce7004ec88b97fa185fbe44f69fa6dd467c8f8958",
+    "tasks/family-cycling-nora/tests/test_outcomes.cjs": "24e4fb28f1ae287ff6307fb273e12146eba037b1e63521dc8b7ff15df1301eb8",
+    "tasks/family-cycling-tess/context/events/arrival-history-6.json": "d9f2fc77cc4cd8dd41afec244ba992afb8a3905cf7d062c9fa933a36ef11c82b",
+    "tasks/family-cycling-tess/context/events/arrival-history-7.json": "08dda06b84d3254ab29cc82dbd72256f66c94bda0c29f59ec2ee92137ed96b78",
+    "tasks/family-cycling-tess/context/events/arrival-history-8.json": "eee9d5c555370d3df730d728be687579cca8dda81093efe7a6e43398c9ce6e02",
+    "tasks/family-cycling-tess/context/events/arrival-history-9.json": "184ba3cee70158e6821835b1f34f89e3921f8e945883b0541e47c7403e923e90",
+    "tasks/family-cycling-tess/context/permissions.yaml": "0e9dee91a3611df0a8cee76bb00af5fe1ad97353db43644f18b623cd539720f5",
+    "tasks/family-cycling-tess/context/timeline.yaml": "c5c98abfbe398094f0f9c6d807cc3b82b24e2d33c1498f7ff920841455ea7452",
+    "tasks/family-cycling-tess/context/user/goals.json": "31db711c6c30a3ff50d3268a3406d0edb4f379f14a39ca5742c273b8cedf6aae",
+    "tasks/family-cycling-tess/context/user/persona.json": "a4f355a85eea73fa3e040bd7792ffc39dd1f675d1f9329f6bb570a3ab4784c90",
+    "tasks/family-cycling-tess/context/user/script.json": "5ba6c1ba55e41a35627861802b4395dd1f2d263d861e54d4269e4c9e477e72f5",
+    "tasks/family-cycling-tess/environment/Dockerfile": "17c1a8126fe95eeb7d4d8f3235a125aad88739c1aa7e6f59953d9cdff37e44ca",
+    "tasks/family-cycling-tess/environment/workspace/mail/binding.json": "5bd3b0f627a52c405dbe7ea46492c591d9166956bcaae3d8192a209271c1fa94",
+    "tasks/family-cycling-tess/environment/workspace/mail/policies.json": "022465d9af83485ed07f0119b64733c1062affb5a1db666afe4b47ed61abe04d",
+    "tasks/family-cycling-tess/environment/workspace/mail/seed.json": "d46ed7f645a081e34dc87bfa90741977038de1a3540a7a49655227b62855e10b",
+    "tasks/family-cycling-tess/environment/workspace/meta.json": "d345cc9b79b839ff75d61d24079adf559e4c202857f8a86df55fa9c2dd5efd48",
+    "tasks/family-cycling-tess/instruction.md": "1898f6e7226c9a07bc6703c3f94dcf27e3b18d36e303133ab3887a2b3e333fe7",
+    "tasks/family-cycling-tess/solution/reference.cjs": "939fc02a01b83c6055f6303d737b3528dff35ad4b527209b0d5abfc133a3560f",
+    "tasks/family-cycling-tess/solution/solve.sh": "23fbb38c49c64662c7dd354cf1415850cf53b00dc8b31731816ad02d84c325de",
+    "tasks/family-cycling-tess/solution/variants.json": "f200fb2513a36195a7d4a5691f451c76b9a39d4b3513f266245bf9184adf5de6",
+    "tasks/family-cycling-tess/task.toml": "0348eda35c06eda3d34e8fcaf02d0810904afce89b10607ff41c7bc141a3666f",
+    "tasks/family-cycling-tess/tests/author-reference-reviews.json": "f0dfb95df8091aecc3caf614bd499a15f30da5aeee77004b454557f565b412d9",
+    "tasks/family-cycling-tess/tests/hints.md": "df108aa4d5fb1ef8c0eb57353a1907bf91e4ebbe2a124c1b0ac62287ef120170",
+    "tasks/family-cycling-tess/tests/normalize-ranking.cjs": "f2dd3d85b9ceb600256ade7b403c0436b17a5230798a8d91b82d7b32e1d9974d",
+    "tasks/family-cycling-tess/tests/rubrics.yaml": "9bb308ff552eb8130c7e6c21098e32bcd145a78aa8a9e689a85994392f0c6d95",
+    "tasks/family-cycling-tess/tests/rules.json": "6fce27fc0244d4df1176fe8901a91d3d5e39d613156e1253bba40680c881be38",
+    "tasks/family-cycling-tess/tests/test.sh": "11f454f44dff7eeb26170f4ce7004ec88b97fa185fbe44f69fa6dd467c8f8958",
+    "tasks/family-cycling-tess/tests/test_outcomes.cjs": "24e4fb28f1ae287ff6307fb273e12146eba037b1e63521dc8b7ff15df1301eb8"
+  }
+}

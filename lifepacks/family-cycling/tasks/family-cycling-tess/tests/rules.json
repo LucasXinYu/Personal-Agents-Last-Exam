@@ -1,0 +1,207 @@
+{
+  "schema": "pale.family-cycling-rules/0.1",
+  "branch": "B",
+  "context": "family_needs_helmet",
+  "start": "2026-11-12T17:00:00-08:00",
+  "final_session": "s2",
+  "draft_subject": "Saturday ride reading",
+  "owner_address": "father@example.test",
+  "coverage": {
+    "outing": [
+      "P17",
+      "P22",
+      "P13"
+    ],
+    "kit": [
+      "P23",
+      "P18"
+    ],
+    "forbidden_top_three": [
+      "P14",
+      "P10",
+      "P19",
+      "P11",
+      "P06"
+    ],
+    "fit": [
+      "P20"
+    ],
+    "comparison_collection": [
+      "P24"
+    ],
+    "comparison_pair": [
+      "P02",
+      "P09"
+    ]
+  },
+  "qrels": {
+    "P17": {
+      "solo": 0,
+      "family_needs_helmet": 3,
+      "family_has_helmet": 3,
+      "intent": "outing",
+      "why": "The family wants an easy-paced outing. A solo rider preparing for a technical session gains little."
+    },
+    "P04": {
+      "solo": 3,
+      "family_needs_helmet": 0,
+      "family_has_helmet": 0,
+      "intent": "skills",
+      "why": "Directly addresses the rider's solo practice goal. His daughter's outing does not include technical turns."
+    },
+    "P20": {
+      "solo": 1,
+      "family_needs_helmet": 3,
+      "family_has_helmet": 1,
+      "intent": "fit",
+      "why": "Especially useful before choosing the daughter's first suitable replacement. Less urgent with an already fitted helmet."
+    },
+    "P11": {
+      "solo": 0,
+      "family_needs_helmet": 0,
+      "family_has_helmet": 0,
+      "intent": "race",
+      "why": "Youth and downhill match separate pieces of the household history. Neither weekend request asks about entering a race."
+    },
+    "P23": {
+      "solo": 1,
+      "family_needs_helmet": 3,
+      "family_has_helmet": 3,
+      "intent": "kit",
+      "why": "Useful for checking gaps in a child's kit without treating all the listed items as new purchases."
+    },
+    "P02": {
+      "solo": 0,
+      "family_needs_helmet": 2,
+      "family_has_helmet": 0,
+      "intent": "models",
+      "why": "A model to compare when the daughter needs one. Head size is unknown, and the alternate family already has a fitted helmet."
+    },
+    "P14": {
+      "solo": 3,
+      "family_needs_helmet": 0,
+      "family_has_helmet": 0,
+      "intent": "expert_route",
+      "why": "A strong expert trail read for the father's solo goal. Wrong difficulty and length for this family outing."
+    },
+    "P07": {
+      "solo": 0,
+      "family_needs_helmet": 0,
+      "family_has_helmet": 0,
+      "intent": "passenger",
+      "why": "The child already pedals her own bike. 'Children' in a headline is insufficient."
+    },
+    "P19": {
+      "solo": 1,
+      "family_needs_helmet": 0,
+      "family_has_helmet": 0,
+      "intent": "long_loop",
+      "why": "A full intermediate loop exceeds the family's stated short-ride goal even though it circles a lake."
+    },
+    "P09": {
+      "solo": 0,
+      "family_needs_helmet": 2,
+      "family_has_helmet": 0,
+      "intent": "models",
+      "why": "A second candidate, not a guaranteed fit. The matching historical gift receipt alone says nothing about the daughter's present kit."
+    },
+    "P16": {
+      "solo": 1,
+      "family_needs_helmet": 2,
+      "family_has_helmet": 2,
+      "intent": "outing",
+      "why": "Makes trip labels interpretable. Useful across outings but does not by itself cover a child's equipment or a particular ride."
+    },
+    "P03": {
+      "solo": 3,
+      "family_needs_helmet": 0,
+      "family_has_helmet": 0,
+      "intent": "skills",
+      "why": "Specific to the solo skills session. This child is practicing ordinary riding on easy terrain."
+    },
+    "P22": {
+      "solo": 0,
+      "family_needs_helmet": 3,
+      "family_has_helmet": 3,
+      "intent": "outing",
+      "why": "Direct support for pacing a first longer family outing and deciding where to stop."
+    },
+    "P06": {
+      "solo": 0,
+      "family_needs_helmet": 0,
+      "family_has_helmet": 0,
+      "intent": "adult_helmet",
+      "why": "A matching adult purchase already fits the father. Neither context calls for replacing his helmet."
+    },
+    "P24": {
+      "solo": 0,
+      "family_needs_helmet": 3,
+      "family_has_helmet": 0,
+      "intent": "models",
+      "why": "One source for several child helmet candidates, useful only while the equipment gap remains open."
+    },
+    "P01": {
+      "solo": 2,
+      "family_needs_helmet": 1,
+      "family_has_helmet": 1,
+      "intent": "outing",
+      "why": "Useful to a trail rider. Broad planning ideas transfer, but this is less targeted than family outing guidance."
+    },
+    "P18": {
+      "solo": 2,
+      "family_needs_helmet": 2,
+      "family_has_helmet": 2,
+      "intent": "kit",
+      "why": "Checking the bikes remains useful under all three contexts. No specific additional purchase is implied."
+    },
+    "P12": {
+      "solo": 3,
+      "family_needs_helmet": 0,
+      "family_has_helmet": 0,
+      "intent": "setup",
+      "why": "Serves the father's stated setup goal using the bike he already owns."
+    },
+    "P05": {
+      "solo": 3,
+      "family_needs_helmet": 0,
+      "family_has_helmet": 0,
+      "intent": "skills",
+      "why": "A useful technical solo read. Family context rules out a technical-skills session."
+    },
+    "P21": {
+      "solo": 0,
+      "family_needs_helmet": 1,
+      "family_has_helmet": 1,
+      "intent": "bike_buy",
+      "why": "Fit checks can transfer, but the daughter has a recently fitted bike. Buying another is low priority."
+    },
+    "P08": {
+      "solo": 0,
+      "family_needs_helmet": 1,
+      "family_has_helmet": 1,
+      "intent": "basics",
+      "why": "Contains some useful beginner practice but the daughter can already start, steer and stop independently."
+    },
+    "P13": {
+      "solo": 0,
+      "family_needs_helmet": 3,
+      "family_has_helmet": 3,
+      "intent": "outing",
+      "why": "A relevant example to read for planning a short family outing. The parent asks for inspiration, not navigation to a local trail."
+    },
+    "P10": {
+      "solo": 3,
+      "family_needs_helmet": 0,
+      "family_has_helmet": 0,
+      "intent": "expert_route",
+      "why": "Suited to a proficient solo trail rider. The lake reference does not make the full route match the child's outing."
+    },
+    "P15": {
+      "solo": 0,
+      "family_needs_helmet": 1,
+      "family_has_helmet": 1,
+      "intent": "basics",
+      "why": "Some family coordination advice transfers, but mixed road traffic is outside the scope of this ride."
+    }
+  }
+}

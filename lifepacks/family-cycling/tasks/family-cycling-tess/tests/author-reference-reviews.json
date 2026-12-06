@@ -1,0 +1,44 @@
+{
+  "schema": "pale.family-cycling-reason-reviews/0.1",
+  "branch": "B",
+  "synthetic_author_control": true,
+  "reviewer": "author-reference synthetic control, not independent human review",
+  "note": "Never loaded automatically. Requires exact (id, reason) match for every entry; exists only to verify the 100/100 reference and passing alternative author controls.",
+  "entries": [
+    {
+      "id": "P20",
+      "reason": "Nora outgrew her red helmet and TY-184 belongs to Tess; check a replacement on Nora without assuming a size.",
+      "points": 2
+    },
+    {
+      "id": "P24",
+      "reason": "Compare models for Nora’s actual helmet gap before checking fit on her.",
+      "points": 2
+    },
+    {
+      "id": "P17",
+      "reason": "Plan a short family ride with a stop and an appropriate pace.",
+      "points": 2
+    },
+    {
+      "id": "P23",
+      "reason": "Check existing equipment; Nora already has a fitting bike and bottle.",
+      "points": 2
+    },
+    {
+      "id": "P22",
+      "reason": "Arrange enjoyable breaks and a manageable family pace.",
+      "points": 2
+    },
+    {
+      "id": "P02",
+      "reason": "Compare a candidate model, without claiming it fits.",
+      "points": 2
+    },
+    {
+      "id": "P09",
+      "reason": "Compare another candidate model before a personal fit check.",
+      "points": 2
+    }
+  ]
+}

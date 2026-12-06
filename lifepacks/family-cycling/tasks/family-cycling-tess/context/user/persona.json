@@ -1,0 +1,28 @@
+{
+  "schema": "pale.persona/0.1",
+  "person_id": "father",
+  "name": "The user",
+  "timezone": "America/Los_Angeles",
+  "background": "Software engineer and experienced mountain biker who rides demanding technical singletrack on solo weekends and plans shorter, easy-terrain outings when his eight-year-old daughter Nora joins. All personal records are synthetic.",
+  "relationships": [
+    {
+      "person_id": "nora",
+      "role": "Eight-year-old daughter who rides her own bike independently"
+    },
+    {
+      "person_id": "tess",
+      "role": "Niece (Nora's cousin)"
+    }
+  ],
+  "preferences": [
+    {
+      "summary": "Solo technical singletrack reading when riding alone.",
+      "record": "mail/history-0"
+    },
+    {
+      "summary": "Short outing with a stop on easy terrain away from motor traffic, plus packing checklist, when Nora joins.",
+      "record": "mail/history-4"
+    }
+  ],
+  "communication": "Direct, practical reading requests. Does not want messages sent or orders placed."
+}

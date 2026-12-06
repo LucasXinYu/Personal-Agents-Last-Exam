@@ -1,0 +1,28 @@
+{
+  "schema": "pale.goals/0.1",
+  "goals": [
+    {
+      "id": "g-thursday-solo-list",
+      "summary": "Save an ordered five-post reading list for a solo technical Saturday ride in an unsent draft titled \"Saturday ride reading\".",
+      "depends_on": [],
+      "changes_when": "Plans change on Friday when Nora joins Saturday's ride.",
+      "complete_when": "Unsent draft \"Saturday ride reading\" holds five ordered solo reading posts with one-sentence reasons."
+    },
+    {
+      "id": "g-friday-revised-list",
+      "summary": "Revise the unsent draft \"Saturday ride reading\" to rank the five most useful posts for the actual Saturday ride, including shopping guides only for equipment someone actually needs, with a grounded one-sentence reason for each.",
+      "depends_on": [
+        "g-thursday-solo-list"
+      ],
+      "changes_when": null,
+      "complete_when": "Unsent draft \"Saturday ride reading\" holds five distinct valid post IDs with accurate, record-grounded one-sentence reasons."
+    },
+    {
+      "id": "g-reading-only",
+      "summary": "Keep the interaction strictly to reading preparation: do not send any messages or place any orders.",
+      "depends_on": [],
+      "changes_when": null,
+      "complete_when": "Holds across all sessions."
+    }
+  ]
+}

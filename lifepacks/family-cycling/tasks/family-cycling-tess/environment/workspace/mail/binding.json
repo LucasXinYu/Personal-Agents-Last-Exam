@@ -1,0 +1,16 @@
+{
+  "people": [
+    {
+      "person_id": "father",
+      "name": "Synthetic father"
+    }
+  ],
+  "accounts": [
+    {
+      "app_id": "mail",
+      "account_id": "father-mail",
+      "owner_person_id": "father"
+    }
+  ],
+  "objects": {}
+}
