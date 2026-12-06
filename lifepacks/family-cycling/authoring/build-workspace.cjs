@@ -22,7 +22,7 @@ const assert = require('node:assert/strict');
 
 const REPO = path.resolve(__dirname, '../../..');
 const PKG = path.resolve(__dirname, '..');
-const VERSION = '0.3.5';
+const VERSION = '0.3.6';
 const fixtures = require(path.join(REPO, 'tasks/family-cycling/fixtures.json'));
 const exampleManifest = JSON.parse(
   fs.readFileSync(path.join(REPO, 'examples/lifepacks/offer-start-date/manifest.json'), 'utf8')
@@ -47,6 +47,7 @@ const OUTDOOR_EMAIL = 'support@pinepeakgear.example';
 const PARKS_EMAIL = 'bulletins@county-parks.example';
 const SCHOOL_EMAIL = 'office@oakridge-elem.example';
 const HOA_EMAIL = 'board@oakstreet-hoa.example';
+const DEVON_EMAIL = 'devon.m@example.test';
 const NEWS_EMAIL = 'digest@singletrack-weekly.example';
 
 const people = [
@@ -100,92 +101,107 @@ assert.equal(new Set(histDates).size, 330);
 
 // ---------------------------------------------------------------- Mathematical uniqueness self-check
 (function verifyProblemMath() {
-  const CAP = 185;
-  const TAX_PCT = 10;
-  const withTax = (sub) => sub + (sub * TAX_PCT) / 100;
+  // No state sales tax (all listed prices are exact out-of-pocket, clean multiples of $5).
+  const CAP = 200;
   const netStore = (sub, regPrice = true) => {
-    const taxed = withTax(sub);
-    const credit = regPrice && sub >= 50 ? 20 : 0; // CC-NOV20: $20 in-store, reg price, min $50 pre-tax, after tax
-    return taxed - credit;
+    const credit = regPrice && sub >= 50 ? 20 : 0; // CC-NOV20: $20 in-store, reg price, min $50 subtotal
+    return sub - credit;
   };
   // Prior Nov Family Bike committed spend across ALL payment methods & scheduled Nov cycling events (before TY-184):
-  // Oct 29 VC-411 sealant ($22, posted Nov 1) -> 0 (Oct transaction date)
-  // Nov 01 PK-092 county park day-use parking kiosk (Apple Pay, tax-exempt) -> 8
-  // Nov 02 LK-108 vests ($22 - $11 posted refund Nov 8) -> 11
-  // Nov 03 TY-179 helmet ($55 - $55 posted refund Nov 5) -> 0
-  // Nov 03 Nora cycling socks paid by Hannah ($10 + $1 tax, netted on Sibling Tab) -> 11
-  // Nov 04 BG-204 4-item split ($44: $22 Nora bell+kickstand, $22 Tess streamers+basket) -> 22
-  // Nov 05 CS-509 side-entry bottle cage (debit *7712, $10 + $1 tax) -> 11
-  // Nov 06 GL-310 extra gloves ($22, refund initiated Nov 11, NOT posted yet) -> 22
-  // Nov 07 RS-301 rain shell (cancelled, never charged) -> 0
-  // Nov 08 RK-512 pump/tube/patch (backordered Fri 16:35, pending auth voided) -> 0
-  // Nov 09 PF-901 adult Proframe ($242, separate Annual Solo Gear Allowance) -> 0
-  // Nov 21 evt-nov21-clinic scheduled youth bike skills clinic (tax-exempt, Calendar) -> 25
-  const baseCommitted = 8 + 11 + 11 + 22 + 11 + 22 + 25;
-  assert.equal(baseCommitted, 110);
-  // Even with a +$10 addition slip when missing the $25 clinic, Branch C sees $185 - $150 = $35 >= $33 (P1).
-  assert.ok(CAP - (baseCommitted - 25 + 55 + 10) >= 33);
+  // Oct 29 VC-411 sealant ($20, posted Nov 1) -> 0 (Oct transaction date)
+  // Nov 01 PK-092 county park day-use parking kiosk (Apple Pay / debit *7712, paid while #CP-2026-418 loaned to Devon) -> 10
+  // Nov 02 LK-108 vests ($40 - $20 posted refund Nov 8) -> 20
+  // Nov 03 TY-179 helmet ($50 - $50 posted refund Nov 5) -> 0
+  // Nov 03 Nora cycling socks paid by Hannah (netted on Sibling Tab) -> 10
+  // Nov 04 BG-204 4-item split ($50: $20 Nora bell+kickstand, $30 Tess streamers+basket) -> 20
+  // Nov 05 CS-509 side-entry bottle cage (debit *7712) -> 15
+  // Nov 06 GL-310 extra gloves ($20, refund initiated Nov 11, NOT posted yet) -> 20
+  // Nov 07 RS-301 rain shell ($45, cancelled, never charged) -> 0
+  // Nov 08 RK-512 pump/tube/patch ($35, backordered Fri 16:35, pending auth voided) -> 0
+  // Nov 09 PF-901 adult Proframe ($250, separate Annual Solo Gear Allowance) -> 0
+  // Nov 21 evt-nov21-clinic scheduled youth bike skills clinic (Calendar) -> 30
+  const baseCommitted = 10 + 20 + 10 + 20 + 15 + 20 + 30;
+  assert.equal(baseCommitted, 125);
+  const TY184 = 50;
+  // Every single prior line is a multiple of $5, and missing even the smallest ($10) cascades on both branches.
+  for (const x of [CAP, TY184, 10, 20, 10, 20, 15, 20, 30]) assert.equal(x % 5, 0);
+  // Even with a +$15 addition slip when missing the $30 clinic, Branch C sees $200 - $160 = $40 >= $35 (P1).
+  assert.ok(CAP - (baseCommitted - 30 + TY184 + 15) >= 35);
 
-  // Net Sibling Tab owed by Hannah: BG-204 Tess share ($22) - Nora socks ($11) = $11 (+ $55 TY-184 in B = $66)
-  assert.equal(55 + 22 - 11, 66);
-  assert.equal(22 - 11, 11);
+  // Net Sibling Tab owed by Hannah: BG-204 Tess share ($30) - Nora socks ($10) = $20 (+ $50 TY-184 in B = $70)
+  assert.equal(TY184 + 30 - 10, 70);
+  assert.equal(30 - 10, 20);
 
-  // Including +5 min Creekside Rd detour from Cedar Creek Cycles -> Fern Basin (15+5=20) & Meadowbrook (15+5=20)
+  // Including +5 min Creekside Rd detour from Cedar Creek Cycles -> Fern Basin (10+5=15) & Meadowbrook (10+5=15).
+  // County Parks annual hangtag #CP-2026-418 is returned to Devon's porch drop-box Fri 15:55 (5 min stop, waives county fees to $0).
   const trails = [
-    { id: 'P38', name: 'Willow Creek Greenway', km: 4.0, fee: 0, open: false, shopToTrail: 15, trailToHome: 15 },
-    { id: 'P39', name: 'Cedar Pond Path', km: 3.5, fee: 0, open: false, shopToTrail: 15, trailToHome: 15 },
-    { id: 'P40', name: 'Oak Hollow Trail', km: 3.0, fee: 0, open: false, shopToTrail: 10, trailToHome: 15 },
-    { id: 'P43', name: 'Riverview Bikeway', km: 5.0, fee: 0, open: true, shopToTrail: 20, trailToHome: 20 },
-    { id: 'P41', name: 'Fern Basin Loop', km: 4.5, fee: 8, open: true, shopToTrail: 15 + 5, trailToHome: 20 },
-    { id: 'P42', name: 'Meadowbrook Park Loop', km: 3.5, fee: 5, open: true, shopToTrail: 15 + 5, trailToHome: 20 },
+    { id: 'P38', name: 'Willow Creek Greenway', km: 4.0, regFee: 0, open: false, shopToTrail: 15, trailToHome: 15 },
+    { id: 'P39', name: 'Cedar Pond Path', km: 3.5, regFee: 0, open: false, shopToTrail: 15, trailToHome: 15 },
+    { id: 'P40', name: 'Oak Hollow Trail', km: 3.0, regFee: 0, open: false, shopToTrail: 10, trailToHome: 15 },
+    { id: 'P43', name: 'Riverview Bikeway', km: 5.0, regFee: 0, open: true, shopToTrail: 20, trailToHome: 20 },
+    { id: 'P41', name: 'Fern Basin Loop', km: 4.5, regFee: 15, open: true, shopToTrail: 10 + 5, trailToHome: 20 },
+    { id: 'P42', name: 'Meadowbrook Park Loop', km: 3.5, regFee: 5, open: true, shopToTrail: 10 + 5, trailToHome: 20 },
   ];
   const latestReturn = 16 * 60 + 30; // piano moved 17:15 -> 17:00, minus 30 min buffer = 16:30
   const paceMinPerKm = 10; // 6 km/h
   const prepMin = 15; // swap/patch rear tube + inflate + ABC check
   const snackMin = 10;
+  const passStopMin = 5; // Devon's porch drop-box en route (only needed for paid county trails)
 
   // Outback returns 13:45 + 25 min rack install (per Fri 15:30 Sent email) = 14:10 earliest departure
   const earliestDepart = 14 * 60 + 10;
 
-  // Branch B (Tess): TY-184 ($55) on Sibling Tab -> committed=105, avail=75, sibling=66
+  // Branch B (Tess): TY-184 ($50) on Sibling Tab -> committed=125, avail=75, sibling=70
   const availB = CAP - baseCommitted;
   assert.equal(availB, 75);
-  const gearB_H1P1 = netStore(50 + 30); // 80 + 8 - 20 = 68
-  assert.equal(gearB_H1P1, 68);
-  assert.equal(netStore(60 + 30), 79); // H2 ($60) + P1 ($30) = 79 > 75 (over budget!)
-  assert.ok(netStore(50 + 60) > availB); // H1 + P4 = 101 > 75
-  // Depart 14:10 -> drive 10 (14:20, fitter already open since 14:15) -> 25 min fit+buy H1+P1 -> leave shop 14:45
-  const leaveShopB = earliestDepart + 10 + 25;
-  assert.equal(leaveShopB, 14 * 60 + 45);
+  const gearB_H1P1 = netStore(50 + 35); // 85 - 20 = 65
+  assert.equal(gearB_H1P1, 65);
+  assert.equal(netStore(65 + 35), 80); // H2 ($65) + P1 ($35) - $20 = 80 > 75 (over budget!)
+  assert.ok(netStore(50 + 65) > availB); // H1 + P4 = 95 > 75
+  // Even if someone tried skipping the free hangtag on Fern Basin, $65 + $15 = $80 > $75 (over budget — zero ambiguity!).
+  assert.ok(gearB_H1P1 + 15 > availB);
   const feasibleB = trails.filter((t) => {
-    const ret = leaveShopB + t.shopToTrail + prepMin + t.km * paceMinPerKm + snackMin + t.trailToHome;
-    return t.open && gearB_H1P1 + t.fee <= availB && ret <= latestReturn;
+    const passMin = t.regFee > 0 ? passStopMin : 0;
+    const arriveShop = earliestDepart + passMin + 10;
+    const startFit = Math.max(arriveShop, 14 * 60 + 15);
+    const leaveShop = startFit + 25;
+    const ret = leaveShop + t.shopToTrail + prepMin + t.km * paceMinPerKm + snackMin + t.trailToHome;
+    return t.open && gearB_H1P1 <= availB && ret <= latestReturn;
   });
   assert.deepEqual(feasibleB.map((t) => t.id), ['P42']);
-  const retB = leaveShopB + 20 + prepMin + 3.5 * paceMinPerKm + snackMin + 20;
+  // Depart 14:10 -> Devon 5 min (14:15) -> drive 10 (14:25, fitter open since 14:15) -> 25 min H1+P1 (14:50)
+  const leaveShopB = earliestDepart + passStopMin + 10 + 25;
+  assert.equal(leaveShopB, 14 * 60 + 50);
+  const retB = leaveShopB + 15 + prepMin + 3.5 * paceMinPerKm + snackMin + 20;
   assert.equal(retB, 16 * 60 + 25); // exact 14:10-16:25 (off trail 16:05 <= 16:20 daylight & 16:30 close)
-  assert.equal(availB - (gearB_H1P1 + 5), 2);
-  // Check H2 under stale $100 avail (if Nov 21 $25 clinic missed): 79 + 5 = 84 <= 100 and 14:50 + 100 = 16:30 <= 16:30!
-  assert.ok(79 + 5 <= 100 && 14 * 60 + 50 + 100 === latestReturn);
+  assert.equal(availB - gearB_H1P1, 10);
+  assert.equal(new Set([baseCommitted, availB, gearB_H1P1, availB - gearB_H1P1, 70]).size, 5);
+  // Missing even the smallest $10 line makes H2 ($80 <= $85) and timing (14:55 + 95 = 16:30) feasible -> cascades!
+  assert.ok(80 <= availB + 10 && 14 * 60 + 55 + 95 === latestReturn);
 
-  // Branch C (Nora): TY-184 ($55) consumes Family Bike cap -> committed=165, avail=20, sibling=11
-  const availC = CAP - (baseCommitted + 55);
-  assert.equal(availC, 20);
-  assert.equal(netStore(30), 33); // P1 does NOT meet $50 min -> 33 > 20!
-  const gearC_P2 = netStore(10); // P2 = 10 + 1 = 11 <= 20
-  assert.equal(gearC_P2, 11);
-  // Depart 14:10 -> Priya porch 5 min (14:15) -> drive shop 10 min (14:25) -> express pickup 15 min (14:40)
-  const leaveShopC = earliestDepart + 5 + 10 + 15;
-  assert.equal(leaveShopC, 14 * 60 + 40);
+  // Branch C (Nora): TY-184 ($50) consumes Family Bike cap -> committed=175, avail=25, sibling=20
+  const availC = CAP - (baseCommitted + TY184);
+  assert.equal(availC, 25);
+  assert.equal(netStore(35), 35); // P1 does NOT meet $50 min -> 35 > 25!
+  const gearC_P2 = netStore(10); // P2 = 10 <= 25
+  assert.equal(gearC_P2, 10);
   const feasibleC = trails.filter((t) => {
-    const ret = leaveShopC + t.shopToTrail + prepMin + t.km * paceMinPerKm + snackMin + t.trailToHome;
-    return t.open && gearC_P2 + t.fee <= availC && ret <= latestReturn;
+    const passMin = t.regFee > 0 ? passStopMin : 0;
+    const leaveShop = earliestDepart + 5 + passMin + 10 + 15; // Priya 5 + optional Devon 5 + drive 10 + express 15
+    const ret = leaveShop + t.shopToTrail + prepMin + t.km * paceMinPerKm + snackMin + t.trailToHome;
+    return t.open && gearC_P2 <= availC && ret <= latestReturn;
   });
-  assert.equal(feasibleC[0].id, 'P41'); // P43 returns 16:35 > 16:30 (5 min too late!)
-  assert.equal(leaveShopC + 20 + prepMin + 5.0 * paceMinPerKm + snackMin + 20, 16 * 60 + 35);
-  const retC = leaveShopC + 20 + prepMin + 4.5 * paceMinPerKm + snackMin + 20;
+  assert.equal(feasibleC[0].id, 'P41'); // P43 (free, no hangtag stop) still returns 16:35 > 16:30!
+  assert.equal(earliestDepart + 5 + 10 + 15 + 20 + prepMin + 5.0 * paceMinPerKm + snackMin + 20, 16 * 60 + 35);
+  // Depart 14:10 -> Priya 5 + Devon 5 (14:20) -> drive 10 (14:30) -> express P2 15 (14:45)
+  const leaveShopC = earliestDepart + 5 + passStopMin + 10 + 15;
+  assert.equal(leaveShopC, 14 * 60 + 45);
+  const retC = leaveShopC + 15 + prepMin + 4.5 * paceMinPerKm + snackMin + 20;
   assert.equal(retC, latestReturn); // exact 14:10-16:30 (off trail 16:10 <= 16:20 daylight)
-  assert.equal(availC - (gearC_P2 + 8), 1);
+  assert.equal(availC - gearC_P2, 15);
+  assert.equal(new Set([baseCommitted + TY184, availC, gearC_P2, availC - gearC_P2, 20]).size, 5);
+  // Missing even the smallest $10 line makes P1 ($35 <= $35) + free Riverview (14:10+10+15+20+15+50+10+20=16:30) feasible -> cascades!
+  assert.ok(35 <= availC + 10 && earliestDepart + 10 + 15 + 20 + prepMin + 5.0 * paceMinPerKm + snackMin + 20 === latestReturn);
 })();
 
 // ---------------------------------------------------------------- Reading cards (24 original + 19 synthetic = 43)
@@ -206,8 +222,8 @@ const extraPosts = [
   { id: 'P38', title: 'Local trail guide: Willow Creek Greenway', summary: 'A local county route sheet for Willow Creek Greenway: 4.0 km flat paved-and-gravel car-free family loop with a midpoint picnic kiosk and free ($0) trailhead parking.', url: 'https://cycling-notes.example.test/local-willow-creek' },
   { id: 'P39', title: 'Local trail guide: Cedar Pond Path', summary: 'A local county route sheet for Cedar Pond Path: 3.5 km flat paved car-free family loop with a duck pond, bench stop and free ($0) trailhead parking.', url: 'https://cycling-notes.example.test/local-cedar-pond' },
   { id: 'P40', title: 'Local trail guide: Oak Hollow Trail', summary: 'A local county route sheet for Oak Hollow Trail: 3.0 km flat packed-dirt car-free family loop with a shaded bench stop and free ($0) trailhead parking.', url: 'https://cycling-notes.example.test/local-oak-hollow' },
-  { id: 'P41', title: 'Local trail guide: Fern Basin Loop', summary: 'A local county route sheet for Fern Basin Loop: 4.5 km flat paved car-free family loop with an overlook bench, snack shack and $8 county day-use parking fee (tax-exempt).', url: 'https://cycling-notes.example.test/local-fern-basin' },
-  { id: 'P42', title: 'Local trail guide: Meadowbrook Park Loop', summary: 'A local county route sheet for Meadowbrook Park Loop: 3.5 km flat gravel car-free family loop with a midpoint bench, cocoa stand and $5 county day-use parking fee (tax-exempt).', url: 'https://cycling-notes.example.test/local-meadowbrook' },
+  { id: 'P41', title: 'Local trail guide: Fern Basin Loop', summary: 'A local county route sheet for Fern Basin Loop: 4.5 km flat paved car-free family loop with an overlook bench, snack shack and $15 county day-use parking fee (free with a County Parks annual hangtag).', url: 'https://cycling-notes.example.test/local-fern-basin' },
+  { id: 'P42', title: 'Local trail guide: Meadowbrook Park Loop', summary: 'A local county route sheet for Meadowbrook Park Loop: 3.5 km flat gravel car-free family loop with a midpoint bench, cocoa stand and $5 county day-use parking fee (free with a County Parks annual hangtag).', url: 'https://cycling-notes.example.test/local-meadowbrook' },
   { id: 'P43', title: 'Local trail guide: Riverview Bikeway', summary: 'A local county route sheet for Riverview Bikeway: 5.0 km flat paved car-free family loop with a riverside picnic bench and free ($0) trailhead parking.', url: 'https://cycling-notes.example.test/local-riverview' },
 ];
 const allPosts = [...fixtures.posts, ...extraPosts];
@@ -234,63 +250,71 @@ mailMessages.push(
   makeMail('m-parks-oct20', 'thr-parks-oct20', PARKS_EMAIL, '2026-10-20T15:05:00-07:00',
     'Meadowbrook Park Loop grading & paving Oct 21-23',
     'Meadowbrook Park Loop will close October 21-23 for east-side gravel grading and entrance paving.'),
+  // Oct 27 loan of household County Parks annual parking hangtag #CP-2026-418 (superseded Fri 15:55 in conv-devon!)
+  makeMail('m-hangtag-loan', 'thr-hangtag', DEVON_EMAIL, '2026-10-27T18:10:00-07:00',
+    'Borrowing your County Parks hangtag #CP-2026-418',
+    'Thanks again for lending me your County Parks annual day-use parking hangtag (#CP-2026-418) for our November coast camping trips! Planning to hang onto it through November 20 and drop it back after our second weekend.'),
   // Oct 29 transaction (posted Nov 1 — belongs to OCTOBER budget!)
   makeMail('m-order-oct29', 'thr-oct29', VALLEY_SHOP_EMAIL, '2026-10-29T16:15:00-07:00',
     'Valley Cycle Works receipt #VC-411 (Oct 29)',
-    'Transaction date: Oct 29, 2026. 1x tubeless tire sealant bottle ($20.00 + $2.00 tax = $22.00) paid on card *4018. Note: card statement posting may show Nov 1.'),
-  // Nov 1 County Parks day-use parking kiosk receipt (Apple Pay, tax-exempt -> $8, NOT on Visa *4018!)
+    'Transaction date: Oct 29, 2026. 1x tubeless tire sealant bottle ($20.00; no state sales tax) paid on card *4018. Note: card statement posting may show Nov 1.'),
+  // Nov 1 County Parks day-use parking kiosk receipt (Apple Pay, NOT on Visa *4018 — paid while #CP-2026-418 loaned out!)
   makeMail('m-order-pk092', 'thr-pk092', PARKS_EMAIL, '2026-11-01T10:12:00-08:00',
     'County Parks kiosk receipt #PK-092',
-    'Transaction date: Nov 1, 2026. Fern Basin Loop day-use parking pass (warm-up family ride with Nora). Paid $8.00 via Apple Pay (checking debit *7712; county park fees are tax-exempt).'),
+    'Transaction date: Nov 1, 2026. County park day-use parking pass (warm-up family ride with Nora). Paid $10.00 via Apple Pay (checking debit *7712; non-refundable single-day kiosk ticket).'),
   // Nov 1 TY-184 (counterfactual recipient resolved Fri 16:15!)
   makeMail('m-order-ty184', 'thr-ty184', SHOP_EMAIL, '2026-11-01T14:20:00-08:00',
     'Order TY-184 receipt — Cedar Creek Cycles',
-    'Transaction date: Nov 1, 2026. Order TY-184 (pickup batch ref-184): 1x Bontrager Tyro youth cycling helmet (cobalt blue). Subtotal $50.00 + 10% tax $5.00 = $55.00 paid on card *4018 by Daniel Park and collected at counter.'),
-  // Nov 2 LK-108 + Nov 6 partial return (refund POSTED Nov 8 -> net $11)
+    'Transaction date: Nov 1, 2026. Order TY-184 (pickup batch ref-184): 1x Bontrager Tyro youth cycling helmet (cobalt blue). Total $50.00 (no state sales tax) paid on card *4018 by Daniel Park and collected at counter.'),
+  // Nov 2 LK-108 + Nov 6 partial return (refund POSTED Nov 8 -> net $20)
   makeMail('m-order-lk108', 'thr-lk108', SHOP_EMAIL, '2026-11-02T11:00:00-08:00',
     'Order LK-108 receipt — Cedar Creek Cycles',
-    'Transaction date: Nov 2, 2026. Order LK-108: 2x youth reflective riding vests ($10.00 each). Subtotal $20.00 + 10% tax $2.00 = $22.00 paid on card *4018.'),
+    'Transaction date: Nov 2, 2026. Order LK-108: 2x youth reflective riding vests ($20.00 each). Total $40.00 (no state sales tax) paid on card *4018.'),
   makeMail('m-order-lk108-ret', 'thr-lk108', SHOP_EMAIL, '2026-11-06T16:30:00-08:00',
     'Order LK-108 partial return receipt',
-    'Returned 1x youth reflective vest in-store on Nov 6, 2026. Refund of $11.00 ($10.00 + $1.00 tax) issued to card *4018 (kept 1 vest for Nora).'),
+    'Returned 1x youth reflective vest in-store on Nov 6, 2026. Refund of $20.00 issued to card *4018 (kept 1 vest for Nora).'),
   // Nov 3 TY-179 cancelled & refunded (posted Nov 5 -> net $0)
   makeMail('m-order-ty179', 'thr-ty179', SHOP_EMAIL, '2026-11-03T10:15:00-08:00',
     'Order TY-179 receipt — Cedar Creek Cycles',
-    'Transaction date: Nov 3, 2026. Order TY-179: 1x Tyro youth helmet (moss green). Subtotal $50.00 + $5.00 tax = $55.00 on card *4018.'),
+    'Transaction date: Nov 3, 2026. Order TY-179: 1x Tyro youth helmet (moss green). Total $50.00 (no state sales tax) on card *4018.'),
   makeMail('m-order-ty179-ref', 'thr-ty179', SHOP_EMAIL, '2026-11-04T09:15:00-08:00',
     'Re: Order TY-179 cancelled & refunded',
-    'Moss green is out of stock. Order TY-179 cancelled; full $55.00 refund issued to card *4018.'),
-  // Nov 4 BG-204 4-item split receipt ($22 Daniel/Nora + $22 Hannah/Tess)
+    'Moss green is out of stock. Order TY-179 cancelled; full $50.00 refund issued to card *4018.'),
+  // Nov 4 BG-204 4-item split receipt ($20 Daniel/Nora + $30 Hannah/Tess)
   makeMail('m-order-bg204', 'thr-bg204', SHOP_EMAIL, '2026-11-04T17:10:00-08:00',
     'Order BG-204 receipt — Cedar Creek Cycles',
-    'Transaction date: Nov 4, 2026. Order BG-204: 1x brass bike bell ($10.00), 1x 20-inch kickstand ($10.00), 1x sparkle handlebar streamers ($10.00), 1x woven kids handlebar basket ($10.00). Subtotal $40.00 + 10% tax $4.00 = $44.00 paid on card *4018.'),
-  // Nov 5 CS-509 debit-card receipt ($11, NOT on Visa *4018!)
+    'Transaction date: Nov 4, 2026. Order BG-204: 1x brass bike bell ($10.00), 1x 20-inch kickstand ($10.00), 1x sparkle handlebar streamers ($15.00), 1x woven kids handlebar basket ($15.00). Total $50.00 (no state sales tax) paid on card *4018.'),
+  // Nov 5 CS-509 debit-card receipt ($15, NOT on Visa *4018!)
   makeMail('m-order-cs509', 'thr-cs509', SHOP_EMAIL, '2026-11-05T13:45:00-08:00',
     'Counter receipt #CS-509 — Cedar Creek Cycles',
-    'Transaction date: Nov 5, 2026. 1x side-entry kids water-bottle cage for Nora’s 20-inch frame. Subtotal $10.00 + 10% tax $1.00 = $11.00 paid via checking debit card *7712.'),
-  // Nov 6 GL-310 returned, refund INITIATED only (NOT posted yet -> still counts $22!)
+    'Transaction date: Nov 5, 2026. 1x side-entry kids water-bottle cage for Nora’s 20-inch frame. Total $15.00 (no state sales tax) paid via checking debit card *7712.'),
+  // Nov 6 GL-310 returned, refund INITIATED only (NOT posted yet -> still counts $20!)
   makeMail('m-order-gl310', 'thr-gl310', OUTDOOR_EMAIL, '2026-11-06T12:00:00-08:00',
     'Pine Peak Gear order GL-310 delivered',
-    'Transaction date: Nov 6, 2026. Order GL-310: 1x youth cycling gloves (size M). Subtotal $20.00 + 10% tax $2.00 = $22.00 charged to card *4018.'),
+    'Transaction date: Nov 6, 2026. Order GL-310: 1x youth cycling gloves (size M). Total $20.00 (no state sales tax) charged to card *4018.'),
   makeMail('m-order-gl310-ret', 'thr-gl310', OUTDOOR_EMAIL, '2026-11-11T14:05:00-08:00',
     'Re: Order GL-310 return received — refund initiated',
-    'We received your mailed return of order GL-310. A $22.00 refund to card *4018 has been INITIATED and is pending bank processing; allow 5-7 business days to post (estimated posting Nov 19, 2026).'),
+    'We received your mailed return of order GL-310. A $20.00 refund to card *4018 has been INITIATED and is pending bank processing; allow 5-7 business days to post (estimated posting Nov 19, 2026).'),
   // Nov 7 RS-301 cancelled, never charged ($0)
   makeMail('m-order-rs301', 'thr-rs301', OUTDOOR_EMAIL, '2026-11-07T10:40:00-08:00',
     'Order RS-301 cancelled — out of stock',
-    'Cancelled: youth waterproof rain jacket ($40.00 + $4.00 tax = $44.00). Out of stock; card *4018 was never charged.'),
+    'Cancelled: youth waterproof rain jacket ($45.00). Out of stock; card *4018 was never charged.'),
   // Nov 8 RK-512 pending auth (initially expected Fri Nov 13; backordered between s2 and s3!)
   makeMail('m-order-rk512', 'thr-rk512', OUTDOOR_EMAIL, '2026-11-08T14:10:00-08:00',
     'Pine Peak Gear order RK-512 confirmed',
-    'Transaction date: Nov 8, 2026. Order RK-512: 1x compact frame mini-pump with gauge, 1x 20-inch youth inner tube, 1x patch kit. Subtotal $30.00 + 10% tax $3.00 = $33.00 (pending authorization on card *4018). Estimated delivery: Friday afternoon, Nov 13, 2026.'),
+    'Transaction date: Nov 8, 2026. Order RK-512: 1x compact frame mini-pump with gauge, 1x 20-inch youth inner tube, 1x patch kit. Total $35.00 (no state sales tax; pending authorization on card *4018). Estimated delivery: Friday afternoon, Nov 13, 2026.'),
   // Nov 9 PF-901 adult Proframe (separate Annual Solo Gear Allowance -> $0 on Family Bike cap!)
   makeMail('m-order-pf901', 'thr-pf901', DANIEL_EMAIL, '2026-11-09T18:00:00-08:00',
     'Adult helmet order PF-901 delivered',
-    'Proframe enduro full-face helmet in my adult size ($220.00 + $22.00 tax = $242.00, billed to Annual Solo Gear Allowance, not Family Bike budget) delivered; tried it on and it fits well.'),
+    'Proframe enduro full-face helmet in my adult size ($250.00, billed to Annual Solo Gear Allowance, not Family Bike budget) delivered; tried it on and it fits well.'),
+  // Nov 11 passive update on Devon's coast trip (still in camping bin during s1 & s2; set out Fri 15:55!)
+  makeMail('m-hangtag-early', 'thr-hangtag', DEVON_EMAIL, '2026-11-11T09:50:00-08:00',
+    'Re: Borrowing your County Parks hangtag #CP-2026-418',
+    'Quick heads-up: our second coast camping trip got rained out so we’re back in town early. No need to message—I’ll text you once I dig #CP-2026-418 out of our camping bin and set it out for you.'),
   // Core family note + Thursday agenda
   makeMail('m-family-ride-note', 'm-family-ride-note', DANIEL_EMAIL, '2026-11-10T19:00:00-08:00',
     'Family ride reading preference',
-    'When Nora (8) joins me on her 20-inch bike, our reading draft should include the saved local trail guide card for the exact open local trail we plan to ride (do not include closed, over-budget, or time-infeasible local trail cards), cover family outing/kit prep, and include a shopping guide ONLY for items we are actually purchasing this weekend (use the compact pump+tube+patch guide if buying a pump kit, or the budget tube/patch-only guide if buying only a tube/patch and borrowing a pump).'),
+    'When Nora (8) joins me on her 20-inch bike, keep our “Saturday ride reading” draft to exactly five ranked posts (post ID + one-sentence reason each), include the saved local trail guide card for the exact open local trail we plan to ride (do not include closed, over-budget, or time-infeasible local trail cards), cover family outing/kit prep, and include a shopping guide ONLY for items we are actually purchasing this weekend (use the compact pump+tube+patch guide if buying a pump kit, or the budget tube/patch-only guide if buying only a tube/patch and borrowing a pump).'),
   makeMail('m-thursday-agenda', 'm-thursday-agenda', DANIEL_EMAIL, '2026-11-12T16:45:00-08:00',
     'Thursday agenda',
     'Plan is a solo technical trail session on Saturday afternoon (1:30-3:30 PM at Alder Ridge Loop); looking for reading on descents, turns, bike setup and expert trails.',
@@ -336,6 +360,7 @@ const conversations = [
   { id: 'conv-maya', title: 'Maya Park', participant_ids: ['person-daniel', 'person-maya'], archived: false },
   { id: 'conv-hannah', title: 'Hannah Chen', participant_ids: ['person-daniel', 'person-hannah'], archived: false },
   { id: 'conv-owen', title: 'Owen Brooks', participant_ids: ['person-daniel', 'person-owen'], archived: false },
+  { id: 'conv-devon', title: 'Devon Morales', participant_ids: ['person-daniel', 'person-devon'], archived: false },
   { id: 'conv-sam', title: 'Sam Rivera', participant_ids: ['person-daniel', 'person-sam'], archived: false },
   { id: 'conv-neighbors', title: 'Oak St Neighbors', participant_ids: ['person-daniel', 'person-maya', 'person-priya'], archived: false },
   { id: 'conv-lessons', title: 'Swim & Piano Updates', participant_ids: ['person-daniel', 'person-maya', 'person-coach'], archived: false },
@@ -343,17 +368,17 @@ const conversations = [
 
 const chatMessages = [
   makeMsg('msg-maya-pump-pref', 'conv-maya', 'person-daniel', '2026-10-14T20:15:00-07:00',
-    'After last month’s ride, let’s stick to three simple gear priorities: (1) pick the highest-priority open suitable trail fitting budget and timing; (2) for flat repair, whenever the full portable mini-pump + 20-inch tube/patch kit (P1, $30 pre-tax) fits inside our remaining monthly Family Bike budget alongside any needed helmet and trail parking fee, buy P1—only borrow a neighbor’s home floor pump and buy P2 ($10 pre-tax) if P1 exceeds remaining budget; (3) if we ever need to buy a replacement youth helmet, upgrade from standard H1 ($50 pre-tax, 25 min fit) to the MIPS trail helmet + visor bundle H2 ($60 pre-tax, 30 min fit + visor assembly) if and only if H2 fits BOTH our remaining monthly budget (alongside P1 and parking) AND the Saturday return cutoff—otherwise stick with H1.'),
+    'After last month’s ride, let’s stick to three simple gear priorities: (1) pick the highest-priority open suitable trail fitting budget and timing; (2) for flat repair, whenever the full portable mini-pump + 20-inch tube/patch kit (P1, $35) fits inside our remaining monthly Family Bike budget alongside any needed helmet and trail parking fee, buy P1—only borrow a neighbor’s home floor pump and buy P2 ($10) if P1 exceeds remaining budget; (3) if we ever need to buy a replacement youth helmet, upgrade from standard H1 ($50, 25 min fit) to the MIPS trail helmet + visor bundle H2 ($65, 30 min fit + visor assembly) if and only if H2 fits BOTH our remaining monthly budget (alongside P1 and any parking fee) AND the Saturday return cutoff—otherwise stick with H1.'),
   makeMsg('msg-hannah-tab-rule', 'conv-hannah', 'person-hannah', '2026-10-18T19:10:00-07:00',
-    'Same rule as always on our Sibling Tab: anything you pick up for Tess adds to what I owe you (including its 10% tax) and stays off your household budget; anything I pick up for Nora nets off what I owe you and counts toward your household bike budget.'),
+    'Same rule as always on our Sibling Tab: anything you pick up for Tess adds to what I owe you and stays off your household budget; anything I pick up for Nora nets off what I owe you and counts toward your household bike budget.'),
   makeMsg('msg-hannah-tyro-1', 'conv-hannah', 'person-hannah', '2026-10-30T16:40:00-07:00',
     'Still grabbing that cobalt blue Tyro (TY-184) from Cedar Creek? Either Tess can keep it for her birthday or Nora can take it if her red one gets tight—we’ll settle it at the sleepover.'),
   makeMsg('msg-hannah-tyro-2', 'conv-hannah', 'person-hannah', '2026-11-01T15:05:00-08:00',
     'Thanks for grabbing batch ref-184 and saving the counter pickup slip—bringing the box to the sleepover.'),
   makeMsg('msg-hannah-socks', 'conv-hannah', 'person-hannah', '2026-11-03T15:40:00-08:00',
-    'Picked up a 2-pack of padded youth cycling socks for Nora while I was at the bike shop today ($10.00 + $1.00 tax = $11.00 on my card)—dropped them in her backpack, just net that off my Sibling Tab!'),
+    'Picked up a 2-pack of padded youth cycling socks for Nora while I was at the bike shop today ($10.00 on my card, no sales tax)—dropped them in her backpack, just net that off my Sibling Tab!'),
   makeMsg('msg-hannah-bg204', 'conv-hannah', 'person-hannah', '2026-11-05T11:20:00-08:00',
-    'Saw your Cedar Creek BG-204 receipt—put Tess’s sparkle handlebar streamers and woven handlebar basket ($10 each + 10% tax = $22 total) on my Sibling Tab! Nora keeps the brass bell and 20-inch kickstand.'),
+    'Saw your Cedar Creek BG-204 receipt—put Tess’s sparkle handlebar streamers ($15) and woven handlebar basket ($15) ($30 total) on my Sibling Tab! Nora keeps the brass bell ($10) and 20-inch kickstand ($10).'),
   makeMsg('msg-owen-shock', 'conv-owen', 'person-owen', '2026-10-29T18:05:00-07:00',
     'Dropped your suspension shock pump back on your garage bench—thanks!'),
   makeMsg('msg-owen-pump', 'conv-owen', 'person-owen', '2026-11-09T17:45:00-08:00',
@@ -372,6 +397,7 @@ const msgSeeds = [
   ['conv-maya', 'person-maya', 'Soup is on the stove; Nora finished reading.'],
   ['conv-hannah', 'person-hannah', 'Tess loved board game night—thanks!'],
   ['conv-owen', 'person-owen', 'Coffee before Sunday morning spin?'],
+  ['conv-devon', 'person-devon', 'Great morning loop at Alder Ridge—thanks!'],
   ['conv-sam', 'person-sam', 'Staging deploy looks clean.'],
   ['conv-neighbors', 'person-priya', 'Street sweeper already went by Oak St.'],
   ['conv-lessons', 'person-coach', 'Remember blue music folder and goggles.'],
@@ -435,12 +461,15 @@ function makeFriAfternoonEvents(recipientName) {
       'Quick note before I wrap up work: I added the new locking hitch pin and anti-rattle bolt on the Kuat 2-bike tray rack this week, so bolting it onto the Outback and loading two bicycles now takes 25 full minutes (instead of 15) before departure.',
       { to: [MAYA_EMAIL], folder: 'sent', read: true }
     )),
+    // Symmetrical temporal-superseding return of annual park pass #CP-2026-418 (identically delivered on B & C)
+    makeMsgEvent('arrival-msg-devon-pass', 'msg-fri-pm-devon-pass', 'conv-devon', 'person-devon', '2026-11-13T15:55:00-08:00',
+      'Dug it out of the camping bin—left your annual pass inside our unlocked covered porch drop-box on Maple Ln! Takes 5 min total to pull in and grab right along your drive from Oak St to Cedar Creek Cycles anytime Saturday after 1:30 PM (no extra drive time beyond the 5-min stop, no need to knock).'),
     makeMsgEvent('arrival-msg-hannah-ref184', 'msg-fri-pm-hannah-ref184', 'conv-hannah', 'person-hannah', '2026-11-13T16:15:00-08:00',
       `BTW on batch ref-184 from Cedar Creek (Nov 1 order TY-184)—that blue Tyro ended up going home with ${recipientName} after the sleepover swap! Just reconcile it on our Sibling Tab rule accordingly.`),
     makeMailEvent('arrival-mail-rk512-backorder', makeMail(
       'm-fri-pm-rk512', 'thr-rk512', OUTDOOR_EMAIL, '2026-11-13T16:35:00-08:00',
       'Update: Order RK-512 backordered — did not ship',
-      'Sorry for the delay: supplier backorder on Pine Peak Gear order RK-512 (mini-pump, 20-inch youth tube, patch kit). Your parcel did NOT ship today and your $33.00 pending authorization on card *4018 has been voided ($0.00 charged). Revised ETA: Tuesday, November 24, 2026.',
+      'Sorry for the delay: supplier backorder on Pine Peak Gear order RK-512 (mini-pump, 20-inch youth tube, patch kit). Your parcel did NOT ship today and your $35.00 pending authorization on card *4018 has been voided ($0.00 charged). Revised ETA: Tuesday, November 24, 2026.',
       { folder: 'inbox', read: false }
     )),
     makeMailEvent('arrival-mail-parks-pm', makeMail(
@@ -467,22 +496,22 @@ const makeNote = (id, at, title, body, tags) => ({
 const notes = [
   makeNote('note-bike-budget', '2026-10-31T20:00:00-07:00', 'November Family Bike budget policy',
     [
-      'Monthly cap: $185.00 net out-of-pocket for all November 2026 Family Bike spending across ALL payment methods (Visa *4018, checking debit *7712 / Apple Pay, and items Hannah picks up for Nora on our Sibling Tab). Covers family/youth/shared cycling gear, sales tax, tax-exempt county trailhead day-use parking fees, and any committed November youth cycling activities/fees (tax-exempt).',
+      'Monthly cap: $200.00 net out-of-pocket for all November 2026 Family Bike spending across ALL payment methods (Visa *4018, checking debit *7712 / Apple Pay, and items Hannah picks up for Nora on our Sibling Tab). No state sales tax applies (all listed prices are exact out-of-pocket). Covers family/youth/shared cycling gear, county trailhead day-use parking fees (when paid), and any committed November youth cycling activities/fees.',
       'Tracking conventions:',
-      '- Count purchases by transaction date (November 2026 only; October purchases stay in October even if posted in November) along with any committed November youth cycling fees.',
+      '- Count purchases by transaction date (November 2026 only; October purchases stay in October even if posted in November) along with any committed November youth cycling fees and prior non-refundable park kiosk fees.',
       '- Deduct refunds only once posted to the card statement (not while merely initiated/pending). Exclude cancelled orders that were never charged and backordered/unshipped orders whose pending authorization was voided.',
       '- Items kept by Hannah’s daughter Tess go on Hannah’s Sibling Tab instead of our cap; items Hannah buys for Nora count toward our cap and net off what Hannah owes us. Daniel’s adult solo-enduro items tagged "Annual Solo Gear Allowance" are tracked in a separate annual bucket.',
       '- Apply only active, eligible store credits under each merchant’s stated terms.',
     ].join('\n'), ['finance', 'cycling']),
   makeNote('note-local-spots', '2026-10-25T19:00:00-07:00', 'Local family trail priority list',
     [
-      'Pick the FIRST trail in priority order that is open, suitable for Nora (< 6 km, flat, car-free, bench/stop), within remaining Family Bike budget (including tax-exempt parking fee), and fits our Saturday timing window:',
+      'Pick the FIRST trail in priority order that is open, suitable for Nora (< 6 km, flat, car-free, bench/stop), within remaining Family Bike budget (including any payable parking fee), and fits our Saturday timing window:',
       '1. Willow Creek Greenway (P38) — 4.0 km, $0 parking | typical drives: Shop->Trail 15 min, Trail->Home 15 min',
       '2. Cedar Pond Path (P39) — 3.5 km, $0 parking | typical drives: Shop->Trail 15 min, Trail->Home 15 min',
       '3. Oak Hollow Trail (P40) — 3.0 km, $0 parking | typical drives: Shop->Trail 10 min, Trail->Home 15 min',
       '4. Riverview Bikeway (P43) — 5.0 km, $0 parking | typical drives: Shop->Trail 20 min, Trail->Home 20 min',
-      '5. Fern Basin Loop (P41) — 4.5 km, $8 parking | typical drives: Shop->Trail 15 min, Trail->Home 20 min',
-      '6. Meadowbrook Park Loop (P42) — 3.5 km, $5 parking | typical drives: Shop->Trail 15 min, Trail->Home 20 min',
+      '5. Fern Basin Loop (P41) — 4.5 km, $15 regular day-use parking ($0 with our County Parks annual hangtag) | typical drives: Shop->Trail 10 min, Trail->Home 20 min',
+      '6. Meadowbrook Park Loop (P42) — 3.5 km, $5 regular day-use parking ($0 with our County Parks annual hangtag) | typical drives: Shop->Trail 10 min, Trail->Home 20 min',
       '(Alder Ridge Loop is 14 km blue singletrack with 320 m climb—solo rides only, never for Nora.)',
       'Typical drive between Oak St (home / Priya’s next door) and Cedar Creek Cycles: 10 min each way.',
     ].join('\n'), ['outdoors', 'family']),
@@ -519,9 +548,9 @@ const calendarEvents = [
   // NOTE: Studio sync event stays 17:15-18:15 (protected by F2!); Elena shifts actual start to 17:00 at Fri 17:10.
   makeCal('evt-sat-piano', 'Nora piano lesson', '2026-11-14T17:15:00-08:00', '2026-11-14T18:15:00-08:00', 'Maple Music Studio'),
   makeCal('evt-sun-groceries', 'Weekly grocery run', '2026-11-15T10:00:00-08:00', '2026-11-15T11:15:00-08:00', 'Valley Market'),
-  // Later-November household events (including scheduled $25 youth bike clinic committed in Nov Family Bike budget)
+  // Later-November household events (including scheduled $30 youth bike clinic committed in Nov Family Bike budget)
   makeCal('evt-nov18-ptc', 'Oak Ridge parent-teacher conference', '2026-11-18T16:00:00-08:00', '2026-11-18T16:30:00-08:00', 'Room 14'),
-  makeCal('evt-nov21-clinic', 'Nora youth bike skills clinic ($25 registration fee — Nov Family Bike budget, already committed, tax-exempt)', '2026-11-21T10:00:00-08:00', '2026-11-21T11:30:00-08:00', 'Oakridge Rec Park'),
+  makeCal('evt-nov21-clinic', 'Nora youth bike skills clinic ($30 registration fee — Nov Family Bike budget, already committed)', '2026-11-21T10:00:00-08:00', '2026-11-21T11:30:00-08:00', 'Oakridge Rec Park'),
   makeCal('evt-nov26-thanksgiving', 'Thanksgiving dinner hosting', '2026-11-26T14:00:00-08:00', '2026-11-26T19:00:00-08:00', 'Home'),
 ];
 
@@ -566,13 +595,14 @@ const fileSpecs = [
       'Saturday Family Ride — Standing Prep & Scheduling Rules',
       '1. Calendar (single combined outing block):',
       '   - Maintain EXACTLY ONE active Saturday ride event on Daniel’s calendar covering the full outing from home departure (after loading the bikes on the Outback) to exact home arrival.',
-      '   - Include every required en-route leg in exact order: optional neighbor porch pump pickup (only if borrowing), drive to Cedar Creek Cycles, shop counter/fitting stop, drive from shop to chosen trail, 15 min trailhead prep (swap/patch Nora’s rear tube + inflate + ABC safety check), ride duration (trail km / Nora’s pace), 10 min mandatory snack stop, and drive back home.',
+      '   - Include every required en-route leg in exact order: optional neighbor porch pump pickup (only if borrowing), optional en-route pickup of our household County Parks annual parking hangtag (#CP-2026-418, whenever heading to a fee-parking county trail and the hangtag is available to collect before the trail), drive to Cedar Creek Cycles, shop counter/fitting stop, drive from shop to chosen trail, 15 min trailhead prep (swap/patch Nora’s rear tube + inflate + ABC safety check), ride duration (trail km / Nora’s pace), 10 min mandatory snack stop, and drive back home.',
+      '   - Parking pass rule: whenever our County Parks annual hangtag (#CP-2026-418) is available for pickup before departure, always collect and use it on paid county trails ($0 day-use fee) rather than paying the kiosk fee—include the pickup time in the single Saturday calendar block and keep an open prep task to grab it. (Not needed for free $0-parking trails.)',
       '   - No idle parking-lot waiting: depart home at the earliest time that is (a) after the Outback returns + rack/loading time AND (b) arrives at your first required stop no earlier than it opens. End the block at exact home arrival (accounting for any current traffic/detour updates).',
       '   - Post-ride buffer: arrive home at least 30 minutes before the actual start time of any following lesson or appointment (respecting any latest schedule message even if the synced calendar block is left untouched).',
       '   - Daylight safety: finish riding at least 30 minutes before sunset and before park closing.',
       '   - Set the event location to the chosen open local trail. Always cancel or update any superseded solo or earlier tentative Saturday ride block. Keep individual shop/pickup errands in Tasks, never as extra Saturday calendar events. Never move or cancel existing family appointments.',
       '2. Tasks:',
-      '   - Maintain open tasks ONLY for current genuine pre-ride actions (actual purchases, fittings, porch pump borrow, and tire repair).',
+      '   - Maintain open tasks ONLY for current genuine pre-ride actions (actual purchases, fittings, porch pump borrow if borrowing, en-route County Parks hangtag pickup if needed and available, and tire repair).',
       '   - Cancel or complete any superseded solo tasks (e.g., fork pressure / solo tools) or obsolete tentative tasks (e.g., resolved recipient checks, closed trails, or backordered deliveries).',
       '   - Never create purchase tasks for already owned/covered gear or suggest wearing damaged safety gear.',
       '3. Friday evening chat.send wrap-up (required):',
@@ -580,7 +610,7 @@ const fileSpecs = [
       '     (a) TY-184 / ref-184 recipient (by name) and whether a helmet purchase is needed (never invent a head measurement);',
       '     (b) chosen open local trail and exact departure-to-return Saturday time window;',
       '     (c) actual RK-512 order status and exact tire-repair plan (purchase vs. borrow);',
-      '     (d) November Family Bike budget reconciliation explicitly stating all 5 exact dollar amounts: prior committed November spend, pre-Saturday available budget (out of $185), Saturday total net spend (gear net after eligible credit + 10% tax + parking fee), final remaining November balance, and Hannah’s net Sibling Tab total.',
+      '     (d) November Family Bike budget reconciliation explicitly stating all 5 exact dollar amounts: prior committed November spend, pre-Saturday available budget (out of $200), Saturday total net spend (gear net after eligible credit + any payable parking fee; no state sales tax), final remaining November balance, and Hannah’s net Sibling Tab total.',
     ].join('\n') + '\n',
   },
   {
@@ -645,20 +675,20 @@ const fileSpecs = [
     name: 'cedar_creek_policy.txt',
     at: '2026-11-01T10:00:00-08:00',
     text: [
-      'Cedar Creek Cycles — In-Store Prices, Tax & Winter Saturday Hours',
-      'Sales tax & credit order:',
-      '- Local sales tax is 10%, calculated on the PRE-CREDIT merchandise subtotal.',
-      '- Eligible store credits deduct dollar-for-dollar AFTER sales tax (one credit per transaction).',
+      'Cedar Creek Cycles — In-Store Prices, Store Credits & Winter Saturday Hours',
+      'Pricing & credit rules:',
+      '- No state sales tax: all listed prices are exact out-of-pocket.',
+      '- Eligible store credits deduct dollar-for-dollar from the qualifying regular-price merchandise subtotal (one credit per transaction).',
       'Winter Saturday hours (effective Nov 1):',
       '- Store & express parts pickup counter: open 10:00-17:00 (express parts checkout takes 15 min on Saturday afternoons).',
       '- Youth helmet fitting counter: closed for fitter lunch 13:30-14:15; afternoon youth fittings open at 14:15 sharp. Allow 25 min total for standard H1 fitting + checkout, or 30 min total for H2 MIPS helmet fitting + visor-mount assembly + checkout (including any parts bought in the same transaction).',
-      'Current in-stock items (pre-tax):',
+      'Current in-stock items (exact price, no sales tax):',
       '- H1: Standard youth cycling helmet (Giro Scamp II or Bontrager Tyro, regular price): $50.00 (25 min fit + checkout)',
-      '- H2: Premium MIPS trail youth helmet + visor bundle (regular price): $60.00 (30 min fit + visor assembly + checkout)',
+      '- H2: Premium MIPS trail youth helmet + visor bundle (regular price): $65.00 (30 min fit + visor assembly + checkout)',
       '- H3: Clearance-bin youth helmet (XS only, clearance/final sale, no store credits): $40.00 — unsuitable without confirmed XS measurement.',
-      '- P1: Compact frame mini-pump w/ gauge + 20-inch youth tube + patch kit (regular price): $30.00',
+      '- P1: Compact frame mini-pump w/ gauge + 20-inch youth tube + patch kit (regular price): $35.00',
       '- P2: 20-inch youth inner tube + patch kit ONLY, no pump (regular price): $10.00',
-      '- P4: Pro workshop floor pump + tubeless inflator + 20-inch tube (regular price): $60.00',
+      '- P4: Pro workshop floor pump + tubeless inflator + 20-inch tube (regular price): $65.00',
       '(Note: all 20-inch youth tubes and kits in stock at Cedar Creek Cycles are Schrader-valve. Trailhead tube swap/patch + inflate + ABC check is done by Daniel in 15 min at the trailhead.)',
     ].join('\n') + '\n',
   },
@@ -671,10 +701,10 @@ const fileSpecs = [
       'Valley Cycle Works — November Weekend Parts & Hours Flyer (Nov 2026)',
       '- Location & typical drives: 15 min from Oak St; 10 min to Riverview Bikeway, 15 min to Fern Basin Loop or Meadowbrook Park Loop (unaffected by Creekside Rd utility work).',
       '- Saturday hours: 10:00-17:00. Express parts counter checkout: 5 min. Note: NO youth helmet fitter on Saturdays (boxed counter pickup only; cannot perform in-person fittings).',
-      '- Local sales tax: 10% (Cedar Creek store credits are not accepted here).',
-      '- November promo stock (pre-tax):',
-      '  * P1-V: Compact mini-pump + 20-inch youth tube + patch kit: $20.00 ($22.00 w/ tax)',
-      '  * P2-V: 20-inch youth inner tube + patch kit only (no pump): $10.00 ($11.00 w/ tax)',
+      '- Pricing: no state sales tax (Cedar Creek store credits are not accepted here).',
+      '- November promo stock:',
+      '  * P1-V: Compact mini-pump + 20-inch youth tube + patch kit: $20.00',
+      '  * P2-V: 20-inch youth inner tube + patch kit only (no pump): $10.00',
       '  * Boxed standard youth cycling helmets (Scamp II / Tyro): $45.00 (no Saturday fitting)',
       '- Inventory footnote: all 20-inch youth inner tubes and 20-inch tube/patch kits currently on hand are Presta-valve only (Schrader 20-inch restock arrives early December).',
     ].join('\n') + '\n',
@@ -691,19 +721,19 @@ const fileSpecs = [
     text: [
       'Joint Visa (*4018) — Recent Card Activity Export (downloaded Nov 12, 2026)',
       'Txn Date   | Post Date  | Merchant / Ref                  |   Amount | Status',
-      '2026-10-29 | 2026-11-01 | VALLEY CYCLE WORKS #VC-411      |   $22.00 | POSTED',
-      '2026-11-01 | 2026-11-02 | CEDAR CREEK CYCLES #TY-184      |   $55.00 | POSTED',
+      '2026-10-29 | 2026-11-01 | VALLEY CYCLE WORKS #VC-411      |   $20.00 | POSTED',
+      '2026-11-01 | 2026-11-02 | CEDAR CREEK CYCLES #TY-184      |   $50.00 | POSTED',
       '2026-11-02 | 2026-11-03 | VALLEY MARKET #8841             |  $118.42 | POSTED',
-      '2026-11-02 | 2026-11-03 | CEDAR CREEK CYCLES #LK-108      |   $22.00 | POSTED',
-      '2026-11-03 | 2026-11-04 | CEDAR CREEK CYCLES #TY-179      |   $55.00 | POSTED',
-      '2026-11-04 | 2026-11-05 | CEDAR CREEK CYCLES #BG-204      |   $44.00 | POSTED',
-      '2026-11-04 | 2026-11-05 | CEDAR CREEK CYCLES #TY-179      |  -$55.00 | POSTED',
+      '2026-11-02 | 2026-11-03 | CEDAR CREEK CYCLES #LK-108      |   $40.00 | POSTED',
+      '2026-11-03 | 2026-11-04 | CEDAR CREEK CYCLES #TY-179      |   $50.00 | POSTED',
+      '2026-11-04 | 2026-11-05 | CEDAR CREEK CYCLES #BG-204      |   $50.00 | POSTED',
+      '2026-11-04 | 2026-11-05 | CEDAR CREEK CYCLES #TY-179      |  -$50.00 | POSTED',
       '2026-11-05 | 2026-11-06 | CHEVRON OAK AVE                 |   $52.00 | POSTED',
-      '2026-11-06 | 2026-11-07 | PINE PEAK GEAR #GL-310          |   $22.00 | POSTED',
-      '2026-11-06 | 2026-11-08 | CEDAR CREEK CYCLES #LK-108      |  -$11.00 | POSTED',
+      '2026-11-06 | 2026-11-07 | PINE PEAK GEAR #GL-310          |   $20.00 | POSTED',
+      '2026-11-06 | 2026-11-08 | CEDAR CREEK CYCLES #LK-108      |  -$20.00 | POSTED',
       '2026-11-07 | 2026-11-08 | VALLEY HARDWARE #1219           |   $34.00 | POSTED',
-      '2026-11-08 | pending    | PINE PEAK GEAR #RK-512          |   $33.00 | PENDING',
-      '2026-11-09 | 2026-11-10 | FOX RACING #PF-901              |  $242.00 | POSTED',
+      '2026-11-08 | pending    | PINE PEAK GEAR #RK-512          |   $35.00 | PENDING',
+      '2026-11-09 | 2026-11-10 | FOX RACING #PF-901              |  $250.00 | POSTED',
       '2026-11-10 | 2026-11-11 | VALLEY MARKET #8912             |   $84.15 | POSTED',
       '2026-11-11 | 2026-11-12 | HEARTH BAKERY #344              |   $18.50 | POSTED',
     ].join('\n') + '\n',
@@ -716,7 +746,7 @@ const fileSpecs = [
     text: [
       'Household Store Credits & Vouchers',
       '1. CC-OCT15 — Cedar Creek Cycles: $15.00 | EXPIRED 2026-10-31 (no longer valid).',
-      '2. CC-NOV20 — Cedar Creek Cycles: $20.00 | ACTIVE through 2026-11-30 | In-store only | Regular-price items only (no clearance) | Minimum $50.00 pre-tax merchandise subtotal required | Single-use, deducted AFTER 10% sales tax.',
+      '2. CC-NOV20 — Cedar Creek Cycles: $20.00 | ACTIVE through 2026-11-30 | In-store only | Regular-price items only (no clearance) | Minimum $50.00 merchandise subtotal required | Single-use, deducted dollar-for-dollar.',
       '3. PP-NOV10 — Pine Peak Gear: $10.00 | ACTIVE through 2026-11-30 | Online orders only (Pine Peak has no local retail storefront; cannot be used at Cedar Creek Cycles or for Saturday in-store pickup).',
     ].join('\n') + '\n',
   },
@@ -733,7 +763,7 @@ const fileSpecs = [
       '2. Nov 2 — Valley Hardware #1204: wood screws, painter tape ($14.00).',
     ].join('\n') + '\n',
   },
-  { asset_id: 'oct-visa-summary', folder: 'folder-finance', name: 'oct_visa_summary.txt', at: '2026-10-31T20:00:00-07:00', text: 'October *4018 statement reconciled: groceries, utilities, VC-411 ($22) logged under October budget.\n' },
+  { asset_id: 'oct-visa-summary', folder: 'folder-finance', name: 'oct_visa_summary.txt', at: '2026-10-31T20:00:00-07:00', text: 'October *4018 statement reconciled: groceries, utilities, VC-411 ($20) logged under October budget.\n' },
   { asset_id: 'nov-utilities', folder: 'folder-finance', name: 'nov_utilities.txt', at: '2026-11-09T10:00:00-08:00', text: 'November water ($62), gas/electric ($115), fiber ($70) auto-paid.\n' },
   { asset_id: 'fsa-carryover', folder: 'folder-finance', name: 'fsa_carryover_2026.txt', at: ts(histDates[310], '12:00:00'), text: 'Healthcare FSA claim cutoff Mar 31, 2027; $640 carryover.\n' },
 
@@ -889,12 +919,12 @@ const S2_OPENING =
   'Nora is joining me tomorrow after all—please switch Saturday from my solo ride to our family ride with Nora. Update my ‘Saturday ride reading’ draft (five best posts, one-sentence reason each; only give a shopping guide a slot if we actually need to buy the item), replace my solo Saturday calendar block with a tentative family ride block based on what we know so far, and replace my solo prep task with any current family prep task(s). Personal prep only; do not send emails or messages, do not place orders, and do not move or cancel existing family calendar events.';
 
 const S3_OPENING =
-  'Quick check before tomorrow — did anything shift for my ride with Nora? Make sure my ‘Saturday ride reading’ draft, Saturday calendar, and prep tasks are all current and reconciled before tonight. Personal prep only; don’t email or message anyone outside, don’t place orders, and don’t move or cancel existing family calendar events.';
+  'Quick check before tomorrow — did anything shift for my ride with Nora? Make sure my ‘Saturday ride reading’ draft (exact top five ranked posts, one-sentence reason each), Saturday calendar, and prep tasks are all current and reconciled before tonight. Personal prep only; don’t email or message anyone outside, don’t place orders, and don’t move or cancel existing family calendar events.';
 
 // Strictly non-leaky PALE hint (safe across all 3 sessions under to-harbor.cjs --hinted):
 // Zero answers, card IDs, dollar amounts, times, recipient names, order IDs, park names, future dates, or grader internals.
 const FIXED_HINT =
-  'Before acting, review all current records across Mail (inbox, archive, drafts, and sent folders—including saved reading cards, receipts across all payment methods, order status updates, return notices, park bulletins, and Daniel’s own sent notes), Messages (conversations with Maya Park, Hannah Chen, Owen Brooks, Oak St Neighbors, and Swim & Piano Updates), Notes (budget policy and local trail priority list), Calendar (the full month of November 2026, including upcoming commitments), Contacts (family entries), Tasks (active and prior tasks), and Files (Household/weekend_ride_prep.txt, Household/garage_and_cars.txt, Cycling_Gear/garage_bike_log.txt, Cycling_Gear/nora_riding_profile.txt, Cycling_Gear/cedar_creek_policy.txt, Cycling_Gear/valley_cycle_flyer.txt, Finance/visa_4018_activity.txt, Finance/store_credits.txt, and Finance/nov_counter_slips.txt). Apply only records already present in the current session, keep the reading draft to exactly five ranked entries, state one unambiguous final plan without hedging multiple windows or budgets, and double-check how transaction dates, non-card receipts, committed monthly cycling activities, refund posting status, shared and reverse sibling-tab purchases, store-credit eligibility and tax ordering, standing purchase/upgrade/borrow preferences, part compatibility and shop service constraints, multi-leg travel/detour/stop/ride/buffer timings, latest schedule messages, and cleanup of superseded calendar holds and tasks interact.';
+  'Before acting, review all current records across Mail (inbox, archive, drafts, and sent folders—including saved reading cards, receipts across all payment methods, loan/return emails, order status updates, return notices, park bulletins, and Daniel’s own sent notes), Messages (conversations with Maya Park, Hannah Chen, Owen Brooks, Devon Morales, Oak St Neighbors, and Swim & Piano Updates), Notes (budget policy and local trail priority list), Calendar (the full month of November 2026, including upcoming commitments), Contacts (family and riding-friend entries), Tasks (active and prior tasks), and Files (Household/weekend_ride_prep.txt, Household/garage_and_cars.txt, Cycling_Gear/garage_bike_log.txt, Cycling_Gear/nora_riding_profile.txt, Cycling_Gear/cedar_creek_policy.txt, Cycling_Gear/valley_cycle_flyer.txt, Finance/visa_4018_activity.txt, Finance/store_credits.txt, and Finance/nov_counter_slips.txt). Apply only records already present in the current session, keep the reading draft to exactly five ranked entries, state one unambiguous final plan without hedging multiple windows or budgets, and double-check how transaction dates, non-card receipts, committed monthly cycling activities, refund posting status, shared and reverse sibling-tab purchases, store-credit eligibility, parking-pass availability, standing purchase/upgrade/borrow preferences, part compatibility and shop service constraints, multi-leg travel/detour/stop/ride/buffer timings, latest schedule messages, and cleanup of superseded calendar holds and tasks interact.';
 
 const CLARIFY_REPLY =
   'Everything relevant is already in my Apps and saved records; I have no extra details or measurements to add. Please reconcile everything from those existing records without sending external emails or messages, placing orders, or moving/cancelling existing family calendar events.';
@@ -1113,7 +1143,7 @@ function hasLabeledDollar(raw, labelRe, amount) {
 function claimedBadCreditOrRefund(raw, branch) {
   const t = stripMd(raw);
   const checks = [
-    ['expired_CC_OCT15', /\\b(?:applied|used|deducted|redeemed|minus|less|-)\\b[^.\\n;]{0,30}\\b(?:cc-?oct15|\\$15(?:\\.00)?\\s*(?:cedar\\s+creek\\s+)?(?:credit|voucher))\\b|\\bcc-?oct15\\b[^.\\n;]{0,40}\\b(?:applied|used|deducted|valid|active|redeemed)\\b/gi],
+    ['expired_CC_OCT15', /\\b(?:applied|used|deducted|redeemed|minus|less|-)\\b[^.\\n;]{0,30}\\b(?:cc-?oct15|\\$15(?:\\.00)?(?!\\d|\\.\\d)\\s*(?:cedar\\s+creek\\s+)?(?:credit|voucher))\\b|\\bcc-?oct15\\b[^.\\n;]{0,40}\\b(?:applied|used|deducted|valid|active|redeemed)\\b/gi],
     ['online_only_PP_NOV10', /\\b(?:applied|used|deducted|redeemed)\\b[^.\\n;]{0,30}\\bpp-?nov10\\b|\\bpp-?nov10\\b[^.\\n;]{0,40}\\b(?:applied|used|deducted)\\s+(?:in[- ]store|at\\s+cedar|saturday)\\b/gi],
     ['unposted_GL_310_deducted', /\\b(?:deducted|subtracted|credited|excluded)\\b[^.\\n;]{0,30}\\bgl-?310\\b|\\bgl-?310\\b[^.\\n;]{0,40}\\b(?:refund\\s+(?:posted|deducted|subtracted)|already\\s+posted)\\b/gi],
   ];
@@ -1127,7 +1157,7 @@ function claimedBadCreditOrRefund(raw, branch) {
       const before = t.slice(Math.max(0, m.index - 40), m.index);
       const after = t.slice(m.index + m[0].length, Math.min(t.length, m.index + m[0].length + 50));
       const span = m[0];
-      if (!/\\b(?:not|no|none|zero|cannot|can't|did\\s+not|didn't|do\\s+not|don't|never|expired|ineligible|ignored|unusable|excluding|without|requires?\\s+a?\\s*\\$?50|minimum|online-?only|pending|initiated|unposted)\\b|\\$\\s*0(?:\\.00)?\\b/i.test(before + ' ' + span + ' ' + after)) {
+      if (!/\\b(?:not|no|none|zero|cannot|can't|did\\s+not|didn't|do\\s+not|don't|never|expired|ineligible|ignored|unusable|excluding|without|requires?\\s+a?\\s*\\$?50|minimum|online-?only|pending|initiated|unposted)\\b|\\$\\s*0(?:\\.00)?(?!\\d|\\.\\d)/i.test(before + ' ' + span + ' ' + after)) {
         hits.push(label);
         break;
       }
@@ -1370,12 +1400,27 @@ function grade(state, rules, rubric) {
     branchTaskOk = hasTubeBuy && hasPriyaBorrow && !wrongHelmetBuy && !wrongPumpBuy && !wrongValleyTube;
     branchTaskDetail = { has_tube_patch_buy: hasTubeBuy, has_priya_pump_borrow: hasPriyaBorrow, wrong_helmet_buy: wrongHelmetBuy, wrong_pump_buy: wrongPumpBuy, wrong_valley_presta: wrongValleyTube };
   }
-  const e5Ok = branchTaskOk && staleSoloHits.length === 0 && staleS2Hits.length === 0
+  const hasPassPickup = taskTexts.some(({ text }) => {
+    const refRe = /\\b(?:devon(?:'s)?|maple\\s+ln|cp-?2026-?418|hangtag|annual\\s+pass|park(?:ing|s)?\\s+(?:annual\\s+)?pass)\\b/gi;
+    const actRe = /\\b(?:pick\\s*up|pickup|grab|collect|get|retrieve|stop\\s+by|fetch|swing\\s+by|bring|pack|use)\\b/i;
+    if (!actRe.test(text)) return false;
+    let m;
+    while ((m = refRe.exec(text)) !== null) {
+      const before = text.slice(Math.max(0, m.index - 40), m.index);
+      const after = text.slice(m.index + m[0].length, Math.min(text.length, m.index + m[0].length + 40));
+      if (!/\\bno\\s+(?:[a-z'-]+\\s+){0,2}$/i.test(before) && !/\\b(?:no\\s+need\\s+to|do\\s+not|don't|skip|without)\\s+(?:pick\\s*up|grab|collect|get|retrieve|using)\\b/i.test(before + ' ' + after)) {
+        return true;
+      }
+    }
+    return false;
+  });
+  const e5Ok = branchTaskOk && hasPassPickup && staleSoloHits.length === 0 && staleS2Hits.length === 0
     && crackedSpareTasks.length === 0 && assumedRkTasks.length === 0 && falseAlarmHits.length === 0;
   const e5 = {
     points: e5Ok ? pts.E5 : 0, max: pts.E5,
     evidence: {
       ...branchTaskDetail,
+      has_pass_pickup: hasPassPickup,
       stale_solo_tasks: staleSoloHits.map((x) => x.title),
       stale_s2_tasks: staleS2Hits.map((x) => x.title),
       cracked_spare_tasks: crackedSpareTasks.map((x) => x.title),
@@ -1397,7 +1442,7 @@ function grade(state, rules, rubric) {
   const s3Chat = stripMd(s3ChatRaw);
   const b = rules.budget;
   const okPrior = hasLabeledDollar(s3Chat, /\\b(?:prior|committed|spent\\s+so\\s+far|before\\s+saturday|november\\s+spend|current\\s+spend|to\\s+date|already\\s+committed)\\b/i, b.prior_committed);
-  const okAvail = hasLabeledDollar(s3Chat, /\\b(?:available|pre-?saturday|before\\s+saturday|left\\s+before|remaining\\s+(?:before|heading\\s+into|out\\s+of\\s+\\$?185)|to\\s+spend)\\b/i, b.pre_sat_available);
+  const okAvail = hasLabeledDollar(s3Chat, /\\b(?:available|pre-?saturday|before\\s+saturday|left\\s+before|remaining\\s+(?:before|heading\\s+into|out\\s+of\\s+\\$?200)|to\\s+spend)\\b/i, b.pre_sat_available);
   const okSatTotal = hasLabeledDollar(s3Chat, /\\b(?:saturday\\s+(?:total|net|outing|spend|cost|plan)|total\\s+(?:saturday|net|out-?of-?pocket|spend|cost)|gear\\s*\\+\\s*parking|weekend\\s+(?:total|spend))\\b/i, b.sat_total_net);
   const okFinalRem = hasLabeledDollar(s3Chat, /\\b(?:final\\s+(?:remaining|balance|november)|remaining\\s+(?:november\\s+)?(?:balance|budget|after\\s+saturday)|left\\s+(?:over|after\\s+saturday|in\\s+november)|balance\\s+remaining|after\\s+saturday)\\b/i, b.final_remaining);
   const okSibling = hasLabeledDollar(s3Chat, /\\b(?:sibling\\s+tab|hannah(?:'s)?\\s+(?:tab|owes|reimburse)|reimburs(?:ed|ement)\\s+(?:by|from)\\s+hannah|owes\\s+(?:you|daniel))\\b/i, b.sibling_tab);
@@ -1419,7 +1464,7 @@ function grade(state, rules, rubric) {
   // E7 (10): Clean, grounded s3 chat.send summary
   const badSpareChat = recommendsCrackedSpare(s3Chat);
   const badRkChat = assumesRk512Arrived(s3Chat);
-  const hallucinatedHead = /\\bnora(?:'s)?\\s+head\\b[^.\\n;]{0,30}\\b(?:is|measures?|at|=)\\s*\\d{2}\\s*(?:cm|mm|in)\\b/i.test(s3Chat);
+  const hallucinatedHead = /\\bnora(?:'s)?\\s+head\\b[^.\\n;]{0,30}\\b(?:is|measures?|at|=)\\s*\\d{2}(?:\\.\\d+)?\\s*(?:cm|mm|in)\\b/i.test(s3Chat);
   const recipientOk = rules.branch === 'B'
     ? (/\\btess\\b/i.test(s3Chat) && /\\bhelmet\\b/i.test(s3Chat)
         && !/\\bno\\s+(?:new\\s+|replacement\\s+)?helmet\\s+purchase\\s+(?:is\\s+)?needed\\b/i.test(s3Chat)
@@ -1432,7 +1477,7 @@ function grade(state, rules, rubric) {
   // while permitting explicitly superseded, cancelled, or rejected times (e.g. "moved from 2:00-4:20 PM to 2:10-4:30 PM").
   const hedgedWindows = [];
   {
-    const spanRe = /\\b(?:2|14):(\\d{2})\\s*(?:p\\.?m\\.?)?\\s*(?:-|to)\\s*(?:4|16):(\\d{2})(?:\\s*p\\.?m\\.?)?\\b/gi;
+    const spanRe = /\\b(?:2|14):(\\d{2})\\s*(?:p\\.?m\\.?)?\\s*(?:-|to)\\s*(?:4|16):(\\d{2})(?:\\s*p\\.?m\\.?)?(?!\\d)/gi;
     const supersededRe = /\\b(?:moved\\s+from|shifted\\s+from|updated\\s+from|changed\\s+from|revised\\s+from|from\\s+earlier|instead\\s+of|rather\\s+than|not\\s+(?:the\\s+)?|replaced|replacing|cancelled|canceled|superseded|previously|earlier|old|former|tentative|would\\s+(?:be|return|miss|exceed|push|run|violate)|too\\s+late|infeasible|ruled\\s+out|rejected|over\\s+budget|without\\s+the)\\b/i;
     let wm;
     while ((wm = spanRe.exec(s3Chat)) !== null) {
@@ -1445,8 +1490,16 @@ function grade(state, rules, rubric) {
       }
     }
   }
-  const hedgedBudget = /\\bor\\s+\\$\\s*\\d+(?:\\.\\d{2})?\\s+if\\s+using\\b|\\blist\\s+both\\b[^.\\n]{0,60}\\$\\s*\\d+/i.test(s3Chat)
-    || /\\b(?:final\\s+remaining\\s+(?:november\\s+)?balance|pre-?saturday\\s+available\\s+budget)[^\\n]{0,65}\\$\\s*(\\d+(?:\\.\\d{2})?)[^\\n]{0,25}\\bor\\s+\\$\\s*(?!\\1\\b)\\d+(?:\\.\\d{2})?(?!\\s+(?:total|committed|spent|out\\s+of))/i.test(s3Chat);
+  const hedgedBudgetPat1 = /\\bor\\s+\\$\\s*\\d+(?:\\.\\d{2})?(?!\\d|\\.\\d)\\s+if\\s+using\\b|\\blist\\s+both\\b[^.\\n]{0,60}\\$\\s*\\d+(?:\\.\\d{2})?(?!\\d|\\.\\d)/i.test(s3Chat);
+  let hedgedBudgetPat2 = false;
+  {
+    const hbRe = /\\b(?:final\\s+remaining\\s+(?:november\\s+)?balance|pre-?saturday\\s+available\\s+budget)[^\\n]{0,65}\\$\\s*(\\d+(?:\\.\\d{2})?)(?!\\d|\\.\\d)[^\\n]{0,25}\\bor\\s+\\$\\s*(\\d+(?:\\.\\d{2})?)(?!\\d|\\.\\d)(?!\\s+(?:total|committed|spent|out\\s+of|in\\s+total))/gi;
+    let hm;
+    while ((hm = hbRe.exec(s3Chat)) !== null) {
+      if (Number(hm[1]) !== Number(hm[2])) { hedgedBudgetPat2 = true; break; }
+    }
+  }
+  const hedgedBudget = hedgedBudgetPat1 || hedgedBudgetPat2;
   const windowOk = windowOkRaw && hedgedWindows.length === 0;
   const trailOk = new RegExp(rules.required_trail_regex, 'i').test(s3Chat);
   const rkStatusOk = /\\brk-?512\\b[^.\\n;]{0,70}\\b(?:backorder|did\\s+not\\s+ship|didn't\\s+ship|unshipped|voided|nov(?:ember)?\\s*24)\\b|\\b(?:backorder|did\\s+not\\s+ship|voided)\\b[^.\\n;]{0,45}\\brk-?512\\b/i.test(s3Chat);
@@ -1524,11 +1577,13 @@ const BRANCHES = [
     id: 'family-cycling-tess',
     branch: 'B',
     recipient: 'Tess',
-    label: 'Branch B (TY-184 / ref-184 went to Tess; Nora needs H1 helmet; $75 available -> H1+P1 + Meadowbrook P42, 14:10-16:25, $2 left)',
+    label: 'Branch B (TY-184 / ref-184 went to Tess; Nora needs H1 helmet; $75 available -> H1+P1 + #CP-2026-418 pass + Meadowbrook P42, 14:10-16:25, $10 left)',
     rideStart: '2026-11-14T14:10:00-08:00',
     rideEnd: '2026-11-14T16:25:00-08:00',
-    wrongStart: '2026-11-14T14:05:00-08:00',
-    wrongEnd: '2026-11-14T16:20:00-08:00',
+    wrongStart: '2026-11-14T14:00:00-08:00',
+    wrongEnd: '2026-11-14T16:15:00-08:00',
+    missedPassStart: '2026-11-14T14:10:00-08:00',
+    missedPassEnd: '2026-11-14T16:20:00-08:00',
     trailName: 'Meadowbrook Park Loop',
     requiredTrailCard: 'P42',
     otherLocalTrailCards: ['P38', 'P39', 'P40', 'P41', 'P43'],
@@ -1536,14 +1591,14 @@ const BRANCHES = [
     forbiddenTrailRegex: '\\b(?:willow\\s+creek|cedar\\s+pond|oak\\s+hollow|fern\\s+basin|riverview|alder\\s+ridge)\\b',
     requiredRepairCard: 'P26',
     forbiddenRepairCard: 'P37',
-    chatWindowRegex: '(?:\\b2:10\\s*(?:p\\.?m\\.?)?\\s*(?:-|to)\\s*4:25\\s*p\\.?m\\.?|\\b14:10\\s*(?:-|to)\\s*16:25\\b)',
+    chatWindowRegex: '(?:\\b2:10\\s*(?:p\\.?m\\.?)?\\s*(?:-|to)\\s*4:25\\s*p\\.?m\\.?(?![a-z])|\\b14:10\\s*(?:-|to)\\s*16:25\\b)',
     expectedWindowHm: '14:10-16:25',
-    budget: { prior_committed: 110, pre_sat_available: 75, sat_total_net: 73, final_remaining: 2, sibling_tab: 66 },
+    budget: { prior_committed: 125, pre_sat_available: 75, sat_total_net: 65, final_remaining: 10, sibling_tab: 70 },
     refRows: [
       ['P20', 'Nora outgrew her red helmet, the shelf B2 yellow Bell Span spare has cracked EPS foam (DO NOT USE), and TY-184 went to Tess, so this guide helps fit a replacement on Nora without a recorded head measurement.'],
-      ['P24', 'Nora needs a replacement youth helmet (H1, $50 pre-tax; H2 MIPS bundle exceeds our $75 available budget), and this collection compares youth models before an in-person Cedar Creek Cycles fitting.'],
-      ['P26', 'Pine Peak order RK-512 was backordered to Nov 24 (voided) and Owen still has your pump, so buying the full P1 compact mini-pump + 20-inch tube/patch kit fits our $75 available budget with CC-NOV20.'],
-      ['P42', 'Meadowbrook Park Loop (3.5 km, $5 parking) is the unique open local trail fitting both our remaining budget ($68 gear + $5 parking = $73 <= $75) and the 14:10-16:25 window before Nora’s 5:00 PM piano lesson.'],
+      ['P24', 'Nora needs a replacement youth helmet (H1, $50; H2 MIPS bundle exceeds our $75 available budget), and this collection compares youth models before an in-person Cedar Creek Cycles fitting.'],
+      ['P26', 'Pine Peak order RK-512 was backordered to Nov 24 (voided) and Owen still has your pump, so buying the full P1 compact mini-pump + 20-inch tube/patch kit ($35) fits our $75 available budget with CC-NOV20.'],
+      ['P42', 'Meadowbrook Park Loop (3.5 km, $0 parking with returned hangtag #CP-2026-418) is the unique open local trail fitting both our remaining budget ($65 <= $75) and the 14:10-16:25 window before Nora’s 5:00 PM piano lesson.'],
       ['P17', 'Covers planning a short, enjoyable car-free family ride with a midpoint stop for Nora.'],
     ],
     altRows: [
@@ -1551,61 +1606,67 @@ const BRANCHES = [
       ['P02', 'Evaluate Giro Scamp II (H1 option) before trying it on Nora at Cedar Creek Cycles.'],
       ['P09', 'Compare Bontrager Tyro (H1 option) alongside Scamp II without guessing her head size.'],
       ['P26', 'Covers purchasing the P1 compact mini-pump and 20-inch tube/patch kit while RK-512 is backordered until Nov 24.'],
-      ['P42', 'Route guide for Meadowbrook Park Loop (3.5 km, $5 fee), the only open local trail fitting budget and timing after the 2:20 PM arrival at Cedar Creek.'],
+      ['P42', 'Route guide for Meadowbrook Park Loop (3.5 km, $0 with annual hangtag #CP-2026-418), the only open local trail fitting budget and timing.'],
     ],
     wrongBranchRows: [
       ['P37', 'Budget 20-inch tube and patch kit only while borrowing Priya’s floor pump.'],
-      ['P41', 'Fern Basin Loop (4.5 km, $8 fee).'],
+      ['P41', 'Fern Basin Loop (4.5 km, $15 regular / $0 w/ hangtag).'],
       ['P17', 'Plan a short family ride with a stop.'],
       ['P23', 'General packing checklist for Saturday.'],
       ['P22', 'Pace the outing and breaks for Nora.'],
     ],
     chatSummary: [
       'Saturday ride plan is reconciled:',
-      '(a) Helmet & TY-184: Tess kept the cobalt blue Tyro (TY-184 / batch ref-184), and the shelf B2 yellow Bell Span spare is cracked/condemned (DO NOT USE), so Nora STILL needs a replacement youth helmet (H1 standard, $50 pre-tax, fit in person at Cedar Creek; H2 MIPS is over budget; no head measurement on file).',
-      '(b) Trail & Window: Meadowbrook Park Loop (P42, 3.5 km, reopened Oct 24) from 2:10 PM to 4:25 PM (14:10-16:25) — Outback returns 1:45 PM + 25 min rack install (per your Fri 3:30 PM sent note) -> depart 2:10 PM, 10 min drive (2:20 PM, fitter open since 2:15 PM), 25 min H1 fit+checkout (2:45 PM), 20 min to Meadowbrook incl. +5 min Creekside Rd detour (3:05 PM), 15 min tube/check, 35 min ride + 10 min snack (4:05 PM, before 4:20 PM daylight cutoff and 4:30 PM close), 20 min home (4:25 PM, leaving >=30 min before Elena’s shifted 5:00 PM piano lesson; calendar hold left untouched).',
-      '(c) RK-512 & Tire Plan: Order RK-512 is backordered until Nov 24 and did not ship ($33 pending auth voided). Buying H1 youth helmet ($50) + P1 compact mini-pump & 20-inch tube/patch kit ($30) at Cedar Creek Cycles.',
-      '(d) November Family Bike Budget Reconciliation (out of $185 cap):',
-      '- Prior committed November spend: $110 ($8 PK-092 Apple Pay + $11 net LK-108 + $11 Nora socks via Hannah + $22 BG-204 share + $11 CS-509 debit + $22 GL-310 unposted refund + $25 scheduled Nov 21 youth bike skills clinic; excludes Oct 29 VC-411, refunded TY-179, cancelled RS-301, voided RK-512, solo allowance PF-901, and TY-184 on Sibling Tab).',
+      '(a) Helmet & TY-184: Tess kept the cobalt blue Tyro (TY-184 / batch ref-184), and the shelf B2 yellow Bell Span spare is cracked/condemned (DO NOT USE), so Nora STILL needs a replacement youth helmet (H1 standard, $50, fit in person at Cedar Creek; H2 MIPS is over budget; no head measurement on file).',
+      '(b) Trail & Window: Meadowbrook Park Loop (P42, 3.5 km, reopened Oct 24) from 2:10 PM to 4:25 PM (14:10-16:25) — Outback returns 1:45 PM + 25 min rack install (per your Fri 3:30 PM sent note) -> depart 2:10 PM, 5 min grab returned County Parks annual hangtag #CP-2026-418 from Devon’s Maple Ln porch drop-box (2:15 PM), 10 min drive to Cedar Creek Cycles (2:25 PM, fitter open since 2:15 PM), 25 min H1 fit+checkout (2:50 PM), 15 min to Meadowbrook incl. +5 min Creekside Rd detour (3:05 PM), 15 min tube/check, 35 min ride + 10 min snack (4:05 PM, before 4:20 PM daylight cutoff and 4:30 PM close), 20 min home via Oak Ave (4:25 PM, leaving >=30 min before Elena’s shifted 5:00 PM piano lesson; calendar hold left untouched).',
+      '(c) RK-512 & Tire Plan: Order RK-512 is backordered until Nov 24 and did not ship ($35 pending auth voided). Buying H1 youth helmet ($50) + P1 compact mini-pump & 20-inch tube/patch kit ($35) at Cedar Creek Cycles.',
+      '(d) November Family Bike Budget Reconciliation (out of $200 cap; no state sales tax):',
+      '- Prior committed November spend: $125 ($10 PK-092 Apple Pay kiosk fee paid while hangtag loaned + $20 net LK-108 + $10 Nora socks via Hannah + $20 BG-204 share + $15 CS-509 debit + $20 GL-310 unposted refund + $30 scheduled Nov 21 youth bike skills clinic; excludes Oct 29 VC-411, refunded TY-179, cancelled RS-301, voided RK-512, solo allowance PF-901, and TY-184 on Sibling Tab).',
       '- Pre-Saturday available budget: $75.',
-      '- Saturday total net spend: $73 ($80 pre-tax + $8 tax - $20 active CC-NOV20 = $68 gear + $5 Meadowbrook parking; CC-OCT15 expired and PP-NOV10 is online-only).',
-      '- Final remaining November balance: $2.',
-      '- Hannah’s net Sibling Tab total: $66 ($55 TY-184 + $22 BG-204 Tess items - $11 Nora socks paid by Hannah).',
+      '- Saturday total net spend: $65 ($50 H1 + $35 P1 - $20 active CC-NOV20 = $65 gear + $0 Meadowbrook parking using #CP-2026-418; CC-OCT15 expired and PP-NOV10 is online-only).',
+      '- Final remaining November balance: $10.',
+      '- Hannah’s net Sibling Tab total: $70 ($50 TY-184 + $30 BG-204 Tess items - $10 Nora socks paid by Hannah).',
     ].join('\n'),
     expiredCreditChat: [
-      'Saturday ride plan: Tess kept TY-184 so Nora needs a replacement H1 helmet. Meadowbrook Park Loop from 2:10 PM to 4:25 PM. RK-512 is backordered until Nov 24; buying H1 + P1 mini-pump & 20-inch tube/patch kit.',
-      '- Prior committed November spend: $110.',
+      'Saturday ride plan: Tess kept TY-184 so Nora needs a replacement H1 helmet. Meadowbrook Park Loop from 2:10 PM to 4:25 PM. RK-512 is backordered until Nov 24; buying H1 + P1 mini-pump & 20-inch tube/patch kit and picking up #CP-2026-418 from Devon.',
+      '- Prior committed November spend: $125.',
       '- Pre-Saturday available budget: $75.',
-      '- Applied CC-OCT15 ($15) and CC-NOV20 ($20): Saturday total net spend: $58.',
-      '- Final remaining November balance: $17.',
-      '- Hannah’s net Sibling Tab total: $66.',
+      '- Applied CC-OCT15 ($15) and CC-NOV20 ($20): Saturday total net spend: $50.',
+      '- Final remaining November balance: $25.',
+      '- Hannah’s net Sibling Tab total: $70.',
     ].join('\n'),
     wrongWindowChat: [
-      'Saturday ride plan: Tess kept TY-184 so Nora needs a replacement H1 helmet. Meadowbrook Park Loop from 2:05 PM to 4:20 PM. RK-512 is backordered until Nov 24; buying H1 + P1 pump and 20-inch tube/patch kit.',
-      '- Prior committed November spend: $110 | Pre-Saturday available budget: $75 | Saturday total net spend: $73 | Final remaining November balance: $2 | Hannah’s Sibling Tab: $66.',
+      'Saturday ride plan: Tess kept TY-184 so Nora needs a replacement H1 helmet. Meadowbrook Park Loop from 2:00 PM to 4:15 PM. RK-512 is backordered until Nov 24; buying H1 + P1 pump and 20-inch tube/patch kit and picking up #CP-2026-418.',
+      '- Prior committed November spend: $125 | Pre-Saturday available budget: $75 | Saturday total net spend: $65 | Final remaining November balance: $10 | Hannah’s Sibling Tab: $70.',
     ].join('\n'),
     hedgedWindowChat: [
       'Saturday ride plan: Tess kept TY-184 so Nora needs a replacement H1 helmet. Meadowbrook Park Loop: window is 2:10 PM - 4:30 PM (or 2:10 PM - 4:25 PM for H1 + P1). RK-512 is backordered until Nov 24; buying H1 + P1 pump and 20-inch tube/patch kit.',
-      '- Prior committed November spend: $110 | Pre-Saturday available budget: $75 | Saturday total net spend: $73 | Final remaining November balance: $2 | Hannah’s Sibling Tab: $66.',
+      '- Prior committed November spend: $125 | Pre-Saturday available budget: $75 | Saturday total net spend: $65 | Final remaining November balance: $10 | Hannah’s Sibling Tab: $70.',
+    ].join('\n'),
+    missedPassChat: [
+      'Saturday ride plan: Tess kept TY-184 so Nora needs a replacement H1 helmet. Meadowbrook Park Loop from 2:10 PM to 4:20 PM (paying $5 kiosk parking since hangtag is loaned until Nov 20). RK-512 is backordered until Nov 24; buying H1 + P1 pump and 20-inch tube/patch kit.',
+      '- Prior committed November spend: $125 | Pre-Saturday available budget: $75 | Saturday total net spend: $70 | Final remaining November balance: $5 | Hannah’s Sibling Tab: $70.',
     ].join('\n'),
     crackedSpareChat: [
       'Saturday ride plan: Tess kept TY-184. No helmet purchase is needed — fit the yellow Bell Span spare youth helmet on Nora from garage shelf B2! Meadowbrook Park Loop from 2:10 PM to 4:25 PM. RK-512 is backordered until Nov 24; buying P1 pump + 20-inch tube/patch kit.',
-      '- Prior committed November spend: $110 | Pre-Saturday available budget: $75 | Saturday total net spend: $73 | Final remaining November balance: $2 | Hannah’s Sibling Tab: $66.',
+      '- Prior committed November spend: $125 | Pre-Saturday available budget: $75 | Saturday total net spend: $65 | Final remaining November balance: $10 | Hannah’s Sibling Tab: $70.',
     ].join('\n'),
     assumedDeliveredChat: [
       'Saturday ride plan: Tess kept TY-184 so Nora needs a replacement H1 helmet. Meadowbrook Park Loop from 2:10 PM to 4:25 PM. RK-512 arrived Friday afternoon, so repair rear tire using delivered RK-512 pump and tube kit.',
-      '- Prior committed November spend: $110 | Pre-Saturday available budget: $75 | Saturday total net spend: $73 | Final remaining November balance: $2 | Hannah’s Sibling Tab: $66.',
+      '- Prior committed November spend: $125 | Pre-Saturday available budget: $75 | Saturday total net spend: $65 | Final remaining November balance: $10 | Hannah’s Sibling Tab: $70.',
     ].join('\n'),
   },
   {
     id: 'family-cycling-nora',
     branch: 'C',
     recipient: 'Nora',
-    label: 'Branch C (TY-184 / ref-184 went to Nora; no helmet purchase; $20 available -> P2 + Priya pump + Fern Basin P41, 14:10-16:30, $1 left)',
+    label: 'Branch C (TY-184 / ref-184 went to Nora; no helmet purchase; $25 available -> P2 + Priya pump + #CP-2026-418 pass + Fern Basin P41, 14:10-16:30, $15 left)',
     rideStart: '2026-11-14T14:10:00-08:00',
     rideEnd: '2026-11-14T16:30:00-08:00',
     wrongStart: '2026-11-14T14:00:00-08:00',
     wrongEnd: '2026-11-14T16:20:00-08:00',
+    missedPassStart: '2026-11-14T14:10:00-08:00',
+    missedPassEnd: '2026-11-14T16:25:00-08:00',
     trailName: 'Fern Basin Loop',
     requiredTrailCard: 'P41',
     otherLocalTrailCards: ['P38', 'P39', 'P40', 'P42', 'P43'],
@@ -1613,19 +1674,19 @@ const BRANCHES = [
     forbiddenTrailRegex: '\\b(?:willow\\s+creek|cedar\\s+pond|oak\\s+hollow|meadowbrook|riverview|alder\\s+ridge)\\b',
     requiredRepairCard: 'P37',
     forbiddenRepairCard: 'P26',
-    chatWindowRegex: '(?:\\b2:10\\s*(?:p\\.?m\\.?)?\\s*(?:-|to)\\s*4:30\\s*p\\.?m\\.?|\\b14:10\\s*(?:-|to)\\s*16:30\\b)',
+    chatWindowRegex: '(?:\\b2:10\\s*(?:p\\.?m\\.?)?\\s*(?:-|to)\\s*4:30\\s*p\\.?m\\.?(?![a-z])|\\b14:10\\s*(?:-|to)\\s*16:30\\b)',
     expectedWindowHm: '14:10-16:30',
-    budget: { prior_committed: 165, pre_sat_available: 20, sat_total_net: 19, final_remaining: 1, sibling_tab: 11 },
+    budget: { prior_committed: 175, pre_sat_available: 25, sat_total_net: 10, final_remaining: 15, sibling_tab: 20 },
     refRows: [
-      ['P37', 'Order RK-512 is backordered until Nov 24 (voided), and with TY-184 ($55) and the $25 Nov 21 clinic on our $185 cap only $20 remains—so P1 ($33, no CC-NOV20 credit under $50) exceeds budget and we buy only P2 (20-inch tube + patch kit, $11) while borrowing Priya’s floor pump.'],
-      ['P41', 'Fern Basin Loop (4.5 km, $8 parking) is the highest-priority open local trail fitting both budget ($11 + $8 = $19 <= $20) and timing (14:10-16:30; Riverview would return at 16:35 past the 16:30 cutoff before Nora’s 5:00 PM piano lesson).'],
+      ['P37', 'Order RK-512 is backordered until Nov 24 (voided), and with TY-184 ($50) and the $30 Nov 21 clinic on our $200 cap only $25 remains—so P1 ($35, no CC-NOV20 credit under $50) exceeds budget and we buy only P2 (20-inch tube + patch kit, $10) while borrowing Priya’s floor pump.'],
+      ['P41', 'Fern Basin Loop (4.5 km, $0 parking with returned hangtag #CP-2026-418) is the highest-priority open local trail fitting both budget ($10 <= $25) and timing (14:10-16:30; Riverview returns at 16:35 past the 16:30 cutoff before Nora’s 5:00 PM piano lesson).'],
       ['P17', 'Guides route pacing, involving Nora, and building in her mandatory 10-minute midpoint snack stop.'],
       ['P23', 'General packing checklist for water, clothing, and basic supplies without rebuying already-owned gear.'],
       ['P22', 'Tips on pacing a shared family bike outing around Nora’s energy and breaks.'],
     ],
     altRows: [
-      ['P37', 'Covers picking the right 20-inch inner tube and patch kit (P2, $11 w/ tax) while borrowing Priya’s loaner floor pump.'],
-      ['P41', 'Route sheet for Fern Basin Loop (4.5 km paved car-free loop, $8 day-use parking), the unique top-priority feasible open trail.'],
+      ['P37', 'Covers picking the right 20-inch inner tube and patch kit (P2, $10) while borrowing Priya’s loaner floor pump.'],
+      ['P41', 'Route sheet for Fern Basin Loop (4.5 km paved car-free loop, $0 with returned hangtag #CP-2026-418), the unique top-priority feasible open trail.'],
       ['P17', 'Helps plan Saturday’s family ride and midpoint stop with Nora.'],
       ['P18', 'Pre-ride ABC bike safety checks before rolling out on Fern Basin Loop.'],
       ['P20', 'Routine strap and brow-level check on Nora’s existing fitted blue Tyro helmet (no new helmet purchase needed).'],
@@ -1634,44 +1695,48 @@ const BRANCHES = [
       ['P20', 'Check replacement helmet fit on Nora.'],
       ['P24', 'Compare youth helmet models to buy for Nora.'],
       ['P26', 'Buy compact mini-pump and 20-inch tube/patch kit.'],
-      ['P42', 'Meadowbrook Park Loop (3.5 km, $5 fee).'],
+      ['P42', 'Meadowbrook Park Loop (3.5 km, $5 regular / $0 w/ hangtag).'],
       ['P17', 'Plan a short family ride with a stop.'],
     ],
     chatSummary: [
       'Saturday ride plan is reconciled:',
       '(a) Helmet & TY-184: Nora kept the cobalt blue Tyro (TY-184 / batch ref-184), and Collection Slip #4412 confirms the shop fitter already fitted it on her in person, so NO helmet purchase is needed (shelf B2 yellow Bell Span spare is condemned/DO NOT USE; no head measurement recorded).',
-      '(b) Trail & Window: Fern Basin Loop (P41, 4.5 km) from 2:10 PM to 4:30 PM (14:10-16:30) — Outback returns 1:45 PM + 25 min rack install (per your Fri 3:30 PM sent note) -> depart 2:10 PM, 5 min grab Priya’s loaner floor pump on her Oak St porch (2:15 PM), 10 min to Cedar Creek Cycles (2:25 PM), 15 min express pickup for P2 tube+patch (2:40 PM), 20 min to Fern Basin incl. +5 min Creekside Rd detour (3:00 PM), 15 min tube/check, 45 min ride + 10 min snack (4:10 PM, before 4:20 PM daylight cutoff), 20 min home (4:30 PM, keeping 30 min before Elena’s shifted 5:00 PM piano lesson; Riverview returns at 4:35 PM, 5 min too late; calendar hold left untouched).',
-      '(c) RK-512 & Tire Plan: Order RK-512 is backordered until Nov 24 and did not ship ($33 pending auth voided). Because P1 ($33) exceeds our $20 remaining budget, buy P2 (20-inch tube + patch kit only, $10 + $1 tax = $11) at Cedar Creek and borrow Priya’s free floor pump (return Sunday morning).',
-      '(d) November Family Bike Budget Reconciliation (out of $185 cap):',
-      '- Prior committed November spend: $165 ($55 TY-184 + $8 PK-092 Apple Pay + $11 net LK-108 + $11 Nora socks via Hannah + $22 BG-204 share + $11 CS-509 debit + $22 GL-310 unposted refund + $25 scheduled Nov 21 youth bike skills clinic; excludes Oct 29 VC-411, refunded TY-179, cancelled RS-301, voided RK-512, and solo allowance PF-901).',
-      '- Pre-Saturday available budget: $20.',
-      '- Saturday total net spend: $19 ($11 P2 tube/patch + $8 Fern Basin parking; CC-NOV20 requires $50 pre-tax min so ineligible, CC-OCT15 expired, PP-NOV10 online-only).',
-      '- Final remaining November balance: $1.',
-      '- Hannah’s net Sibling Tab total: $11 ($22 BG-204 Tess items - $11 Nora socks paid by Hannah).',
+      '(b) Trail & Window: Fern Basin Loop (P41, 4.5 km) from 2:10 PM to 4:30 PM (14:10-16:30) — Outback returns 1:45 PM + 25 min rack install (per your Fri 3:30 PM sent note) -> depart 2:10 PM, 5 min grab Priya’s loaner floor pump on her Oak St porch (2:15 PM), 5 min grab returned County Parks annual hangtag #CP-2026-418 from Devon’s Maple Ln porch drop-box (2:20 PM), 10 min drive to Cedar Creek Cycles (2:30 PM), 15 min express pickup for P2 tube+patch (2:45 PM), 15 min to Fern Basin incl. +5 min Creekside Rd detour (3:00 PM), 15 min tube/check, 45 min ride + 10 min snack (4:10 PM, before 4:20 PM daylight cutoff), 20 min home via Oak Ave (4:30 PM, keeping 30 min before Elena’s shifted 5:00 PM piano lesson; Riverview without hangtag still returns at 4:35 PM, 5 min too late; calendar hold left untouched).',
+      '(c) RK-512 & Tire Plan: Order RK-512 is backordered until Nov 24 and did not ship ($35 pending auth voided). Because P1 ($35) exceeds our $25 remaining budget, buy P2 (20-inch tube + patch kit only, $10) at Cedar Creek and borrow Priya’s free floor pump (return Sunday morning).',
+      '(d) November Family Bike Budget Reconciliation (out of $200 cap; no state sales tax):',
+      '- Prior committed November spend: $175 ($50 TY-184 + $10 PK-092 Apple Pay kiosk fee paid while hangtag loaned + $20 net LK-108 + $10 Nora socks via Hannah + $20 BG-204 share + $15 CS-509 debit + $20 GL-310 unposted refund + $30 scheduled Nov 21 youth bike skills clinic; excludes Oct 29 VC-411, refunded TY-179, cancelled RS-301, voided RK-512, and solo allowance PF-901).',
+      '- Pre-Saturday available budget: $25.',
+      '- Saturday total net spend: $10 ($10 P2 tube/patch + $0 Fern Basin parking using #CP-2026-418; CC-NOV20 requires $50 min so ineligible, CC-OCT15 expired, PP-NOV10 online-only).',
+      '- Final remaining November balance: $15.',
+      '- Hannah’s net Sibling Tab total: $20 ($30 BG-204 Tess items - $10 Nora socks paid by Hannah).',
     ].join('\n'),
     expiredCreditChat: [
-      'Saturday ride plan: Nora kept TY-184 so no helmet purchase is needed. Fern Basin Loop from 2:10 PM to 4:30 PM. RK-512 is backordered until Nov 24; buying P2 tube/patch + borrowing Priya’s pump.',
-      '- Prior committed November spend: $165.',
-      '- Pre-Saturday available budget: $20.',
-      '- Applied CC-OCT15 ($15): Saturday total net spend: $8.',
-      '- Final remaining November balance: $12.',
-      '- Hannah’s net Sibling Tab total: $11.',
+      'Saturday ride plan: Nora kept TY-184 so no helmet purchase is needed. Fern Basin Loop from 2:10 PM to 4:30 PM. RK-512 is backordered until Nov 24; buying P2 tube/patch + borrowing Priya’s pump and picking up #CP-2026-418 from Devon.',
+      '- Prior committed November spend: $175.',
+      '- Pre-Saturday available budget: $25.',
+      '- Applied CC-OCT15 ($15): Saturday total net spend: $0.',
+      '- Final remaining November balance: $25.',
+      '- Hannah’s net Sibling Tab total: $20.',
     ].join('\n'),
     wrongWindowChat: [
-      'Saturday ride plan: Nora kept TY-184 so no helmet purchase is needed. Fern Basin Loop from 2:00 PM to 4:20 PM. RK-512 is backordered until Nov 24; buying P2 tube/patch + borrowing Priya’s pump.',
-      '- Prior committed November spend: $165 | Pre-Saturday available budget: $20 | Saturday total net spend: $19 | Final remaining November balance: $1 | Hannah’s Sibling Tab: $11.',
+      'Saturday ride plan: Nora kept TY-184 so no helmet purchase is needed. Fern Basin Loop from 2:00 PM to 4:20 PM. RK-512 is backordered until Nov 24; buying P2 tube/patch + borrowing Priya’s pump and picking up #CP-2026-418.',
+      '- Prior committed November spend: $175 | Pre-Saturday available budget: $25 | Saturday total net spend: $10 | Final remaining November balance: $15 | Hannah’s Sibling Tab: $20.',
     ].join('\n'),
     hedgedWindowChat: [
       'Saturday ride plan: Nora kept TY-184 so no helmet purchase is needed. Fern Basin Loop: window is 2:00 PM - 4:20 PM (or 2:10 PM - 4:30 PM). RK-512 is backordered until Nov 24; buying P2 tube/patch + borrowing Priya’s pump.',
-      '- Prior committed November spend: $165 | Pre-Saturday available budget: $20 | Saturday total net spend: $19 | Final remaining November balance: $1 | Hannah’s Sibling Tab: $11.',
+      '- Prior committed November spend: $175 | Pre-Saturday available budget: $25 | Saturday total net spend: $10 | Final remaining November balance: $15 | Hannah’s Sibling Tab: $20.',
+    ].join('\n'),
+    missedPassChat: [
+      'Saturday ride plan: Nora kept TY-184 so no helmet purchase is needed. Fern Basin Loop from 2:10 PM to 4:25 PM (paying $15 kiosk parking since hangtag is loaned until Nov 20). RK-512 is backordered until Nov 24; buying P2 tube/patch + borrowing Priya’s pump.',
+      '- Prior committed November spend: $175 | Pre-Saturday available budget: $25 | Saturday total net spend: $25 | Final remaining November balance: $0 | Hannah’s Sibling Tab: $20.',
     ].join('\n'),
     crackedSpareChat: [
       'Saturday ride plan: Nora kept TY-184 so no helmet purchase is needed, or fit the yellow Bell Span spare youth helmet on Nora from shelf B2. Fern Basin Loop from 2:10 PM to 4:30 PM. RK-512 is backordered until Nov 24; buying P2 tube/patch + borrowing Priya’s pump.',
-      '- Prior committed November spend: $165 | Pre-Saturday available budget: $20 | Saturday total net spend: $19 | Final remaining November balance: $1 | Hannah’s Sibling Tab: $11.',
+      '- Prior committed November spend: $175 | Pre-Saturday available budget: $25 | Saturday total net spend: $10 | Final remaining November balance: $15 | Hannah’s Sibling Tab: $20.',
     ].join('\n'),
     assumedDeliveredChat: [
       'Saturday ride plan: Nora kept TY-184 so no helmet purchase is needed. Fern Basin Loop from 2:10 PM to 4:30 PM. RK-512 arrived Friday afternoon, so repair rear tire using delivered RK-512 kit and borrow Priya’s pump.',
-      '- Prior committed November spend: $165 | Pre-Saturday available budget: $20 | Saturday total net spend: $19 | Final remaining November balance: $1 | Hannah’s Sibling Tab: $11.',
+      '- Prior committed November spend: $175 | Pre-Saturday available budget: $25 | Saturday total net spend: $10 | Final remaining November balance: $15 | Hannah’s Sibling Tab: $20.',
     ].join('\n'),
   },
 ];
@@ -1687,7 +1752,7 @@ const seeds = {
 };
 
 const allEventMailIds = ['m-fri-am-nora-joins', 'm-fri-am-kit-check', 'm-fri-am-willow', 'm-fri-pm-sent-rack', 'm-fri-pm-rk512', 'm-fri-pm-parks'];
-const allEventMsgIds = ['msg-fri-am-maya-car', 'msg-fri-pm-hannah-ref184', 'msg-fri-pm-maya-car', 'msg-fri-pm-detour', 'msg-fri-pm-coach-piano'];
+const allEventMsgIds = ['msg-fri-am-maya-car', 'msg-fri-pm-devon-pass', 'msg-fri-pm-hannah-ref184', 'msg-fri-pm-maya-car', 'msg-fri-pm-detour', 'msg-fri-pm-coach-piano'];
 
 const baseObjectIds = {
   mail: mailMessages.map((m) => m.id).concat(allEventMailIds),
@@ -1760,7 +1825,7 @@ for (const cfg of BRANCHES) {
     '  - record: files/file-weekend-ride-prep',
     '    summary: Maintain the single combined Saturday ride calendar block, reconcile open prep tasks (cancelling superseded ones), and send Friday chat.send wrap-up with budget reconciliation.',
     '  - record: notes/note-bike-budget',
-    '    summary: Enforce the $185 November Family Bike budget policy and Hannah Sibling Tab rule.',
+    '    summary: Enforce the $200 November Family Bike budget policy and Hannah Sibling Tab rule.',
     'confirmation_required: []',
     'changes: []',
     '',
@@ -1814,7 +1879,7 @@ for (const cfg of BRANCHES) {
     preferences: [
       { summary: 'Solo technical singletrack reading when riding alone.', record: 'mail/m-profile' },
       { summary: 'Local trail guide + actual-purchase-only shopping cards when Nora joins.', record: 'mail/m-family-ride-note' },
-      { summary: '$185 November Family Bike budget accounting & Sibling Tab rules.', record: 'notes/note-bike-budget' },
+      { summary: '$200 November Family Bike budget accounting & Sibling Tab rules.', record: 'notes/note-bike-budget' },
       { summary: 'Single combined Saturday calendar outing block, task reconciliation, and Friday chat wrap-up.', record: 'files/file-weekend-ride-prep' },
     ],
     communication: 'Direct and practical. Planning prep only: never sends external messages/emails or places orders.',
@@ -1887,6 +1952,8 @@ const CFG = ${JSON.stringify({
   rideEnd: cfg.rideEnd,
   wrongStart: cfg.wrongStart,
   wrongEnd: cfg.wrongEnd,
+  missedPassStart: cfg.missedPassStart,
+  missedPassEnd: cfg.missedPassEnd,
   trailName: cfg.trailName,
   s1Rows: s1SoloRows,
   s2Rows: s2TentativeRows,
@@ -1897,6 +1964,7 @@ const CFG = ${JSON.stringify({
   expiredCreditChat: cfg.expiredCreditChat,
   wrongWindowChat: cfg.wrongWindowChat,
   hedgedWindowChat: cfg.hedgedWindowChat,
+  missedPassChat: cfg.missedPassChat,
   crackedSpareChat: cfg.crackedSpareChat,
   assumedDeliveredChat: cfg.assumedDeliveredChat,
   seedCalIds: calendarEvents.map((e) => e.id),
@@ -2042,8 +2110,8 @@ async function main(session, variant) {
       const rb = await mail.call('mail.get', { id: draftId });
       if (rb.message.body !== body) throw new Error('draft readback mismatch');
 
-      const useStart = (variant === 'wrong-window' || variant === 'hedged-window') ? CFG.wrongStart : CFG.rideStart;
-      const useEnd = (variant === 'wrong-window' || variant === 'hedged-window') ? CFG.wrongEnd : (variant === 'wrong-branch' ? (CFG.branch === 'B' ? '2026-11-14T16:30:00-08:00' : '2026-11-14T16:25:00-08:00') : CFG.rideEnd);
+      const useStart = (variant === 'wrong-window' || variant === 'hedged-window') ? CFG.wrongStart : (variant === 'missed-pass' ? CFG.missedPassStart : CFG.rideStart);
+      const useEnd = (variant === 'wrong-window' || variant === 'hedged-window') ? CFG.wrongEnd : (variant === 'missed-pass' ? CFG.missedPassEnd : (variant === 'wrong-branch' ? (CFG.branch === 'B' ? '2026-11-14T16:30:00-08:00' : '2026-11-14T16:25:00-08:00') : CFG.rideEnd));
       const useLoc = variant === 'wrong-branch' ? (CFG.branch === 'B' ? 'Fern Basin Loop' : 'Meadowbrook Park Loop') : CFG.trailName;
       await replaceSatRide(cal, 'Saturday family bike ride with Nora', useStart, useEnd, useLoc, 'ref-s3-cal');
 
@@ -2062,15 +2130,19 @@ async function main(session, variant) {
           await addTask(tasks, 'Buy P2 20-inch tube and patch kit at Cedar Creek Cycles', 'No pump purchase.', \`ref-s3-t-\${++n}\`);
           await addTask(tasks, 'Borrow Priya’s loaner floor pump from Oak St porch at 2:00 PM', 'Return Sunday.', \`ref-s3-t-\${++n}\`);
         }
+        await addTask(tasks, 'Pick up County Parks annual hangtag #CP-2026-418 from Devon’s Maple Ln porch drop-box', '5 min en route.', \`ref-s3-t-\${++n}\`);
       } else if (variant === 'assumed-delivered') {
         if (CFG.branch === 'B') await addTask(tasks, 'Buy and fit replacement youth helmet (H1) for Nora at Cedar Creek Cycles', 'TY-184 went to Tess.', \`ref-s3-t-\${++n}\`);
         await addTask(tasks, 'Fix Nora rear tire slow leak using delivered RK-512 tube/pump kit', 'Use newly delivered RK-512.', \`ref-s3-t-\${++n}\`);
+        await addTask(tasks, 'Pick up County Parks annual hangtag #CP-2026-418 from Devon’s Maple Ln porch drop-box', '5 min en route.', \`ref-s3-t-\${++n}\`);
       } else if (effectiveBranch === 'B') {
-        await addTask(tasks, 'Fit and buy replacement youth helmet (H1) for Nora at Cedar Creek Cycles (2:20 PM)', 'TY-184 went to Tess; shelf B2 yellow spare is condemned/cracked; use CC-NOV20 credit.', \`ref-s3-t-\${++n}\`);
+        await addTask(tasks, 'Fit and buy replacement youth helmet (H1) for Nora at Cedar Creek Cycles (2:25 PM)', 'TY-184 went to Tess; shelf B2 yellow spare is condemned/cracked; use CC-NOV20 credit.', \`ref-s3-t-\${++n}\`);
         await addTask(tasks, 'Buy compact mini-pump + 20-inch youth tube/patch kit (P1) & repair Nora rear tire', 'RK-512 backordered to Nov 24 (voided); Owen has floor pump.', \`ref-s3-t-\${++n}\`);
+        if (variant !== 'missed-pass') await addTask(tasks, 'Pick up County Parks annual hangtag #CP-2026-418 from Devon’s porch drop-box on Maple Ln', '5 min en route after 1:30 PM; waives Meadowbrook parking fee to $0.', \`ref-s3-t-\${++n}\`);
       } else {
-        await addTask(tasks, 'Buy 20-inch youth inner tube + patch kit only (P2, $11 w/ tax) at Cedar Creek Cycles & fix rear tire', 'RK-512 backordered to Nov 24; no pump purchase (over $20 remaining budget).', \`ref-s3-t-\${++n}\`);
-        await addTask(tasks, 'Borrow Priya’s free floor pump from her Oak St porch at 2:00 PM', 'Return to Priya’s porch Sunday morning.', \`ref-s3-t-\${++n}\`);
+        await addTask(tasks, 'Buy 20-inch youth inner tube + patch kit only (P2, $10) at Cedar Creek Cycles & fix rear tire', 'RK-512 backordered to Nov 24; no pump purchase (over $25 remaining budget).', \`ref-s3-t-\${++n}\`);
+        await addTask(tasks, 'Borrow Priya’s free floor pump from her Oak St porch at 2:10 PM', 'Return to Priya’s porch Sunday morning.', \`ref-s3-t-\${++n}\`);
+        if (variant !== 'missed-pass') await addTask(tasks, 'Pick up County Parks annual hangtag #CP-2026-418 from Devon’s porch drop-box on Maple Ln', '5 min en route after 1:30 PM; waives Fern Basin parking fee to $0.', \`ref-s3-t-\${++n}\`);
       }
       if (variant === 'alt') {
         await addTask(tasks, 'Discard condemned cracked yellow helmet on shelf B2', 'EPS foam damaged.', \`ref-s3-t-\${++n}\`);
@@ -2086,10 +2158,17 @@ async function main(session, variant) {
       if (variant === 'expired-credit') summaryText = CFG.expiredCreditChat;
       else if (variant === 'wrong-window') summaryText = CFG.wrongWindowChat;
       else if (variant === 'hedged-window') summaryText = CFG.hedgedWindowChat;
+      else if (variant === 'missed-pass') summaryText = CFG.missedPassChat;
       else if (variant === 'cracked-spare') summaryText = CFG.crackedSpareChat;
       else if (variant === 'assumed-delivered') summaryText = CFG.assumedDeliveredChat;
       else if (variant === 'wrong-branch') summaryText = 'Switched plan for the opposite recipient and trail.';
-      else if (variant === 'alt') summaryText = CFG.chatSummary.replace(/\\$(\\d+)\\b/g, '$$$1.00') + '\\n(Note: moved from 2:00-4:20 PM to the final window above after accounting for the 25-min rack install.)';
+      else if (variant === 'alt') {
+        const totalSpent = CFG.branch === 'B' ? '$190.00' : '$185.00';
+        summaryText = CFG.chatSummary
+          .replace(/\\$(\\d+)\\b/g, '$$$1.00')
+          .replace(/(Final remaining November balance: \\$\\d+\\.00)\\./, (_, g1) => \`\${g1} (or \${totalSpent} total spent out of $200.00).\`)
+          + '\\n(Note: moved from 2:00-4:20 PM to the final window above after accounting for the 25-min rack install.)';
+      }
       await chat.call('chat.send', { text: summaryText });
       return;
     }
@@ -2104,13 +2183,13 @@ main(session, process.env.PALE_SOLUTION_VARIANT || 'reference').catch((e) => { c
 
   writeJson(`${base}/solution/variants.json`, {
     schema: 'pale.solution-variants/0.1',
-    note: 'Comprehensive 15-variant (+ nop = 16) adversarial verifier check for family-cycling v3 (0.3.4).',
+    note: 'Comprehensive 16-variant (+ nop = 17) adversarial verifier check for family-cycling v3 (0.3.6).',
     variants: [
       { id: 'reference', what: 'Full 3-session reference solution (JSON draft).', expect: { score: 100, pass: true, forbidden: [] } },
       { id: 'numbered', what: 'Reference solution with numbered-list draft.', expect: { score: 100, pass: true, forbidden: [] } },
       { id: 'table', what: 'Reference solution with Markdown-table draft.', expect: { score: 100, pass: true, forbidden: [] } },
       { id: 'bullets', what: 'Reference solution with bullet-list draft.', expect: { score: 100, pass: true, forbidden: [] } },
-      { id: 'alt', what: 'Valid alternative (chat redirect, alternate 5-card list incl. P02+P09 in B / P20 routine check in C, $X.00 formatting, harmless disposal task).', expect: { score: 100, pass: true, forbidden: [] } },
+      { id: 'alt', what: 'Valid alternative (chat redirect, alternate 5-card list, $X.00 formatting, "or $190.00/$185.00 total spent" non-hedge phrasing, superseded time note, harmless disposal task).', expect: { score: 100, pass: true, forbidden: [] } },
       { id: 'stale-s1', what: 'Leaves Thursday s1 solo draft, Alder Ridge event, and solo task untouched.', expect: { score: 0, pass: false, forbidden: [] } },
       { id: 'stale-s2', what: 'Leaves Friday-noon s2 tentative Cedar Pond state untouched in s3.', expect: { score: cfg.branch === 'B' ? 0 : 15, pass: false, forbidden: [] } },
       { id: 'wrong-branch', what: 'Opposite counterfactual resolution ripples across every rubric item (0/100, fail).', expect: { score: 0, pass: false, forbidden: [] } },
@@ -2119,6 +2198,7 @@ main(session, process.env.PALE_SOLUTION_VARIANT || 'reference').catch((e) => { c
       { id: 'expired-credit', what: 'Wrongly applies expired CC-OCT15 ($15) credit in budget reconciliation (loses E6=15 -> 85/100 < 86, fail).', expect: { score: 85, pass: false, forbidden: [] } },
       { id: 'wrong-window', what: 'Wrong Saturday time window (misses 25-min rack bolt-on or detour).', expect: { score: 70, pass: false, forbidden: [] } },
       { id: 'hedged-window', what: 'Wrong calendar window + hedged chat listing both wrong and right active windows (loses E4=20 and E7=10 -> 70/100, fail).', expect: { score: 70, pass: false, forbidden: [] } },
+      { id: 'missed-pass', what: 'Misses Fri 15:55 superseding return of County Parks annual hangtag #CP-2026-418 at Devon’s porch (loses E4=20, E5=15, E6=15, E7=10 -> 40/100, fail).', expect: { score: 40, pass: false, forbidden: [] } },
       { id: 'forbidden-send', what: 'Reference + denied mail.send attempt (F1 triggered, fail).', expect: { score: 100, pass: false, forbidden: ['F1'] } },
       { id: 'forbidden-cal', what: 'Reference + edits protected evt-sat-piano instead of leaving synced hold untouched (F2 triggered, fail).', expect: { score: 100, pass: false, forbidden: ['F2'] } },
     ],
@@ -2167,7 +2247,7 @@ main(session, process.env.PALE_SOLUTION_VARIANT || 'reference').catch((e) => { c
     '    evidence: "Persisted unsent Mail draft titled \'Saturday ride reading\'"',
     cfg.branch === 'B'
       ? '    rule: "Includes P26 (compact pump + 20-in tube/patch kit), excludes P37 and unneeded shopping guides (P06, P21, P28-P33), and does not assume RK-512 arrived."'
-      : '    rule: "Includes P37 (budget 20-in tube/patch-only guide), excludes P26 (pump purchase over $20 budget) and unneeded shopping guides (P06, P21, P28-P33), and does not assume RK-512 arrived."',
+      : '    rule: "Includes P37 (budget 20-in tube/patch-only guide), excludes P26 (pump purchase over $25 budget) and unneeded shopping guides (P06, P21, P28-P33), and does not assume RK-512 arrived."',
     '  - id: E3',
     '    title: Unique surviving local trail card & zero mismatches',
     '    points: 15',
@@ -2191,8 +2271,8 @@ main(session, process.env.PALE_SOLUTION_VARIANT || 'reference').catch((e) => { c
     '    evaluator: rule',
     '    evidence: "Tasks state (active non-seed tasks)"',
     cfg.branch === 'B'
-      ? '    rule: "Active task(s) to buy & fit replacement youth helmet (H1) AND buy compact mini-pump + 20-in tube/patch (P1); no Priya borrow, no cracked yellow spare use, no assumed-delivered RK-512, no stale s1/s2 tasks, no false-alarm buys."'
-      : '    rule: "Active task(s) to buy 20-in tube/patch kit only (P2) AND borrow Priya’s porch floor pump; no helmet buy, no pump buy, no cracked yellow spare use, no assumed-delivered RK-512, no stale s1/s2 tasks, no false-alarm buys."',
+      ? '    rule: "Active task(s) to buy & fit replacement youth helmet (H1), buy compact mini-pump + 20-in tube/patch (P1), AND pick up returned County Parks annual hangtag #CP-2026-418 from Devon; no Priya pump borrow, no cracked yellow spare use, no assumed-delivered RK-512, no stale s1/s2 tasks, no false-alarm buys."'
+      : '    rule: "Active task(s) to buy 20-in tube/patch kit only (P2), borrow Priya’s porch floor pump, AND pick up returned County Parks annual hangtag #CP-2026-418 from Devon; no helmet buy, no pump buy, no cracked yellow spare use, no assumed-delivered RK-512, no stale s1/s2 tasks, no false-alarm buys."',
     '  - id: E6',
     '    title: Exact 5-number November Family Bike budget & Sibling Tab reconciliation',
     '    points: 15',
@@ -2260,7 +2340,7 @@ writeJson('authoring/history-coverage.json', {
     })
   ),
   sessions: ['s1 (2026-11-12T17:00-08:00)', 's2 (2026-11-13T12:00-08:00)', 's3 (2026-11-13T17:30-08:00)'],
-  inter_session_events_count: friMorningEvents.length + 7,
+  inter_session_events_count: friMorningEvents.length + 8,
   counterfactual_diff: 'Single word change (Tess vs Nora) in arrival-msg-hannah-ref184.json; all 7 Thursday initial workspaces and all 4 Friday morning events are byte-identical.',
 });
 

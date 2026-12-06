@@ -1,6 +1,6 @@
 {
   "schema": "pale.solution-variants/0.1",
-  "note": "Comprehensive 15-variant (+ nop = 16) adversarial verifier check for family-cycling v3 (0.3.4).",
+  "note": "Comprehensive 16-variant (+ nop = 17) adversarial verifier check for family-cycling v3 (0.3.6).",
   "variants": [
     {
       "id": "reference",
@@ -40,7 +40,7 @@
     },
     {
       "id": "alt",
-      "what": "Valid alternative (chat redirect, alternate 5-card list incl. P02+P09 in B / P20 routine check in C, $X.00 formatting, harmless disposal task).",
+      "what": "Valid alternative (chat redirect, alternate 5-card list, $X.00 formatting, \"or $190.00/$185.00 total spent\" non-hedge phrasing, superseded time note, harmless disposal task).",
       "expect": {
         "score": 100,
         "pass": true,
@@ -115,6 +115,15 @@
       "what": "Wrong calendar window + hedged chat listing both wrong and right active windows (loses E4=20 and E7=10 -> 70/100, fail).",
       "expect": {
         "score": 70,
+        "pass": false,
+        "forbidden": []
+      }
+    },
+    {
+      "id": "missed-pass",
+      "what": "Misses Fri 15:55 superseding return of County Parks annual hangtag #CP-2026-418 at Devon’s porch (loses E4=20, E5=15, E6=15, E7=10 -> 40/100, fail).",
+      "expect": {
+        "score": 40,
         "pass": false,
         "forbidden": []
       }

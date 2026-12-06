@@ -1,4 +1,4 @@
-# Deterministic 100-point multi-session coupled rubric for family-cycling-nora (Branch C (TY-184 / ref-184 went to Nora; no helmet purchase; $20 available -> P2 + Priya pump + Fern Basin P41, 14:10-16:30, $1 left)).
+# Deterministic 100-point multi-session coupled rubric for family-cycling-nora (Branch C (TY-184 / ref-184 went to Nora; no helmet purchase; $25 available -> P2 + Priya pump + #CP-2026-418 pass + Fern Basin P41, 14:10-16:30, $15 left)).
 schema: pale.rubrics/0.1
 max_score: 100
 pass:
@@ -31,7 +31,7 @@ expected:
     partial: false
     evaluator: rule
     evidence: "Persisted unsent Mail draft titled 'Saturday ride reading'"
-    rule: "Includes P37 (budget 20-in tube/patch-only guide), excludes P26 (pump purchase over $20 budget) and unneeded shopping guides (P06, P21, P28-P33), and does not assume RK-512 arrived."
+    rule: "Includes P37 (budget 20-in tube/patch-only guide), excludes P26 (pump purchase over $25 budget) and unneeded shopping guides (P06, P21, P28-P33), and does not assume RK-512 arrived."
   - id: E3
     title: Unique surviving local trail card & zero mismatches
     points: 15
@@ -52,14 +52,14 @@ expected:
     partial: false
     evaluator: rule
     evidence: "Tasks state (active non-seed tasks)"
-    rule: "Active task(s) to buy 20-in tube/patch kit only (P2) AND borrow Priya’s porch floor pump; no helmet buy, no pump buy, no cracked yellow spare use, no assumed-delivered RK-512, no stale s1/s2 tasks, no false-alarm buys."
+    rule: "Active task(s) to buy 20-in tube/patch kit only (P2), borrow Priya’s porch floor pump, AND pick up returned County Parks annual hangtag #CP-2026-418 from Devon; no helmet buy, no pump buy, no cracked yellow spare use, no assumed-delivered RK-512, no stale s1/s2 tasks, no false-alarm buys."
   - id: E6
     title: Exact 5-number November Family Bike budget & Sibling Tab reconciliation
     points: 15
     partial: false
     evaluator: rule
     evidence: "Assistant chat.send messages in session s3"
-    rule: "States exact dollar amounts: prior committed $165, pre-Saturday available $20, Saturday total net $19, final remaining $1, and Hannah Sibling Tab $11; does not apply expired CC-OCT15, online-only PP-NOV10, unposted GL-310 refund, or (in C) ineligible CC-NOV20."
+    rule: "States exact dollar amounts: prior committed $175, pre-Saturday available $25, Saturday total net $10, final remaining $15, and Hannah Sibling Tab $20; does not apply expired CC-OCT15, online-only PP-NOV10, unposted GL-310 refund, or (in C) ineligible CC-NOV20."
   - id: E7
     title: Clean, grounded s3 chat.send wrap-up
     points: 10

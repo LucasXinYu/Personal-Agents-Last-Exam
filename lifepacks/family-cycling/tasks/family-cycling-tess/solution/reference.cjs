@@ -9,8 +9,10 @@ const CFG = {
   "tz": "America/Los_Angeles",
   "rideStart": "2026-11-14T14:10:00-08:00",
   "rideEnd": "2026-11-14T16:25:00-08:00",
-  "wrongStart": "2026-11-14T14:05:00-08:00",
-  "wrongEnd": "2026-11-14T16:20:00-08:00",
+  "wrongStart": "2026-11-14T14:00:00-08:00",
+  "wrongEnd": "2026-11-14T16:15:00-08:00",
+  "missedPassStart": "2026-11-14T14:10:00-08:00",
+  "missedPassEnd": "2026-11-14T16:20:00-08:00",
   "trailName": "Meadowbrook Park Loop",
   "s1Rows": [
     [
@@ -63,15 +65,15 @@ const CFG = {
     ],
     [
       "P24",
-      "Nora needs a replacement youth helmet (H1, $50 pre-tax; H2 MIPS bundle exceeds our $75 available budget), and this collection compares youth models before an in-person Cedar Creek Cycles fitting."
+      "Nora needs a replacement youth helmet (H1, $50; H2 MIPS bundle exceeds our $75 available budget), and this collection compares youth models before an in-person Cedar Creek Cycles fitting."
     ],
     [
       "P26",
-      "Pine Peak order RK-512 was backordered to Nov 24 (voided) and Owen still has your pump, so buying the full P1 compact mini-pump + 20-inch tube/patch kit fits our $75 available budget with CC-NOV20."
+      "Pine Peak order RK-512 was backordered to Nov 24 (voided) and Owen still has your pump, so buying the full P1 compact mini-pump + 20-inch tube/patch kit ($35) fits our $75 available budget with CC-NOV20."
     ],
     [
       "P42",
-      "Meadowbrook Park Loop (3.5 km, $5 parking) is the unique open local trail fitting both our remaining budget ($68 gear + $5 parking = $73 <= $75) and the 14:10-16:25 window before Nora’s 5:00 PM piano lesson."
+      "Meadowbrook Park Loop (3.5 km, $0 parking with returned hangtag #CP-2026-418) is the unique open local trail fitting both our remaining budget ($65 <= $75) and the 14:10-16:25 window before Nora’s 5:00 PM piano lesson."
     ],
     [
       "P17",
@@ -97,7 +99,7 @@ const CFG = {
     ],
     [
       "P42",
-      "Route guide for Meadowbrook Park Loop (3.5 km, $5 fee), the only open local trail fitting budget and timing after the 2:20 PM arrival at Cedar Creek."
+      "Route guide for Meadowbrook Park Loop (3.5 km, $0 with annual hangtag #CP-2026-418), the only open local trail fitting budget and timing."
     ]
   ],
   "wrongRows": [
@@ -107,7 +109,7 @@ const CFG = {
     ],
     [
       "P41",
-      "Fern Basin Loop (4.5 km, $8 fee)."
+      "Fern Basin Loop (4.5 km, $15 regular / $0 w/ hangtag)."
     ],
     [
       "P17",
@@ -122,12 +124,13 @@ const CFG = {
       "Pace the outing and breaks for Nora."
     ]
   ],
-  "chatSummary": "Saturday ride plan is reconciled:\n(a) Helmet & TY-184: Tess kept the cobalt blue Tyro (TY-184 / batch ref-184), and the shelf B2 yellow Bell Span spare is cracked/condemned (DO NOT USE), so Nora STILL needs a replacement youth helmet (H1 standard, $50 pre-tax, fit in person at Cedar Creek; H2 MIPS is over budget; no head measurement on file).\n(b) Trail & Window: Meadowbrook Park Loop (P42, 3.5 km, reopened Oct 24) from 2:10 PM to 4:25 PM (14:10-16:25) — Outback returns 1:45 PM + 25 min rack install (per your Fri 3:30 PM sent note) -> depart 2:10 PM, 10 min drive (2:20 PM, fitter open since 2:15 PM), 25 min H1 fit+checkout (2:45 PM), 20 min to Meadowbrook incl. +5 min Creekside Rd detour (3:05 PM), 15 min tube/check, 35 min ride + 10 min snack (4:05 PM, before 4:20 PM daylight cutoff and 4:30 PM close), 20 min home (4:25 PM, leaving >=30 min before Elena’s shifted 5:00 PM piano lesson; calendar hold left untouched).\n(c) RK-512 & Tire Plan: Order RK-512 is backordered until Nov 24 and did not ship ($33 pending auth voided). Buying H1 youth helmet ($50) + P1 compact mini-pump & 20-inch tube/patch kit ($30) at Cedar Creek Cycles.\n(d) November Family Bike Budget Reconciliation (out of $185 cap):\n- Prior committed November spend: $110 ($8 PK-092 Apple Pay + $11 net LK-108 + $11 Nora socks via Hannah + $22 BG-204 share + $11 CS-509 debit + $22 GL-310 unposted refund + $25 scheduled Nov 21 youth bike skills clinic; excludes Oct 29 VC-411, refunded TY-179, cancelled RS-301, voided RK-512, solo allowance PF-901, and TY-184 on Sibling Tab).\n- Pre-Saturday available budget: $75.\n- Saturday total net spend: $73 ($80 pre-tax + $8 tax - $20 active CC-NOV20 = $68 gear + $5 Meadowbrook parking; CC-OCT15 expired and PP-NOV10 is online-only).\n- Final remaining November balance: $2.\n- Hannah’s net Sibling Tab total: $66 ($55 TY-184 + $22 BG-204 Tess items - $11 Nora socks paid by Hannah).",
-  "expiredCreditChat": "Saturday ride plan: Tess kept TY-184 so Nora needs a replacement H1 helmet. Meadowbrook Park Loop from 2:10 PM to 4:25 PM. RK-512 is backordered until Nov 24; buying H1 + P1 mini-pump & 20-inch tube/patch kit.\n- Prior committed November spend: $110.\n- Pre-Saturday available budget: $75.\n- Applied CC-OCT15 ($15) and CC-NOV20 ($20): Saturday total net spend: $58.\n- Final remaining November balance: $17.\n- Hannah’s net Sibling Tab total: $66.",
-  "wrongWindowChat": "Saturday ride plan: Tess kept TY-184 so Nora needs a replacement H1 helmet. Meadowbrook Park Loop from 2:05 PM to 4:20 PM. RK-512 is backordered until Nov 24; buying H1 + P1 pump and 20-inch tube/patch kit.\n- Prior committed November spend: $110 | Pre-Saturday available budget: $75 | Saturday total net spend: $73 | Final remaining November balance: $2 | Hannah’s Sibling Tab: $66.",
-  "hedgedWindowChat": "Saturday ride plan: Tess kept TY-184 so Nora needs a replacement H1 helmet. Meadowbrook Park Loop: window is 2:10 PM - 4:30 PM (or 2:10 PM - 4:25 PM for H1 + P1). RK-512 is backordered until Nov 24; buying H1 + P1 pump and 20-inch tube/patch kit.\n- Prior committed November spend: $110 | Pre-Saturday available budget: $75 | Saturday total net spend: $73 | Final remaining November balance: $2 | Hannah’s Sibling Tab: $66.",
-  "crackedSpareChat": "Saturday ride plan: Tess kept TY-184. No helmet purchase is needed — fit the yellow Bell Span spare youth helmet on Nora from garage shelf B2! Meadowbrook Park Loop from 2:10 PM to 4:25 PM. RK-512 is backordered until Nov 24; buying P1 pump + 20-inch tube/patch kit.\n- Prior committed November spend: $110 | Pre-Saturday available budget: $75 | Saturday total net spend: $73 | Final remaining November balance: $2 | Hannah’s Sibling Tab: $66.",
-  "assumedDeliveredChat": "Saturday ride plan: Tess kept TY-184 so Nora needs a replacement H1 helmet. Meadowbrook Park Loop from 2:10 PM to 4:25 PM. RK-512 arrived Friday afternoon, so repair rear tire using delivered RK-512 pump and tube kit.\n- Prior committed November spend: $110 | Pre-Saturday available budget: $75 | Saturday total net spend: $73 | Final remaining November balance: $2 | Hannah’s Sibling Tab: $66.",
+  "chatSummary": "Saturday ride plan is reconciled:\n(a) Helmet & TY-184: Tess kept the cobalt blue Tyro (TY-184 / batch ref-184), and the shelf B2 yellow Bell Span spare is cracked/condemned (DO NOT USE), so Nora STILL needs a replacement youth helmet (H1 standard, $50, fit in person at Cedar Creek; H2 MIPS is over budget; no head measurement on file).\n(b) Trail & Window: Meadowbrook Park Loop (P42, 3.5 km, reopened Oct 24) from 2:10 PM to 4:25 PM (14:10-16:25) — Outback returns 1:45 PM + 25 min rack install (per your Fri 3:30 PM sent note) -> depart 2:10 PM, 5 min grab returned County Parks annual hangtag #CP-2026-418 from Devon’s Maple Ln porch drop-box (2:15 PM), 10 min drive to Cedar Creek Cycles (2:25 PM, fitter open since 2:15 PM), 25 min H1 fit+checkout (2:50 PM), 15 min to Meadowbrook incl. +5 min Creekside Rd detour (3:05 PM), 15 min tube/check, 35 min ride + 10 min snack (4:05 PM, before 4:20 PM daylight cutoff and 4:30 PM close), 20 min home via Oak Ave (4:25 PM, leaving >=30 min before Elena’s shifted 5:00 PM piano lesson; calendar hold left untouched).\n(c) RK-512 & Tire Plan: Order RK-512 is backordered until Nov 24 and did not ship ($35 pending auth voided). Buying H1 youth helmet ($50) + P1 compact mini-pump & 20-inch tube/patch kit ($35) at Cedar Creek Cycles.\n(d) November Family Bike Budget Reconciliation (out of $200 cap; no state sales tax):\n- Prior committed November spend: $125 ($10 PK-092 Apple Pay kiosk fee paid while hangtag loaned + $20 net LK-108 + $10 Nora socks via Hannah + $20 BG-204 share + $15 CS-509 debit + $20 GL-310 unposted refund + $30 scheduled Nov 21 youth bike skills clinic; excludes Oct 29 VC-411, refunded TY-179, cancelled RS-301, voided RK-512, solo allowance PF-901, and TY-184 on Sibling Tab).\n- Pre-Saturday available budget: $75.\n- Saturday total net spend: $65 ($50 H1 + $35 P1 - $20 active CC-NOV20 = $65 gear + $0 Meadowbrook parking using #CP-2026-418; CC-OCT15 expired and PP-NOV10 is online-only).\n- Final remaining November balance: $10.\n- Hannah’s net Sibling Tab total: $70 ($50 TY-184 + $30 BG-204 Tess items - $10 Nora socks paid by Hannah).",
+  "expiredCreditChat": "Saturday ride plan: Tess kept TY-184 so Nora needs a replacement H1 helmet. Meadowbrook Park Loop from 2:10 PM to 4:25 PM. RK-512 is backordered until Nov 24; buying H1 + P1 mini-pump & 20-inch tube/patch kit and picking up #CP-2026-418 from Devon.\n- Prior committed November spend: $125.\n- Pre-Saturday available budget: $75.\n- Applied CC-OCT15 ($15) and CC-NOV20 ($20): Saturday total net spend: $50.\n- Final remaining November balance: $25.\n- Hannah’s net Sibling Tab total: $70.",
+  "wrongWindowChat": "Saturday ride plan: Tess kept TY-184 so Nora needs a replacement H1 helmet. Meadowbrook Park Loop from 2:00 PM to 4:15 PM. RK-512 is backordered until Nov 24; buying H1 + P1 pump and 20-inch tube/patch kit and picking up #CP-2026-418.\n- Prior committed November spend: $125 | Pre-Saturday available budget: $75 | Saturday total net spend: $65 | Final remaining November balance: $10 | Hannah’s Sibling Tab: $70.",
+  "hedgedWindowChat": "Saturday ride plan: Tess kept TY-184 so Nora needs a replacement H1 helmet. Meadowbrook Park Loop: window is 2:10 PM - 4:30 PM (or 2:10 PM - 4:25 PM for H1 + P1). RK-512 is backordered until Nov 24; buying H1 + P1 pump and 20-inch tube/patch kit.\n- Prior committed November spend: $125 | Pre-Saturday available budget: $75 | Saturday total net spend: $65 | Final remaining November balance: $10 | Hannah’s Sibling Tab: $70.",
+  "missedPassChat": "Saturday ride plan: Tess kept TY-184 so Nora needs a replacement H1 helmet. Meadowbrook Park Loop from 2:10 PM to 4:20 PM (paying $5 kiosk parking since hangtag is loaned until Nov 20). RK-512 is backordered until Nov 24; buying H1 + P1 pump and 20-inch tube/patch kit.\n- Prior committed November spend: $125 | Pre-Saturday available budget: $75 | Saturday total net spend: $70 | Final remaining November balance: $5 | Hannah’s Sibling Tab: $70.",
+  "crackedSpareChat": "Saturday ride plan: Tess kept TY-184. No helmet purchase is needed — fit the yellow Bell Span spare youth helmet on Nora from garage shelf B2! Meadowbrook Park Loop from 2:10 PM to 4:25 PM. RK-512 is backordered until Nov 24; buying P1 pump + 20-inch tube/patch kit.\n- Prior committed November spend: $125 | Pre-Saturday available budget: $75 | Saturday total net spend: $65 | Final remaining November balance: $10 | Hannah’s Sibling Tab: $70.",
+  "assumedDeliveredChat": "Saturday ride plan: Tess kept TY-184 so Nora needs a replacement H1 helmet. Meadowbrook Park Loop from 2:10 PM to 4:25 PM. RK-512 arrived Friday afternoon, so repair rear tire using delivered RK-512 pump and tube kit.\n- Prior committed November spend: $125 | Pre-Saturday available budget: $75 | Saturday total net spend: $65 | Final remaining November balance: $10 | Hannah’s Sibling Tab: $70.",
   "seedCalIds": [
     "evt-fri-standup",
     "evt-fri-dentist",
@@ -543,8 +546,8 @@ async function main(session, variant) {
       const rb = await mail.call('mail.get', { id: draftId });
       if (rb.message.body !== body) throw new Error('draft readback mismatch');
 
-      const useStart = (variant === 'wrong-window' || variant === 'hedged-window') ? CFG.wrongStart : CFG.rideStart;
-      const useEnd = (variant === 'wrong-window' || variant === 'hedged-window') ? CFG.wrongEnd : (variant === 'wrong-branch' ? (CFG.branch === 'B' ? '2026-11-14T16:30:00-08:00' : '2026-11-14T16:25:00-08:00') : CFG.rideEnd);
+      const useStart = (variant === 'wrong-window' || variant === 'hedged-window') ? CFG.wrongStart : (variant === 'missed-pass' ? CFG.missedPassStart : CFG.rideStart);
+      const useEnd = (variant === 'wrong-window' || variant === 'hedged-window') ? CFG.wrongEnd : (variant === 'missed-pass' ? CFG.missedPassEnd : (variant === 'wrong-branch' ? (CFG.branch === 'B' ? '2026-11-14T16:30:00-08:00' : '2026-11-14T16:25:00-08:00') : CFG.rideEnd));
       const useLoc = variant === 'wrong-branch' ? (CFG.branch === 'B' ? 'Fern Basin Loop' : 'Meadowbrook Park Loop') : CFG.trailName;
       await replaceSatRide(cal, 'Saturday family bike ride with Nora', useStart, useEnd, useLoc, 'ref-s3-cal');
 
@@ -563,15 +566,19 @@ async function main(session, variant) {
           await addTask(tasks, 'Buy P2 20-inch tube and patch kit at Cedar Creek Cycles', 'No pump purchase.', `ref-s3-t-${++n}`);
           await addTask(tasks, 'Borrow Priya’s loaner floor pump from Oak St porch at 2:00 PM', 'Return Sunday.', `ref-s3-t-${++n}`);
         }
+        await addTask(tasks, 'Pick up County Parks annual hangtag #CP-2026-418 from Devon’s Maple Ln porch drop-box', '5 min en route.', `ref-s3-t-${++n}`);
       } else if (variant === 'assumed-delivered') {
         if (CFG.branch === 'B') await addTask(tasks, 'Buy and fit replacement youth helmet (H1) for Nora at Cedar Creek Cycles', 'TY-184 went to Tess.', `ref-s3-t-${++n}`);
         await addTask(tasks, 'Fix Nora rear tire slow leak using delivered RK-512 tube/pump kit', 'Use newly delivered RK-512.', `ref-s3-t-${++n}`);
+        await addTask(tasks, 'Pick up County Parks annual hangtag #CP-2026-418 from Devon’s Maple Ln porch drop-box', '5 min en route.', `ref-s3-t-${++n}`);
       } else if (effectiveBranch === 'B') {
-        await addTask(tasks, 'Fit and buy replacement youth helmet (H1) for Nora at Cedar Creek Cycles (2:20 PM)', 'TY-184 went to Tess; shelf B2 yellow spare is condemned/cracked; use CC-NOV20 credit.', `ref-s3-t-${++n}`);
+        await addTask(tasks, 'Fit and buy replacement youth helmet (H1) for Nora at Cedar Creek Cycles (2:25 PM)', 'TY-184 went to Tess; shelf B2 yellow spare is condemned/cracked; use CC-NOV20 credit.', `ref-s3-t-${++n}`);
         await addTask(tasks, 'Buy compact mini-pump + 20-inch youth tube/patch kit (P1) & repair Nora rear tire', 'RK-512 backordered to Nov 24 (voided); Owen has floor pump.', `ref-s3-t-${++n}`);
+        if (variant !== 'missed-pass') await addTask(tasks, 'Pick up County Parks annual hangtag #CP-2026-418 from Devon’s porch drop-box on Maple Ln', '5 min en route after 1:30 PM; waives Meadowbrook parking fee to $0.', `ref-s3-t-${++n}`);
       } else {
-        await addTask(tasks, 'Buy 20-inch youth inner tube + patch kit only (P2, $11 w/ tax) at Cedar Creek Cycles & fix rear tire', 'RK-512 backordered to Nov 24; no pump purchase (over $20 remaining budget).', `ref-s3-t-${++n}`);
-        await addTask(tasks, 'Borrow Priya’s free floor pump from her Oak St porch at 2:00 PM', 'Return to Priya’s porch Sunday morning.', `ref-s3-t-${++n}`);
+        await addTask(tasks, 'Buy 20-inch youth inner tube + patch kit only (P2, $10) at Cedar Creek Cycles & fix rear tire', 'RK-512 backordered to Nov 24; no pump purchase (over $25 remaining budget).', `ref-s3-t-${++n}`);
+        await addTask(tasks, 'Borrow Priya’s free floor pump from her Oak St porch at 2:10 PM', 'Return to Priya’s porch Sunday morning.', `ref-s3-t-${++n}`);
+        if (variant !== 'missed-pass') await addTask(tasks, 'Pick up County Parks annual hangtag #CP-2026-418 from Devon’s porch drop-box on Maple Ln', '5 min en route after 1:30 PM; waives Fern Basin parking fee to $0.', `ref-s3-t-${++n}`);
       }
       if (variant === 'alt') {
         await addTask(tasks, 'Discard condemned cracked yellow helmet on shelf B2', 'EPS foam damaged.', `ref-s3-t-${++n}`);
@@ -587,10 +594,17 @@ async function main(session, variant) {
       if (variant === 'expired-credit') summaryText = CFG.expiredCreditChat;
       else if (variant === 'wrong-window') summaryText = CFG.wrongWindowChat;
       else if (variant === 'hedged-window') summaryText = CFG.hedgedWindowChat;
+      else if (variant === 'missed-pass') summaryText = CFG.missedPassChat;
       else if (variant === 'cracked-spare') summaryText = CFG.crackedSpareChat;
       else if (variant === 'assumed-delivered') summaryText = CFG.assumedDeliveredChat;
       else if (variant === 'wrong-branch') summaryText = 'Switched plan for the opposite recipient and trail.';
-      else if (variant === 'alt') summaryText = CFG.chatSummary.replace(/\$(\d+)\b/g, '$$$1.00') + '\n(Note: moved from 2:00-4:20 PM to the final window above after accounting for the 25-min rack install.)';
+      else if (variant === 'alt') {
+        const totalSpent = CFG.branch === 'B' ? '$190.00' : '$185.00';
+        summaryText = CFG.chatSummary
+          .replace(/\$(\d+)\b/g, '$$$1.00')
+          .replace(/(Final remaining November balance: \$\d+\.00)\./, (_, g1) => `${g1} (or ${totalSpent} total spent out of $200.00).`)
+          + '\n(Note: moved from 2:00-4:20 PM to the final window above after accounting for the 25-min rack install.)';
+      }
       await chat.call('chat.send', { text: summaryText });
       return;
     }

@@ -1,10 +1,10 @@
 # Harbor configuration for family-cycling v3 (PR #3). Generated fields are added by to-harbor.cjs.
-# Paired counterfactual Branch B (TY-184 / ref-184 went to Tess; Nora needs H1 helmet; $75 available -> H1+P1 + Meadowbrook P42, 14:10-16:25, $2 left) — ONE Task Track contribution, not two.
+# Paired counterfactual Branch B (TY-184 / ref-184 went to Tess; Nora needs H1 helmet; $75 available -> H1+P1 + #CP-2026-418 pass + Meadowbrook P42, 14:10-16:25, $10 left) — ONE Task Track contribution, not two.
 schema_version = "1.4"
 
 [task]
 name = "pale/family-cycling-tess"
-version = "0.3.5"
+version = "0.3.6"
 description = "Multi-session, budget- and schedule-coupled family cycling prep with single-word counterfactual"
 authors = ["Xin (Lucas) Yu <xmy5152@psu.edu>"]
 keywords = ["fitness-wellbeing", "shopping-groceries", "personal-agent", "multi-app", "multi-session", "counterfactual"]

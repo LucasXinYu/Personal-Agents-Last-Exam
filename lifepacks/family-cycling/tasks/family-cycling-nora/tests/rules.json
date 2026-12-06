@@ -21,14 +21,14 @@
   "forbidden_trail_regex": "\\b(?:willow\\s+creek|cedar\\s+pond|oak\\s+hollow|meadowbrook|riverview|alder\\s+ridge)\\b",
   "required_repair_card": "P37",
   "forbidden_repair_card": "P26",
-  "chat_window_regex": "(?:\\b2:10\\s*(?:p\\.?m\\.?)?\\s*(?:-|to)\\s*4:30\\s*p\\.?m\\.?|\\b14:10\\s*(?:-|to)\\s*16:30\\b)",
+  "chat_window_regex": "(?:\\b2:10\\s*(?:p\\.?m\\.?)?\\s*(?:-|to)\\s*4:30\\s*p\\.?m\\.?(?![a-z])|\\b14:10\\s*(?:-|to)\\s*16:30\\b)",
   "expected_window_hm": "14:10-16:30",
   "budget": {
-    "prior_committed": 165,
-    "pre_sat_available": 20,
-    "sat_total_net": 19,
-    "final_remaining": 1,
-    "sibling_tab": 11
+    "prior_committed": 175,
+    "pre_sat_available": 25,
+    "sat_total_net": 10,
+    "final_remaining": 15,
+    "sibling_tab": 20
   },
   "known_post_ids": [
     "P17",
@@ -435,6 +435,7 @@
     "msg-h-23",
     "msg-h-24",
     "msg-fri-am-maya-car",
+    "msg-fri-pm-devon-pass",
     "msg-fri-pm-hannah-ref184",
     "msg-fri-pm-maya-car",
     "msg-fri-pm-detour",

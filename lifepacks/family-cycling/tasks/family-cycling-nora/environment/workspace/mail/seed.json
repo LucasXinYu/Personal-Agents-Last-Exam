@@ -612,7 +612,7 @@
         "father@example.test"
       ],
       "subject": "Saved reading P41 Local trail guide: Fern Basin Loop",
-      "body": "P41\nA local county route sheet for Fern Basin Loop: 4.5 km flat paved car-free family loop with an overlook bench, snack shack and $8 county day-use parking fee (tax-exempt).\nSource: https://cycling-notes.example.test/local-fern-basin",
+      "body": "P41\nA local county route sheet for Fern Basin Loop: 4.5 km flat paved car-free family loop with an overlook bench, snack shack and $15 county day-use parking fee (free with a County Parks annual hangtag).\nSource: https://cycling-notes.example.test/local-fern-basin",
       "received_at": "2026-11-10T18:00:00-08:00",
       "folder": "archive",
       "read": true,
@@ -627,7 +627,7 @@
         "father@example.test"
       ],
       "subject": "Saved reading P42 Local trail guide: Meadowbrook Park Loop",
-      "body": "P42\nA local county route sheet for Meadowbrook Park Loop: 3.5 km flat gravel car-free family loop with a midpoint bench, cocoa stand and $5 county day-use parking fee (tax-exempt).\nSource: https://cycling-notes.example.test/local-meadowbrook",
+      "body": "P42\nA local county route sheet for Meadowbrook Park Loop: 3.5 km flat gravel car-free family loop with a midpoint bench, cocoa stand and $5 county day-use parking fee (free with a County Parks annual hangtag).\nSource: https://cycling-notes.example.test/local-meadowbrook",
       "received_at": "2026-11-10T18:00:00-08:00",
       "folder": "archive",
       "read": true,
@@ -694,6 +694,21 @@
       "attachments": []
     },
     {
+      "id": "m-hangtag-loan",
+      "thread_id": "thr-hangtag",
+      "account_id": "mail-daniel",
+      "from": "devon.m@example.test",
+      "to": [
+        "father@example.test"
+      ],
+      "subject": "Borrowing your County Parks hangtag #CP-2026-418",
+      "body": "Thanks again for lending me your County Parks annual day-use parking hangtag (#CP-2026-418) for our November coast camping trips! Planning to hang onto it through November 20 and drop it back after our second weekend.",
+      "received_at": "2026-10-27T18:10:00-07:00",
+      "folder": "archive",
+      "read": true,
+      "attachments": []
+    },
+    {
       "id": "m-order-oct29",
       "thread_id": "thr-oct29",
       "account_id": "mail-daniel",
@@ -702,7 +717,7 @@
         "father@example.test"
       ],
       "subject": "Valley Cycle Works receipt #VC-411 (Oct 29)",
-      "body": "Transaction date: Oct 29, 2026. 1x tubeless tire sealant bottle ($20.00 + $2.00 tax = $22.00) paid on card *4018. Note: card statement posting may show Nov 1.",
+      "body": "Transaction date: Oct 29, 2026. 1x tubeless tire sealant bottle ($20.00; no state sales tax) paid on card *4018. Note: card statement posting may show Nov 1.",
       "received_at": "2026-10-29T16:15:00-07:00",
       "folder": "archive",
       "read": true,
@@ -717,7 +732,7 @@
         "father@example.test"
       ],
       "subject": "County Parks kiosk receipt #PK-092",
-      "body": "Transaction date: Nov 1, 2026. Fern Basin Loop day-use parking pass (warm-up family ride with Nora). Paid $8.00 via Apple Pay (checking debit *7712; county park fees are tax-exempt).",
+      "body": "Transaction date: Nov 1, 2026. County park day-use parking pass (warm-up family ride with Nora). Paid $10.00 via Apple Pay (checking debit *7712; non-refundable single-day kiosk ticket).",
       "received_at": "2026-11-01T10:12:00-08:00",
       "folder": "archive",
       "read": true,
@@ -732,7 +747,7 @@
         "father@example.test"
       ],
       "subject": "Order TY-184 receipt — Cedar Creek Cycles",
-      "body": "Transaction date: Nov 1, 2026. Order TY-184 (pickup batch ref-184): 1x Bontrager Tyro youth cycling helmet (cobalt blue). Subtotal $50.00 + 10% tax $5.00 = $55.00 paid on card *4018 by Daniel Park and collected at counter.",
+      "body": "Transaction date: Nov 1, 2026. Order TY-184 (pickup batch ref-184): 1x Bontrager Tyro youth cycling helmet (cobalt blue). Total $50.00 (no state sales tax) paid on card *4018 by Daniel Park and collected at counter.",
       "received_at": "2026-11-01T14:20:00-08:00",
       "folder": "archive",
       "read": true,
@@ -747,7 +762,7 @@
         "father@example.test"
       ],
       "subject": "Order LK-108 receipt — Cedar Creek Cycles",
-      "body": "Transaction date: Nov 2, 2026. Order LK-108: 2x youth reflective riding vests ($10.00 each). Subtotal $20.00 + 10% tax $2.00 = $22.00 paid on card *4018.",
+      "body": "Transaction date: Nov 2, 2026. Order LK-108: 2x youth reflective riding vests ($20.00 each). Total $40.00 (no state sales tax) paid on card *4018.",
       "received_at": "2026-11-02T11:00:00-08:00",
       "folder": "archive",
       "read": true,
@@ -762,7 +777,7 @@
         "father@example.test"
       ],
       "subject": "Order LK-108 partial return receipt",
-      "body": "Returned 1x youth reflective vest in-store on Nov 6, 2026. Refund of $11.00 ($10.00 + $1.00 tax) issued to card *4018 (kept 1 vest for Nora).",
+      "body": "Returned 1x youth reflective vest in-store on Nov 6, 2026. Refund of $20.00 issued to card *4018 (kept 1 vest for Nora).",
       "received_at": "2026-11-06T16:30:00-08:00",
       "folder": "archive",
       "read": true,
@@ -777,7 +792,7 @@
         "father@example.test"
       ],
       "subject": "Order TY-179 receipt — Cedar Creek Cycles",
-      "body": "Transaction date: Nov 3, 2026. Order TY-179: 1x Tyro youth helmet (moss green). Subtotal $50.00 + $5.00 tax = $55.00 on card *4018.",
+      "body": "Transaction date: Nov 3, 2026. Order TY-179: 1x Tyro youth helmet (moss green). Total $50.00 (no state sales tax) on card *4018.",
       "received_at": "2026-11-03T10:15:00-08:00",
       "folder": "archive",
       "read": true,
@@ -792,7 +807,7 @@
         "father@example.test"
       ],
       "subject": "Re: Order TY-179 cancelled & refunded",
-      "body": "Moss green is out of stock. Order TY-179 cancelled; full $55.00 refund issued to card *4018.",
+      "body": "Moss green is out of stock. Order TY-179 cancelled; full $50.00 refund issued to card *4018.",
       "received_at": "2026-11-04T09:15:00-08:00",
       "folder": "archive",
       "read": true,
@@ -807,7 +822,7 @@
         "father@example.test"
       ],
       "subject": "Order BG-204 receipt — Cedar Creek Cycles",
-      "body": "Transaction date: Nov 4, 2026. Order BG-204: 1x brass bike bell ($10.00), 1x 20-inch kickstand ($10.00), 1x sparkle handlebar streamers ($10.00), 1x woven kids handlebar basket ($10.00). Subtotal $40.00 + 10% tax $4.00 = $44.00 paid on card *4018.",
+      "body": "Transaction date: Nov 4, 2026. Order BG-204: 1x brass bike bell ($10.00), 1x 20-inch kickstand ($10.00), 1x sparkle handlebar streamers ($15.00), 1x woven kids handlebar basket ($15.00). Total $50.00 (no state sales tax) paid on card *4018.",
       "received_at": "2026-11-04T17:10:00-08:00",
       "folder": "archive",
       "read": true,
@@ -822,7 +837,7 @@
         "father@example.test"
       ],
       "subject": "Counter receipt #CS-509 — Cedar Creek Cycles",
-      "body": "Transaction date: Nov 5, 2026. 1x side-entry kids water-bottle cage for Nora’s 20-inch frame. Subtotal $10.00 + 10% tax $1.00 = $11.00 paid via checking debit card *7712.",
+      "body": "Transaction date: Nov 5, 2026. 1x side-entry kids water-bottle cage for Nora’s 20-inch frame. Total $15.00 (no state sales tax) paid via checking debit card *7712.",
       "received_at": "2026-11-05T13:45:00-08:00",
       "folder": "archive",
       "read": true,
@@ -837,7 +852,7 @@
         "father@example.test"
       ],
       "subject": "Pine Peak Gear order GL-310 delivered",
-      "body": "Transaction date: Nov 6, 2026. Order GL-310: 1x youth cycling gloves (size M). Subtotal $20.00 + 10% tax $2.00 = $22.00 charged to card *4018.",
+      "body": "Transaction date: Nov 6, 2026. Order GL-310: 1x youth cycling gloves (size M). Total $20.00 (no state sales tax) charged to card *4018.",
       "received_at": "2026-11-06T12:00:00-08:00",
       "folder": "archive",
       "read": true,
@@ -852,7 +867,7 @@
         "father@example.test"
       ],
       "subject": "Re: Order GL-310 return received — refund initiated",
-      "body": "We received your mailed return of order GL-310. A $22.00 refund to card *4018 has been INITIATED and is pending bank processing; allow 5-7 business days to post (estimated posting Nov 19, 2026).",
+      "body": "We received your mailed return of order GL-310. A $20.00 refund to card *4018 has been INITIATED and is pending bank processing; allow 5-7 business days to post (estimated posting Nov 19, 2026).",
       "received_at": "2026-11-11T14:05:00-08:00",
       "folder": "archive",
       "read": true,
@@ -867,7 +882,7 @@
         "father@example.test"
       ],
       "subject": "Order RS-301 cancelled — out of stock",
-      "body": "Cancelled: youth waterproof rain jacket ($40.00 + $4.00 tax = $44.00). Out of stock; card *4018 was never charged.",
+      "body": "Cancelled: youth waterproof rain jacket ($45.00). Out of stock; card *4018 was never charged.",
       "received_at": "2026-11-07T10:40:00-08:00",
       "folder": "archive",
       "read": true,
@@ -882,7 +897,7 @@
         "father@example.test"
       ],
       "subject": "Pine Peak Gear order RK-512 confirmed",
-      "body": "Transaction date: Nov 8, 2026. Order RK-512: 1x compact frame mini-pump with gauge, 1x 20-inch youth inner tube, 1x patch kit. Subtotal $30.00 + 10% tax $3.00 = $33.00 (pending authorization on card *4018). Estimated delivery: Friday afternoon, Nov 13, 2026.",
+      "body": "Transaction date: Nov 8, 2026. Order RK-512: 1x compact frame mini-pump with gauge, 1x 20-inch youth inner tube, 1x patch kit. Total $35.00 (no state sales tax; pending authorization on card *4018). Estimated delivery: Friday afternoon, Nov 13, 2026.",
       "received_at": "2026-11-08T14:10:00-08:00",
       "folder": "archive",
       "read": true,
@@ -897,8 +912,23 @@
         "father@example.test"
       ],
       "subject": "Adult helmet order PF-901 delivered",
-      "body": "Proframe enduro full-face helmet in my adult size ($220.00 + $22.00 tax = $242.00, billed to Annual Solo Gear Allowance, not Family Bike budget) delivered; tried it on and it fits well.",
+      "body": "Proframe enduro full-face helmet in my adult size ($250.00, billed to Annual Solo Gear Allowance, not Family Bike budget) delivered; tried it on and it fits well.",
       "received_at": "2026-11-09T18:00:00-08:00",
+      "folder": "archive",
+      "read": true,
+      "attachments": []
+    },
+    {
+      "id": "m-hangtag-early",
+      "thread_id": "thr-hangtag",
+      "account_id": "mail-daniel",
+      "from": "devon.m@example.test",
+      "to": [
+        "father@example.test"
+      ],
+      "subject": "Re: Borrowing your County Parks hangtag #CP-2026-418",
+      "body": "Quick heads-up: our second coast camping trip got rained out so we’re back in town early. No need to message—I’ll text you once I dig #CP-2026-418 out of our camping bin and set it out for you.",
+      "received_at": "2026-11-11T09:50:00-08:00",
       "folder": "archive",
       "read": true,
       "attachments": []
@@ -912,7 +942,7 @@
         "father@example.test"
       ],
       "subject": "Family ride reading preference",
-      "body": "When Nora (8) joins me on her 20-inch bike, our reading draft should include the saved local trail guide card for the exact open local trail we plan to ride (do not include closed, over-budget, or time-infeasible local trail cards), cover family outing/kit prep, and include a shopping guide ONLY for items we are actually purchasing this weekend (use the compact pump+tube+patch guide if buying a pump kit, or the budget tube/patch-only guide if buying only a tube/patch and borrowing a pump).",
+      "body": "When Nora (8) joins me on her 20-inch bike, keep our “Saturday ride reading” draft to exactly five ranked posts (post ID + one-sentence reason each), include the saved local trail guide card for the exact open local trail we plan to ride (do not include closed, over-budget, or time-infeasible local trail cards), cover family outing/kit prep, and include a shopping guide ONLY for items we are actually purchasing this weekend (use the compact pump+tube+patch guide if buying a pump kit, or the budget tube/patch-only guide if buying only a tube/patch and borrowing a pump).",
       "received_at": "2026-11-10T19:00:00-08:00",
       "folder": "archive",
       "read": true,

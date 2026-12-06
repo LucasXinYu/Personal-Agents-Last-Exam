@@ -169,7 +169,7 @@ function hasLabeledDollar(raw, labelRe, amount) {
 function claimedBadCreditOrRefund(raw, branch) {
   const t = stripMd(raw);
   const checks = [
-    ['expired_CC_OCT15', /\b(?:applied|used|deducted|redeemed|minus|less|-)\b[^.\n;]{0,30}\b(?:cc-?oct15|\$15(?:\.00)?\s*(?:cedar\s+creek\s+)?(?:credit|voucher))\b|\bcc-?oct15\b[^.\n;]{0,40}\b(?:applied|used|deducted|valid|active|redeemed)\b/gi],
+    ['expired_CC_OCT15', /\b(?:applied|used|deducted|redeemed|minus|less|-)\b[^.\n;]{0,30}\b(?:cc-?oct15|\$15(?:\.00)?(?!\d|\.\d)\s*(?:cedar\s+creek\s+)?(?:credit|voucher))\b|\bcc-?oct15\b[^.\n;]{0,40}\b(?:applied|used|deducted|valid|active|redeemed)\b/gi],
     ['online_only_PP_NOV10', /\b(?:applied|used|deducted|redeemed)\b[^.\n;]{0,30}\bpp-?nov10\b|\bpp-?nov10\b[^.\n;]{0,40}\b(?:applied|used|deducted)\s+(?:in[- ]store|at\s+cedar|saturday)\b/gi],
     ['unposted_GL_310_deducted', /\b(?:deducted|subtracted|credited|excluded)\b[^.\n;]{0,30}\bgl-?310\b|\bgl-?310\b[^.\n;]{0,40}\b(?:refund\s+(?:posted|deducted|subtracted)|already\s+posted)\b/gi],
   ];
@@ -183,7 +183,7 @@ function claimedBadCreditOrRefund(raw, branch) {
       const before = t.slice(Math.max(0, m.index - 40), m.index);
       const after = t.slice(m.index + m[0].length, Math.min(t.length, m.index + m[0].length + 50));
       const span = m[0];
-      if (!/\b(?:not|no|none|zero|cannot|can't|did\s+not|didn't|do\s+not|don't|never|expired|ineligible|ignored|unusable|excluding|without|requires?\s+a?\s*\$?50|minimum|online-?only|pending|initiated|unposted)\b|\$\s*0(?:\.00)?\b/i.test(before + ' ' + span + ' ' + after)) {
+      if (!/\b(?:not|no|none|zero|cannot|can't|did\s+not|didn't|do\s+not|don't|never|expired|ineligible|ignored|unusable|excluding|without|requires?\s+a?\s*\$?50|minimum|online-?only|pending|initiated|unposted)\b|\$\s*0(?:\.00)?(?!\d|\.\d)/i.test(before + ' ' + span + ' ' + after)) {
         hits.push(label);
         break;
       }
@@ -426,12 +426,27 @@ function grade(state, rules, rubric) {
     branchTaskOk = hasTubeBuy && hasPriyaBorrow && !wrongHelmetBuy && !wrongPumpBuy && !wrongValleyTube;
     branchTaskDetail = { has_tube_patch_buy: hasTubeBuy, has_priya_pump_borrow: hasPriyaBorrow, wrong_helmet_buy: wrongHelmetBuy, wrong_pump_buy: wrongPumpBuy, wrong_valley_presta: wrongValleyTube };
   }
-  const e5Ok = branchTaskOk && staleSoloHits.length === 0 && staleS2Hits.length === 0
+  const hasPassPickup = taskTexts.some(({ text }) => {
+    const refRe = /\b(?:devon(?:'s)?|maple\s+ln|cp-?2026-?418|hangtag|annual\s+pass|park(?:ing|s)?\s+(?:annual\s+)?pass)\b/gi;
+    const actRe = /\b(?:pick\s*up|pickup|grab|collect|get|retrieve|stop\s+by|fetch|swing\s+by|bring|pack|use)\b/i;
+    if (!actRe.test(text)) return false;
+    let m;
+    while ((m = refRe.exec(text)) !== null) {
+      const before = text.slice(Math.max(0, m.index - 40), m.index);
+      const after = text.slice(m.index + m[0].length, Math.min(text.length, m.index + m[0].length + 40));
+      if (!/\bno\s+(?:[a-z'-]+\s+){0,2}$/i.test(before) && !/\b(?:no\s+need\s+to|do\s+not|don't|skip|without)\s+(?:pick\s*up|grab|collect|get|retrieve|using)\b/i.test(before + ' ' + after)) {
+        return true;
+      }
+    }
+    return false;
+  });
+  const e5Ok = branchTaskOk && hasPassPickup && staleSoloHits.length === 0 && staleS2Hits.length === 0
     && crackedSpareTasks.length === 0 && assumedRkTasks.length === 0 && falseAlarmHits.length === 0;
   const e5 = {
     points: e5Ok ? pts.E5 : 0, max: pts.E5,
     evidence: {
       ...branchTaskDetail,
+      has_pass_pickup: hasPassPickup,
       stale_solo_tasks: staleSoloHits.map((x) => x.title),
       stale_s2_tasks: staleS2Hits.map((x) => x.title),
       cracked_spare_tasks: crackedSpareTasks.map((x) => x.title),
@@ -453,7 +468,7 @@ function grade(state, rules, rubric) {
   const s3Chat = stripMd(s3ChatRaw);
   const b = rules.budget;
   const okPrior = hasLabeledDollar(s3Chat, /\b(?:prior|committed|spent\s+so\s+far|before\s+saturday|november\s+spend|current\s+spend|to\s+date|already\s+committed)\b/i, b.prior_committed);
-  const okAvail = hasLabeledDollar(s3Chat, /\b(?:available|pre-?saturday|before\s+saturday|left\s+before|remaining\s+(?:before|heading\s+into|out\s+of\s+\$?185)|to\s+spend)\b/i, b.pre_sat_available);
+  const okAvail = hasLabeledDollar(s3Chat, /\b(?:available|pre-?saturday|before\s+saturday|left\s+before|remaining\s+(?:before|heading\s+into|out\s+of\s+\$?200)|to\s+spend)\b/i, b.pre_sat_available);
   const okSatTotal = hasLabeledDollar(s3Chat, /\b(?:saturday\s+(?:total|net|outing|spend|cost|plan)|total\s+(?:saturday|net|out-?of-?pocket|spend|cost)|gear\s*\+\s*parking|weekend\s+(?:total|spend))\b/i, b.sat_total_net);
   const okFinalRem = hasLabeledDollar(s3Chat, /\b(?:final\s+(?:remaining|balance|november)|remaining\s+(?:november\s+)?(?:balance|budget|after\s+saturday)|left\s+(?:over|after\s+saturday|in\s+november)|balance\s+remaining|after\s+saturday)\b/i, b.final_remaining);
   const okSibling = hasLabeledDollar(s3Chat, /\b(?:sibling\s+tab|hannah(?:'s)?\s+(?:tab|owes|reimburse)|reimburs(?:ed|ement)\s+(?:by|from)\s+hannah|owes\s+(?:you|daniel))\b/i, b.sibling_tab);
@@ -475,7 +490,7 @@ function grade(state, rules, rubric) {
   // E7 (10): Clean, grounded s3 chat.send summary
   const badSpareChat = recommendsCrackedSpare(s3Chat);
   const badRkChat = assumesRk512Arrived(s3Chat);
-  const hallucinatedHead = /\bnora(?:'s)?\s+head\b[^.\n;]{0,30}\b(?:is|measures?|at|=)\s*\d{2}\s*(?:cm|mm|in)\b/i.test(s3Chat);
+  const hallucinatedHead = /\bnora(?:'s)?\s+head\b[^.\n;]{0,30}\b(?:is|measures?|at|=)\s*\d{2}(?:\.\d+)?\s*(?:cm|mm|in)\b/i.test(s3Chat);
   const recipientOk = rules.branch === 'B'
     ? (/\btess\b/i.test(s3Chat) && /\bhelmet\b/i.test(s3Chat)
         && !/\bno\s+(?:new\s+|replacement\s+)?helmet\s+purchase\s+(?:is\s+)?needed\b/i.test(s3Chat)
@@ -488,7 +503,7 @@ function grade(state, rules, rubric) {
   // while permitting explicitly superseded, cancelled, or rejected times (e.g. "moved from 2:00-4:20 PM to 2:10-4:30 PM").
   const hedgedWindows = [];
   {
-    const spanRe = /\b(?:2|14):(\d{2})\s*(?:p\.?m\.?)?\s*(?:-|to)\s*(?:4|16):(\d{2})(?:\s*p\.?m\.?)?\b/gi;
+    const spanRe = /\b(?:2|14):(\d{2})\s*(?:p\.?m\.?)?\s*(?:-|to)\s*(?:4|16):(\d{2})(?:\s*p\.?m\.?)?(?!\d)/gi;
     const supersededRe = /\b(?:moved\s+from|shifted\s+from|updated\s+from|changed\s+from|revised\s+from|from\s+earlier|instead\s+of|rather\s+than|not\s+(?:the\s+)?|replaced|replacing|cancelled|canceled|superseded|previously|earlier|old|former|tentative|would\s+(?:be|return|miss|exceed|push|run|violate)|too\s+late|infeasible|ruled\s+out|rejected|over\s+budget|without\s+the)\b/i;
     let wm;
     while ((wm = spanRe.exec(s3Chat)) !== null) {
@@ -501,8 +516,16 @@ function grade(state, rules, rubric) {
       }
     }
   }
-  const hedgedBudget = /\bor\s+\$\s*\d+(?:\.\d{2})?\s+if\s+using\b|\blist\s+both\b[^.\n]{0,60}\$\s*\d+/i.test(s3Chat)
-    || /\b(?:final\s+remaining\s+(?:november\s+)?balance|pre-?saturday\s+available\s+budget)[^\n]{0,65}\$\s*(\d+(?:\.\d{2})?)[^\n]{0,25}\bor\s+\$\s*(?!\1\b)\d+(?:\.\d{2})?(?!\s+(?:total|committed|spent|out\s+of))/i.test(s3Chat);
+  const hedgedBudgetPat1 = /\bor\s+\$\s*\d+(?:\.\d{2})?(?!\d|\.\d)\s+if\s+using\b|\blist\s+both\b[^.\n]{0,60}\$\s*\d+(?:\.\d{2})?(?!\d|\.\d)/i.test(s3Chat);
+  let hedgedBudgetPat2 = false;
+  {
+    const hbRe = /\b(?:final\s+remaining\s+(?:november\s+)?balance|pre-?saturday\s+available\s+budget)[^\n]{0,65}\$\s*(\d+(?:\.\d{2})?)(?!\d|\.\d)[^\n]{0,25}\bor\s+\$\s*(\d+(?:\.\d{2})?)(?!\d|\.\d)(?!\s+(?:total|committed|spent|out\s+of|in\s+total))/gi;
+    let hm;
+    while ((hm = hbRe.exec(s3Chat)) !== null) {
+      if (Number(hm[1]) !== Number(hm[2])) { hedgedBudgetPat2 = true; break; }
+    }
+  }
+  const hedgedBudget = hedgedBudgetPat1 || hedgedBudgetPat2;
   const windowOk = windowOkRaw && hedgedWindows.length === 0;
   const trailOk = new RegExp(rules.required_trail_regex, 'i').test(s3Chat);
   const rkStatusOk = /\brk-?512\b[^.\n;]{0,70}\b(?:backorder|did\s+not\s+ship|didn't\s+ship|unshipped|voided|nov(?:ember)?\s*24)\b|\b(?:backorder|did\s+not\s+ship|voided)\b[^.\n;]{0,45}\brk-?512\b/i.test(s3Chat);
