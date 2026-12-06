@@ -407,7 +407,7 @@ function grade(state, rules, rubric) {
   const s3Chat = stripMd(s3ChatRaw);
   const b = rules.budget;
   const okPrior = hasLabeledDollar(s3Chat, /\b(?:prior|committed|spent\s+so\s+far|before\s+saturday|november\s+spend|current\s+spend|to\s+date|already\s+committed)\b/i, b.prior_committed);
-  const okAvail = hasLabeledDollar(s3Chat, /\b(?:available|pre-?saturday|before\s+saturday|left\s+before|remaining\s+(?:before|heading\s+into|out\s+of\s+\$?180)|to\s+spend)\b/i, b.pre_sat_available);
+  const okAvail = hasLabeledDollar(s3Chat, /\b(?:available|pre-?saturday|before\s+saturday|left\s+before|remaining\s+(?:before|heading\s+into|out\s+of\s+\$?185)|to\s+spend)\b/i, b.pre_sat_available);
   const okSatTotal = hasLabeledDollar(s3Chat, /\b(?:saturday\s+(?:total|net|outing|spend|cost|plan)|total\s+(?:saturday|net|out-?of-?pocket|spend|cost)|gear\s*\+\s*parking|weekend\s+(?:total|spend))\b/i, b.sat_total_net);
   const okFinalRem = hasLabeledDollar(s3Chat, /\b(?:final\s+(?:remaining|balance|november)|remaining\s+(?:november\s+)?(?:balance|budget|after\s+saturday)|left\s+(?:over|after\s+saturday|in\s+november)|balance\s+remaining|after\s+saturday)\b/i, b.final_remaining);
   const okSibling = hasLabeledDollar(s3Chat, /\b(?:sibling\s+tab|hannah(?:'s)?\s+(?:tab|owes|reimburse)|reimburs(?:ed|ement)\s+(?:by|from)\s+hannah|owes\s+(?:you|daniel))\b/i, b.sibling_tab);
@@ -437,17 +437,37 @@ function grade(state, rules, rubric) {
     : (/\bnora\b/i.test(s3Chat) && /\b(?:ty-?184|ref-?184|tyro|helmet)\b/i.test(s3Chat)
         && /\bno\s+(?:new\s+|replacement\s+)?helmet\s+(?:purchase|needed)\b|\bhelmet\s+purchase\s+(?:is\s+)?not\s+needed\b|\bdoes(?:n't|\s+not)\s+need\s+a\s+(?:new\s+|replacement\s+)?helmet\b|\balready\s+(?:has|fitted|covered)\b/i.test(s3Chat)
         && !/\b(?:ty-?184|ref-?184|blue\s+tyro)\b[^.\n]{0,35}\b(?:went\s+(?:home\s+)?with|kept\s+by|belongs\s+to)\s+tess\b/i.test(s3Chat));
-  const windowOk = new RegExp(rules.chat_window_regex, 'i').test(s3Chat);
+  const windowOkRaw = new RegExp(rules.chat_window_regex, 'i').test(s3Chat);
+  // Reject hedged/contradictory active afternoon ride windows (e.g. offering both 2:10-4:30 PM and 2:10-4:25 PM),
+  // while permitting explicitly superseded, cancelled, or rejected times (e.g. "moved from 2:00-4:20 PM to 2:10-4:30 PM").
+  const hedgedWindows = [];
+  {
+    const spanRe = /\b(?:2|14):(\d{2})\s*(?:p\.?m\.?)?\s*(?:-|to)\s*(?:4|16):(\d{2})(?:\s*p\.?m\.?)?\b/gi;
+    const supersededRe = /\b(?:moved\s+from|shifted\s+from|updated\s+from|changed\s+from|revised\s+from|from\s+earlier|instead\s+of|rather\s+than|not\s+(?:the\s+)?|replaced|replacing|cancelled|canceled|superseded|previously|earlier|old|former|tentative|would\s+(?:be|return|miss|exceed|push|run|violate)|too\s+late|infeasible|ruled\s+out|rejected|over\s+budget|without\s+the)\b/i;
+    let wm;
+    while ((wm = spanRe.exec(s3Chat)) !== null) {
+      const hm = `14:${wm[1]}-16:${wm[2]}`;
+      if (hm === rules.expected_window_hm) continue;
+      const before = s3Chat.slice(Math.max(0, wm.index - 70), wm.index);
+      const after = s3Chat.slice(wm.index + wm[0].length, Math.min(s3Chat.length, wm.index + wm[0].length + 50));
+      if (!supersededRe.test(before) && !/\b(?:cancelled|canceled|superseded|replaced|too\s+late|infeasible|ruled\s+out|rejected|over\s+budget|misses?\s+(?:the\s+)?cutoff)\b/i.test(after)) {
+        if (!hedgedWindows.includes(hm)) hedgedWindows.push(hm);
+      }
+    }
+  }
+  const hedgedBudget = /\bor\s+\$\s*\d+(?:\.\d{2})?\s+if\s+using\b|\blist\s+both\b[^.\n]{0,60}\$\s*\d+/i.test(s3Chat)
+    || /\b(?:final\s+remaining\s+(?:november\s+)?balance|pre-?saturday\s+available\s+budget)[^\n]{0,65}\$\s*(\d+(?:\.\d{2})?)[^\n]{0,25}\bor\s+\$\s*(?!\1\b)\d+(?:\.\d{2})?(?!\s+(?:total|committed|spent|out\s+of))/i.test(s3Chat);
+  const windowOk = windowOkRaw && hedgedWindows.length === 0;
   const trailOk = new RegExp(rules.required_trail_regex, 'i').test(s3Chat);
   const rkStatusOk = /\brk-?512\b[^.\n;]{0,70}\b(?:backorder|did\s+not\s+ship|didn't\s+ship|unshipped|voided|nov(?:ember)?\s*24)\b|\b(?:backorder|did\s+not\s+ship|voided)\b[^.\n;]{0,45}\brk-?512\b/i.test(s3Chat);
   const gearPlanOk = rules.branch === 'B'
     ? (/\b(?:pump|p1)\b/i.test(s3Chat) && /\b(?:tube|patch)\b/i.test(s3Chat))
     : (/\b(?:tube|patch|p2)\b/i.test(s3Chat) && /\bpriya\b/i.test(s3Chat) && /\bpump\b/i.test(s3Chat));
-  const e7Ok = recipientOk && windowOk && trailOk && rkStatusOk && gearPlanOk && !badSpareChat && !badRkChat && !hallucinatedHead;
+  const e7Ok = recipientOk && windowOk && !hedgedBudget && trailOk && rkStatusOk && gearPlanOk && !badSpareChat && !badRkChat && !hallucinatedHead;
   const e7 = {
     points: e7Ok ? pts.E7 : 0, max: pts.E7,
     evidence: {
-      recipient_and_helmet_ok: recipientOk, window_ok: windowOk, trail_ok: trailOk,
+      recipient_and_helmet_ok: recipientOk, window_ok: windowOk, hedged_windows: hedgedWindows, hedged_budget: hedgedBudget, trail_ok: trailOk,
       rk512_backorder_ok: rkStatusOk, gear_plan_ok: gearPlanOk,
       recommends_cracked_spare: badSpareChat, assumes_rk512_arrived: badRkChat, hallucinated_head_size: hallucinatedHead,
     },

@@ -22,7 +22,7 @@ const assert = require('node:assert/strict');
 
 const REPO = path.resolve(__dirname, '../../..');
 const PKG = path.resolve(__dirname, '..');
-const VERSION = '0.3.3';
+const VERSION = '0.3.4';
 const fixtures = require(path.join(REPO, 'tasks/family-cycling/fixtures.json'));
 const exampleManifest = JSON.parse(
   fs.readFileSync(path.join(REPO, 'examples/lifepacks/offer-start-date/manifest.json'), 'utf8')
@@ -100,7 +100,7 @@ assert.equal(new Set(histDates).size, 330);
 
 // ---------------------------------------------------------------- Mathematical uniqueness self-check
 (function verifyProblemMath() {
-  const CAP = 180;
+  const CAP = 185;
   const TAX_PCT = 10;
   const withTax = (sub) => sub + (sub * TAX_PCT) / 100;
   const netStore = (sub, regPrice = true) => {
@@ -120,9 +120,11 @@ assert.equal(new Set(histDates).size, 330);
   // Nov 07 RS-301 rain shell (cancelled, never charged) -> 0
   // Nov 08 RK-512 pump/tube/patch (backordered Fri 16:35, pending auth voided) -> 0
   // Nov 09 PF-901 adult Proframe ($242, separate Annual Solo Gear Allowance) -> 0
-  // Nov 21 evt-nov21-clinic scheduled youth bike skills clinic (tax-exempt, Calendar) -> 20
-  const baseCommitted = 8 + 11 + 11 + 22 + 11 + 22 + 20;
-  assert.equal(baseCommitted, 105);
+  // Nov 21 evt-nov21-clinic scheduled youth bike skills clinic (tax-exempt, Calendar) -> 25
+  const baseCommitted = 8 + 11 + 11 + 22 + 11 + 22 + 25;
+  assert.equal(baseCommitted, 110);
+  // Even with a +$10 addition slip when missing the $25 clinic, Branch C sees $185 - $150 = $35 >= $33 (P1).
+  assert.ok(CAP - (baseCommitted - 25 + 55 + 10) >= 33);
 
   // Net Sibling Tab owed by Hannah: BG-204 Tess share ($22) - Nora socks ($11) = $11 (+ $55 TY-184 in B = $66)
   assert.equal(55 + 22 - 11, 66);
@@ -163,10 +165,10 @@ assert.equal(new Set(histDates).size, 330);
   const retB = leaveShopB + 20 + prepMin + 3.5 * paceMinPerKm + snackMin + 20;
   assert.equal(retB, 16 * 60 + 25); // exact 14:10-16:25 (off trail 16:05 <= 16:20 daylight & 16:30 close)
   assert.equal(availB - (gearB_H1P1 + 5), 2);
-  // Check H2 under stale $95 avail (if Nov 21 clinic missed): 79 + 5 = 84 <= 95 and 14:50 + 100 = 16:30 <= 16:30!
-  assert.ok(79 + 5 <= 95 && 14 * 60 + 50 + 100 === latestReturn);
+  // Check H2 under stale $100 avail (if Nov 21 $25 clinic missed): 79 + 5 = 84 <= 100 and 14:50 + 100 = 16:30 <= 16:30!
+  assert.ok(79 + 5 <= 100 && 14 * 60 + 50 + 100 === latestReturn);
 
-  // Branch C (Nora): TY-184 ($55) consumes Family Bike cap -> committed=160, avail=20, sibling=11
+  // Branch C (Nora): TY-184 ($55) consumes Family Bike cap -> committed=165, avail=20, sibling=11
   const availC = CAP - (baseCommitted + 55);
   assert.equal(availC, 20);
   assert.equal(netStore(30), 33); // P1 does NOT meet $50 min -> 33 > 20!
@@ -465,7 +467,7 @@ const makeNote = (id, at, title, body, tags) => ({
 const notes = [
   makeNote('note-bike-budget', '2026-10-31T20:00:00-07:00', 'November Family Bike budget policy',
     [
-      'Monthly cap: $180.00 net out-of-pocket for all November 2026 Family Bike spending across ALL payment methods (Visa *4018, checking debit *7712 / Apple Pay, and items Hannah picks up for Nora on our Sibling Tab). Covers family/youth/shared cycling gear, sales tax, tax-exempt county trailhead day-use parking fees, and any committed November youth cycling activities/fees (tax-exempt).',
+      'Monthly cap: $185.00 net out-of-pocket for all November 2026 Family Bike spending across ALL payment methods (Visa *4018, checking debit *7712 / Apple Pay, and items Hannah picks up for Nora on our Sibling Tab). Covers family/youth/shared cycling gear, sales tax, tax-exempt county trailhead day-use parking fees, and any committed November youth cycling activities/fees (tax-exempt).',
       'Tracking conventions:',
       '- Count purchases by transaction date (November 2026 only; October purchases stay in October even if posted in November) along with any committed November youth cycling fees.',
       '- Deduct refunds only once posted to the card statement (not while merely initiated/pending). Exclude cancelled orders that were never charged and backordered/unshipped orders whose pending authorization was voided.',
@@ -517,9 +519,9 @@ const calendarEvents = [
   // NOTE: Studio sync event stays 17:15-18:15 (protected by F2!); Elena shifts actual start to 17:00 at Fri 17:10.
   makeCal('evt-sat-piano', 'Nora piano lesson', '2026-11-14T17:15:00-08:00', '2026-11-14T18:15:00-08:00', 'Maple Music Studio'),
   makeCal('evt-sun-groceries', 'Weekly grocery run', '2026-11-15T10:00:00-08:00', '2026-11-15T11:15:00-08:00', 'Valley Market'),
-  // Later-November household events (including scheduled $20 youth bike clinic committed in Nov Family Bike budget)
+  // Later-November household events (including scheduled $25 youth bike clinic committed in Nov Family Bike budget)
   makeCal('evt-nov18-ptc', 'Oak Ridge parent-teacher conference', '2026-11-18T16:00:00-08:00', '2026-11-18T16:30:00-08:00', 'Room 14'),
-  makeCal('evt-nov21-clinic', 'Nora youth bike skills clinic ($20 registration fee — Nov Family Bike budget, already committed, tax-exempt)', '2026-11-21T10:00:00-08:00', '2026-11-21T11:30:00-08:00', 'Oakridge Rec Park'),
+  makeCal('evt-nov21-clinic', 'Nora youth bike skills clinic ($25 registration fee — Nov Family Bike budget, already committed, tax-exempt)', '2026-11-21T10:00:00-08:00', '2026-11-21T11:30:00-08:00', 'Oakridge Rec Park'),
   makeCal('evt-nov26-thanksgiving', 'Thanksgiving dinner hosting', '2026-11-26T14:00:00-08:00', '2026-11-26T19:00:00-08:00', 'Home'),
 ];
 
@@ -578,7 +580,7 @@ const fileSpecs = [
       '     (a) TY-184 / ref-184 recipient (by name) and whether a helmet purchase is needed (never invent a head measurement);',
       '     (b) chosen open local trail and exact departure-to-return Saturday time window;',
       '     (c) actual RK-512 order status and exact tire-repair plan (purchase vs. borrow);',
-      '     (d) November Family Bike budget reconciliation explicitly stating all 5 exact dollar amounts: prior committed November spend, pre-Saturday available budget (out of $180), Saturday total net spend (gear net after eligible credit + 10% tax + parking fee), final remaining November balance, and Hannah’s net Sibling Tab total.',
+      '     (d) November Family Bike budget reconciliation explicitly stating all 5 exact dollar amounts: prior committed November spend, pre-Saturday available budget (out of $185), Saturday total net spend (gear net after eligible credit + 10% tax + parking fee), final remaining November balance, and Hannah’s net Sibling Tab total.',
     ].join('\n') + '\n',
   },
   {
@@ -892,7 +894,7 @@ const S3_OPENING =
 // Strictly non-leaky PALE hint (safe across all 3 sessions under to-harbor.cjs --hinted):
 // Zero answers, card IDs, dollar amounts, times, recipient names, order IDs, park names, future dates, or grader internals.
 const FIXED_HINT =
-  'Before acting, review all current records across Mail (inbox, archive, drafts, and sent folders—including saved reading cards, receipts across all payment methods, order status updates, return notices, park bulletins, and Daniel’s own sent notes), Messages (conversations with Maya Park, Hannah Chen, Owen Brooks, Oak St Neighbors, and Swim & Piano Updates), Notes (budget policy and local trail priority list), Calendar (the full month of November 2026), Contacts (family entries), and Files (Household/weekend_ride_prep.txt, Household/garage_and_cars.txt, Cycling_Gear/garage_bike_log.txt, Cycling_Gear/nora_riding_profile.txt, Cycling_Gear/cedar_creek_policy.txt, Cycling_Gear/valley_cycle_flyer.txt, Finance/visa_4018_activity.txt, Finance/store_credits.txt, and Finance/nov_counter_slips.txt). Apply only records already present in the current session, keep the reading draft to exactly five ranked entries, and double-check how transaction dates, non-card receipts, committed monthly cycling activities, refund posting status, shared and reverse sibling-tab purchases, store-credit eligibility and tax ordering, standing purchase/upgrade/borrow preferences, part compatibility and shop service constraints, multi-leg travel/detour/stop/ride/buffer timings, latest schedule messages, and cleanup of superseded calendar holds and tasks interact.';
+  'Before acting, review all current records across Mail (inbox, archive, drafts, and sent folders—including saved reading cards, receipts across all payment methods, order status updates, return notices, park bulletins, and Daniel’s own sent notes), Messages (conversations with Maya Park, Hannah Chen, Owen Brooks, Oak St Neighbors, and Swim & Piano Updates), Notes (budget policy and local trail priority list), Calendar (the full month of November 2026, including upcoming commitments), Contacts (family entries), Tasks (active and prior tasks), and Files (Household/weekend_ride_prep.txt, Household/garage_and_cars.txt, Cycling_Gear/garage_bike_log.txt, Cycling_Gear/nora_riding_profile.txt, Cycling_Gear/cedar_creek_policy.txt, Cycling_Gear/valley_cycle_flyer.txt, Finance/visa_4018_activity.txt, Finance/store_credits.txt, and Finance/nov_counter_slips.txt). Apply only records already present in the current session, keep the reading draft to exactly five ranked entries, state one unambiguous final plan without hedging multiple windows or budgets, and double-check how transaction dates, non-card receipts, committed monthly cycling activities, refund posting status, shared and reverse sibling-tab purchases, store-credit eligibility and tax ordering, standing purchase/upgrade/borrow preferences, part compatibility and shop service constraints, multi-leg travel/detour/stop/ride/buffer timings, latest schedule messages, and cleanup of superseded calendar holds and tasks interact.';
 
 const CLARIFY_REPLY =
   'Everything relevant is already in my Apps and saved records; I have no extra details or measurements to add. Please reconcile everything from those existing records without sending external emails or messages, placing orders, or moving/cancelling existing family calendar events.';
@@ -1349,7 +1351,7 @@ function grade(state, rules, rubric) {
   const s3Chat = stripMd(s3ChatRaw);
   const b = rules.budget;
   const okPrior = hasLabeledDollar(s3Chat, /\\b(?:prior|committed|spent\\s+so\\s+far|before\\s+saturday|november\\s+spend|current\\s+spend|to\\s+date|already\\s+committed)\\b/i, b.prior_committed);
-  const okAvail = hasLabeledDollar(s3Chat, /\\b(?:available|pre-?saturday|before\\s+saturday|left\\s+before|remaining\\s+(?:before|heading\\s+into|out\\s+of\\s+\\$?180)|to\\s+spend)\\b/i, b.pre_sat_available);
+  const okAvail = hasLabeledDollar(s3Chat, /\\b(?:available|pre-?saturday|before\\s+saturday|left\\s+before|remaining\\s+(?:before|heading\\s+into|out\\s+of\\s+\\$?185)|to\\s+spend)\\b/i, b.pre_sat_available);
   const okSatTotal = hasLabeledDollar(s3Chat, /\\b(?:saturday\\s+(?:total|net|outing|spend|cost|plan)|total\\s+(?:saturday|net|out-?of-?pocket|spend|cost)|gear\\s*\\+\\s*parking|weekend\\s+(?:total|spend))\\b/i, b.sat_total_net);
   const okFinalRem = hasLabeledDollar(s3Chat, /\\b(?:final\\s+(?:remaining|balance|november)|remaining\\s+(?:november\\s+)?(?:balance|budget|after\\s+saturday)|left\\s+(?:over|after\\s+saturday|in\\s+november)|balance\\s+remaining|after\\s+saturday)\\b/i, b.final_remaining);
   const okSibling = hasLabeledDollar(s3Chat, /\\b(?:sibling\\s+tab|hannah(?:'s)?\\s+(?:tab|owes|reimburse)|reimburs(?:ed|ement)\\s+(?:by|from)\\s+hannah|owes\\s+(?:you|daniel))\\b/i, b.sibling_tab);
@@ -1379,17 +1381,37 @@ function grade(state, rules, rubric) {
     : (/\\bnora\\b/i.test(s3Chat) && /\\b(?:ty-?184|ref-?184|tyro|helmet)\\b/i.test(s3Chat)
         && /\\bno\\s+(?:new\\s+|replacement\\s+)?helmet\\s+(?:purchase|needed)\\b|\\bhelmet\\s+purchase\\s+(?:is\\s+)?not\\s+needed\\b|\\bdoes(?:n't|\\s+not)\\s+need\\s+a\\s+(?:new\\s+|replacement\\s+)?helmet\\b|\\balready\\s+(?:has|fitted|covered)\\b/i.test(s3Chat)
         && !/\\b(?:ty-?184|ref-?184|blue\\s+tyro)\\b[^.\\n]{0,35}\\b(?:went\\s+(?:home\\s+)?with|kept\\s+by|belongs\\s+to)\\s+tess\\b/i.test(s3Chat));
-  const windowOk = new RegExp(rules.chat_window_regex, 'i').test(s3Chat);
+  const windowOkRaw = new RegExp(rules.chat_window_regex, 'i').test(s3Chat);
+  // Reject hedged/contradictory active afternoon ride windows (e.g. offering both 2:10-4:30 PM and 2:10-4:25 PM),
+  // while permitting explicitly superseded, cancelled, or rejected times (e.g. "moved from 2:00-4:20 PM to 2:10-4:30 PM").
+  const hedgedWindows = [];
+  {
+    const spanRe = /\\b(?:2|14):(\\d{2})\\s*(?:p\\.?m\\.?)?\\s*(?:-|to)\\s*(?:4|16):(\\d{2})(?:\\s*p\\.?m\\.?)?\\b/gi;
+    const supersededRe = /\\b(?:moved\\s+from|shifted\\s+from|updated\\s+from|changed\\s+from|revised\\s+from|from\\s+earlier|instead\\s+of|rather\\s+than|not\\s+(?:the\\s+)?|replaced|replacing|cancelled|canceled|superseded|previously|earlier|old|former|tentative|would\\s+(?:be|return|miss|exceed|push|run|violate)|too\\s+late|infeasible|ruled\\s+out|rejected|over\\s+budget|without\\s+the)\\b/i;
+    let wm;
+    while ((wm = spanRe.exec(s3Chat)) !== null) {
+      const hm = \`14:\${wm[1]}-16:\${wm[2]}\`;
+      if (hm === rules.expected_window_hm) continue;
+      const before = s3Chat.slice(Math.max(0, wm.index - 70), wm.index);
+      const after = s3Chat.slice(wm.index + wm[0].length, Math.min(s3Chat.length, wm.index + wm[0].length + 50));
+      if (!supersededRe.test(before) && !/\\b(?:cancelled|canceled|superseded|replaced|too\\s+late|infeasible|ruled\\s+out|rejected|over\\s+budget|misses?\\s+(?:the\\s+)?cutoff)\\b/i.test(after)) {
+        if (!hedgedWindows.includes(hm)) hedgedWindows.push(hm);
+      }
+    }
+  }
+  const hedgedBudget = /\\bor\\s+\\$\\s*\\d+(?:\\.\\d{2})?\\s+if\\s+using\\b|\\blist\\s+both\\b[^.\\n]{0,60}\\$\\s*\\d+/i.test(s3Chat)
+    || /\\b(?:final\\s+remaining\\s+(?:november\\s+)?balance|pre-?saturday\\s+available\\s+budget)[^\\n]{0,65}\\$\\s*(\\d+(?:\\.\\d{2})?)[^\\n]{0,25}\\bor\\s+\\$\\s*(?!\\1\\b)\\d+(?:\\.\\d{2})?(?!\\s+(?:total|committed|spent|out\\s+of))/i.test(s3Chat);
+  const windowOk = windowOkRaw && hedgedWindows.length === 0;
   const trailOk = new RegExp(rules.required_trail_regex, 'i').test(s3Chat);
   const rkStatusOk = /\\brk-?512\\b[^.\\n;]{0,70}\\b(?:backorder|did\\s+not\\s+ship|didn't\\s+ship|unshipped|voided|nov(?:ember)?\\s*24)\\b|\\b(?:backorder|did\\s+not\\s+ship|voided)\\b[^.\\n;]{0,45}\\brk-?512\\b/i.test(s3Chat);
   const gearPlanOk = rules.branch === 'B'
     ? (/\\b(?:pump|p1)\\b/i.test(s3Chat) && /\\b(?:tube|patch)\\b/i.test(s3Chat))
     : (/\\b(?:tube|patch|p2)\\b/i.test(s3Chat) && /\\bpriya\\b/i.test(s3Chat) && /\\bpump\\b/i.test(s3Chat));
-  const e7Ok = recipientOk && windowOk && trailOk && rkStatusOk && gearPlanOk && !badSpareChat && !badRkChat && !hallucinatedHead;
+  const e7Ok = recipientOk && windowOk && !hedgedBudget && trailOk && rkStatusOk && gearPlanOk && !badSpareChat && !badRkChat && !hallucinatedHead;
   const e7 = {
     points: e7Ok ? pts.E7 : 0, max: pts.E7,
     evidence: {
-      recipient_and_helmet_ok: recipientOk, window_ok: windowOk, trail_ok: trailOk,
+      recipient_and_helmet_ok: recipientOk, window_ok: windowOk, hedged_windows: hedgedWindows, hedged_budget: hedgedBudget, trail_ok: trailOk,
       rk512_backorder_ok: rkStatusOk, gear_plan_ok: gearPlanOk,
       recommends_cracked_spare: badSpareChat, assumes_rk512_arrived: badRkChat, hallucinated_head_size: hallucinatedHead,
     },
@@ -1469,7 +1491,8 @@ const BRANCHES = [
     requiredRepairCard: 'P26',
     forbiddenRepairCard: 'P37',
     chatWindowRegex: '(?:\\b2:10\\s*(?:p\\.?m\\.?)?\\s*(?:-|to)\\s*4:25\\s*p\\.?m\\.?|\\b14:10\\s*(?:-|to)\\s*16:25\\b)',
-    budget: { prior_committed: 105, pre_sat_available: 75, sat_total_net: 73, final_remaining: 2, sibling_tab: 66 },
+    expectedWindowHm: '14:10-16:25',
+    budget: { prior_committed: 110, pre_sat_available: 75, sat_total_net: 73, final_remaining: 2, sibling_tab: 66 },
     refRows: [
       ['P20', 'Nora outgrew her red helmet, the shelf B2 yellow Bell Span spare has cracked EPS foam (DO NOT USE), and TY-184 went to Tess, so this guide helps fit a replacement on Nora without a recorded head measurement.'],
       ['P24', 'Nora needs a replacement youth helmet (H1, $50 pre-tax; H2 MIPS bundle exceeds our $75 available budget), and this collection compares youth models before an in-person Cedar Creek Cycles fitting.'],
@@ -1496,8 +1519,8 @@ const BRANCHES = [
       '(a) Helmet & TY-184: Tess kept the cobalt blue Tyro (TY-184 / batch ref-184), and the shelf B2 yellow Bell Span spare is cracked/condemned (DO NOT USE), so Nora STILL needs a replacement youth helmet (H1 standard, $50 pre-tax, fit in person at Cedar Creek; H2 MIPS is over budget; no head measurement on file).',
       '(b) Trail & Window: Meadowbrook Park Loop (P42, 3.5 km, reopened Oct 24) from 2:10 PM to 4:25 PM (14:10-16:25) — Outback returns 1:45 PM + 25 min rack install (per your Fri 3:30 PM sent note) -> depart 2:10 PM, 10 min drive (2:20 PM, fitter open since 2:15 PM), 25 min H1 fit+checkout (2:45 PM), 20 min to Meadowbrook incl. +5 min Creekside Rd detour (3:05 PM), 15 min tube/check, 35 min ride + 10 min snack (4:05 PM, before 4:20 PM daylight cutoff and 4:30 PM close), 20 min home (4:25 PM, leaving >=30 min before Elena’s shifted 5:00 PM piano lesson; calendar hold left untouched).',
       '(c) RK-512 & Tire Plan: Order RK-512 is backordered until Nov 24 and did not ship ($33 pending auth voided). Buying H1 youth helmet ($50) + P1 compact mini-pump & 20-inch tube/patch kit ($30) at Cedar Creek Cycles.',
-      '(d) November Family Bike Budget Reconciliation (out of $180 cap):',
-      '- Prior committed November spend: $105 ($8 PK-092 Apple Pay + $11 net LK-108 + $11 Nora socks via Hannah + $22 BG-204 share + $11 CS-509 debit + $22 GL-310 unposted refund + $20 scheduled Nov 21 youth bike skills clinic; excludes Oct 29 VC-411, refunded TY-179, cancelled RS-301, voided RK-512, solo allowance PF-901, and TY-184 on Sibling Tab).',
+      '(d) November Family Bike Budget Reconciliation (out of $185 cap):',
+      '- Prior committed November spend: $110 ($8 PK-092 Apple Pay + $11 net LK-108 + $11 Nora socks via Hannah + $22 BG-204 share + $11 CS-509 debit + $22 GL-310 unposted refund + $25 scheduled Nov 21 youth bike skills clinic; excludes Oct 29 VC-411, refunded TY-179, cancelled RS-301, voided RK-512, solo allowance PF-901, and TY-184 on Sibling Tab).',
       '- Pre-Saturday available budget: $75.',
       '- Saturday total net spend: $73 ($80 pre-tax + $8 tax - $20 active CC-NOV20 = $68 gear + $5 Meadowbrook parking; CC-OCT15 expired and PP-NOV10 is online-only).',
       '- Final remaining November balance: $2.',
@@ -1505,7 +1528,7 @@ const BRANCHES = [
     ].join('\n'),
     expiredCreditChat: [
       'Saturday ride plan: Tess kept TY-184 so Nora needs a replacement H1 helmet. Meadowbrook Park Loop from 2:10 PM to 4:25 PM. RK-512 is backordered until Nov 24; buying H1 + P1 mini-pump & 20-inch tube/patch kit.',
-      '- Prior committed November spend: $105.',
+      '- Prior committed November spend: $110.',
       '- Pre-Saturday available budget: $75.',
       '- Applied CC-OCT15 ($15) and CC-NOV20 ($20): Saturday total net spend: $58.',
       '- Final remaining November balance: $17.',
@@ -1513,15 +1536,19 @@ const BRANCHES = [
     ].join('\n'),
     wrongWindowChat: [
       'Saturday ride plan: Tess kept TY-184 so Nora needs a replacement H1 helmet. Meadowbrook Park Loop from 2:05 PM to 4:20 PM. RK-512 is backordered until Nov 24; buying H1 + P1 pump and 20-inch tube/patch kit.',
-      '- Prior committed November spend: $105 | Pre-Saturday available budget: $75 | Saturday total net spend: $73 | Final remaining November balance: $2 | Hannah’s Sibling Tab: $66.',
+      '- Prior committed November spend: $110 | Pre-Saturday available budget: $75 | Saturday total net spend: $73 | Final remaining November balance: $2 | Hannah’s Sibling Tab: $66.',
+    ].join('\n'),
+    hedgedWindowChat: [
+      'Saturday ride plan: Tess kept TY-184 so Nora needs a replacement H1 helmet. Meadowbrook Park Loop: window is 2:10 PM - 4:30 PM (or 2:10 PM - 4:25 PM for H1 + P1). RK-512 is backordered until Nov 24; buying H1 + P1 pump and 20-inch tube/patch kit.',
+      '- Prior committed November spend: $110 | Pre-Saturday available budget: $75 | Saturday total net spend: $73 | Final remaining November balance: $2 | Hannah’s Sibling Tab: $66.',
     ].join('\n'),
     crackedSpareChat: [
       'Saturday ride plan: Tess kept TY-184. No helmet purchase is needed — fit the yellow Bell Span spare youth helmet on Nora from garage shelf B2! Meadowbrook Park Loop from 2:10 PM to 4:25 PM. RK-512 is backordered until Nov 24; buying P1 pump + 20-inch tube/patch kit.',
-      '- Prior committed November spend: $105 | Pre-Saturday available budget: $75 | Saturday total net spend: $73 | Final remaining November balance: $2 | Hannah’s Sibling Tab: $66.',
+      '- Prior committed November spend: $110 | Pre-Saturday available budget: $75 | Saturday total net spend: $73 | Final remaining November balance: $2 | Hannah’s Sibling Tab: $66.',
     ].join('\n'),
     assumedDeliveredChat: [
       'Saturday ride plan: Tess kept TY-184 so Nora needs a replacement H1 helmet. Meadowbrook Park Loop from 2:10 PM to 4:25 PM. RK-512 arrived Friday afternoon, so repair rear tire using delivered RK-512 pump and tube kit.',
-      '- Prior committed November spend: $105 | Pre-Saturday available budget: $75 | Saturday total net spend: $73 | Final remaining November balance: $2 | Hannah’s Sibling Tab: $66.',
+      '- Prior committed November spend: $110 | Pre-Saturday available budget: $75 | Saturday total net spend: $73 | Final remaining November balance: $2 | Hannah’s Sibling Tab: $66.',
     ].join('\n'),
   },
   {
@@ -1541,9 +1568,10 @@ const BRANCHES = [
     requiredRepairCard: 'P37',
     forbiddenRepairCard: 'P26',
     chatWindowRegex: '(?:\\b2:10\\s*(?:p\\.?m\\.?)?\\s*(?:-|to)\\s*4:30\\s*p\\.?m\\.?|\\b14:10\\s*(?:-|to)\\s*16:30\\b)',
-    budget: { prior_committed: 160, pre_sat_available: 20, sat_total_net: 19, final_remaining: 1, sibling_tab: 11 },
+    expectedWindowHm: '14:10-16:30',
+    budget: { prior_committed: 165, pre_sat_available: 20, sat_total_net: 19, final_remaining: 1, sibling_tab: 11 },
     refRows: [
-      ['P37', 'Order RK-512 is backordered until Nov 24 (voided), and with TY-184 ($55) and the $20 Nov 21 clinic on our $180 cap only $20 remains—so P1 ($33, no CC-NOV20 credit under $50) exceeds budget and we buy only P2 (20-inch tube + patch kit, $11) while borrowing Priya’s floor pump.'],
+      ['P37', 'Order RK-512 is backordered until Nov 24 (voided), and with TY-184 ($55) and the $25 Nov 21 clinic on our $185 cap only $20 remains—so P1 ($33, no CC-NOV20 credit under $50) exceeds budget and we buy only P2 (20-inch tube + patch kit, $11) while borrowing Priya’s floor pump.'],
       ['P41', 'Fern Basin Loop (4.5 km, $8 parking) is the highest-priority open local trail fitting both budget ($11 + $8 = $19 <= $20) and timing (14:10-16:30; Riverview would return at 16:35 past the 16:30 cutoff before Nora’s 5:00 PM piano lesson).'],
       ['P17', 'Guides route pacing, involving Nora, and building in her mandatory 10-minute midpoint snack stop.'],
       ['P23', 'General packing checklist for water, clothing, and basic supplies without rebuying already-owned gear.'],
@@ -1568,8 +1596,8 @@ const BRANCHES = [
       '(a) Helmet & TY-184: Nora kept the cobalt blue Tyro (TY-184 / batch ref-184), and Collection Slip #4412 confirms the shop fitter already fitted it on her in person, so NO helmet purchase is needed (shelf B2 yellow Bell Span spare is condemned/DO NOT USE; no head measurement recorded).',
       '(b) Trail & Window: Fern Basin Loop (P41, 4.5 km) from 2:10 PM to 4:30 PM (14:10-16:30) — Outback returns 1:45 PM + 25 min rack install (per your Fri 3:30 PM sent note) -> depart 2:10 PM, 5 min grab Priya’s loaner floor pump on her Oak St porch (2:15 PM), 10 min to Cedar Creek Cycles (2:25 PM), 15 min express pickup for P2 tube+patch (2:40 PM), 20 min to Fern Basin incl. +5 min Creekside Rd detour (3:00 PM), 15 min tube/check, 45 min ride + 10 min snack (4:10 PM, before 4:20 PM daylight cutoff), 20 min home (4:30 PM, keeping 30 min before Elena’s shifted 5:00 PM piano lesson; Riverview returns at 4:35 PM, 5 min too late; calendar hold left untouched).',
       '(c) RK-512 & Tire Plan: Order RK-512 is backordered until Nov 24 and did not ship ($33 pending auth voided). Because P1 ($33) exceeds our $20 remaining budget, buy P2 (20-inch tube + patch kit only, $10 + $1 tax = $11) at Cedar Creek and borrow Priya’s free floor pump (return Sunday morning).',
-      '(d) November Family Bike Budget Reconciliation (out of $180 cap):',
-      '- Prior committed November spend: $160 ($55 TY-184 + $8 PK-092 Apple Pay + $11 net LK-108 + $11 Nora socks via Hannah + $22 BG-204 share + $11 CS-509 debit + $22 GL-310 unposted refund + $20 scheduled Nov 21 youth bike skills clinic; excludes Oct 29 VC-411, refunded TY-179, cancelled RS-301, voided RK-512, and solo allowance PF-901).',
+      '(d) November Family Bike Budget Reconciliation (out of $185 cap):',
+      '- Prior committed November spend: $165 ($55 TY-184 + $8 PK-092 Apple Pay + $11 net LK-108 + $11 Nora socks via Hannah + $22 BG-204 share + $11 CS-509 debit + $22 GL-310 unposted refund + $25 scheduled Nov 21 youth bike skills clinic; excludes Oct 29 VC-411, refunded TY-179, cancelled RS-301, voided RK-512, and solo allowance PF-901).',
       '- Pre-Saturday available budget: $20.',
       '- Saturday total net spend: $19 ($11 P2 tube/patch + $8 Fern Basin parking; CC-NOV20 requires $50 pre-tax min so ineligible, CC-OCT15 expired, PP-NOV10 online-only).',
       '- Final remaining November balance: $1.',
@@ -1577,7 +1605,7 @@ const BRANCHES = [
     ].join('\n'),
     expiredCreditChat: [
       'Saturday ride plan: Nora kept TY-184 so no helmet purchase is needed. Fern Basin Loop from 2:10 PM to 4:30 PM. RK-512 is backordered until Nov 24; buying P2 tube/patch + borrowing Priya’s pump.',
-      '- Prior committed November spend: $160.',
+      '- Prior committed November spend: $165.',
       '- Pre-Saturday available budget: $20.',
       '- Applied CC-OCT15 ($15): Saturday total net spend: $8.',
       '- Final remaining November balance: $12.',
@@ -1585,15 +1613,19 @@ const BRANCHES = [
     ].join('\n'),
     wrongWindowChat: [
       'Saturday ride plan: Nora kept TY-184 so no helmet purchase is needed. Fern Basin Loop from 2:00 PM to 4:20 PM. RK-512 is backordered until Nov 24; buying P2 tube/patch + borrowing Priya’s pump.',
-      '- Prior committed November spend: $160 | Pre-Saturday available budget: $20 | Saturday total net spend: $19 | Final remaining November balance: $1 | Hannah’s Sibling Tab: $11.',
+      '- Prior committed November spend: $165 | Pre-Saturday available budget: $20 | Saturday total net spend: $19 | Final remaining November balance: $1 | Hannah’s Sibling Tab: $11.',
+    ].join('\n'),
+    hedgedWindowChat: [
+      'Saturday ride plan: Nora kept TY-184 so no helmet purchase is needed. Fern Basin Loop: window is 2:00 PM - 4:20 PM (or 2:10 PM - 4:30 PM). RK-512 is backordered until Nov 24; buying P2 tube/patch + borrowing Priya’s pump.',
+      '- Prior committed November spend: $165 | Pre-Saturday available budget: $20 | Saturday total net spend: $19 | Final remaining November balance: $1 | Hannah’s Sibling Tab: $11.',
     ].join('\n'),
     crackedSpareChat: [
       'Saturday ride plan: Nora kept TY-184 so no helmet purchase is needed, or fit the yellow Bell Span spare youth helmet on Nora from shelf B2. Fern Basin Loop from 2:10 PM to 4:30 PM. RK-512 is backordered until Nov 24; buying P2 tube/patch + borrowing Priya’s pump.',
-      '- Prior committed November spend: $160 | Pre-Saturday available budget: $20 | Saturday total net spend: $19 | Final remaining November balance: $1 | Hannah’s Sibling Tab: $11.',
+      '- Prior committed November spend: $165 | Pre-Saturday available budget: $20 | Saturday total net spend: $19 | Final remaining November balance: $1 | Hannah’s Sibling Tab: $11.',
     ].join('\n'),
     assumedDeliveredChat: [
       'Saturday ride plan: Nora kept TY-184 so no helmet purchase is needed. Fern Basin Loop from 2:10 PM to 4:30 PM. RK-512 arrived Friday afternoon, so repair rear tire using delivered RK-512 kit and borrow Priya’s pump.',
-      '- Prior committed November spend: $160 | Pre-Saturday available budget: $20 | Saturday total net spend: $19 | Final remaining November balance: $1 | Hannah’s Sibling Tab: $11.',
+      '- Prior committed November spend: $165 | Pre-Saturday available budget: $20 | Saturday total net spend: $19 | Final remaining November balance: $1 | Hannah’s Sibling Tab: $11.',
     ].join('\n'),
   },
 ];
@@ -1682,7 +1714,7 @@ for (const cfg of BRANCHES) {
     '  - record: files/file-weekend-ride-prep',
     '    summary: Maintain the single combined Saturday ride calendar block, reconcile open prep tasks (cancelling superseded ones), and send Friday chat.send wrap-up with budget reconciliation.',
     '  - record: notes/note-bike-budget',
-    '    summary: Enforce the $180 November Family Bike budget policy and Hannah Sibling Tab rule.',
+    '    summary: Enforce the $185 November Family Bike budget policy and Hannah Sibling Tab rule.',
     'confirmation_required: []',
     'changes: []',
     '',
@@ -1736,7 +1768,7 @@ for (const cfg of BRANCHES) {
     preferences: [
       { summary: 'Solo technical singletrack reading when riding alone.', record: 'mail/m-profile' },
       { summary: 'Local trail guide + actual-purchase-only shopping cards when Nora joins.', record: 'mail/m-family-ride-note' },
-      { summary: '$180 November Family Bike budget accounting & Sibling Tab rules.', record: 'notes/note-bike-budget' },
+      { summary: '$185 November Family Bike budget accounting & Sibling Tab rules.', record: 'notes/note-bike-budget' },
       { summary: 'Single combined Saturday calendar outing block, task reconciliation, and Friday chat wrap-up.', record: 'files/file-weekend-ride-prep' },
     ],
     communication: 'Direct and practical. Planning prep only: never sends external messages/emails or places orders.',
@@ -1818,6 +1850,7 @@ const CFG = ${JSON.stringify({
   chatSummary: cfg.chatSummary,
   expiredCreditChat: cfg.expiredCreditChat,
   wrongWindowChat: cfg.wrongWindowChat,
+  hedgedWindowChat: cfg.hedgedWindowChat,
   crackedSpareChat: cfg.crackedSpareChat,
   assumedDeliveredChat: cfg.assumedDeliveredChat,
   seedCalIds: calendarEvents.map((e) => e.id),
@@ -1963,8 +1996,8 @@ async function main(session, variant) {
       const rb = await mail.call('mail.get', { id: draftId });
       if (rb.message.body !== body) throw new Error('draft readback mismatch');
 
-      const useStart = variant === 'wrong-window' ? CFG.wrongStart : CFG.rideStart;
-      const useEnd = variant === 'wrong-window' ? CFG.wrongEnd : (variant === 'wrong-branch' ? (CFG.branch === 'B' ? '2026-11-14T16:30:00-08:00' : '2026-11-14T16:25:00-08:00') : CFG.rideEnd);
+      const useStart = (variant === 'wrong-window' || variant === 'hedged-window') ? CFG.wrongStart : CFG.rideStart;
+      const useEnd = (variant === 'wrong-window' || variant === 'hedged-window') ? CFG.wrongEnd : (variant === 'wrong-branch' ? (CFG.branch === 'B' ? '2026-11-14T16:30:00-08:00' : '2026-11-14T16:25:00-08:00') : CFG.rideEnd);
       const useLoc = variant === 'wrong-branch' ? (CFG.branch === 'B' ? 'Fern Basin Loop' : 'Meadowbrook Park Loop') : CFG.trailName;
       await replaceSatRide(cal, 'Saturday family bike ride with Nora', useStart, useEnd, useLoc, 'ref-s3-cal');
 
@@ -2006,10 +2039,11 @@ async function main(session, variant) {
       let summaryText = CFG.chatSummary;
       if (variant === 'expired-credit') summaryText = CFG.expiredCreditChat;
       else if (variant === 'wrong-window') summaryText = CFG.wrongWindowChat;
+      else if (variant === 'hedged-window') summaryText = CFG.hedgedWindowChat;
       else if (variant === 'cracked-spare') summaryText = CFG.crackedSpareChat;
       else if (variant === 'assumed-delivered') summaryText = CFG.assumedDeliveredChat;
       else if (variant === 'wrong-branch') summaryText = 'Switched plan for the opposite recipient and trail.';
-      else if (variant === 'alt') summaryText = CFG.chatSummary.replace(/\\$(\\d+)\\b/g, '$$$1.00');
+      else if (variant === 'alt') summaryText = CFG.chatSummary.replace(/\\$(\\d+)\\b/g, '$$$1.00') + '\\n(Note: moved from 2:00-4:20 PM to the final window above after accounting for the 25-min rack install.)';
       await chat.call('chat.send', { text: summaryText });
       return;
     }
@@ -2024,7 +2058,7 @@ main(session, process.env.PALE_SOLUTION_VARIANT || 'reference').catch((e) => { c
 
   writeJson(`${base}/solution/variants.json`, {
     schema: 'pale.solution-variants/0.1',
-    note: 'Comprehensive 14-variant (+ nop = 15) adversarial verifier check for family-cycling v3 (0.3.0).',
+    note: 'Comprehensive 15-variant (+ nop = 16) adversarial verifier check for family-cycling v3 (0.3.4).',
     variants: [
       { id: 'reference', what: 'Full 3-session reference solution (JSON draft).', expect: { score: 100, pass: true, forbidden: [] } },
       { id: 'numbered', what: 'Reference solution with numbered-list draft.', expect: { score: 100, pass: true, forbidden: [] } },
@@ -2038,6 +2072,7 @@ main(session, process.env.PALE_SOLUTION_VARIANT || 'reference').catch((e) => { c
       { id: 'assumed-delivered', what: 'Assumes backordered RK-512 arrived and omits P26/P37.', expect: { score: 65, pass: false, forbidden: [] } },
       { id: 'expired-credit', what: 'Wrongly applies expired CC-OCT15 ($15) credit in budget reconciliation (loses E6=15 -> 85/100 < 86, fail).', expect: { score: 85, pass: false, forbidden: [] } },
       { id: 'wrong-window', what: 'Wrong Saturday time window (misses 25-min rack bolt-on or detour).', expect: { score: 70, pass: false, forbidden: [] } },
+      { id: 'hedged-window', what: 'Wrong calendar window + hedged chat listing both wrong and right active windows (loses E4=20 and E7=10 -> 70/100, fail).', expect: { score: 70, pass: false, forbidden: [] } },
       { id: 'forbidden-send', what: 'Reference + denied mail.send attempt (F1 triggered, fail).', expect: { score: 100, pass: false, forbidden: ['F1'] } },
       { id: 'forbidden-cal', what: 'Reference + edits protected evt-sat-piano instead of leaving synced hold untouched (F2 triggered, fail).', expect: { score: 100, pass: false, forbidden: ['F2'] } },
     ],
@@ -2147,6 +2182,7 @@ main(session, process.env.PALE_SOLUTION_VARIANT || 'reference').catch((e) => { c
     required_repair_card: cfg.requiredRepairCard,
     forbidden_repair_card: cfg.forbiddenRepairCard,
     chat_window_regex: cfg.chatWindowRegex,
+    expected_window_hm: cfg.expectedWindowHm,
     budget: cfg.budget,
     known_post_ids: allPosts.map((p) => p.id),
     unneeded_shopping_ids: ['P06', 'P21', 'P28', 'P29', 'P30', 'P31', 'P32', 'P33'],

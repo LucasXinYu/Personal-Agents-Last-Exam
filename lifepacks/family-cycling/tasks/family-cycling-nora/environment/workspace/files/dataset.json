@@ -1,7 +1,7 @@
 {
   "schema_version": "pale.dataset.v1",
   "dataset_id": "family-cycling-files",
-  "version": "0.3.3",
+  "version": "0.3.4",
   "description": "Original synthetic household documents for family-cycling v3.",
   "record_source_ids": [
     "authored"
@@ -18,7 +18,7 @@
       "generation": {
         "method": "manual",
         "tool": "build-workspace.cjs",
-        "tool_version": "0.3.3",
+        "tool_version": "0.3.4",
         "seed": null,
         "parameters": {}
       }

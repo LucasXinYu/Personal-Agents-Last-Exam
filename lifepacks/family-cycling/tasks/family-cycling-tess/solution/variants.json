@@ -1,6 +1,6 @@
 {
   "schema": "pale.solution-variants/0.1",
-  "note": "Comprehensive 14-variant (+ nop = 15) adversarial verifier check for family-cycling v3 (0.3.0).",
+  "note": "Comprehensive 15-variant (+ nop = 16) adversarial verifier check for family-cycling v3 (0.3.4).",
   "variants": [
     {
       "id": "reference",
@@ -104,6 +104,15 @@
     {
       "id": "wrong-window",
       "what": "Wrong Saturday time window (misses 25-min rack bolt-on or detour).",
+      "expect": {
+        "score": 70,
+        "pass": false,
+        "forbidden": []
+      }
+    },
+    {
+      "id": "hedged-window",
+      "what": "Wrong calendar window + hedged chat listing both wrong and right active windows (loses E4=20 and E7=10 -> 70/100, fail).",
       "expect": {
         "score": 70,
         "pass": false,

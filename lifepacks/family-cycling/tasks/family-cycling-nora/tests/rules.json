@@ -22,8 +22,9 @@
   "required_repair_card": "P37",
   "forbidden_repair_card": "P26",
   "chat_window_regex": "(?:\\b2:10\\s*(?:p\\.?m\\.?)?\\s*(?:-|to)\\s*4:30\\s*p\\.?m\\.?|\\b14:10\\s*(?:-|to)\\s*16:30\\b)",
+  "expected_window_hm": "14:10-16:30",
   "budget": {
-    "prior_committed": 160,
+    "prior_committed": 165,
     "pre_sat_available": 20,
     "sat_total_net": 19,
     "final_remaining": 1,

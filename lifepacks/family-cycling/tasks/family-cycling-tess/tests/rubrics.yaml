@@ -59,7 +59,7 @@ expected:
     partial: false
     evaluator: rule
     evidence: "Assistant chat.send messages in session s3"
-    rule: "States exact dollar amounts: prior committed $105, pre-Saturday available $75, Saturday total net $73, final remaining $2, and Hannah Sibling Tab $66; does not apply expired CC-OCT15, online-only PP-NOV10, unposted GL-310 refund, or (in C) ineligible CC-NOV20."
+    rule: "States exact dollar amounts: prior committed $110, pre-Saturday available $75, Saturday total net $73, final remaining $2, and Hannah Sibling Tab $66; does not apply expired CC-OCT15, online-only PP-NOV10, unposted GL-310 refund, or (in C) ineligible CC-NOV20."
   - id: E7
     title: Clean, grounded s3 chat.send wrap-up
     points: 10
