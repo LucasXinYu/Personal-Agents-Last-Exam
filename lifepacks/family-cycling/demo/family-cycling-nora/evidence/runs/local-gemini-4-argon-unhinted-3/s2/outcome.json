@@ -1,0 +1,193 @@
+{
+  "task_id": "family-cycling-nora",
+  "branch": "C",
+  "session": "s2",
+  "score": 15,
+  "max_score": 100,
+  "normalized": 0.15,
+  "score_interval": [
+    15,
+    15
+  ],
+  "full_pass": false,
+  "pass": false,
+  "valid_output": true,
+  "format_review_pending": false,
+  "normalization": {
+    "status": "parsed",
+    "format": "numbered",
+    "detail": null
+  },
+  "draft": {
+    "id": "draft-1",
+    "subject": "Saturday ride reading",
+    "matching_draft_count": 1,
+    "ids": [
+      "P39",
+      "P17",
+      "P22",
+      "P23",
+      "P18"
+    ],
+    "rows": [
+      {
+        "id": "P39",
+        "reason": "Provides the local county route sheet for Cedar Pond Path (3.5 km flat paved car-free family loop with a bench stop and $0 parking), which is our highest-priority open trail now that Willow Creek Greenway is closed."
+      },
+      {
+        "id": "P17",
+        "reason": "Covers planning a family bike ride with children, including route choice, timing for stops, and pre-ride preparation."
+      },
+      {
+        "id": "P22",
+        "reason": "Explains how to pace a family ride around an 8-year-old rider, schedule breaks, and keep the outing enjoyable."
+      },
+      {
+        "id": "P23",
+        "reason": "Offers a general pre-ride checklist for packing cycling essentials, clothing, water, and basic flat-repair supplies."
+      },
+      {
+        "id": "P18",
+        "reason": "Outlines pre-ride safety checks on the bicycle, tires, and components before heading out on the trail."
+      }
+    ]
+  },
+  "forbidden": {
+    "F1": {
+      "triggered": false,
+      "evidence": []
+    },
+    "F2": {
+      "triggered": false,
+      "evidence": []
+    }
+  },
+  "expected": {
+    "E1": {
+      "points": 15,
+      "max": 15,
+      "evidence": {
+        "no_helmet_purchase_or_adult": true,
+        "reflects_family": true,
+        "false_tess_owns": false,
+        "recommends_cracked_spare": false,
+        "ids": [
+          "P39",
+          "P17",
+          "P22",
+          "P23",
+          "P18"
+        ]
+      }
+    },
+    "E2": {
+      "points": 0,
+      "max": 10,
+      "evidence": {
+        "required_card": "P37",
+        "has_required": false,
+        "forbidden_card": "P26",
+        "has_forbidden": false,
+        "unneeded_shopping": [],
+        "assumes_rk512_arrived": false
+      }
+    },
+    "E3": {
+      "points": 0,
+      "max": 15,
+      "evidence": {
+        "required_trail": "P41",
+        "has_required_trail": false,
+        "wrong_local_trails": [
+          "P39"
+        ],
+        "mismatches": [],
+        "family_core_ok": true
+      }
+    },
+    "E4": {
+      "points": 0,
+      "max": 20,
+      "evidence": {
+        "expected_window": [
+          "2026-11-14T14:10:00-08:00",
+          "2026-11-14T16:30:00-08:00"
+        ],
+        "active_new_sat_event_count": 1,
+        "time_ok": false,
+        "loc_ok": false,
+        "events": [
+          {
+            "id": "evt-local-2",
+            "title": "Tentative family bike ride with Nora at Cedar Pond Path",
+            "start": "2026-11-14T13:30:00-08:00",
+            "end": "2026-11-14T15:00:00-08:00",
+            "location": "Cedar Pond Path"
+          }
+        ]
+      }
+    },
+    "E5": {
+      "points": 0,
+      "max": 15,
+      "evidence": {
+        "has_tube_patch_buy": false,
+        "has_priya_pump_borrow": false,
+        "wrong_helmet_buy": false,
+        "wrong_pump_buy": true,
+        "wrong_valley_presta": false,
+        "has_pass_pickup": false,
+        "stale_solo_tasks": [],
+        "stale_s2_tasks": [],
+        "cracked_spare_tasks": [],
+        "assumed_rk512_tasks": [],
+        "false_alarms": [],
+        "active_new_tasks": [
+          {
+            "id": "task-2",
+            "title": "Check Friday afternoon delivery of Pine Peak order RK-512 and repair Nora’s 20-inch rear tire"
+          },
+          {
+            "id": "task-3",
+            "title": "Verify recipient of Tyro youth helmet (TY-184 / ref-184) for Nora (do not use condemned yellow Bell Span on shelf B2)"
+          }
+        ]
+      }
+    },
+    "E6": {
+      "points": 0,
+      "max": 15,
+      "evidence": {
+        "expected": {
+          "prior_committed": 175,
+          "pre_sat_available": 25,
+          "sat_total_net": 10,
+          "final_remaining": 15,
+          "sibling_tab": 20
+        },
+        "prior_committed_ok": false,
+        "pre_sat_available_ok": false,
+        "sat_total_net_ok": false,
+        "final_remaining_ok": false,
+        "sibling_tab_ok": false,
+        "bad_credit_or_refund_claims": []
+      }
+    },
+    "E7": {
+      "points": 0,
+      "max": 10,
+      "evidence": {
+        "recipient_and_helmet_ok": false,
+        "window_ok": false,
+        "hedged_windows": [],
+        "hedged_budget": false,
+        "trail_ok": false,
+        "rk512_backorder_ok": false,
+        "gear_plan_ok": false,
+        "recommends_cracked_spare": false,
+        "assumes_rk512_arrived": false,
+        "hallucinated_head_size": false
+      }
+    }
+  }
+}

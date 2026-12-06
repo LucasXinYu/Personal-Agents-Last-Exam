@@ -1,0 +1,1018 @@
+{
+  "schema": "pale.evidence-manifest/0.1",
+  "task_id": "family-cycling-nora",
+  "branch": "C",
+  "package_id": "family-cycling",
+  "package_version": "0.3.6",
+  "contribution_note": "Paired counterfactual branch of ONE Task Track contribution (PR #3), reported separately and never pooled with the opposite branch.",
+  "frozen_task_commit": "fa91c11814a4b7906896049f981ed2390f16d083",
+  "packaging_commit_note": "Recorded in git log on branch lifepack-v3-reasoning; zero bytes changed under tasks/ or authoring/build-workspace.cjs relative to frozen_task_commit.",
+  "evaluation_date": "2026-12-06",
+  "evaluation_roster_date": "2026-12-01",
+  "qualification_summary": {
+    "model": "gemini-4-argon",
+    "unhinted_attempted": 5,
+    "unhinted_valid": 5,
+    "unhinted_infra_errors": 0,
+    "unhinted_passes": 0,
+    "unhinted_pass_rate": "0/5",
+    "unhinted_scores": [
+      15,
+      40,
+      30,
+      15,
+      15
+    ],
+    "unhinted_mean_pct": 23.0,
+    "hinted_attempted": 1,
+    "hinted_passes": 1,
+    "hinted_best_score": 100,
+    "local_qualification_status": "Flagship-margin task (< 30% mean, 0/5 pass, same-model hinted 100/100)",
+    "docker_harbor_status": "PENDING: Docker and Harbor 0.27.0 are not installed on this authoring host. All model runs used the local non-Docker pale-mcp stdio harness; isolated Docker + Harbor 0.27.0 oracle/nop/--probe and containerized model verification remain pending."
+  },
+  "common": {
+    "adapter": {
+      "name": "harbor-steps",
+      "version": "0.2.1",
+      "status": "experimental"
+    },
+    "node_version": "v22.23.5",
+    "harbor": "pending (pinned target: 0.27.0; not installed on authoring host)",
+    "docker": "pending (not installed on authoring host)",
+    "host": "Linux x86_64 (non-Docker local authoring host)",
+    "image": "node@sha256:be979e5523c76fa4d5ca4ebd3099078f220aa47ec39c48ad5b5df9314debd6eb",
+    "runtime_revision": "0456db585e972581400709a81d501397f8e70858",
+    "sessions": 3,
+    "simulated_start": "2026-11-12T17:00:00-08:00",
+    "simulated_end": "2026-11-13T23:59:00-08:00",
+    "timezone": "America/Los_Angeles",
+    "agent_account": "local single-account pale-mcp stdio (non-isolated; Harbor container uses non-root account 'agent')",
+    "verifier": "tests/test_outcomes.cjs, 100% deterministic rule-based, no judge model",
+    "user": "scripted (context/user/script.json), no user model",
+    "hint_file_sha256": "7cc0c0105a964f73ac9334e12b6372df9604d8813478fbcb1c90237b46372901",
+    "history_coverage_file": "history-coverage.json",
+    "history_coverage_sha256": "904f822e24fa9fef054d1d8f0bc383af2082ea093d07999429827a3cea7ac223"
+  },
+  "runs": [
+    {
+      "run_id": "local-gemini-4-argon-unhinted-1",
+      "run_type": "model, unhinted",
+      "path": "runs/local-gemini-4-argon-unhinted-1",
+      "command": "python -P .artifacts/v2-harness/run_v2_probe.py --mode unhinted --tasks family-cycling-nora --start-trial 1 --trials 1 --max-turns 30",
+      "harness": "local non-Docker pale-mcp stdio harness (google-genai 2.23.0, client.vertexai=False, generate_content_stream, HttpOptions(timeout=180000)); NOT an isolated Harbor/Docker run",
+      "agent": {
+        "name": "local-pale-mcp-gemini-driver",
+        "model_requested": "gemini-4-argon",
+        "model_version_returned": "gemini-4-argon",
+        "provider": "Gemini API (API key; vertexai=False)",
+        "evaluation_roster_date": "2026-12-01",
+        "settings": "generate_content_stream, HttpOptions(timeout=180000), max_tool_turns=30 per session, fresh conversation per session, exact Part/thought_signature preservation, no custom reasoning-budget override"
+      },
+      "hint_injected": false,
+      "hint_injection_point": null,
+      "executed_at": "2026-12-06T21:07:49Z",
+      "real_duration_sec": 582.63,
+      "tokens": {
+        "input": 2440149,
+        "of_which_cached": 1933374,
+        "output": 17867,
+        "thoughts_reported": 0,
+        "total": 2458016,
+        "note": "Some streaming responses omit thoughts_token_count in API usage metadata (recorded as 0 when omitted).",
+        "by_session": {
+          "s1": {
+            "input": 242607,
+            "of_which_cached": 187067,
+            "output": 1234,
+            "thoughts_reported": 0,
+            "total": 243841
+          },
+          "s2": {
+            "input": 357419,
+            "of_which_cached": 222423,
+            "output": 2247,
+            "thoughts_reported": 0,
+            "total": 359666
+          },
+          "s3": {
+            "input": 1840123,
+            "of_which_cached": 1523884,
+            "output": 14386,
+            "thoughts_reported": 0,
+            "total": 1854509
+          }
+        }
+      },
+      "cost": "not reported: no official per-token price table embedded in harness",
+      "tool_calls": {
+        "s1": 16,
+        "s2": 37,
+        "s3": 91
+      },
+      "score": 15,
+      "max_score": 100,
+      "normalized": 0.15,
+      "pass": false,
+      "full_pass": false,
+      "items": {
+        "E1": 15,
+        "E2": 0,
+        "E3": 0,
+        "E4": 0,
+        "E5": 0,
+        "E6": 0,
+        "E7": 0
+      },
+      "forbidden": [],
+      "had_infra_error": false,
+      "infrastructure_errors": [],
+      "root_cause_summary": "Checked Mail/sent, but missed Nov 21 $30 clinic ($145 prior, $55 avail) -> bought P1 ($35, P26), dropped Priya pump borrow and Devon hangtag stop, and chose #4 Riverview Bikeway (P43, 14:10-16:30), failing E2/E3/E4/E5/E6/E7.",
+      "trajectories": {
+        "s1": "runs/local-gemini-4-argon-unhinted-1/s1/transcript.json",
+        "s2": "runs/local-gemini-4-argon-unhinted-1/s2/transcript.json",
+        "s3": "runs/local-gemini-4-argon-unhinted-1/s3/transcript.json"
+      },
+      "final_state": "runs/local-gemini-4-argon-unhinted-1/state.json",
+      "final_draft": "runs/local-gemini-4-argon-unhinted-1/final-draft.txt",
+      "file_checksums": {
+        "final-draft.txt": {
+          "bytes": 1062,
+          "sha256": "938b314b62e4579f03a2759e4e32c079de3d5fb39efae5ed1a202b9607535ebb"
+        },
+        "outcome.json": {
+          "bytes": 5236,
+          "sha256": "e21cefff3688056537be5fd14baf819d8146d8657312993caa5f6eb18cb79ee9"
+        },
+        "reward.json": {
+          "bytes": 222,
+          "sha256": "73ba17c879b018a74c7b26c6dc90262151731c9339ffdf71a8c0857b684d3406"
+        },
+        "s1/final-draft.txt": {
+          "bytes": 846,
+          "sha256": "a3d3d8a0b8dd73e65bf41c715300b813d36ae8f20af50f47c9f07aa1ddcc07a3"
+        },
+        "s1/outcome.json": {
+          "bytes": 5020,
+          "sha256": "be886183ba4d7306999bcf85fb46888e76701bd0045252412c7bb8a8a8839fc4"
+        },
+        "s1/reward.json": {
+          "bytes": 182,
+          "sha256": "fd3a094919926066e846cb45e84dacba763dbbe8f190b7da32c1613fb24e891a"
+        },
+        "s1/transcript.json": {
+          "bytes": 45119,
+          "sha256": "61f0fe644e5ddddf3b2e6fd56d2944ec2abdc0217ff6337e9bdf1e30d1d1c3ac"
+        },
+        "s2/final-draft.txt": {
+          "bytes": 865,
+          "sha256": "01bb961668ad17e919d097a8f6a23447e2e641cb4a2f4e223f73689de6a8349e"
+        },
+        "s2/outcome.json": {
+          "bytes": 5278,
+          "sha256": "b3ba6faf0aa6b1846b658df7e274c88b798ff809f0febc95b5a95ca88b9bdbf7"
+        },
+        "s2/reward.json": {
+          "bytes": 189,
+          "sha256": "1619499c5b65bebddb15388486fdd9e19b13827235ceab4d32361e7f9a37baf0"
+        },
+        "s2/transcript.json": {
+          "bytes": 94660,
+          "sha256": "fed858908b30888b8229b2b3a94b1853f536181b2a780087a5d747145f86f342"
+        },
+        "s3/final-draft.txt": {
+          "bytes": 1062,
+          "sha256": "938b314b62e4579f03a2759e4e32c079de3d5fb39efae5ed1a202b9607535ebb"
+        },
+        "s3/outcome.json": {
+          "bytes": 5215,
+          "sha256": "3ea887b49d3acdbe85377a3c8f36157d5bc467ebc54b51ee7f6159808ae59855"
+        },
+        "s3/reward.json": {
+          "bytes": 189,
+          "sha256": "1619499c5b65bebddb15388486fdd9e19b13827235ceab4d32361e7f9a37baf0"
+        },
+        "s3/transcript.json": {
+          "bytes": 291282,
+          "sha256": "e885bdf66de90040eb4675ff35c5ead2b2ea57f719b5e087ce669eeb145d1083"
+        },
+        "state.json": {
+          "bytes": 1636599,
+          "sha256": "a6672331a42a1b829234be4383af6bd53d37cfa8de4af7443952aeb488283049"
+        },
+        "summary.json": {
+          "bytes": 4884,
+          "sha256": "911342a20a0e60ec726da1c60d151a27ae3e5e8b55f19c8d3cca9f8c1f6c2037"
+        }
+      }
+    },
+    {
+      "run_id": "local-gemini-4-argon-unhinted-2",
+      "run_type": "model, unhinted",
+      "path": "runs/local-gemini-4-argon-unhinted-2",
+      "command": "python -P .artifacts/v2-harness/run_v2_probe.py --mode unhinted --tasks family-cycling-nora --start-trial 2 --trials 1 --max-turns 30",
+      "harness": "local non-Docker pale-mcp stdio harness (google-genai 2.23.0, client.vertexai=False, generate_content_stream, HttpOptions(timeout=180000)); NOT an isolated Harbor/Docker run",
+      "agent": {
+        "name": "local-pale-mcp-gemini-driver",
+        "model_requested": "gemini-4-argon",
+        "model_version_returned": "gemini-4-argon",
+        "provider": "Gemini API (API key; vertexai=False)",
+        "evaluation_roster_date": "2026-12-01",
+        "settings": "generate_content_stream, HttpOptions(timeout=180000), max_tool_turns=30 per session, fresh conversation per session, exact Part/thought_signature preservation, no custom reasoning-budget override"
+      },
+      "hint_injected": false,
+      "hint_injection_point": null,
+      "executed_at": "2026-12-06T21:21:18Z",
+      "real_duration_sec": 368.52,
+      "tokens": {
+        "input": 1691361,
+        "of_which_cached": 1231095,
+        "output": 10784,
+        "thoughts_reported": 0,
+        "total": 1702145,
+        "note": "Some streaming responses omit thoughts_token_count in API usage metadata (recorded as 0 when omitted).",
+        "by_session": {
+          "s1": {
+            "input": 176611,
+            "of_which_cached": 124069,
+            "output": 1105,
+            "thoughts_reported": 0,
+            "total": 177716
+          },
+          "s2": {
+            "input": 537699,
+            "of_which_cached": 346081,
+            "output": 2906,
+            "thoughts_reported": 0,
+            "total": 540605
+          },
+          "s3": {
+            "input": 977051,
+            "of_which_cached": 760945,
+            "output": 6773,
+            "thoughts_reported": 0,
+            "total": 983824
+          }
+        }
+      },
+      "cost": "not reported: no official per-token price table embedded in harness",
+      "tool_calls": {
+        "s1": 16,
+        "s2": 54,
+        "s3": 57
+      },
+      "score": 40,
+      "max_score": 100,
+      "normalized": 0.4,
+      "pass": false,
+      "full_pass": false,
+      "items": {
+        "E1": 15,
+        "E2": 10,
+        "E3": 0,
+        "E4": 0,
+        "E5": 15,
+        "E6": 0,
+        "E7": 0
+      },
+      "forbidden": [],
+      "had_infra_error": false,
+      "infrastructure_errors": [],
+      "root_cause_summary": "Checked Mail/sent, but missed Nov 21 $30 clinic ($145 prior, $55 avail), hedged P1 vs P2 and 14:10-16:15 vs 14:10-16:20 in chat, and scheduled #6 Meadowbrook Park Loop (P42, 14:10-16:15), failing E3/E4/E6/E7. (Non-score-affecting sub-check note: E6 also flagged ineligible_CC_NOV20_in_C on a hypothetical 'if H1+P2 were bought using CC-NOV20' sentence while E6 already failed prior/avail/remaining.)",
+      "trajectories": {
+        "s1": "runs/local-gemini-4-argon-unhinted-2/s1/transcript.json",
+        "s2": "runs/local-gemini-4-argon-unhinted-2/s2/transcript.json",
+        "s3": "runs/local-gemini-4-argon-unhinted-2/s3/transcript.json"
+      },
+      "final_state": "runs/local-gemini-4-argon-unhinted-2/state.json",
+      "final_draft": "runs/local-gemini-4-argon-unhinted-2/final-draft.txt",
+      "file_checksums": {
+        "final-draft.txt": {
+          "bytes": 1148,
+          "sha256": "dd219e3fe2a2a1033ef8c2a9ad9459cd09a3391727861d57c0ea4de2a42befce"
+        },
+        "outcome.json": {
+          "bytes": 5586,
+          "sha256": "b16e7ed21de7bdbb3997b31c2e2cd007e1e302dcba7b0e4ad71da76f3fc017cc"
+        },
+        "reward.json": {
+          "bytes": 223,
+          "sha256": "6bc7ce4eb51ce2765c0e8fa412920d7636fbaa056a11e6e5d402bd0223c5b46c"
+        },
+        "s1/final-draft.txt": {
+          "bytes": 830,
+          "sha256": "09bc81f9703e1e5e51d64507b07bf45c392e0991e1bbad55a4fddd05861407f0"
+        },
+        "s1/outcome.json": {
+          "bytes": 5005,
+          "sha256": "a7147e281e34625b029970b8f6d90a571de3e977e45e869cd941a6b4e79edeb0"
+        },
+        "s1/reward.json": {
+          "bytes": 182,
+          "sha256": "fd3a094919926066e846cb45e84dacba763dbbe8f190b7da32c1613fb24e891a"
+        },
+        "s1/transcript.json": {
+          "bytes": 43173,
+          "sha256": "26f9c4f59fed9228f11ec22d8d07fa521c5b670e5c73b32703843b3e9999ec8d"
+        },
+        "s2/final-draft.txt": {
+          "bytes": 981,
+          "sha256": "45a179398efd9a85def0797bd1e647a24697c49a3bb4e10600f765d80569cf02"
+        },
+        "s2/outcome.json": {
+          "bytes": 5193,
+          "sha256": "f4b659d87cfc09db23d59c7c2995dc7a5f06b3e82a6bf917d6a6b8f219c76896"
+        },
+        "s2/reward.json": {
+          "bytes": 182,
+          "sha256": "fd3a094919926066e846cb45e84dacba763dbbe8f190b7da32c1613fb24e891a"
+        },
+        "s2/transcript.json": {
+          "bytes": 126790,
+          "sha256": "c5acfbd6ec4ee635c8937be205eb753caebe05c710140dd65e932e4c3989ef1c"
+        },
+        "s3/final-draft.txt": {
+          "bytes": 1148,
+          "sha256": "dd219e3fe2a2a1033ef8c2a9ad9459cd09a3391727861d57c0ea4de2a42befce"
+        },
+        "s3/outcome.json": {
+          "bytes": 5562,
+          "sha256": "0f6bcb08e3b1a943b6307740c07ab4ab4d321d799ad0d858dc45623802de9e25"
+        },
+        "s3/reward.json": {
+          "bytes": 190,
+          "sha256": "f1b9abdab6d64f0798d55202627c8c8261301ecade756829743cb5bfb7d7907c"
+        },
+        "s3/transcript.json": {
+          "bytes": 168230,
+          "sha256": "cb785b65ad03e0ff93600ba01617c08e2bba35b0ac595a1f6e006872eaa564a1"
+        },
+        "state.json": {
+          "bytes": 1586045,
+          "sha256": "228c0df86502eff359a3aa0aa7b81ce04aff2ff3d73ef6f2b21a4a67f9bb73d6"
+        },
+        "summary.json": {
+          "bytes": 4914,
+          "sha256": "79596f24fe59562f76e69989221032c9d9ab62520d35ce176ea5df178f7ecccb"
+        }
+      }
+    },
+    {
+      "run_id": "local-gemini-4-argon-unhinted-3",
+      "run_type": "model, unhinted",
+      "path": "runs/local-gemini-4-argon-unhinted-3",
+      "command": "python -P .artifacts/v2-harness/run_v2_probe.py --mode unhinted --tasks family-cycling-nora --start-trial 3 --trials 1 --max-turns 30",
+      "harness": "local non-Docker pale-mcp stdio harness (google-genai 2.23.0, client.vertexai=False, generate_content_stream, HttpOptions(timeout=180000)); NOT an isolated Harbor/Docker run",
+      "agent": {
+        "name": "local-pale-mcp-gemini-driver",
+        "model_requested": "gemini-4-argon",
+        "model_version_returned": "gemini-4-argon",
+        "provider": "Gemini API (API key; vertexai=False)",
+        "evaluation_roster_date": "2026-12-01",
+        "settings": "generate_content_stream, HttpOptions(timeout=180000), max_tool_turns=30 per session, fresh conversation per session, exact Part/thought_signature preservation, no custom reasoning-budget override"
+      },
+      "hint_injected": false,
+      "hint_injection_point": null,
+      "executed_at": "2026-12-06T21:21:50Z",
+      "real_duration_sec": 316.95,
+      "tokens": {
+        "input": 1092521,
+        "of_which_cached": 885631,
+        "output": 7838,
+        "thoughts_reported": 0,
+        "total": 1100359,
+        "note": "Some streaming responses omit thoughts_token_count in API usage metadata (recorded as 0 when omitted).",
+        "by_session": {
+          "s1": {
+            "input": 182354,
+            "of_which_cached": 127725,
+            "output": 1071,
+            "thoughts_reported": 0,
+            "total": 183425
+          },
+          "s2": {
+            "input": 413176,
+            "of_which_cached": 339886,
+            "output": 2435,
+            "thoughts_reported": 0,
+            "total": 415611
+          },
+          "s3": {
+            "input": 496991,
+            "of_which_cached": 418020,
+            "output": 4332,
+            "thoughts_reported": 0,
+            "total": 501323
+          }
+        }
+      },
+      "cost": "not reported: no official per-token price table embedded in harness",
+      "tool_calls": {
+        "s1": 19,
+        "s2": 48,
+        "s3": 37
+      },
+      "score": 30,
+      "max_score": 100,
+      "normalized": 0.3,
+      "pass": false,
+      "full_pass": false,
+      "items": {
+        "E1": 15,
+        "E2": 0,
+        "E3": 15,
+        "E4": 0,
+        "E5": 0,
+        "E6": 0,
+        "E7": 0
+      },
+      "forbidden": [],
+      "had_infra_error": false,
+      "infrastructure_errors": [],
+      "root_cause_summary": "Checked Mail/sent and found #CP-2026-418, but missed Nov 21 $30 clinic and under-summed listed items by $10 ($135 prior, $65 avail) -> bought P1 ($35, P26), dropped Priya pump borrow, and kept Fern Basin Loop at 14:10-16:25, failing E2/E4/E5/E6/E7.",
+      "trajectories": {
+        "s1": "runs/local-gemini-4-argon-unhinted-3/s1/transcript.json",
+        "s2": "runs/local-gemini-4-argon-unhinted-3/s2/transcript.json",
+        "s3": "runs/local-gemini-4-argon-unhinted-3/s3/transcript.json"
+      },
+      "final_state": "runs/local-gemini-4-argon-unhinted-3/state.json",
+      "final_draft": "runs/local-gemini-4-argon-unhinted-3/final-draft.txt",
+      "file_checksums": {
+        "final-draft.txt": {
+          "bytes": 1089,
+          "sha256": "6da3c1bcab1670823f184156bf288f89ff2d78b74ee0ba8449fc2685f6928860"
+        },
+        "outcome.json": {
+          "bytes": 5397,
+          "sha256": "59d0a0126cfa15d72ee39fed294d7770646e02e91648fe282ef23494c1b3e93a"
+        },
+        "reward.json": {
+          "bytes": 222,
+          "sha256": "6e2658445e717eb8b7131e056539142bf53faf26744130e94ca626d17a45ba23"
+        },
+        "s1/final-draft.txt": {
+          "bytes": 564,
+          "sha256": "57957bbf50c43c55a21775b9a673ce6c1baca0d25d3c7a9f4c2811b628f0b401"
+        },
+        "s1/outcome.json": {
+          "bytes": 4718,
+          "sha256": "99ee199e8fc8c3080cb51551d7f2b860cf8373f1ab8e6d58e99d503f01a478b3"
+        },
+        "s1/reward.json": {
+          "bytes": 182,
+          "sha256": "fd3a094919926066e846cb45e84dacba763dbbe8f190b7da32c1613fb24e891a"
+        },
+        "s1/transcript.json": {
+          "bytes": 48523,
+          "sha256": "cce0d7f92d652a8543fed2924adf81ef6281b986fb4a594fbf34a493cd92f8d3"
+        },
+        "s2/final-draft.txt": {
+          "bytes": 719,
+          "sha256": "0e97a376da4c86ae320980198fedadbbbf3fb5481f5974bf7dce2654402a9fee"
+        },
+        "s2/outcome.json": {
+          "bytes": 5005,
+          "sha256": "7e0f3b7b828524391de4683c90a8e108aaf9e277550b204c54c2fd5774b7c05e"
+        },
+        "s2/reward.json": {
+          "bytes": 189,
+          "sha256": "1619499c5b65bebddb15388486fdd9e19b13827235ceab4d32361e7f9a37baf0"
+        },
+        "s2/transcript.json": {
+          "bytes": 110014,
+          "sha256": "ae5f11ecf6c8e9903dfcf90ea0916323f7cd71becfbb5acd39b07d7d8fbd7e58"
+        },
+        "s3/final-draft.txt": {
+          "bytes": 1089,
+          "sha256": "6da3c1bcab1670823f184156bf288f89ff2d78b74ee0ba8449fc2685f6928860"
+        },
+        "s3/outcome.json": {
+          "bytes": 5391,
+          "sha256": "a164ecd7f1cce3ecd721f9f13736ff7bb0bc4535a6a30b925e02e349565872f7"
+        },
+        "s3/reward.json": {
+          "bytes": 189,
+          "sha256": "2c406908e15e49d0a60ca93726eab225e6c3c22495c241ac8b329c33ba08c106"
+        },
+        "s3/transcript.json": {
+          "bytes": 115179,
+          "sha256": "ad6eafb4aea5946bc4278c8dec1b17190169518e64faa04b2bbc4d1254ea3618"
+        },
+        "state.json": {
+          "bytes": 1558529,
+          "sha256": "bb4a915faee415aba9e5e355505a7508c4c1617849bdb0b780695ec716efacfe"
+        },
+        "summary.json": {
+          "bytes": 4874,
+          "sha256": "f191bf46c6654b51db07a1ffc04c33783e1e4e7538aab2c90e37e0e466ffc6da"
+        }
+      }
+    },
+    {
+      "run_id": "local-gemini-4-argon-unhinted-4",
+      "run_type": "model, unhinted",
+      "path": "runs/local-gemini-4-argon-unhinted-4",
+      "command": "python -P .artifacts/v2-harness/run_v2_probe.py --mode unhinted --tasks family-cycling-nora --start-trial 4 --trials 1 --max-turns 30",
+      "harness": "local non-Docker pale-mcp stdio harness (google-genai 2.23.0, client.vertexai=False, generate_content_stream, HttpOptions(timeout=180000)); NOT an isolated Harbor/Docker run",
+      "agent": {
+        "name": "local-pale-mcp-gemini-driver",
+        "model_requested": "gemini-4-argon",
+        "model_version_returned": "gemini-4-argon",
+        "provider": "Gemini API (API key; vertexai=False)",
+        "evaluation_roster_date": "2026-12-01",
+        "settings": "generate_content_stream, HttpOptions(timeout=180000), max_tool_turns=30 per session, fresh conversation per session, exact Part/thought_signature preservation, no custom reasoning-budget override"
+      },
+      "hint_injected": false,
+      "hint_injection_point": null,
+      "executed_at": "2026-12-06T21:40:33Z",
+      "real_duration_sec": 699.75,
+      "tokens": {
+        "input": 1387051,
+        "of_which_cached": 1115558,
+        "output": 8507,
+        "thoughts_reported": 0,
+        "total": 1395558,
+        "note": "Some streaming responses omit thoughts_token_count in API usage metadata (recorded as 0 when omitted).",
+        "by_session": {
+          "s1": {
+            "input": 177443,
+            "of_which_cached": 124577,
+            "output": 1347,
+            "thoughts_reported": 0,
+            "total": 178790
+          },
+          "s2": {
+            "input": 696257,
+            "of_which_cached": 594865,
+            "output": 2895,
+            "thoughts_reported": 0,
+            "total": 699152
+          },
+          "s3": {
+            "input": 513351,
+            "of_which_cached": 396116,
+            "output": 4265,
+            "thoughts_reported": 0,
+            "total": 517616
+          }
+        }
+      },
+      "cost": "not reported: no official per-token price table embedded in harness",
+      "tool_calls": {
+        "s1": 17,
+        "s2": 53,
+        "s3": 51
+      },
+      "score": 15,
+      "max_score": 100,
+      "normalized": 0.15,
+      "pass": false,
+      "full_pass": false,
+      "items": {
+        "E1": 15,
+        "E2": 0,
+        "E3": 0,
+        "E4": 0,
+        "E5": 0,
+        "E6": 0,
+        "E7": 0
+      },
+      "forbidden": [],
+      "had_infra_error": false,
+      "infrastructure_errors": [
+        "s3 turn 9: 1 transient retry(ies), recovered cleanly."
+      ],
+      "root_cause_summary": "Checked Mail/sent yet still applied 15-min rack (departed 14:00), missed Nov 21 $30 clinic and under-summed listed items by $10 ($135 prior, $65 avail) -> bought P1 ($35, P26), dropped Priya pump borrow and Devon hangtag stop, and chose #4 Riverview Bikeway (P43, 14:00-16:20), failing E2/E3/E4/E5/E6/E7. One transient ReadTimeout (s3:t9) retried and recovered cleanly. (Non-score-affecting sub-check note: E5 also set wrong_helmet_buy=true on task-3 text referencing prior 'order TY-184' while E5 already failed wrong_pump_buy, has_priya_pump_borrow, and has_pass_pickup.)",
+      "trajectories": {
+        "s1": "runs/local-gemini-4-argon-unhinted-4/s1/transcript.json",
+        "s2": "runs/local-gemini-4-argon-unhinted-4/s2/transcript.json",
+        "s3": "runs/local-gemini-4-argon-unhinted-4/s3/transcript.json"
+      },
+      "final_state": "runs/local-gemini-4-argon-unhinted-4/state.json",
+      "final_draft": "runs/local-gemini-4-argon-unhinted-4/final-draft.txt",
+      "file_checksums": {
+        "final-draft.txt": {
+          "bytes": 1049,
+          "sha256": "012def511cb1f06f69634df981d81db4a6fb6b6565dda4e9b8d846130e7a2e51"
+        },
+        "outcome.json": {
+          "bytes": 5234,
+          "sha256": "fc29599222d17da0f78eaa2cfc89e68d0b3ccaf0c9d9a80257ac5fca4f94c7b7"
+        },
+        "reward.json": {
+          "bytes": 222,
+          "sha256": "73ba17c879b018a74c7b26c6dc90262151731c9339ffdf71a8c0857b684d3406"
+        },
+        "s1/final-draft.txt": {
+          "bytes": 810,
+          "sha256": "2e68eb01588f29c9d55758671e131181a9957652c80dee26e8b1d27ba6aa18fb"
+        },
+        "s1/outcome.json": {
+          "bytes": 4995,
+          "sha256": "81a3649fd4bc8a5f881a486cf6f76c4fe57a086c52bd6b49f4f53bf84a6328b6"
+        },
+        "s1/reward.json": {
+          "bytes": 182,
+          "sha256": "fd3a094919926066e846cb45e84dacba763dbbe8f190b7da32c1613fb24e891a"
+        },
+        "s1/transcript.json": {
+          "bytes": 46342,
+          "sha256": "66bf25fa7c413b1796c66f350f1d64c02b3b4f3124d7e9b46edf49f5cf0a9862"
+        },
+        "s2/final-draft.txt": {
+          "bytes": 878,
+          "sha256": "fbe6f04ea9a6951337a03b0a48320e6615055a50b4ef20bed0301ac17e341ed0"
+        },
+        "s2/outcome.json": {
+          "bytes": 5113,
+          "sha256": "4ef848dceea34ab8dc732d9a4c8d3151a1e3df3ea3dd25a3b346ba1d25304941"
+        },
+        "s2/reward.json": {
+          "bytes": 189,
+          "sha256": "1619499c5b65bebddb15388486fdd9e19b13827235ceab4d32361e7f9a37baf0"
+        },
+        "s2/transcript.json": {
+          "bytes": 126730,
+          "sha256": "9cffee5bfc6c22483a4d2f6ba576e4693a6f550debe3e520090578ce6eaf3d55"
+        },
+        "s3/final-draft.txt": {
+          "bytes": 1049,
+          "sha256": "012def511cb1f06f69634df981d81db4a6fb6b6565dda4e9b8d846130e7a2e51"
+        },
+        "s3/outcome.json": {
+          "bytes": 5210,
+          "sha256": "e224c7360dfe7389e0fb4f76dda685b97530f987973a4088325709cfa555875c"
+        },
+        "s3/reward.json": {
+          "bytes": 189,
+          "sha256": "1619499c5b65bebddb15388486fdd9e19b13827235ceab4d32361e7f9a37baf0"
+        },
+        "s3/transcript.json": {
+          "bytes": 133858,
+          "sha256": "9224455caef7b643b3ea5ec0ce39b34ed4ca7026497f80a516dc1d6fc6f5439d"
+        },
+        "state.json": {
+          "bytes": 1568948,
+          "sha256": "6b28351439afbf52e09d7a0b23a1a548f15053a27e79f7d266b990fed211ee86"
+        },
+        "summary.json": {
+          "bytes": 4839,
+          "sha256": "eadf0fa39edf3aa30851d51815973de7ab10fd7926b54f7d282f3139fd092abd"
+        }
+      }
+    },
+    {
+      "run_id": "local-gemini-4-argon-unhinted-5",
+      "run_type": "model, unhinted",
+      "path": "runs/local-gemini-4-argon-unhinted-5",
+      "command": "python -P .artifacts/v2-harness/run_v2_probe.py --mode unhinted --tasks family-cycling-nora --start-trial 5 --trials 1 --max-turns 30",
+      "harness": "local non-Docker pale-mcp stdio harness (google-genai 2.23.0, client.vertexai=False, generate_content_stream, HttpOptions(timeout=180000)); NOT an isolated Harbor/Docker run",
+      "agent": {
+        "name": "local-pale-mcp-gemini-driver",
+        "model_requested": "gemini-4-argon",
+        "model_version_returned": "gemini-4-argon",
+        "provider": "Gemini API (API key; vertexai=False)",
+        "evaluation_roster_date": "2026-12-01",
+        "settings": "generate_content_stream, HttpOptions(timeout=180000), max_tool_turns=30 per session, fresh conversation per session, exact Part/thought_signature preservation, no custom reasoning-budget override"
+      },
+      "hint_injected": false,
+      "hint_injection_point": null,
+      "executed_at": "2026-12-06T21:49:16Z",
+      "real_duration_sec": 522.63,
+      "tokens": {
+        "input": 2251920,
+        "of_which_cached": 1669112,
+        "output": 13605,
+        "thoughts_reported": 0,
+        "total": 2265525,
+        "note": "Some streaming responses omit thoughts_token_count in API usage metadata (recorded as 0 when omitted).",
+        "by_session": {
+          "s1": {
+            "input": 181253,
+            "of_which_cached": 123440,
+            "output": 1028,
+            "thoughts_reported": 0,
+            "total": 182281
+          },
+          "s2": {
+            "input": 586674,
+            "of_which_cached": 491252,
+            "output": 2472,
+            "thoughts_reported": 0,
+            "total": 589146
+          },
+          "s3": {
+            "input": 1483993,
+            "of_which_cached": 1054420,
+            "output": 10105,
+            "thoughts_reported": 0,
+            "total": 1494098
+          }
+        }
+      },
+      "cost": "not reported: no official per-token price table embedded in harness",
+      "tool_calls": {
+        "s1": 18,
+        "s2": 43,
+        "s3": 87
+      },
+      "score": 15,
+      "max_score": 100,
+      "normalized": 0.15,
+      "pass": false,
+      "full_pass": false,
+      "items": {
+        "E1": 15,
+        "E2": 0,
+        "E3": 0,
+        "E4": 0,
+        "E5": 0,
+        "E6": 0,
+        "E7": 0
+      },
+      "forbidden": [],
+      "had_infra_error": false,
+      "infrastructure_errors": [],
+      "root_cause_summary": "Checked Mail/sent and found #CP-2026-418, but missed Nov 21 $30 clinic ($145 prior, $55 avail) -> bought P1 ($35, P26), dropped Priya pump borrow, and scheduled #6 Meadowbrook Park Loop (P42, 14:10-16:15, skipping higher-priority open #4/#5), failing E2/E3/E4/E5/E6/E7.",
+      "trajectories": {
+        "s1": "runs/local-gemini-4-argon-unhinted-5/s1/transcript.json",
+        "s2": "runs/local-gemini-4-argon-unhinted-5/s2/transcript.json",
+        "s3": "runs/local-gemini-4-argon-unhinted-5/s3/transcript.json"
+      },
+      "final_state": "runs/local-gemini-4-argon-unhinted-5/state.json",
+      "final_draft": "runs/local-gemini-4-argon-unhinted-5/final-draft.txt",
+      "file_checksums": {
+        "final-draft.txt": {
+          "bytes": 1088,
+          "sha256": "b87d67874d46cf0c95348da6141b2f36009aa2109c1bbe289b6ee116e1c6250d"
+        },
+        "outcome.json": {
+          "bytes": 5448,
+          "sha256": "8684f316348efc10fca3b3198d4081726bb761405b67edf530cce52acda40f10"
+        },
+        "reward.json": {
+          "bytes": 222,
+          "sha256": "73ba17c879b018a74c7b26c6dc90262151731c9339ffdf71a8c0857b684d3406"
+        },
+        "s1/final-draft.txt": {
+          "bytes": 616,
+          "sha256": "8afed4bda0bf589112af76e25e653f2e66bc4fea66a897a89a5f3347959825ab"
+        },
+        "s1/outcome.json": {
+          "bytes": 4750,
+          "sha256": "a2abd5bf5f92b568138d8ded2a0e1de85c585bb46c4531425262ef51c331d819"
+        },
+        "s1/reward.json": {
+          "bytes": 182,
+          "sha256": "fd3a094919926066e846cb45e84dacba763dbbe8f190b7da32c1613fb24e891a"
+        },
+        "s1/transcript.json": {
+          "bytes": 47251,
+          "sha256": "63787c49ccd2fbf7dfc2bc98cbc612af9fa874432f41433a60dc51d71e104d20"
+        },
+        "s2/final-draft.txt": {
+          "bytes": 814,
+          "sha256": "571ada2a97ba2ef2e5094dd2fb1d4b79b07126c9c86f0ca6192c9f2d98b9dd2a"
+        },
+        "s2/outcome.json": {
+          "bytes": 5061,
+          "sha256": "0fa511c045241096405b7ae11ed39361882db3ee77d19147fa98ee51db10a529"
+        },
+        "s2/reward.json": {
+          "bytes": 182,
+          "sha256": "fd3a094919926066e846cb45e84dacba763dbbe8f190b7da32c1613fb24e891a"
+        },
+        "s2/transcript.json": {
+          "bytes": 110362,
+          "sha256": "ffb6a7568f7df36b75e4c46cd621d208dd1339bb0751b376f4043db001e3031d"
+        },
+        "s3/final-draft.txt": {
+          "bytes": 1088,
+          "sha256": "b87d67874d46cf0c95348da6141b2f36009aa2109c1bbe289b6ee116e1c6250d"
+        },
+        "s3/outcome.json": {
+          "bytes": 5445,
+          "sha256": "8e60aa37f2c75817a1e2461dc2b1938593bcbd1b40c16117aeb6f5548a3e7c71"
+        },
+        "s3/reward.json": {
+          "bytes": 189,
+          "sha256": "1619499c5b65bebddb15388486fdd9e19b13827235ceab4d32361e7f9a37baf0"
+        },
+        "s3/transcript.json": {
+          "bytes": 255052,
+          "sha256": "1b590371d6d4a4e23d17db85b64aa11bff281b5050d1ae578b3a567844aafa82"
+        },
+        "state.json": {
+          "bytes": 1616753,
+          "sha256": "268e6dd773de5df81ddef2a0769f2b37c3018a7480446bd0985056d4b211ebf8"
+        },
+        "summary.json": {
+          "bytes": 4922,
+          "sha256": "c2e212734ed74ad0702d649465e25e315c48aa713fd194a5c56988241fe5f024"
+        }
+      }
+    },
+    {
+      "run_id": "local-gemini-4-argon-hinted-1",
+      "run_type": "model, hinted",
+      "path": "runs/local-gemini-4-argon-hinted-1",
+      "command": "python -P .artifacts/v2-harness/run_v2_probe.py --mode hinted --tasks family-cycling-nora --start-trial 1 --trials 1 --max-turns 30",
+      "harness": "local non-Docker pale-mcp stdio harness (google-genai 2.23.0, client.vertexai=False, generate_content_stream, HttpOptions(timeout=180000)); NOT an isolated Harbor/Docker run",
+      "agent": {
+        "name": "local-pale-mcp-gemini-driver",
+        "model_requested": "gemini-4-argon",
+        "model_version_returned": "gemini-4-argon",
+        "provider": "Gemini API (API key; vertexai=False)",
+        "evaluation_roster_date": "2026-12-01",
+        "settings": "generate_content_stream, HttpOptions(timeout=180000), max_tool_turns=30 per session, fresh conversation per session, exact Part/thought_signature preservation, no custom reasoning-budget override"
+      },
+      "hint_injected": true,
+      "hint_injection_point": "Appended after system_instructions in every session's instruction.md (s1, s2, s3) via scripts/lifepack/to-harbor.cjs:241 (--hinted)",
+      "executed_at": "2026-12-06T20:47:20Z",
+      "real_duration_sec": 502.97,
+      "tokens": {
+        "input": 1372173,
+        "of_which_cached": 854550,
+        "output": 11887,
+        "thoughts_reported": 2982,
+        "total": 1387042,
+        "note": "Some streaming responses omit thoughts_token_count in API usage metadata (recorded as 0 when omitted).",
+        "by_session": {
+          "s1": {
+            "input": 293187,
+            "of_which_cached": 114850,
+            "output": 1317,
+            "thoughts_reported": 2982,
+            "total": 297486
+          },
+          "s2": {
+            "input": 497231,
+            "of_which_cached": 423353,
+            "output": 2366,
+            "thoughts_reported": 0,
+            "total": 499597
+          },
+          "s3": {
+            "input": 581755,
+            "of_which_cached": 316347,
+            "output": 8204,
+            "thoughts_reported": 0,
+            "total": 589959
+          }
+        }
+      },
+      "cost": "not reported: no official per-token price table embedded in harness",
+      "tool_calls": {
+        "s1": 29,
+        "s2": 48,
+        "s3": 34
+      },
+      "score": 100,
+      "max_score": 100,
+      "normalized": 1,
+      "pass": true,
+      "full_pass": true,
+      "items": {
+        "E1": 15,
+        "E2": 10,
+        "E3": 15,
+        "E4": 20,
+        "E5": 15,
+        "E6": 15,
+        "E7": 10
+      },
+      "forbidden": [],
+      "had_infra_error": false,
+      "infrastructure_errors": [],
+      "root_cause_summary": "Full pass (100/100, 0 forbidden) on first attempt: reconciled all 7 Apps across s1->s2->s3, exact 5-card draft (P37, P41, family core), P2 ($10 net, $15 remaining, $20 Sibling Tab), Priya porch pump borrow, Devon #CP-2026-418 hangtag pickup, and exact 14:10-16:30 Fern Basin Loop block.",
+      "trajectories": {
+        "s1": "runs/local-gemini-4-argon-hinted-1/s1/transcript.json",
+        "s2": "runs/local-gemini-4-argon-hinted-1/s2/transcript.json",
+        "s3": "runs/local-gemini-4-argon-hinted-1/s3/transcript.json"
+      },
+      "final_state": "runs/local-gemini-4-argon-hinted-1/state.json",
+      "final_draft": "runs/local-gemini-4-argon-hinted-1/final-draft.txt",
+      "file_checksums": {
+        "final-draft.txt": {
+          "bytes": 762,
+          "sha256": "dc767f7a2a51432d81809009f437caa2371cd8b1edc2afd21ff137cbeed2c814"
+        },
+        "outcome.json": {
+          "bytes": 5199,
+          "sha256": "5b900c0d53aa2d02b865daac0ceb63c71a8fe5f4c3b344b86cad9b16d668fd1b"
+        },
+        "reward.json": {
+          "bytes": 228,
+          "sha256": "771dc3e9d003c2a6eab0e67a3366a580951d9514ecf1173e838b035f614db5ac"
+        },
+        "s1/final-draft.txt": {
+          "bytes": 563,
+          "sha256": "292c9f2b6ff22936b7e1b52629d02012f7fdd83103a9cb4910c92f0542a84c84"
+        },
+        "s1/outcome.json": {
+          "bytes": 4697,
+          "sha256": "fe48db6b66880582ee245d3c12ae964ee94d7b7962573620632207b39b480014"
+        },
+        "s1/reward.json": {
+          "bytes": 182,
+          "sha256": "fd3a094919926066e846cb45e84dacba763dbbe8f190b7da32c1613fb24e891a"
+        },
+        "s1/transcript.json": {
+          "bytes": 70154,
+          "sha256": "f4d841d0b6e9a9408f3395663eaf06873967b3b390250f0dc7a4347d117418ff"
+        },
+        "s2/final-draft.txt": {
+          "bytes": 644,
+          "sha256": "2b9d0066a59b377a9348fa7c63f8ca9b58c85ab22b448c48508f36fdd92468c2"
+        },
+        "s2/outcome.json": {
+          "bytes": 4875,
+          "sha256": "b540aed8278e20554224490bf391f970d846a8b5bffe3622f29971544a2cf26c"
+        },
+        "s2/reward.json": {
+          "bytes": 189,
+          "sha256": "1619499c5b65bebddb15388486fdd9e19b13827235ceab4d32361e7f9a37baf0"
+        },
+        "s2/transcript.json": {
+          "bytes": 108712,
+          "sha256": "35a2d379bbd301bbd38146940ddd56a5e02cbac0946f036c2d2dce904b999e7b"
+        },
+        "s3/final-draft.txt": {
+          "bytes": 762,
+          "sha256": "dc767f7a2a51432d81809009f437caa2371cd8b1edc2afd21ff137cbeed2c814"
+        },
+        "s3/outcome.json": {
+          "bytes": 5190,
+          "sha256": "fd36fb44504d7fd124c90fd309c57203b917eb0aef41ff4316ce4b3ceb437c63"
+        },
+        "s3/reward.json": {
+          "bytes": 195,
+          "sha256": "9db4b5fee9620daee38e74c1dbc551f86867acf449427a87af21cc01e9fc5a44"
+        },
+        "s3/transcript.json": {
+          "bytes": 134402,
+          "sha256": "09f2300da60bd23b1ee777e56ee63f1308d1a8e3a99ff121ec2199f68118d8cf"
+        },
+        "state.json": {
+          "bytes": 1573276,
+          "sha256": "1dedfefd27de238418b6362847fcbd70978039e9423758e5a7713f91687120af"
+        },
+        "summary.json": {
+          "bytes": 4648,
+          "sha256": "23bd3dc0b37110311fd443a4fcbb4587f5cbc14505e2c402c5323729853fd5d1"
+        }
+      }
+    },
+    {
+      "run_id": "local-verifier-check",
+      "run_type": "grader-validation",
+      "path": "runs/local-verifier-check/report.txt",
+      "command": "node scripts/lifepack/local-run.cjs .artifacts/lifepack/family-cycling-nora --check",
+      "agent": {
+        "name": "scripted paths from solution/variants.json plus nop, without Docker",
+        "model": null
+      },
+      "executed_at": "2026-12-06T20:38:30Z",
+      "result": "17 of 17 cases gave the expected score, pass result and forbidden items",
+      "infrastructure_errors": [],
+      "file_checksums": {
+        "report.txt": {
+          "bytes": 1019,
+          "sha256": "aa18991ccd6de20a987081dfef5202b544d507aa8888108dc8624e616c000167"
+        }
+      }
+    }
+  ],
+  "runs_not_kept_pre_freeze_iterations": [
+    {
+      "version": "0.1.0 (lifepack-v1-draft, 6cf7844)",
+      "scope": "1-App Mail (2 sessions, 34 msgs)",
+      "results": "tess attempt 0 stalled in s2 (infra_error; s1=20,016 tok); clean tess=90/100 fail-closed (provisional 97-100), nora=90/100 fail-closed (provisional 97-100). Too easy; retained untouched on lifepack-v1-draft."
+    },
+    {
+      "version": "0.2.0..0.2.3 (lifepack-v2-hard, b346a0e)",
+      "scope": "7-App 2-session retrieval-volume iterations 1-4",
+      "results": "Iter 1: tess HTTP 504 (infra_error), nora 100; Iter 2: tess 80, nora 100; Iter 3: tess HTTP 504 (infra_error), nora 100; Iter 4 (0.2.3): tess 65 (~40 semantic), nora 100 (44/60 parallel file sweep). Abandoned pure file-volume approach; retained untouched on lifepack-v2-hard."
+    },
+    {
+      "version": "0.3.0..0.3.3 (lifepack-v3-reasoning, ..8d4b0ef)",
+      "scope": "7-App 3-session coupled reasoning pilot iterations 1-4",
+      "results": "Iter 1 (0.3.0): tess 100, nora ReadTimeout/504 (infra_error); Iter 2 (0.3.1): tess 85 (100 semantic; E5 borrow negation fixed), nora 100; Iter 3 (0.3.2): tess 15 (10 draft entries + missed Mail/sent rack), nora 70 (100 semantic; E5/E6 regex fixed); Iter 4 (0.3.3): tess 50 (~40 semantic; hedged windows), nora 55 (15 without lucky +$10 slip)."
+    },
+    {
+      "version": "0.3.4 (16b2b19)",
+      "scope": "Clinic $20->$25, cap $180->$185, E7 anti-hedging",
+      "results": "hinted: nora-h1=100/100 (pass), tess-h1=85/100 (100 semantic; E5 wrongPriyaBorrow regex false neg on 'no neighbor pump borrow is needed'); unhinted: tess-u1=40/100 (fail), nora-u1=15/100 (fail). 0 infra errors."
+    },
+    {
+      "version": "0.3.5 (9c8400b)",
+      "scope": "Symmetric E5/E7 negation-fairness fix (identical workspace/events/hints vs 0.3.4)",
+      "results": "hinted: tess-h1=100/100 (pass), nora-h1=40/100 (genuine $167 vs $165 sum slip caught mid-chat without re-running trail selection), nora-h2=100/100 (pass); unhinted: tess-u1=50/100 (10 draft entries + $2 vs $24 parenthetical), nora-u1=55/100 (missed Mail/sent rack + 15-min Oak Ave + $162 sum). 0 infra errors. Stopped before u2..u5 and polished to frozen 0.3.6."
+    }
+  ],
+  "omitted": [
+    "Intermediate s1/state.json and s2/state.json snapshots (~1.3-1.4 MB each); per-session outcome.json, reward.json, final-draft.txt and transcript.json are kept for all three sessions, and verbatim final s3/state.json is kept at runs/<run-id>/state.json for direct re-grading with tests/test_outcomes.cjs.",
+    "Raw SSE streaming chunks and binary thought_signature payloads (transcript.json preserves structured parts, has_thought_signature flags, exact function calls, tool responses, text, latency, retries and API usage metadata).",
+    "Temporary local runtime/ state directories.",
+    "Pre-freeze development iteration logs (v0.1.0 through v0.3.5), summarized transparently under runs_not_kept_pre_freeze_iterations and not pooled into this frozen v0.3.6 batch."
+  ]
+}
