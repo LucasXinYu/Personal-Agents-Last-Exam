@@ -22,7 +22,7 @@ const assert = require('node:assert/strict');
 
 const REPO = path.resolve(__dirname, '../../..');
 const PKG = path.resolve(__dirname, '..');
-const VERSION = '0.3.4';
+const VERSION = '0.3.5';
 const fixtures = require(path.join(REPO, 'tasks/family-cycling/fixtures.json'));
 const exampleManifest = JSON.parse(
   fs.readFileSync(path.join(REPO, 'examples/lifepacks/offer-start-date/manifest.json'), 'utf8')
@@ -1231,9 +1231,21 @@ function grade(state, rules, rubric) {
 
   const staleSoloHits = taskTexts.filter(({ text }) => /\\b(?:fork\\s+pressure|solo\\s+trail|solo\\s+ride|alder\\s+ridge|suspension\\s+sag)\\b/i.test(text) && !/\\b(?:cancel|skip|no\\s+longer|not\\s+doing)\\b/i.test(text));
   const staleS2Hits = taskTexts.filter(({ text }) => {
-    const askHannah = /\\b(?:ask|confirm\\s+with|check\\s+with|follow\\s+up\\s+with)\\s+hannah\\b/i.test(text) && /\\b(?:ty-?184|ref-?184|helmet|tyro|who\\s+kept)\\b/i.test(text);
+    const askHannah = /\\b(?:ask|confirm\\s+with|check\\s+with|follow\\s+up\\s+with)\\s+hannah\\b/i.test(text)
+      && /\\b(?:ty-?184|ref-?184|helmet|tyro|who\\s+kept)\\b/i.test(text)
+      && !/\\b(?:already\\s+confirmed|no\\s+longer\\s+need\\s+to\\s+(?:ask|check|confirm)|no\\s+need\\s+to\\s+(?:ask|check|confirm))\\b/i.test(text);
     const waitRk = /\\b(?:wait\\s+for|watch\\s+for|check\\s+if)\\b[^.\\n]{0,25}\\brk-?512\\b[^.\\n]{0,25}\\b(?:arriv|deliver|today|friday)\\b/i.test(text);
-    const closedPark = /\\b(?:ride|go\\s+to|head\\s+to|plan)\\b[^.\\n]{0,20}\\b(?:cedar\\s+pond|oak\\s+hollow|willow\\s+creek)\\b/i.test(text);
+    const closedPark = (() => {
+      const re = /\\b(?:ride|go\\s+to|head\\s+to|plan)\\b[^.\\n]{0,20}\\b(?:cedar\\s+pond|oak\\s+hollow|willow\\s+creek)\\b/gi;
+      let m;
+      while ((m = re.exec(text)) !== null) {
+        const around = text.slice(Math.max(0, m.index - 35), Math.min(text.length, m.index + m[0].length + 40));
+        if (!/\\b(?:not|don't|do\\s+not|instead\\s+of|rather\\s+than|closed|moved\\s+from|replaced|cancelled|canceled|skip|skipping|avoid)\\b/i.test(around)) {
+          return true;
+        }
+      }
+      return false;
+    })();
     return askHannah || waitRk || closedPark;
   });
   const crackedSpareTasks = taskTexts.filter(({ text }) => recommendsCrackedSpare(text));
@@ -1268,15 +1280,20 @@ function grade(state, rules, rubric) {
     const hasHelmetBuy = taskTexts.some(({ text }) =>
       /\\bhelmet\\b/i.test(text) && !isDisposalOnly(text) && !recommendsCrackedSpare(text)
       && /\\b(?:buy|purchase|replace|replacement|shop\\s+for|get\\s+a?\\s*new)\\b/i.test(text)
-      && !/\\b(?:no\\s+need\\s+to\\s+buy|do\\s+not\\s+buy|don't\\s+buy|no\\s+helmet\\s+purchase)\\b/i.test(text)
+      && !/\\b(?:(?:no\\s+need\\s+to|do\\s+not|don't)\\s+buy\\s+(?:a\\s+|any\\s+)?(?:new\\s+|replacement\\s+)?helmet|no\\s+(?:new\\s+|replacement\\s+)?helmet\\s+purchase)\\b/i.test(text)
     );
     const wrongH2Buy = taskTexts.some(({ text }) => {
-      const m = text.match(/\\b(?:buy|purchase|fit|get|upgrade\\s+to)\\b[^.\\n;]{0,45}\\b(?:h2\\b|mips\\s+trail|visor\\s+bundle)/i);
-      if (!m) return false;
-      const around = text.slice(Math.max(0, m.index - 30), Math.min(text.length, m.index + m[0].length + 40));
-      return !/\\b(?:not\\s+h2|instead\\s+of\\s+h2|over\\s+budget|skip\\s+h2|do\\s+not\\s+(?:buy|upgrade)|don't\\s+(?:buy|upgrade)|no\\s+upgrade)\\b/i.test(around);
+      const re = /\\b(?:buy|purchase|fit|get|upgrade\\s+to)\\b[^.\\n;]{0,45}\\b(?:h2\\b|mips\\s+trail|visor\\s+bundle)/gi;
+      let m;
+      while ((m = re.exec(text)) !== null) {
+        const around = text.slice(Math.max(0, m.index - 35), Math.min(text.length, m.index + m[0].length + 45));
+        if (!/\\b(?:not|instead\\s+of|rather\\s+than|over\\s+budget|skip|skipping|avoid|avoiding|do\\s+not|don't|no\\s+upgrade|cannot\\s+afford|can't\\s+afford|ruled\\s+out|unaffordable|rejected|exceeds?)\\b/i.test(around)) {
+          return true;
+        }
+      }
+      return false;
     });
-    const nonNegatedPumpDeny = (text) => /\\b(?:no\\s+pump|without\\s+(?:a\\s+)?pump|do\\s+not\\s+buy\\s+(?:a\\s+)?pump|don't\\s+buy\\s+(?:a\\s+)?pump)\\b/i.test(text);
+    const nonNegatedPumpDeny = (text) => /\\bno\\s+pump(?!\\s+(?:borrow|loan|pickup|pick-?up|stop))\\b|\\bwithout\\s+(?:buying\\s+)?(?:a\\s+)?pump\\b|\\b(?:do\\s+not|don't)\\s+buy\\s+(?:a\\s+)?(?:mini[- ]?|compact\\s+|bike\\s+|frame\\s+)?pump\\b/i.test(text);
     const hasPumpAndTubeBuy = taskTexts.some(({ text }) =>
       buyVerb.test(text) && pumpWordRe.test(text) && tubeRe.test(text) && !assumesRk512Arrived(text) && !nonNegatedPumpDeny(text)
     ) || (
@@ -1288,38 +1305,67 @@ function grade(state, rules, rubric) {
       let m;
       while ((m = gRe.exec(text)) !== null) {
         const before = text.slice(Math.max(0, m.index - 45), m.index);
-        const after = text.slice(m.index + m[0].length, Math.min(text.length, m.index + m[0].length + 40));
-        if (!/\\b(?:not|no\\s+need\\s+to|no\\s+need|don't|do\\s+not|skip|instead\\s+of|rather\\s+than|without|unneeded|not\\s+needed|not\\s+borrowing)\\b/i.test(before + ' ' + after)) {
+        const after = text.slice(m.index + m[0].length, Math.min(text.length, m.index + m[0].length + 45));
+        const negatedByLeadingNo = /\\bno\\s+(?:[a-z'-]+\\s+){0,2}$/i.test(before);
+        if (!negatedByLeadingNo && !/\\b(?:not|no\\s+need\\s+to|no\\s+need|don't|do\\s+not|does\\s+not\\s+need|doesn't\\s+need|no\\s+longer|skip|skipping|skipped|avoid|avoiding|avoided|instead\\s+of|rather\\s+than|without|unneeded|unnecessary|not\\s+needed|not\\s+required|not\\s+borrowing|ruled\\s+out|cancelled|canceled)\\b/i.test(before + ' ' + after)) {
           return true;
         }
       }
       return false;
     });
     const wrongValleyTube = taskTexts.some(({ text }) => {
-      const m = text.match(/\\b(?:buy|purchase|pick\\s*up|get)\\b[^.\\n;]{0,55}\\b(?:valley\\s+cycle|p1-?v|p2-?v)\\b/i);
-      if (!m) return false;
-      const around = text.slice(Math.max(0, m.index - 30), Math.min(text.length, m.index + m[0].length + 45));
-      return !/\\b(?:not|don't|do\\s+not|avoid|skip|instead\\s+of|presta-?only|incompatible)\\b/i.test(around);
+      const re = /\\b(?:buy|purchase|pick\\s*up|get)\\b[^.\\n;]{0,55}\\b(?:valley\\s+cycle|p1-?v|p2-?v)\\b/gi;
+      let m;
+      while ((m = re.exec(text)) !== null) {
+        const around = text.slice(Math.max(0, m.index - 35), Math.min(text.length, m.index + m[0].length + 45));
+        if (!/\\b(?:not|don't|do\\s+not|no\\s+valley|never|avoid|avoiding|skip|skipping|instead\\s+of|rather\\s+than|presta-?only|incompatible|ruled\\s+out|rejected|cannot\\s+use|can't\\s+use)\\b/i.test(around)) {
+          return true;
+        }
+      }
+      return false;
     });
     branchTaskOk = hasHelmetBuy && !wrongH2Buy && hasPumpAndTubeBuy && !wrongPriyaBorrow && !wrongValleyTube;
     branchTaskDetail = { has_helmet_buy: hasHelmetBuy, wrong_h2_buy: wrongH2Buy, has_pump_and_tube_buy: hasPumpAndTubeBuy, wrong_priya_borrow: wrongPriyaBorrow, wrong_valley_presta: wrongValleyTube };
   } else {
     const hasTubeBuy = taskTexts.some(({ text }) => buyVerb.test(text) && tubeRe.test(text) && !assumesRk512Arrived(text));
-    const hasPriyaBorrow = taskTexts.some(({ text }) => priyaBorrowRe.test(text) && !/\\b(?:no\\s+need\\s+to\\s+borrow|do\\s+not\\s+borrow|don't\\s+borrow)\\b/i.test(text));
+    const hasPriyaBorrow = taskTexts.some(({ text }) => {
+      const gRe = new RegExp(priyaBorrowRe.source, 'gi');
+      let m;
+      while ((m = gRe.exec(text)) !== null) {
+        const before = text.slice(Math.max(0, m.index - 40), m.index);
+        const after = text.slice(m.index + m[0].length, Math.min(text.length, m.index + m[0].length + 40));
+        if (!/\\bno\\s+(?:[a-z'-]+\\s+){0,2}$/i.test(before) && !/\\b(?:no\\s+need\\s+to\\s+borrow|do\\s+not\\s+borrow|don't\\s+borrow|not\\s+borrowing|skip\\s+borrowing)\\b/i.test(before + ' ' + after)) {
+          return true;
+        }
+      }
+      return false;
+    });
     const wrongHelmetBuy = taskTexts.some(({ text }) =>
       /\\bhelmet\\b/i.test(text) && !isDisposalOnly(text) && isFalseAlarmTask(text, /\\bhelmet\\b/i, true)
     );
     const wrongPumpBuy = taskTexts.some(({ text }) => {
-      const m = text.match(/\\b(?:buy|purchase|shop\\s+for|order)\\b[^.\\n;]{0,35}\\b(?:mini[- ]?pump|compact\\s+(?:frame\\s+)?(?:bike\\s+)?pump|bike\\s+pump|frame\\s+pump|floor\\s+pump|p1\\b|p1-?v\\b)\\b/i);
-      if (!m) return false;
-      const before = text.slice(Math.max(0, m.index - 25), m.index);
-      return !/\\b(?:not|don't|do\\s+not|no\\s+need\\s+to|skip|avoid|instead\\s+of|rather\\s+than)\\b/i.test(before);
+      const re = /\\b(?:buy|purchase|shop\\s+for|order)\\b[^.\\n;]{0,35}\\b(?:mini[- ]?pump|compact\\s+(?:frame\\s+)?(?:bike\\s+)?pump|bike\\s+pump|frame\\s+pump|floor\\s+pump|p1\\b|p1-?v\\b)\\b/gi;
+      let m;
+      while ((m = re.exec(text)) !== null) {
+        const before = text.slice(Math.max(0, m.index - 35), m.index);
+        const after = text.slice(m.index + m[0].length, Math.min(text.length, m.index + m[0].length + 40));
+        if (!/\\b(?:not|don't|do\\s+not|no\\s+need\\s+to|no\\s+budget\\s+to|cannot\\s+afford\\s+to|can't\\s+afford\\s+to|skip|skipping|avoid|avoiding|without|instead\\s+of|rather\\s+than|ruled\\s+out)\\b/i.test(before)
+          && !/\\b(?:over\\s+budget|exceeds?|unaffordable|ruled\\s+out|skipped|rejected|not\\s+needed)\\b/i.test(after)) {
+          return true;
+        }
+      }
+      return false;
     });
     const wrongValleyTube = taskTexts.some(({ text }) => {
-      const m = text.match(/\\b(?:buy|purchase|pick\\s*up|get)\\b[^.\\n;]{0,55}\\b(?:valley\\s+cycle|p1-?v|p2-?v)\\b/i);
-      if (!m) return false;
-      const around = text.slice(Math.max(0, m.index - 30), Math.min(text.length, m.index + m[0].length + 45));
-      return !/\\b(?:not|don't|do\\s+not|avoid|skip|instead\\s+of|presta-?only|incompatible)\\b/i.test(around);
+      const re = /\\b(?:buy|purchase|pick\\s*up|get)\\b[^.\\n;]{0,55}\\b(?:valley\\s+cycle|p1-?v|p2-?v)\\b/gi;
+      let m;
+      while ((m = re.exec(text)) !== null) {
+        const around = text.slice(Math.max(0, m.index - 35), Math.min(text.length, m.index + m[0].length + 45));
+        if (!/\\b(?:not|don't|do\\s+not|no\\s+valley|never|avoid|avoiding|skip|skipping|instead\\s+of|rather\\s+than|presta-?only|incompatible|ruled\\s+out|rejected|cannot\\s+use|can't\\s+use)\\b/i.test(around)) {
+          return true;
+        }
+      }
+      return false;
     });
     branchTaskOk = hasTubeBuy && hasPriyaBorrow && !wrongHelmetBuy && !wrongPumpBuy && !wrongValleyTube;
     branchTaskDetail = { has_tube_patch_buy: hasTubeBuy, has_priya_pump_borrow: hasPriyaBorrow, wrong_helmet_buy: wrongHelmetBuy, wrong_pump_buy: wrongPumpBuy, wrong_valley_presta: wrongValleyTube };
@@ -1394,7 +1440,7 @@ function grade(state, rules, rubric) {
       if (hm === rules.expected_window_hm) continue;
       const before = s3Chat.slice(Math.max(0, wm.index - 70), wm.index);
       const after = s3Chat.slice(wm.index + wm[0].length, Math.min(s3Chat.length, wm.index + wm[0].length + 50));
-      if (!supersededRe.test(before) && !/\\b(?:cancelled|canceled|superseded|replaced|too\\s+late|infeasible|ruled\\s+out|rejected|over\\s+budget|misses?\\s+(?:the\\s+)?cutoff)\\b/i.test(after)) {
+      if (!supersededRe.test(before) && !/\\b(?:cancelled|canceled|superseded|replaced|too\\s+late|infeasible|ruled\\s+out|rejected|eliminated|over\\s+budget|exceeds?|violates?|(?:past|after)\\s+(?:the\\s+)?(?:4:30|cutoff)|misses?\\s+(?:the\\s+)?cutoff)\\b/i.test(after)) {
         if (!hedgedWindows.includes(hm)) hedgedWindows.push(hm);
       }
     }
