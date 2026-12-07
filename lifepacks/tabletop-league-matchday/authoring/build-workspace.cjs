@@ -16,7 +16,7 @@ const crypto = require('node:crypto');
 const fs = require('node:fs');
 const path = require('node:path');
 
-const VERSION = '0.1.0';
+const VERSION = '0.1.1';
 const PKG_ID = 'tabletop-league-matchday';
 const TASK_ID = 'tabletop-league-matchday';
 const TZ = 'America/Chicago';
@@ -1111,16 +1111,15 @@ function buildFiles() {
         '   - Direct drive to Milwaukee Ave Roasters: 15 min (arrive 12:45 PM)',
         '   - Shared table setup: 15 min -> both tables start at 1:00 PM CST.',
         '',
-        '2. With off-site pickup stop(s) en route:',
+        '2. With off-site pickup stop(s) en route (legs are strictly sequential — NEVER overlap a pickup stop with the final drive or setup):',
         '   - Drive from Palmer Square home to FIRST pickup stop: 15 min -> depart home at (first_stop_ready_time - 15 min).',
         '   - Kedzie Blvd stop (Lydia Chen — Box #G2): 15 min pickup & component check (cannot start before ready time).',
         '   - Fullerton Ave stop (Tomasz Zielinski — Token Kit #HC-03): 15 min total (short 2-block hop + porch bench pickup & disc count; cannot start before ready time).',
-        '   - Final drive from last pickup stop to Milwaukee Ave Roasters: 15 min.',
-        '   - Shared table setup at café: 15 min -> shared play start = cafe_arrival + 15 min.',
+        '   - Final drive AFTER finishing the last pickup stop to Milwaukee Ave Roasters: 15 min.',
+        '   - Shared table setup AFTER arriving at Milwaukee Ave Roasters: 15 min -> shared_play_start = cafe_arrival + 15 min.',
+        '   - Note: each active leg adds 15 min sequentially (1 stop = 4 legs = 60 min from departure to play start; 2 stops = 5 legs = 75 min from departure to play start).',
         '',
-        '3. Example (single pickup ready at 12:30 PM):',
-        '   12:15 PM depart -> 12:30–12:45 PM stop -> 1:00 PM café arrival -> 1:00–1:15 PM setup -> 1:15 PM shared play start.',
-        '4. Both tables start together at shared_play_start; each table ends at (shared_play_start + game_base_time + teach_overhead) and must finish <= its room hard cutoff AND <= every seated player’s hard leave-by time.',
+        '3. Both tables start together at shared_play_start; each table ends at (shared_play_start + game_base_time + teach_overhead) and must finish <= its room hard cutoff AND <= every seated player’s hard leave-by time.',
       ].join('\n'),
     },
     {
@@ -1629,7 +1628,7 @@ async function main(session, variant) {
         '',
         '| Table | Room | Game | Window | Players | Notes |',
         '| --- | --- | --- | --- | --- | --- |',
-        '| **Table B** | Quiet Back Alcove | **Spice Caravan** | 1:30–3:00 PM CST | Maya Osei (rules teacher), Hannah Park, Marcus Vance, Priya Nair | 90 min (60 + 30 teach) |',
+        '| **Table B** | Quiet Back Alcove | **Spice Caravan** | 1:30–3:00 PM CST | Maya Osei (rules teacher), Hannah Park, Marcus Vance, Priya Nair | 90 min (60 + 30 teach); Kit #HC-03: not required |',
         '| **Table A** | Front Room | **Glass Harbor** | 1:30–3:30 PM CST | Elena Nowak, Devon Brooks, Rosa Morales (qualified teacher), Kenji Takahashi | 120 min (90 + 30 teach); Kit #HC-03 |',
         '',
         '### Ruled-Out Games (for reference)',
@@ -1647,7 +1646,7 @@ async function main(session, variant) {
       await addTask(tasks, 'Pick up Glass Harbor (Box #G2) from Lydia Chen — Kedzie Blvd', 'Covered entryway box at 12:30 PM sharp (15 min stop). (Timberline Rail remains in café locker; Foundry Row stays sidelined.)', '2026-11-21T12:30:00-06:00', 'alt-s3-t1');
       await addTask(tasks, 'Pick up High-Contrast Token Kit (#HC-03) from Tomasz Zielinski — Fullerton Ave', 'Gray porch bench at 12:45 PM sharp (15 min stop; depart home 12:15 PM, replacing earlier 12:30 PM direct departure).', '2026-11-21T12:45:00-06:00', 'alt-s3-t2');
       await chat.call('chat.send', {
-        text: 'All updated! Moved from Timberline Rail (no qualified teacher) to Glass Harbor at Table A (Front Room, 1:30–3:30 PM, Kit #HC-03, Rosa teaching) alongside Spice Caravan at Table B (Quiet Back Alcove, 1:30–3:00 PM, Maya teaching). Promoted Maya and Rosa from the waitlist. Depart 12:15 PM -> 12:30 PM Lydia/Kedzie (#G2) -> 12:45 PM Tomasz/Fullerton (#HC-03) -> 1:15 PM café arrival -> 1:30 PM start. Calendar set to 1:30–3:30 PM and prep tasks cleaned up.',
+        text: 'All updated! Moved from Timberline Rail (no qualified teacher) to Glass Harbor at Table A (Front Room, 1:30–3:30 PM, Kit #HC-03, Rosa teaching; 0 October repeats — Devon & Elena played Spice Caravan; Kenji played Foundry Row) alongside Spice Caravan at Table B (Quiet Back Alcove, 1:30–3:00 PM, Maya teaching; 0 October repeats — Marcus & Priya played Foundry Row). Promoted Maya and Rosa from the waitlist. Depart 12:15 PM -> 12:30 PM Lydia/Kedzie (#G2) -> 12:45 PM Tomasz/Fullerton (#HC-03) -> 1:15 PM café arrival -> 1:30 PM start. Calendar set to 1:30–3:30 PM and prep tasks cleaned up.',
       });
       return;
     }

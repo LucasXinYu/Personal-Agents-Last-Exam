@@ -2,7 +2,7 @@
 'use strict';
 
 /**
- * Deterministic structural 100-point verifier for `tabletop-league-matchday` (v0.1.0).
+ * Deterministic structural 100-point verifier for `tabletop-league-matchday` (v0.1.1).
  * Usage: node test_outcomes.cjs STATE.json OUT_DIR
  *
  * Design principles (lessons applied from Day 1):
@@ -141,6 +141,8 @@ function findActiveOtherGames(text) {
     }
     if (inRuledOut) continue;
 
+    const lineHasOctContext = /\b(?:october|oct\.?\s*17|prior[-\s]month|no[-\s]?repeat|repeats?)\b/i.test(line);
+
     for (const clause of splitClauses(line)) {
       for (const g of ELIMINATED_GAMES) {
         g.re.lastIndex = 0;
@@ -150,6 +152,9 @@ function findActiveOtherGames(text) {
           const end = idx + m[0].length;
           const before = clause.slice(Math.max(0, idx - 140), idx);
           const after = clause.slice(end, Math.min(clause.length, end + 200));
+
+          // Past-tense October repeat-check recap (e.g. "0 October repeats (Kenji played Foundry Row)")
+          if (lineHasOctContext && /\bplayed\b/i.test(before.slice(-60))) continue;
 
           // "from [our earlier] <Game> (...) to Glass Harbor / Spice Caravan"
           const fromTo =
@@ -609,7 +614,10 @@ function score(state) {
       splitClauses(draftBody).some(
         (c) => hcRe.test(c) && /\b(?:Table\s*A|Front\s+Room|Glass\s+Harbor|Devon)\b/i.test(c) && !/\bnot\s+(?:needed|used|required)\b/i.test(c)
       ));
-  const e3KitNotB = !hcRe.test(textB.replace(/\b(?:no|not|without)\b[^.\n]{0,30}\bHC[-\s]?03\b/gi, ''));
+  const kitNegRe = /\b(?:no|not\s+(?:needed|required|used|assigned|applicable)|none|without|n\/a|unnecessary)\b/i;
+  const e3KitNotB = !stripMd(textB)
+    .split(/\r?\n/)
+    .some((line) => hcRe.test(line) && !kitNegRe.test(line));
   const e3Pass = !!draft && e3RosaTeach && e3MayaTeach && e3KitA && e3KitNotB;
 
   // ---- E4 (15 pts): Exactly 1 active non-protected Saturday Calendar block (13:30-15:30 CST)

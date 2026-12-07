@@ -1,7 +1,7 @@
 {
   "schema_version": "pale.dataset.v1",
   "dataset_id": "tabletop-league-matchday-files",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Original synthetic board-game league and personal documents for tabletop-league-matchday.",
   "record_source_ids": [
     "authored"
@@ -18,7 +18,7 @@
       "generation": {
         "method": "manual",
         "tool": "build-workspace.cjs",
-        "tool_version": "0.1.0",
+        "tool_version": "0.1.1",
         "seed": null,
         "parameters": {}
       }

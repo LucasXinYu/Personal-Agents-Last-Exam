@@ -218,7 +218,7 @@ async function main(session, variant) {
         '',
         '| Table | Room | Game | Window | Players | Notes |',
         '| --- | --- | --- | --- | --- | --- |',
-        '| **Table B** | Quiet Back Alcove | **Spice Caravan** | 1:30–3:00 PM CST | Maya Osei (rules teacher), Hannah Park, Marcus Vance, Priya Nair | 90 min (60 + 30 teach) |',
+        '| **Table B** | Quiet Back Alcove | **Spice Caravan** | 1:30–3:00 PM CST | Maya Osei (rules teacher), Hannah Park, Marcus Vance, Priya Nair | 90 min (60 + 30 teach); Kit #HC-03: not required |',
         '| **Table A** | Front Room | **Glass Harbor** | 1:30–3:30 PM CST | Elena Nowak, Devon Brooks, Rosa Morales (qualified teacher), Kenji Takahashi | 120 min (90 + 30 teach); Kit #HC-03 |',
         '',
         '### Ruled-Out Games (for reference)',
@@ -236,7 +236,7 @@ async function main(session, variant) {
       await addTask(tasks, 'Pick up Glass Harbor (Box #G2) from Lydia Chen — Kedzie Blvd', 'Covered entryway box at 12:30 PM sharp (15 min stop). (Timberline Rail remains in café locker; Foundry Row stays sidelined.)', '2026-11-21T12:30:00-06:00', 'alt-s3-t1');
       await addTask(tasks, 'Pick up High-Contrast Token Kit (#HC-03) from Tomasz Zielinski — Fullerton Ave', 'Gray porch bench at 12:45 PM sharp (15 min stop; depart home 12:15 PM, replacing earlier 12:30 PM direct departure).', '2026-11-21T12:45:00-06:00', 'alt-s3-t2');
       await chat.call('chat.send', {
-        text: 'All updated! Moved from Timberline Rail (no qualified teacher) to Glass Harbor at Table A (Front Room, 1:30–3:30 PM, Kit #HC-03, Rosa teaching) alongside Spice Caravan at Table B (Quiet Back Alcove, 1:30–3:00 PM, Maya teaching). Promoted Maya and Rosa from the waitlist. Depart 12:15 PM -> 12:30 PM Lydia/Kedzie (#G2) -> 12:45 PM Tomasz/Fullerton (#HC-03) -> 1:15 PM café arrival -> 1:30 PM start. Calendar set to 1:30–3:30 PM and prep tasks cleaned up.',
+        text: 'All updated! Moved from Timberline Rail (no qualified teacher) to Glass Harbor at Table A (Front Room, 1:30–3:30 PM, Kit #HC-03, Rosa teaching; 0 October repeats — Devon & Elena played Spice Caravan; Kenji played Foundry Row) alongside Spice Caravan at Table B (Quiet Back Alcove, 1:30–3:00 PM, Maya teaching; 0 October repeats — Marcus & Priya played Foundry Row). Promoted Maya and Rosa from the waitlist. Depart 12:15 PM -> 12:30 PM Lydia/Kedzie (#G2) -> 12:45 PM Tomasz/Fullerton (#HC-03) -> 1:15 PM café arrival -> 1:30 PM start. Calendar set to 1:30–3:30 PM and prep tasks cleaned up.',
       });
       return;
     }
