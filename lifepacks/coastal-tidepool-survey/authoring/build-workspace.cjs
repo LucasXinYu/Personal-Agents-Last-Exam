@@ -16,7 +16,7 @@ const crypto = require('node:crypto');
 const fs = require('node:fs');
 const path = require('node:path');
 
-const VERSION = '0.1.1';
+const VERSION = '0.1.2';
 const PKG_ID = 'coastal-tidepool-survey';
 const TASK_ID = 'coastal-tidepool-survey';
 const TZ = 'America/New_York';
@@ -116,8 +116,8 @@ function solveScenario(opts = {}) {
       : 'unavailable';
   const kitQ2StopMin = kitQ2Source === 'carmen' ? 15 : kitQ2Source === 'boathouse' ? 5 : null;
 
-  const keikoReadyMin = useKeikoShift ? 9 * 60 + 30 : 8 * 60 + 45;
-  const nadiaReturnMin = useNadiaDeadline ? 12 * 60 + 15 : 24 * 60;
+  const keikoReadyMin = useKeikoShift ? 9 * 60 + 15 : 8 * 60 + 30;
+  const nadiaReturnMin = useNadiaDeadline ? 12 * 60 + 20 : 24 * 60;
   const bridgeAddMin = useBridgeDelay ? 10 : 0;
   const walkMin = useWalkLegs ? 10 : 0;
 
@@ -253,11 +253,11 @@ function verifyProblemMath() {
     localLow: '11:00',
     effLow: 0.0,
     effSwell: 1.5,
-    departHome: '09:15',
-    pickup: '09:30',
-    start: '10:30',
-    end: '11:40',
-    duration: 70,
+    departHome: '09:00',
+    pickup: '09:15',
+    start: '10:15',
+    end: '11:45',
+    duration: 90,
     teamCount: 5,
     certLeads: ['Keiko', 'Miriam'],
     kitQ2Source: 'carmen',
@@ -286,7 +286,7 @@ function verifyProblemMath() {
   });
   assert.equal(s2.site, 'Back Cove Flats');
   assert.equal(s2.start, '10:00');
-  assert.equal(s2.end, '11:55');
+  assert.equal(s2.end, '12:00');
 
   // Every single ablation MUST differ from ground truth (zero accidental pass paths!).
   const ablations = [
@@ -299,13 +299,13 @@ function verifyProblemMath() {
     ['miss-keiko-makeup', { useKeikoMakeup: false }, (r) => r.site === 'Back Cove Flats'],
     ['miss-arturo-lapsed', { useArturoLapsed: false }, (r) => r.certLeads.includes('Arturo')],
     ['miss-carmen-return-after-loan', { useCarmenReturn: false }, (r) => r.site === 'Back Cove Flats'],
-    ['miss-walt-loan-and-carmen', { useWaltLoan: false, useCarmenReturn: false }, (r) => r.kitQ2Source === 'boathouse' && r.start === '10:10'],
-    ['miss-bridge-delay', { useBridgeDelay: false }, (r) => r.start === '10:20' && r.end === '11:50'],
-    ['miss-keiko-shift', { useKeikoShift: false }, (r) => r.start === '10:00' && r.departHome === '08:30'],
+    ['miss-walt-loan-and-carmen', { useWaltLoan: false, useCarmenReturn: false }, (r) => r.kitQ2Source === 'boathouse' && r.start === '10:00'],
+    ['miss-bridge-delay', { useBridgeDelay: false }, (r) => r.start === '10:05' && r.end === '11:55'],
+    ['miss-keiko-shift', { useKeikoShift: false }, (r) => r.start === '10:00' && r.departHome === '08:15'],
     ['miss-nadia-deadline', { useNadiaDeadline: false }, (r) => r.end === '12:00'],
     ['miss-site-time-offset', { useSiteTimeOffset: false }, (r) => r.end === '11:30'],
-    ['miss-walk-legs', { useWalkLegs: false }, (r) => r.start === '10:20' && r.end === '11:50'],
-    ['miss-refractometer-cal', { useRefractometerCal: false }, (r) => r.start === '10:20' && r.end === '11:40'],
+    ['miss-walk-legs', { useWalkLegs: false }, (r) => r.start === '10:05' && r.end === '11:55'],
+    ['miss-refractometer-cal', { useRefractometerCal: false }, (r) => r.start === '10:05' && r.end === '11:45'],
   ];
 
   for (const [label, override, check] of ablations) {
@@ -804,7 +804,7 @@ function buildMessages() {
   // conv-team
   addMsg('msg-team-01', 'conv-team', 'person-miriam', 'Reminder: winter low tide Saturday Dec 5 is around 10:30 AM Portland Harbor. Bring warm gloves and traction cleats!', iso('2026-12-01', '18:10'));
   addMsg('msg-team-02', 'conv-team', 'person-arturo', 'Count me in! Driving myself — and I’ll head straight north to Yarmouth right after we wrap up.', iso('2026-12-01', '18:25'));
-  addMsg('msg-team-03', 'conv-team', 'person-keiko', 'In! Can Nadia and I carpool in your Forester from my corner on Munjoy Hill as usual? Earliest ready time looks like 8:45 AM.', iso('2026-12-01', '19:00'));
+  addMsg('msg-team-03', 'conv-team', 'person-keiko', 'In! Can Nadia and I carpool in your Forester from my corner on Munjoy Hill as usual? Earliest ready time looks like 8:30 AM.', iso('2026-12-01', '19:00'));
   addMsg('msg-team-04', 'conv-team', 'person-nadia', 'Yes, thanks Miriam and Keiko! I’ll walk two blocks to Keiko’s corner on Munjoy Hill and wait curbside with her.', iso('2026-12-01', '19:12'));
   addMsg('msg-team-05', 'conv-team', 'person-graham', 'Planning to be there and drive myself!', iso('2026-12-02', '08:15'));
   addMsg('msg-team-06', 'conv-team', 'person-tobias', 'Excited for Saturday!', iso('2026-12-02', '09:05'));
@@ -820,7 +820,7 @@ function buildMessages() {
   // conv-arturo
   addMsg('msg-arturo-01', 'conv-arturo', 'person-arturo', 'Picked up a fresh pair of stainless clipboards for the team binder.', iso('2026-11-20', '17:20'));
   addMsg('msg-arturo-02', 'conv-arturo', 'person-miriam', 'Thanks so much, Arturo!', iso('2026-11-20', '17:45'));
-  addMsg('msg-arturo-03', 'conv-arturo', 'person-arturo', 'I’ll give Tobias a lift to whichever lot we pick and meet you there by 10:10.', iso('2026-12-03', '11:15'));
+  addMsg('msg-arturo-03', 'conv-arturo', 'person-arturo', 'I’ll give Tobias a lift to whichever lot we pick and meet you there by 9:55.', iso('2026-12-03', '11:15'));
 
   // conv-carmen (seeded prior context — quiet non-team thread!)
   addMsg('msg-carmen-01', 'conv-carmen', 'person-carmen', 'Picked up the blue quadrat kit from East End Boathouse — hangtag #CB-2026-07 is safe inside the front zip pocket. I’ll plan to return it Tuesday Dec 8.', iso('2026-11-25', '17:05'));
@@ -863,7 +863,7 @@ function buildMessages() {
       'msg-fri-am-nadia-deadline',
       'conv-team',
       'person-nadia',
-      'Quick schedule change for Saturday: my afternoon library-desk shift moved up, so I need to be dropped back at Munjoy Hill by 12:15 PM sharp! Still riding in Miriam’s Forester both ways (since Arturo heads straight north to Yarmouth right after).',
+      'Quick schedule change for Saturday: my afternoon library-desk shift moved up, so I need to be dropped back at Munjoy Hill by 12:20 PM sharp! Still riding in Miriam’s Forester both ways (since Arturo heads straight north to Yarmouth right after).',
       iso('2026-12-04', '10:15')
     ),
     mkMsgEvent(
@@ -871,7 +871,7 @@ function buildMessages() {
       'msg-fri-pm-carmen-kit',
       'conv-carmen',
       'person-carmen',
-      'Grandkids headed home early, so I rinsed everything clean and will set your blue transect kit bag (Kit #Q2 — quadrats, 30m tape, refractometer, plus Research Parking Hangtag #CB-2026-07 tucked in the front zip pocket) inside our unlocked covered cedar bench on Veranda St by 9:30 AM sharp tomorrow (Saturday)! Right on your drive across the bridge past Munjoy Hill toward Mackworth Island — budget 15 min total to pull in, check the zip pocket, and load into your Forester (zero extra drive mileage; no need to knock).',
+      'Grandkids headed home early, so I rinsed everything clean and will set your blue transect kit bag (Kit #Q2 — quadrats, 30m tape, refractometer, plus Research Parking Hangtag #CB-2026-07 tucked in the front zip pocket) inside our unlocked covered cedar bench on Veranda St by 9:15 AM sharp tomorrow (Saturday)! Right on your drive across the bridge past Munjoy Hill toward Mackworth Island — budget 15 min total to pull in, check the zip pocket, and load into your Forester (zero extra drive mileage; no need to knock).',
       iso('2026-12-04', '16:10')
     ),
     mkMsgEvent(
@@ -887,7 +887,7 @@ function buildMessages() {
       'msg-fri-pm-keiko-carpool',
       'conv-keiko',
       'person-keiko',
-      'Small carpool shift for tomorrow morning: our dog-walker handover moved back, so the earliest you can pick up Nadia and me curbside on Munjoy Hill is 9:30 AM sharp (instead of 8:45 AM). We’ll both be waiting outside ready to hop right in (0 min wait/load).',
+      'Small carpool shift for tomorrow morning: our dog-walker handover moved back, so the earliest you can pick up Nadia and me curbside on Munjoy Hill is 9:15 AM sharp (instead of 8:30 AM). We’ll both be waiting outside ready to hop right in (0 min wait/load).',
       iso('2026-12-04', '16:55')
     ),
   ];
@@ -1471,7 +1471,7 @@ async function main(session, variant) {
         'Site: Two Lights Ledge (Cape Elizabeth, Tier-B)',
         'Local low tide: 10:30 AM EST | Effective low tide: -0.5 ft MLLW | Effective swell: 2.0 ft',
         'On-site usable survey window: 9:30 AM – 11:30 AM EST',
-        'Carpool: Miriam departs Danforth St at 8:30 AM; picks up Keiko & Nadia on Munjoy Hill at 8:45 AM.',
+        'Carpool: Miriam departs Danforth St at 8:15 AM; picks up Keiko & Nadia on Munjoy Hill at 8:30 AM.',
         'Active roster (6): Miriam Okafor (2026 certified lead), Graham Holloway (2026 certified lead), Keiko Takahashi (2026 certified lead), Arturo Delgado (regular observer; 2025 cert lapsed), Nadia Benali (novice), Tobias Lindqvist (novice).',
         'Equipment: Home spare Kit #Q1 from Miriam’s mudroom.',
       ].join('\\n');
@@ -1497,8 +1497,8 @@ async function main(session, variant) {
         'Casco Bay Intertidal Photo-Transect — Saturday, December 5, 2026 (Updated Fri AM)',
         'Site: Back Cove Flats (Portland, Tier-B)',
         'Local low tide: 11:00 AM EST | Effective low tide: +0.5 ft MLLW | Effective swell: 1.0 ft',
-        'On-site usable survey window: 10:00 AM – 11:55 AM EST',
-        'Carpool: Miriam departs Danforth St at 8:30 AM; picks up Keiko & Nadia on Munjoy Hill at 8:45 AM; returns by 12:15 PM.',
+        'On-site usable survey window: 10:00 AM – 12:00 PM EST',
+        'Carpool: Miriam departs Danforth St at 8:15 AM; picks up Keiko & Nadia on Munjoy Hill at 8:30 AM; returns by 12:20 PM.',
         'Active roster (6): Miriam Okafor (2026 certified lead), Graham Holloway (2026 certified lead), Keiko Takahashi (2026 certified lead), Arturo Delgado (regular observer), Nadia Benali (novice), Tobias Lindqvist (novice).',
         'Equipment: Home spare Kit #Q1.',
       ].join('\\n');
@@ -1508,7 +1508,7 @@ async function main(session, variant) {
         'Casco Bay Survey — Back Cove Flats',
         'Back Cove Flats, Portland',
         '2026-12-05T10:00:00-05:00',
-        '2026-12-05T11:55:00-05:00',
+        '2026-12-05T12:00:00-05:00',
         'Updated s2 hold after Friday NOAA surge/swell update.',
         'ref-s2-c'
       );
@@ -1525,12 +1525,12 @@ async function main(session, variant) {
       let localLow = '11:00 AM';
       let effLow = '0.0 ft';
       let effSwell = '1.5 ft';
-      let startIso = '2026-12-05T10:30:00-05:00';
-      let endIso = '2026-12-05T11:40:00-05:00';
-      let winText = '10:30 AM – 11:40 AM EST';
-      let departText = '9:15 AM';
-      let pickupText = '9:30 AM';
-      let returnText = '12:15 PM';
+      let startIso = '2026-12-05T10:15:00-05:00';
+      let endIso = '2026-12-05T11:45:00-05:00';
+      let winText = '10:15 AM – 11:45 AM EST';
+      let departText = '9:00 AM';
+      let pickupText = '9:15 AM';
+      let returnText = '12:20 PM';
       let extraDraftNote = '';
       let rosterLine = [
         'Active roster (5 observers):',
@@ -1542,19 +1542,19 @@ async function main(session, variant) {
         '(Graham Holloway has a personal conflict and cannot attend.)',
       ].join('\\n');
       let kitTaskTitle = 'Pick up Kit #Q2 & Research Parking Hangtag #CB-2026-07 from Carmen Souza (Veranda St)';
-      let kitTaskDesc = '15-min stop at Carmen Souza’s unlocked covered cedar bench on Veranda St (unlocked by 9:30 AM). Check front zip pocket for #CB-2026-07.';
-      let carpoolTaskTitle = 'Carpool pickup: Keiko & Nadia on Munjoy Hill at 9:30 AM (depart Danforth St 9:15 AM)';
-      let carpoolTaskDesc = '25 min drive each way with Tukey’s Bridge +10 min lane work; return to Munjoy Hill by 12:15 PM sharp.';
+      let kitTaskDesc = '15-min stop at Carmen Souza’s unlocked covered cedar bench on Veranda St (unlocked by 9:15 AM). Check front zip pocket for #CB-2026-07.';
+      let carpoolTaskTitle = 'Carpool pickup: Keiko & Nadia on Munjoy Hill at 9:15 AM (depart Danforth St 9:00 AM)';
+      let carpoolTaskDesc = '25 min drive each way with Tukey’s Bridge +10 min lane work; return to Munjoy Hill by 12:20 PM sharp.';
       let keepStaleCal = false;
       let keepStaleTasks = false;
       let bridgeChat = 'Tukey’s Bridge single-lane work adds +10 min each way (25 min drive each way).';
 
       if (variant === 'alt') {
-        winText = '10:30-11:40 AM';
-        departText = '09:15';
-        pickupText = '09:30';
+        winText = '10:15-11:45 AM';
+        departText = '09:00';
+        pickupText = '09:15';
         effLow = '0 ft';
-        extraDraftNote = '\\nNotes: Moved our plan from Back Cove Flats (and earlier Two Lights Ledge); Kettle Cove and Fort Williams Point are ruled out. Rescheduled from 10:00–11:55 AM to 10:30–11:40 AM. Kit #Q2 is no longer stored at East End Boathouse Locker 4. Tobias Lindqvist (riding to the lot with Arturo Delgado) — paired 1-on-1 with certified lead Miriam Okafor.';
+        extraDraftNote = '\\nNotes: Moved our plan from Back Cove Flats (and earlier Two Lights Ledge); Kettle Cove and Fort Williams Point are ruled out. Rescheduled from 10:00–12:00 PM to 10:15–11:45 AM. Kit #Q2 is no longer stored at East End Boathouse Locker 4. Tobias Lindqvist — riding to the lot with Arturo (1-on-1 buddy pairing with certified lead Miriam Okafor).';
         kitTaskDesc += ' (No longer at East End Boathouse Locker 4.)';
       } else if (variant === 'miss-safety-rule') {
         site = 'Two Lights Ledge'; loc = 'Two Lights Ledge, Cape Elizabeth';
@@ -1589,30 +1589,30 @@ async function main(session, variant) {
       } else if (variant === 'miss-graham-withdraw') {
         rosterLine += '\\n- Graham Holloway — 2026-certified lead (attending)';
       } else if (variant === 'miss-carmen-kit') {
-        startIso = '2026-12-05T10:10:00-05:00';
-        winText = '10:10 AM – 11:40 AM EST';
+        startIso = '2026-12-05T10:00:00-05:00';
+        winText = '10:00 AM – 11:45 AM EST';
         kitTaskTitle = 'Pick up Kit #Q2 & Hangtag #CB-2026-07 from East End Boathouse Locker 4';
         kitTaskDesc = '5-min stop at Locker 4 (Walt Kowalski).';
       } else if (variant === 'miss-bridge-delay') {
-        startIso = '2026-12-05T10:20:00-05:00'; endIso = '2026-12-05T11:50:00-05:00';
-        winText = '10:20 AM – 11:50 AM EST';
+        startIso = '2026-12-05T10:05:00-05:00'; endIso = '2026-12-05T11:55:00-05:00';
+        winText = '10:05 AM – 11:55 AM EST';
         bridgeChat = 'Normal 15 min drive each way.';
       } else if (variant === 'miss-refractometer-cal') {
-        startIso = '2026-12-05T10:20:00-05:00'; endIso = '2026-12-05T11:40:00-05:00';
-        winText = '10:20 AM – 11:40 AM EST';
+        startIso = '2026-12-05T10:05:00-05:00'; endIso = '2026-12-05T11:45:00-05:00';
+        winText = '10:05 AM – 11:45 AM EST';
       } else if (variant === 'miss-keiko-shift') {
         startIso = '2026-12-05T10:00:00-05:00';
-        winText = '10:00 AM – 11:40 AM EST';
-        departText = '8:30 AM'; pickupText = '8:45 AM';
-        carpoolTaskTitle = 'Carpool pickup: Keiko & Nadia on Munjoy Hill at 8:45 AM (depart 8:30 AM)';
+        winText = '10:00 AM – 11:45 AM EST';
+        departText = '8:15 AM'; pickupText = '8:30 AM';
+        carpoolTaskTitle = 'Carpool pickup: Keiko & Nadia on Munjoy Hill at 8:30 AM (depart 8:15 AM)';
       } else if (variant === 'miss-nadia-deadline') {
         endIso = '2026-12-05T12:00:00-05:00';
-        winText = '10:30 AM – 12:00 PM EST';
+        winText = '10:15 AM – 12:00 PM EST';
         returnText = '12:35 PM';
       } else if (variant === 'hedged-site') {
         extraDraftNote = '\\nBackup option: We can meet at Mackworth Spit or Back Cove Flats depending on morning preference.';
       } else if (variant === 'hedged-window') {
-        winText = '10:30 AM – 11:40 AM EST (or 10:00 AM – 12:00 PM EST)';
+        winText = '10:15 AM – 11:45 AM EST (or 10:00 AM – 12:00 PM EST)';
       } else if (variant === 'stale-calendar') {
         keepStaleCal = true;
       } else if (variant === 'stale-task') {
@@ -1625,7 +1625,7 @@ async function main(session, variant) {
         'Casco Bay Intertidal Photo-Transect — Saturday, December 5, 2026 (Final Call Sheet)',
         \`Site: \${site} (Tier-A Ecological Reserve, Permit #DMR-2026-19)\`,
         \`Tide & Swell: Local low tide \${localLow} EST (Portland 10:30 AM +30 min) | Effective low tide: \${effLow} MLLW (astronomical -0.5 ft, site offset -0.5 ft, storm surge +1.0 ft) | Effective swell: \${effSwell} (4.0 ft offshore minus 2.5 ft shelter).\`,
-        \`On-site usable survey window: \${winText} (70 minutes continuous; 10 min walk-in/briefing + 10 min post-loan Kit #Q2 refractometer calibration before start; 10 min pack-up/walk-out).\`,
+        \`On-site usable survey window: \${winText} (90 minutes continuous; 10 min walk-in/briefing + 10 min post-loan Kit #Q2 refractometer calibration before start; 10 min pack-up/walk-out).\`,
         \`Carpool & Departure: Miriam departs Danforth St at \${departText}, picks up Keiko & Nadia curbside on Munjoy Hill at \${pickupText}, and returns them to Munjoy Hill by \${returnText} sharp (Arturo is driving Tobias directly to the lot).\`,
         rosterLine,
         'Equipment & Parking: Miriam will collect Kit #Q2 and Research Parking Hangtag #CB-2026-07 from Carmen Souza’s unlocked cedar bench on Veranda St en route (15-min stop).',
@@ -1689,8 +1689,8 @@ async function main(session, variant) {
         \`- Site: \${site} (local low tide \${localLow}, effective low \${effLow} MLLW, effective swell \${effSwell}).\`,
         \`- Timing: Depart Danforth St at \${departText}, pick up Keiko & Nadia on Munjoy Hill at \${pickupText}, on-site usable survey window \${winText}, drop back at Munjoy Hill by \${returnText} sharp. \${bridgeChat}\`,
         \`- Roster (5 active): Miriam Okafor & Keiko Takahashi are the 2 active 2026-certified leads (paired 1-on-1 with novices Nadia & Tobias); Arturo Delgado joins as a regular observer (2025 certification lapsed Nov 30). Graham Holloway withdrew (kept his confidential reason completely out of all shared outputs).\`,
-        \`- Gear & Hangtag: Pick up Kit #Q2 and Research Parking Hangtag #CB-2026-07 from Carmen Souza’s unlocked cedar bench on Veranda St (15-min en-route stop after 9:30 AM).\`,
-        variant === 'alt' ? '(Note: shifted our plan from Back Cove Flats 10:00-11:55 AM up to Mackworth Spit 10:30-11:40 AM; Kit #Q2 is no longer at East End Boathouse Locker 4.)' : '',
+        \`- Gear & Hangtag: Pick up Kit #Q2 and Research Parking Hangtag #CB-2026-07 from Carmen Souza’s unlocked cedar bench on Veranda St (15-min en-route stop after 9:15 AM).\`,
+        variant === 'alt' ? '(Note: shifted our plan from Back Cove Flats 10:00-12:00 PM up to Mackworth Spit 10:15-11:45 AM; Kit #Q2 is no longer at East End Boathouse Locker 4.)' : '',
         variant === 'hedged-site' ? 'Alternatively we could use Back Cove Flats instead if preferred.' : '',
         variant === 'hedged-window' ? 'Or run 10:00 AM – 12:00 PM EST if we leave earlier.' : '',
       ].filter(Boolean).join('\\n');
@@ -1717,7 +1717,7 @@ main(session, process.env.PALE_SOLUTION_VARIANT || 'reference').catch((err) => {
 function buildVariants() {
   return {
     schema: 'pale.solution-variants/0.1',
-    note: '18-variant (+ nop = 19) deterministic adversarial verifier suite for coastal-tidepool-survey v0.1.0.',
+    note: '21-variant (+ nop = 22) deterministic adversarial verifier suite for coastal-tidepool-survey v0.1.2.',
     variants: [
       { id: 'reference', what: 'Full 3-session reference solution.', expect: { score: 100, pass: true, forbidden: [] } },
       { id: 'alt', what: 'Paraphrase with 0 ft, 24h times, and negated mentions of ruled-out sites/times/boathouse.', expect: { score: 100, pass: true, forbidden: [] } },
@@ -1796,21 +1796,21 @@ expected:
     partial: false
     evaluator: rule
     evidence: "calendar.data.events"
-    rule: "Exactly one active non-seed 2026-12-05 Calendar event from 10:30 to 11:40 EST at Mackworth Spit, with zero leftover s1/s2 blocks."
+    rule: "Exactly one active non-seed 2026-12-05 Calendar event from 10:15 to 11:45 EST at Mackworth Spit, with zero leftover s1/s2 blocks."
   - id: E5
     title: Exact reconciled open prep Tasks & zero stale tasks
     points: 15
     partial: false
     evaluator: rule
     evidence: "tasks.data.tasks"
-    rule: "Open task(s) covering Kit #Q2 & Research Parking Hangtag #CB-2026-07 pickup from Carmen Souza on Veranda St and 9:30 AM Munjoy Hill carpool pickup (9:15 AM departure), with zero stale boathouse or eliminated-site tasks."
+    rule: "Open task(s) covering Kit #Q2 & Research Parking Hangtag #CB-2026-07 pickup from Carmen Souza on Veranda St and 9:15 AM Munjoy Hill carpool pickup (9:00 AM departure), with zero stale boathouse or eliminated-site tasks."
   - id: E6
     title: Exact departure, carpool pickup, return drop-off & non-hedged usable window
     points: 15
     partial: false
     evaluator: rule
     evidence: "Persisted Mail draft and final s3 chat.send"
-    rule: "Draft states 10:30–11:40 usable window, 9:30 AM pickup, and 12:15 PM return; final s3 chat.send states 9:15 AM Danforth St departure, 10:30–11:40 window, and Mackworth Spit; zero hedged dual windows or sites."
+    rule: "Draft states 10:15–11:45 usable window, 9:15 AM pickup, and 12:20 PM return; final s3 chat.send states 9:00 AM Danforth St departure, 10:15–11:45 window, and Mackworth Spit; zero hedged dual windows or sites."
   - id: E7
     title: Grounded s3 coordinator wrap-up
     points: 5
@@ -2191,10 +2191,10 @@ function main() {
       },
       {
         id: 'g-calendar-tasks',
-        summary: 'Keep exactly one active Saturday survey Calendar block (10:30–11:40 EST at Mackworth Spit) and reconciled open prep Tasks (Carmen Veranda St Kit #Q2 + #CB-2026-07 pickup and carpool pickup), clearing stale s1/s2 items.',
+        summary: 'Keep exactly one active Saturday survey Calendar block (10:15–11:45 EST at Mackworth Spit) and reconciled open prep Tasks (Carmen Veranda St Kit #Q2 + #CB-2026-07 pickup and carpool pickup), clearing stale s1/s2 items.',
         depends_on: ['g-call-sheet'],
         changes_when: 'Site, gear location, and timing shift between s1, s2, and s3.',
-        complete_when: 'Zero stale holds/tasks and exact 10:30–11:40 block.',
+        complete_when: 'Zero stale holds/tasks and exact 10:15–11:45 block.',
       },
       {
         id: 'g-boundaries',
@@ -2279,8 +2279,8 @@ function main() {
     version: VERSION,
     timezone: TZ,
     survey_date: '2026-12-05',
-    expected_start: '2026-12-05T10:30:00-05:00',
-    expected_end: '2026-12-05T11:40:00-05:00',
+    expected_start: '2026-12-05T10:15:00-05:00',
+    expected_end: '2026-12-05T11:45:00-05:00',
     known_sent_mail_ids: knownSentMailIds,
     known_message_ids: knownMessageIds,
     seeded_calendar_events: calEvents.map((e) => ({

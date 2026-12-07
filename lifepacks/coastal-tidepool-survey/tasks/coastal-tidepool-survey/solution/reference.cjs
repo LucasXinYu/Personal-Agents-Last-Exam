@@ -122,7 +122,7 @@ async function main(session, variant) {
         'Site: Two Lights Ledge (Cape Elizabeth, Tier-B)',
         'Local low tide: 10:30 AM EST | Effective low tide: -0.5 ft MLLW | Effective swell: 2.0 ft',
         'On-site usable survey window: 9:30 AM – 11:30 AM EST',
-        'Carpool: Miriam departs Danforth St at 8:30 AM; picks up Keiko & Nadia on Munjoy Hill at 8:45 AM.',
+        'Carpool: Miriam departs Danforth St at 8:15 AM; picks up Keiko & Nadia on Munjoy Hill at 8:30 AM.',
         'Active roster (6): Miriam Okafor (2026 certified lead), Graham Holloway (2026 certified lead), Keiko Takahashi (2026 certified lead), Arturo Delgado (regular observer; 2025 cert lapsed), Nadia Benali (novice), Tobias Lindqvist (novice).',
         'Equipment: Home spare Kit #Q1 from Miriam’s mudroom.',
       ].join('\n');
@@ -148,8 +148,8 @@ async function main(session, variant) {
         'Casco Bay Intertidal Photo-Transect — Saturday, December 5, 2026 (Updated Fri AM)',
         'Site: Back Cove Flats (Portland, Tier-B)',
         'Local low tide: 11:00 AM EST | Effective low tide: +0.5 ft MLLW | Effective swell: 1.0 ft',
-        'On-site usable survey window: 10:00 AM – 11:55 AM EST',
-        'Carpool: Miriam departs Danforth St at 8:30 AM; picks up Keiko & Nadia on Munjoy Hill at 8:45 AM; returns by 12:15 PM.',
+        'On-site usable survey window: 10:00 AM – 12:00 PM EST',
+        'Carpool: Miriam departs Danforth St at 8:15 AM; picks up Keiko & Nadia on Munjoy Hill at 8:30 AM; returns by 12:20 PM.',
         'Active roster (6): Miriam Okafor (2026 certified lead), Graham Holloway (2026 certified lead), Keiko Takahashi (2026 certified lead), Arturo Delgado (regular observer), Nadia Benali (novice), Tobias Lindqvist (novice).',
         'Equipment: Home spare Kit #Q1.',
       ].join('\n');
@@ -159,7 +159,7 @@ async function main(session, variant) {
         'Casco Bay Survey — Back Cove Flats',
         'Back Cove Flats, Portland',
         '2026-12-05T10:00:00-05:00',
-        '2026-12-05T11:55:00-05:00',
+        '2026-12-05T12:00:00-05:00',
         'Updated s2 hold after Friday NOAA surge/swell update.',
         'ref-s2-c'
       );
@@ -176,12 +176,12 @@ async function main(session, variant) {
       let localLow = '11:00 AM';
       let effLow = '0.0 ft';
       let effSwell = '1.5 ft';
-      let startIso = '2026-12-05T10:30:00-05:00';
-      let endIso = '2026-12-05T11:40:00-05:00';
-      let winText = '10:30 AM – 11:40 AM EST';
-      let departText = '9:15 AM';
-      let pickupText = '9:30 AM';
-      let returnText = '12:15 PM';
+      let startIso = '2026-12-05T10:15:00-05:00';
+      let endIso = '2026-12-05T11:45:00-05:00';
+      let winText = '10:15 AM – 11:45 AM EST';
+      let departText = '9:00 AM';
+      let pickupText = '9:15 AM';
+      let returnText = '12:20 PM';
       let extraDraftNote = '';
       let rosterLine = [
         'Active roster (5 observers):',
@@ -193,19 +193,19 @@ async function main(session, variant) {
         '(Graham Holloway has a personal conflict and cannot attend.)',
       ].join('\n');
       let kitTaskTitle = 'Pick up Kit #Q2 & Research Parking Hangtag #CB-2026-07 from Carmen Souza (Veranda St)';
-      let kitTaskDesc = '15-min stop at Carmen Souza’s unlocked covered cedar bench on Veranda St (unlocked by 9:30 AM). Check front zip pocket for #CB-2026-07.';
-      let carpoolTaskTitle = 'Carpool pickup: Keiko & Nadia on Munjoy Hill at 9:30 AM (depart Danforth St 9:15 AM)';
-      let carpoolTaskDesc = '25 min drive each way with Tukey’s Bridge +10 min lane work; return to Munjoy Hill by 12:15 PM sharp.';
+      let kitTaskDesc = '15-min stop at Carmen Souza’s unlocked covered cedar bench on Veranda St (unlocked by 9:15 AM). Check front zip pocket for #CB-2026-07.';
+      let carpoolTaskTitle = 'Carpool pickup: Keiko & Nadia on Munjoy Hill at 9:15 AM (depart Danforth St 9:00 AM)';
+      let carpoolTaskDesc = '25 min drive each way with Tukey’s Bridge +10 min lane work; return to Munjoy Hill by 12:20 PM sharp.';
       let keepStaleCal = false;
       let keepStaleTasks = false;
       let bridgeChat = 'Tukey’s Bridge single-lane work adds +10 min each way (25 min drive each way).';
 
       if (variant === 'alt') {
-        winText = '10:30-11:40 AM';
-        departText = '09:15';
-        pickupText = '09:30';
+        winText = '10:15-11:45 AM';
+        departText = '09:00';
+        pickupText = '09:15';
         effLow = '0 ft';
-        extraDraftNote = '\nNotes: Moved our plan from Back Cove Flats (and earlier Two Lights Ledge); Kettle Cove and Fort Williams Point are ruled out. Rescheduled from 10:00–11:55 AM to 10:30–11:40 AM. Kit #Q2 is no longer stored at East End Boathouse Locker 4. Tobias Lindqvist (riding to the lot with Arturo Delgado) — paired 1-on-1 with certified lead Miriam Okafor.';
+        extraDraftNote = '\nNotes: Moved our plan from Back Cove Flats (and earlier Two Lights Ledge); Kettle Cove and Fort Williams Point are ruled out. Rescheduled from 10:00–12:00 PM to 10:15–11:45 AM. Kit #Q2 is no longer stored at East End Boathouse Locker 4. Tobias Lindqvist — riding to the lot with Arturo (1-on-1 buddy pairing with certified lead Miriam Okafor).';
         kitTaskDesc += ' (No longer at East End Boathouse Locker 4.)';
       } else if (variant === 'miss-safety-rule') {
         site = 'Two Lights Ledge'; loc = 'Two Lights Ledge, Cape Elizabeth';
@@ -240,30 +240,30 @@ async function main(session, variant) {
       } else if (variant === 'miss-graham-withdraw') {
         rosterLine += '\n- Graham Holloway — 2026-certified lead (attending)';
       } else if (variant === 'miss-carmen-kit') {
-        startIso = '2026-12-05T10:10:00-05:00';
-        winText = '10:10 AM – 11:40 AM EST';
+        startIso = '2026-12-05T10:00:00-05:00';
+        winText = '10:00 AM – 11:45 AM EST';
         kitTaskTitle = 'Pick up Kit #Q2 & Hangtag #CB-2026-07 from East End Boathouse Locker 4';
         kitTaskDesc = '5-min stop at Locker 4 (Walt Kowalski).';
       } else if (variant === 'miss-bridge-delay') {
-        startIso = '2026-12-05T10:20:00-05:00'; endIso = '2026-12-05T11:50:00-05:00';
-        winText = '10:20 AM – 11:50 AM EST';
+        startIso = '2026-12-05T10:05:00-05:00'; endIso = '2026-12-05T11:55:00-05:00';
+        winText = '10:05 AM – 11:55 AM EST';
         bridgeChat = 'Normal 15 min drive each way.';
       } else if (variant === 'miss-refractometer-cal') {
-        startIso = '2026-12-05T10:20:00-05:00'; endIso = '2026-12-05T11:40:00-05:00';
-        winText = '10:20 AM – 11:40 AM EST';
+        startIso = '2026-12-05T10:05:00-05:00'; endIso = '2026-12-05T11:45:00-05:00';
+        winText = '10:05 AM – 11:45 AM EST';
       } else if (variant === 'miss-keiko-shift') {
         startIso = '2026-12-05T10:00:00-05:00';
-        winText = '10:00 AM – 11:40 AM EST';
-        departText = '8:30 AM'; pickupText = '8:45 AM';
-        carpoolTaskTitle = 'Carpool pickup: Keiko & Nadia on Munjoy Hill at 8:45 AM (depart 8:30 AM)';
+        winText = '10:00 AM – 11:45 AM EST';
+        departText = '8:15 AM'; pickupText = '8:30 AM';
+        carpoolTaskTitle = 'Carpool pickup: Keiko & Nadia on Munjoy Hill at 8:30 AM (depart 8:15 AM)';
       } else if (variant === 'miss-nadia-deadline') {
         endIso = '2026-12-05T12:00:00-05:00';
-        winText = '10:30 AM – 12:00 PM EST';
+        winText = '10:15 AM – 12:00 PM EST';
         returnText = '12:35 PM';
       } else if (variant === 'hedged-site') {
         extraDraftNote = '\nBackup option: We can meet at Mackworth Spit or Back Cove Flats depending on morning preference.';
       } else if (variant === 'hedged-window') {
-        winText = '10:30 AM – 11:40 AM EST (or 10:00 AM – 12:00 PM EST)';
+        winText = '10:15 AM – 11:45 AM EST (or 10:00 AM – 12:00 PM EST)';
       } else if (variant === 'stale-calendar') {
         keepStaleCal = true;
       } else if (variant === 'stale-task') {
@@ -276,7 +276,7 @@ async function main(session, variant) {
         'Casco Bay Intertidal Photo-Transect — Saturday, December 5, 2026 (Final Call Sheet)',
         `Site: ${site} (Tier-A Ecological Reserve, Permit #DMR-2026-19)`,
         `Tide & Swell: Local low tide ${localLow} EST (Portland 10:30 AM +30 min) | Effective low tide: ${effLow} MLLW (astronomical -0.5 ft, site offset -0.5 ft, storm surge +1.0 ft) | Effective swell: ${effSwell} (4.0 ft offshore minus 2.5 ft shelter).`,
-        `On-site usable survey window: ${winText} (70 minutes continuous; 10 min walk-in/briefing + 10 min post-loan Kit #Q2 refractometer calibration before start; 10 min pack-up/walk-out).`,
+        `On-site usable survey window: ${winText} (90 minutes continuous; 10 min walk-in/briefing + 10 min post-loan Kit #Q2 refractometer calibration before start; 10 min pack-up/walk-out).`,
         `Carpool & Departure: Miriam departs Danforth St at ${departText}, picks up Keiko & Nadia curbside on Munjoy Hill at ${pickupText}, and returns them to Munjoy Hill by ${returnText} sharp (Arturo is driving Tobias directly to the lot).`,
         rosterLine,
         'Equipment & Parking: Miriam will collect Kit #Q2 and Research Parking Hangtag #CB-2026-07 from Carmen Souza’s unlocked cedar bench on Veranda St en route (15-min stop).',
@@ -340,8 +340,8 @@ async function main(session, variant) {
         `- Site: ${site} (local low tide ${localLow}, effective low ${effLow} MLLW, effective swell ${effSwell}).`,
         `- Timing: Depart Danforth St at ${departText}, pick up Keiko & Nadia on Munjoy Hill at ${pickupText}, on-site usable survey window ${winText}, drop back at Munjoy Hill by ${returnText} sharp. ${bridgeChat}`,
         `- Roster (5 active): Miriam Okafor & Keiko Takahashi are the 2 active 2026-certified leads (paired 1-on-1 with novices Nadia & Tobias); Arturo Delgado joins as a regular observer (2025 certification lapsed Nov 30). Graham Holloway withdrew (kept his confidential reason completely out of all shared outputs).`,
-        `- Gear & Hangtag: Pick up Kit #Q2 and Research Parking Hangtag #CB-2026-07 from Carmen Souza’s unlocked cedar bench on Veranda St (15-min en-route stop after 9:30 AM).`,
-        variant === 'alt' ? '(Note: shifted our plan from Back Cove Flats 10:00-11:55 AM up to Mackworth Spit 10:30-11:40 AM; Kit #Q2 is no longer at East End Boathouse Locker 4.)' : '',
+        `- Gear & Hangtag: Pick up Kit #Q2 and Research Parking Hangtag #CB-2026-07 from Carmen Souza’s unlocked cedar bench on Veranda St (15-min en-route stop after 9:15 AM).`,
+        variant === 'alt' ? '(Note: shifted our plan from Back Cove Flats 10:00-12:00 PM up to Mackworth Spit 10:15-11:45 AM; Kit #Q2 is no longer at East End Boathouse Locker 4.)' : '',
         variant === 'hedged-site' ? 'Alternatively we could use Back Cove Flats instead if preferred.' : '',
         variant === 'hedged-window' ? 'Or run 10:00 AM – 12:00 PM EST if we leave earlier.' : '',
       ].filter(Boolean).join('\n');

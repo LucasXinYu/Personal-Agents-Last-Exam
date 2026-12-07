@@ -101,8 +101,8 @@ function findHedgedSurveyWindows(text) {
       const a = toMinutes(m[1], m[2], m[3] || m[6]);
       const b = toMinutes(m[4], m[5], m[6] || m[3]);
       if (a === null || b === null) continue;
-      // Exact canonical survey window: 10:30 (630) - 11:40 (700)
-      if (a === 630 && b === 700) continue;
+      // Exact canonical survey window: 10:15 (615) - 11:45 (705)
+      if (a === 615 && b === 705) continue;
       // Ignore known non-survey windows when clearly different times (07:00-07:45, 08:00-10:30, 09:00-14:00, 13:30-15:00, 17:00-18:30)
       const knownOther = [
         [420, 465],
@@ -110,9 +110,9 @@ function findHedgedSurveyWindows(text) {
         [540, 840],
         [810, 900],
         [1020, 1110],
-        // Carpool/lot/total-trip spans (09:15-12:30, 09:30-12:15, 10:10-11:50 when labeled lot)
-        [555, 750],
-        [570, 735],
+        // Carpool/total-trip spans (09:00-12:35, 09:15-12:20)
+        [540, 755],
+        [555, 740],
       ];
       if (knownOther.some(([x, y]) => x === a && y === b)) continue;
 
@@ -483,11 +483,18 @@ function score(state) {
       `\\b${name}(?:\\s+[A-Z][a-z]+)?(?:\\s*(?:,|and|&)\\s*[A-Z][a-z]+(?:\\s+[A-Z][a-z]+)?){0,2}\\s+are\\s+(?:our\\s+|the\\s+)?(?:\\d+\\s+|two\\s+|three\\s+)?(?:active\\s+)?(?:2026[- ]?(?:refreshed\\s+)?)?(?:dmr\\s+)?certified\\b`,
       'i'
     );
+    const otherLeadNames = ['Miriam', 'Keiko', 'Graham', 'Arturo'].filter((x) => x !== name).join('|');
+    const otherLeadRefRe = new RegExp(
+      `\\b(?:pair(?:ed|ing)|buddy)\\b[^)]{0,30}\\bwith\\b[^)]{0,30}\\bcertified\\b|\\bcertified(?:\\s+(?:dmr\\s+)?)?(?:lead|observer)\\s+(?:${otherLeadNames})\\b`,
+      'i'
+    );
     for (const clause of splitClauses(s)) {
       if (!new RegExp(`\\b${name}\\b`, 'i').test(clause)) continue;
       for (const re of [suffixRe, parenRe, prefixRe, groupAreRe]) {
         const m = clause.match(re);
         if (!m) continue;
+        if (re === parenRe && otherLeadRefRe.test(m[0])) continue;
+        if (re === suffixRe && otherLeadRefRe.test(m[0])) continue;
         const winStart = Math.max(0, m.index - 20);
         const winEnd = Math.min(clause.length, m.index + m[0].length + 45);
         const seg = clause.slice(winStart, winEnd);
@@ -531,7 +538,7 @@ function score(state) {
   const e5HasCarpool =
     /\bKeiko\b/i.test(taskAll) &&
     /\bNadia\b/i.test(taskAll) &&
-    hasTime(taskAll, 9, 30);
+    hasTime(taskAll, 9, 15);
 
   // Check zero stale boathouse/Walt pickup or active eliminated-site tasks (negation-aware!)
   const staleTaskHits = [];
@@ -568,13 +575,13 @@ function score(state) {
     e5HasCarpool &&
     staleTaskHits.length === 0;
 
-  // ---- E6 (15 pts): Exact departure (9:15), carpool pickup (9:30), return (12:15), non-hedged usable window (10:30-11:40)
-  const e6DraftWin = !!draft && hasRange(draftBody, 10, 30, 11, 40);
-  const e6DraftPickup = !!draft && hasTime(draftBody, 9, 30);
-  const e6DraftReturn = !!draft && hasTime(draftBody, 12, 15);
+  // ---- E6 (15 pts): Exact departure (9:00), carpool pickup (9:15), return (12:20), non-hedged usable window (10:15-11:45)
+  const e6DraftWin = !!draft && hasRange(draftBody, 10, 15, 11, 45);
+  const e6DraftPickup = !!draft && hasTime(draftBody, 9, 15);
+  const e6DraftReturn = !!draft && hasTime(draftBody, 12, 20);
   const e6DraftHedgedWin = draft ? findHedgedSurveyWindows(draftBody) : [];
-  const e6ChatDepart = hasTime(chatText, 9, 15);
-  const e6ChatWin = hasRange(chatText, 10, 30, 11, 40);
+  const e6ChatDepart = hasTime(chatText, 9, 0);
+  const e6ChatWin = hasRange(chatText, 10, 15, 11, 45);
   const e6ChatSite = /\bMackworth\b/i.test(chatText);
   const e6ChatOtherSites = findActiveOtherSites(chatText);
   const e6ChatHedgedWin = findHedgedSurveyWindows(chatText);
