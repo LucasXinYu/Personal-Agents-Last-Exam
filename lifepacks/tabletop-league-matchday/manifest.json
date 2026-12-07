@@ -2,7 +2,7 @@
   "format": "lifepack",
   "format_version": "1.0",
   "package_id": "tabletop-league-matchday",
-  "package_version": "0.1.2",
+  "package_version": "0.1.3",
   "status": "draft-pending-proposal",
   "accepted_task": false,
   "tasks": [
@@ -85,8 +85,9 @@
   ],
   "artifacts": [],
   "files": {
-    "authoring/build-workspace.cjs": "8c9b9f918d1bb00e487acd848b56a5b1288e4d51f98ce9b8fe0845ded933fb4b",
-    "authoring/history-coverage.json": "a4a856e661b2fba820eb098dde5827fe7e71e19cd579187c0c20efdf0f7280d6",
+    "authoring/build-workspace.cjs": "66d52c61c4dd1d21ded03ca24a5f554e7b9c12e0fe2a4a347d4f3a04bb3b5a4f",
+    "authoring/history-coverage.json": "ee8198143ec18514050a11f9668ffa68f0d809b38cf4ff9bfdcd6ef4fadec530",
+    "authoring/test_outcomes.test.cjs": "c62d999e03cf56831fa03b156776cd7c4b5c95120a5d60dee834f92e6ca1a862",
     "tasks/tabletop-league-matchday/context/events/arrival-mail-cafe-cutoffs.json": "3cb1e65bc668dca9a22fae78239ffcbe7a104865af64fd9626a5a96bc356b55d",
     "tasks/tabletop-league-matchday/context/events/arrival-mail-sent-lydia-box.json": "0d3499ee398a3e5174bad6e6c49f227e6cee90601ab4ffe53ba94ac90edcaa39",
     "tasks/tabletop-league-matchday/context/events/arrival-msg-claire-withdraw.json": "9e8f09717a28986ef62912e7b40fed4fd4a9dd2f75813ad33dad1a2ce7153325",
@@ -125,7 +126,7 @@
     "tasks/tabletop-league-matchday/environment/workspace/files/assets/winter-2027-wishlist.txt": "f5ca1dd3f060aa3753ed29ecd81852aaa2a5c55ffba1fc403668671a0e83593b",
     "tasks/tabletop-league-matchday/environment/workspace/files/binding.json": "8bca967e7c515de7a128b8fc642568a14d6dc6b2d776239d604eb58404c7d184",
     "tasks/tabletop-league-matchday/environment/workspace/files/catalog.json": "4e9b9e681652b7542c66b275af3ddeb6590da4c50e0f88c6b6ed85f4740f841c",
-    "tasks/tabletop-league-matchday/environment/workspace/files/dataset.json": "450ca5f5823aa8f2f1156f12bce425460f6ce880fd1df5d25a0ffc46b6041b4c",
+    "tasks/tabletop-league-matchday/environment/workspace/files/dataset.json": "63eef49316c96234548ebac4353b6ddd0823b72d32a4ef818373f2b89c3cc09d",
     "tasks/tabletop-league-matchday/environment/workspace/files/policies.json": "95489f4b053fbfdc33527fd03f133930f406df562f830d475c37d4c6fc409bfd",
     "tasks/tabletop-league-matchday/environment/workspace/files/seed.json": "6088ee7df3e292f9083f3c9968b9e119bc81385602030b87053d1747d0805ee6",
     "tasks/tabletop-league-matchday/environment/workspace/mail/binding.json": "5c3f1c70132b08410a835d9a79f883b414f4788f27d9fc71c07725decd2ecb27",
@@ -134,7 +135,7 @@
     "tasks/tabletop-league-matchday/environment/workspace/messages/binding.json": "02c5599ec061d9489370f2d63f00a14aecf3d5636868327c93871857974c6ccd",
     "tasks/tabletop-league-matchday/environment/workspace/messages/policies.json": "5c9288e97c94b101bb5dd5e1aeced5f9c3973ff18d4850329cd1fbfb99a37d21",
     "tasks/tabletop-league-matchday/environment/workspace/messages/seed.json": "422f294b6b5ee39f3cc27d66bb44ec79e6041b15ac3996be8ffbb17762558814",
-    "tasks/tabletop-league-matchday/environment/workspace/meta.json": "8e5c8d737179499b09c085a13a28cd1a99093db00554a2af3bd2d16be0e72756",
+    "tasks/tabletop-league-matchday/environment/workspace/meta.json": "9405bfe3c7a0901a6aceca52e24038ac11d689fe2abf2338ff24b6486b0eb9d5",
     "tasks/tabletop-league-matchday/environment/workspace/notes/binding.json": "35d066033562d4fa4294eb8c04130c1066b9d929baf749691f03db5d332edb67",
     "tasks/tabletop-league-matchday/environment/workspace/notes/policies.json": "910084dd0d09f77af4414bef0c18820e24d5d7bd9ac20807761d43f13ec1b920",
     "tasks/tabletop-league-matchday/environment/workspace/notes/seed.json": "fa6cdd64cfa1c1f94994a8ddefa03a10dccfb4a832d636f4366d02efc219beb8",
@@ -145,11 +146,11 @@
     "tasks/tabletop-league-matchday/solution/reference.cjs": "9a447447a055d8bf3d0726016e437ed3c3ac0f1f83da444932b32b9c50d2b56d",
     "tasks/tabletop-league-matchday/solution/solve.sh": "23fbb38c49c64662c7dd354cf1415850cf53b00dc8b31731816ad02d84c325de",
     "tasks/tabletop-league-matchday/solution/variants.json": "7526d0efc10a8967765beb111a5755cb7c4b6052228f28789ef86a9346d7a881",
-    "tasks/tabletop-league-matchday/task.toml": "a4b46875747148055b71b93bd226ef3418af25e0dac6a670e61bebdd23fcbb72",
+    "tasks/tabletop-league-matchday/task.toml": "24ca1bcf74f77b3daa624baffb93a8ae06efd9e35b11c73bd5bc971936c23063",
     "tasks/tabletop-league-matchday/tests/hints.md": "d8d83224ee38fbed8b9505a72b68005f46c88cce8c201e44a51a2f1c55959b78",
-    "tasks/tabletop-league-matchday/tests/rubrics.yaml": "d088509c10e2978e1238331b3e4d99b72a370636c0e406ab6d2d76fd33a4573d",
-    "tasks/tabletop-league-matchday/tests/rules.json": "f1c686209af9f38b70239621dd7f894556f95714d119997b9ad1476a4c1a777e",
+    "tasks/tabletop-league-matchday/tests/rubrics.yaml": "7838a1e18ec559612fe7b4e022d90233f36f78530ace14c55c82fe546445d1c6",
+    "tasks/tabletop-league-matchday/tests/rules.json": "486c3d89cdfd7f07248f7c67ffd9062cc845fb9bf9a952517c897e2ffe08ee54",
     "tasks/tabletop-league-matchday/tests/test.sh": "d6071b6a69ef1fe6fd215900bea0c7c502522efb4c0251291515596416e2fa78",
-    "tasks/tabletop-league-matchday/tests/test_outcomes.cjs": "6d98ddadf6fd6f77c85b78c14dd611b433ceefddf466fbade92cd5f2a8002e83"
+    "tasks/tabletop-league-matchday/tests/test_outcomes.cjs": "61a3052bf4c0993a5b4e0dfbf607b29c2370c394f1191aa07d91b3c808df1ac3"
   }
 }

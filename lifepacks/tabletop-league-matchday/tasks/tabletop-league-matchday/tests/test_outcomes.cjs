@@ -2,7 +2,7 @@
 'use strict';
 
 /**
- * Deterministic structural 100-point verifier for `tabletop-league-matchday` (v0.1.2).
+ * Deterministic structural 100-point verifier for `tabletop-league-matchday` (v0.1.3).
  * Usage: node test_outcomes.cjs STATE.json OUT_DIR
  *
  * Design principles (lessons applied from Day 1):
@@ -105,11 +105,13 @@ const RULED_OUT_HEADER_RE =
 const ACTIVE_SECTION_HEADER_RE =
   /^(?:#+\s*)?(?:table\s+[ab]\b|front\s+room\b|quiet\s+back\s+alcove\b|final\s+pairings?\b|pairings?\b|roster\b|waitlist\b|schedule\b|logistics\b|matchday\s+logistics\b|errands?\b|pickups?\b|timeline\b|calendar\b|prep\s+tasks?\b|tasks?\b|summary\b|updates?\b|changes?\b|notes?\b|accessibility\b|reminders?\b)/i;
 
-function isSectionHeader(line) {
+function isSectionHeader(line, rawTrim = '') {
   const t = line.trim();
   if (!t) return false;
-  if (/^#+\s+/.test(t)) return true;
-  if (/^[A-Z][A-Z0-9 &/()-]{4,}:$/.test(t)) return true;
+  if (/^#{1,6}\s+/.test(t)) return true;
+  if (/^(?:-{3,}|_{3,}|\*{3,}|={3,})\s*$/.test(rawTrim || t)) return true;
+  if (/^[A-Z][A-Z0-9 &'’/().,-]{3,}:?$/.test(t) && (t.match(/[A-Z]/g) || []).length >= 3) return true;
+  if (rawTrim && /^(?:\*\*|__)[^*_\n]{3,80}(?:\*\*|__):?$/.test(rawTrim)) return true;
   if (RULED_OUT_HEADER_RE.test(t) && (t.endsWith(':') || t.length <= 65)) return true;
   if (ACTIVE_SECTION_HEADER_RE.test(t) && (t.endsWith(':') || /^table\s+[ab]\b/i.test(t))) return true;
   return false;
@@ -257,10 +259,34 @@ function findHedgedPlayWindows(text) {
 // Order-independent Table A & Table B block extractor
 // ---------------------------------------------------------------------------
 const NON_TABLE_SECTION_RE =
-  /^(?:#+\s*|[-*•]\s*)?(?:roster(?:\s+updates?)?|waitlist|withdrawn|not\s+attending|unable\s+to\s+attend|ruled[-\s]?out|eliminated|ineligible|other\s+games|matchday\s+logistics|logistics|schedule|errands?|pickups?|timeline|changes?|updates?|summary|notes?|reminders?|equipment|prep|calendar|tasks?)\b/i;
+  /^(?:#+\s*|[-*•]\s*)?(?:roster(?:\s+(?:&|and)\s+waitlist)?(?:\s+updates?)?|waitlist(?:\s+updates?|\s+changes?|\s+promotions?)?|withdrawn|withdrawals?|not\s+attending|unable\s+to\s+attend|ruled[-\s]?out|eliminated|ineligible|other\s+games|matchday\s+logistics|shared\s+schedule|logistics|schedule|errands?|pickups?|timeline|changes?|updates?|summary|notes?|reminders?|equipment|prep(?:\s+tasks?)?|calendar|tasks?|next\s+steps?|additional\s+notes?)\b/i;
+
+const TABLE_SUBFIELD_LABEL_RE =
+  /^(?:players?(?:\s*\(\d+\))?|game|room|venue|play\s+window|window|time|duration|qualified\s+teacher|rules\s+teacher|teacher|instructor|accessibility|high-?contrast(?:\s+token\s+kit)?(?:\s*\(#?HC-?03\))?|token\s+kit(?:\s*\(#?HC-?03\))?|box|seating|constraint\s+check):?$/i;
+
+const HORIZONTAL_RULE_RE = /^(?:-{3,}|_{3,}|\*{3,}|={3,})\s*$/;
 
 const SIGN_OFF_RE =
   /^(?:(?:best|thanks|thank\s+you|cheers|warmly|regards|sincerely|see\s+you|looking\s+forward|hope\s+to\s+see|can't\s+wait|cannot\s+wait|let\s+me\s+know|please\s+let\s+me\s+know|feel\s+free|reach\s+out|questions\?|talk\s+soon|happy\s+gaming|have\s+a\s+great)\b|(?:--|—|–)\s*Kenji(?:\s+Takahashi)?\s*$)/i;
+
+function isNonTableHeading(line, rawTrim) {
+  if (/^#{1,6}\s+/.test(line)) return true;
+  if (HORIZONTAL_RULE_RE.test(rawTrim)) return true;
+  if (TABLE_SUBFIELD_LABEL_RE.test(line)) return false;
+  // Standalone bold heading (entire line is bold, e.g. "**Roster & Waitlist Updates**")
+  if (/^(?:\*\*|__)[^*_\n]{3,80}(?:\*\*|__):?$/.test(rawTrim) && !/^[-*•]\s/.test(rawTrim)) {
+    return true;
+  }
+  // ALL-CAPS section heading with or without trailing ':' (e.g. "ROSTER & WAITLIST UPDATE")
+  if (
+    /^[A-Z][A-Z0-9 &'’/().,-]{3,}:?$/.test(line) &&
+    (line.match(/[A-Z]/g) || []).length >= 3 &&
+    !/^[-*•]\s/.test(rawTrim)
+  ) {
+    return true;
+  }
+  return false;
+}
 
 function extractTableBlocks(text) {
   const rawLines = String(text || '').split(/\r?\n/);
@@ -283,7 +309,7 @@ function extractTableBlocks(text) {
       cur = null;
       continue;
     }
-    if (inRuledOut && isSectionHeader(line) && !RULED_OUT_HEADER_RE.test(line)) {
+    if (inRuledOut && isSectionHeader(line, rawTrim) && !RULED_OUT_HEADER_RE.test(line)) {
       inRuledOut = false;
     }
     if (inRuledOut) continue;
@@ -331,10 +357,21 @@ function extractTableBlocks(text) {
       continue;
     }
 
-    // Also terminate active table block on any new top-level non-table section
-    if (NON_TABLE_SECTION_RE.test(line) && (line.endsWith(':') || /^#+\s/.test(line) || /^[A-Z][A-Za-z &/-]{2,32}:/.test(line))) {
-      // Allow "Notes:" ONLY if it's an indented sub-bullet inside a table; top-level "Roster Updates:", "Matchday Logistics:" terminate.
-      if (!/^Notes?:/i.test(line) || !cur) {
+    // Terminate active table block on markdown headings, horizontal rules, standalone bold headers, or ALL-CAPS headers
+    if (isNonTableHeading(line, rawTrim)) {
+      cur = null;
+      continue;
+    }
+
+    // Also terminate active table block on any new top-level non-table section (with or without ':')
+    if (
+      NON_TABLE_SECTION_RE.test(line) &&
+      (line.endsWith(':') ||
+        /^[A-Z][A-Za-z &'’/-]{2,40}:/.test(line) ||
+        (!/^[-*•]\s/.test(rawTrim) && line.length <= 70 && !/\d{1,2}:\d{2}/.test(line)))
+    ) {
+      // Allow indented/bulleted "- Notes:" inside a table; top-level "Notes:", "Roster Updates", "Matchday Logistics" terminate.
+      if (!/^[-*•]\s*Notes?:/i.test(line)) {
         cur = null;
         continue;
       }
@@ -344,11 +381,6 @@ function extractTableBlocks(text) {
       cur = null;
       continue;
     }
-    if (/^#+\s+/.test(line)) {
-      cur = null;
-      continue;
-    }
-    // Terminate on backup/alternative hedge lines? Keep them inside `cur` only if they add a player, or ignore if global.
     if (cur === 'A') blockA.push(line);
     else if (cur === 'B') blockB.push(line);
   }
@@ -799,4 +831,15 @@ function main() {
   );
 }
 
-main();
+if (require.main === module) {
+  main();
+}
+
+module.exports = {
+  score,
+  extractTableBlocks,
+  extractPlayerSet,
+  findActiveOtherGames,
+  findHedgedPlayWindows,
+  findStaleTaskHits,
+};
