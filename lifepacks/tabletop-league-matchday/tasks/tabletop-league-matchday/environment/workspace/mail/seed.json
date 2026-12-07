@@ -1,0 +1,316 @@
+{
+  "account_id": "mail-kenji",
+  "owner_person_id": "person-kenji",
+  "address": "kenji.takahashi@example.test",
+  "messages": [
+    {
+      "id": "m-arch-charter-amendment",
+      "thread_id": "thr-charter-2026",
+      "account_id": "mail-kenji",
+      "from": "tomasz.zielinski@example.test",
+      "to": [
+        "kenji.takahashi@example.test",
+        "priya.nair@example.test",
+        "devon.brooks@example.test",
+        "claire.beaumont@example.test"
+      ],
+      "subject": "APPROVED: August 2026 League Charter Amendments (effective Sep 1, 2026)",
+      "body": "Hi Kenji and league stewards,\n\nOur member vote passed 10–1. Effective September 1, 2026, the following rules AMEND AND SUPERSEDE the 2025 League Charter in Files:\n\n1. October/Prior-Month No-Repeat Rule: No player may be seated at the same game they played on the immediately preceding month’s regular matchday (for November, check October 17, 2026 regular matchday standings). Mid-month club learning nights do NOT trigger the no-repeat rule.\n2. Qualified Teacher Rule: Every active 4-player table must include at least one teaching-qualified player for that table’s game — defined as someone who (a) owns a personal copy, (b) played it at a prior regular matchday, or (c) COMPLETED a full 4-player club learning night (a cancelled, missed, or scheduled-only learning night does NOT qualify).\n3. Teach-Time Overhead: A table’s play window is base_time if ALL 4 players at that table have previously played the game; otherwise base_time + 30 minutes (flat 30-minute teach before play starts).\n4. Waitlist Promotion Priority (supersedes pure paid-member FIFO): When registered seats open, promote waitlisted players in strict order:\n   (a) Any waitlisted player holding an unredeemed organizer bump-recovery promise (guaranteed seat on the next matchday they join the waitlist — supersedes paid-member FIFO, even for non-member guests).\n   (b) Active PAID annual members in FIFO waitlist order. Members whose annual renewal lapsed or bounced revert to guest/unpaid tier until paid.\n   (c) Non-member guests and unpaid/lapsed members in FIFO waitlist order.\n5. Accessibility: Color-dependent games require the club’s High-Contrast Token Kit (#HC-03) at the table whenever any player seated there has red-green color vision deficiency. The club owns only one #HC-03 kit.\n\nBest,\nTomasz Zielinski (Treasurer)",
+      "received_at": "2026-08-24T19:10:00-05:00",
+      "folder": "archive",
+      "read": true,
+      "attachments": []
+    },
+    {
+      "id": "m-arch-owen-dues",
+      "thread_id": "thr-dues-oct2026",
+      "account_id": "mail-kenji",
+      "from": "tomasz.zielinski@example.test",
+      "to": [
+        "kenji.takahashi@example.test"
+      ],
+      "subject": "Dues reconciliation — Oct 2026 annual renewals (Owen Gallagher lapsed)",
+      "body": "Hey Kenji,\n\nClosing out the October annual-dues ledger (after the Oct 20 waitlist template went up):\n- Rosa Morales: PAID ($35 received Oct 12 — active annual member through Sep 2027).\n- Victor Alvarez: PAID ($35 received Oct 14 — active annual member through Aug 2027).\n- Owen Gallagher: LAPSED — his Oct 25 annual renewal charge bounced (expired card), and he replied on Oct 28 saying he wants to skip annual renewal until January 2027. Per the August 2026 charter amendment, he drops to unpaid/guest tier for November waitlist priority.\n\nAll other 8 registered November players are paid and current.\n— Tomasz",
+      "received_at": "2026-10-29T09:40:00-05:00",
+      "folder": "archive",
+      "read": true,
+      "attachments": []
+    },
+    {
+      "id": "m-cafe-baseline",
+      "thread_id": "thr-cafe-nov",
+      "account_id": "mail-kenji",
+      "from": "darius.coleman@example.test",
+      "to": [
+        "kenji.takahashi@example.test"
+      ],
+      "subject": "Confirmed: Saturday Nov 21 rooms at Milwaukee Ave Roasters",
+      "body": "Hi Kenji,\n\nBoth rooms are held for the Logan Square Eurogame League on Saturday, November 21:\n- Table A — Front Room (near the espresso bar; lively ambient chatter): open for setup from 12:45 PM, available through 4:30 PM.\n- Table B — Quiet Back Alcove (glass door, acoustic panels): open for setup from 12:45 PM, available through 4:00 PM.\n\nReminder: we still don’t keep a spare key to your lending-locker padlock, so we’ll hold setup until you arrive to unlock the cabinet. I’ll email if either afternoon room gets an external booking change.\n— Darius Coleman, Manager, Milwaukee Ave Roasters",
+      "received_at": "2026-11-11T14:20:00-06:00",
+      "folder": "inbox",
+      "read": true,
+      "attachments": []
+    },
+    {
+      "id": "m-sent-lydia-loan",
+      "thread_id": "thr-lydia-box",
+      "account_id": "mail-kenji",
+      "from": "kenji.takahashi@example.test",
+      "to": [
+        "lydia.chen@example.test"
+      ],
+      "subject": "Loan of Glass Harbor (Box #G2) for your family weekend",
+      "body": "Hi Lydia — happy to lend you the club copy of Glass Harbor (Box #G2) for your cousins visiting next weekend! No rush, just let me know whenever it’s ready for pickup on Kedzie Blvd. — Kenji",
+      "received_at": "2026-11-04T20:15:00-06:00",
+      "folder": "sent",
+      "read": true,
+      "attachments": []
+    },
+    {
+      "id": "m-sent-nov-rsvp",
+      "thread_id": "thr-nov-rsvp",
+      "account_id": "mail-kenji",
+      "from": "kenji.takahashi@example.test",
+      "to": [
+        "priya.nair@example.test",
+        "devon.brooks@example.test",
+        "elena.nowak@example.test",
+        "marcus.vance@example.test",
+        "hannah.park@example.test",
+        "samir.patel@example.test",
+        "claire.beaumont@example.test"
+      ],
+      "subject": "Saturday Nov 21 Eurogame Matchday — initial 8 seats locked",
+      "body": "Hey everyone — our initial 8 seats for Saturday, Nov 21 at Milwaukee Ave Roasters are locked: Kenji, Priya, Devon, Elena, Marcus, Hannah, Samir, and Claire. I’ll put together pairings and confirm start time once the week settles. — Kenji",
+      "received_at": "2026-11-15T19:00:00-06:00",
+      "folder": "sent",
+      "read": true,
+      "attachments": []
+    },
+    {
+      "id": "m-waitlist-confirm",
+      "thread_id": "thr-waitlist-nov",
+      "account_id": "mail-kenji",
+      "from": "tomasz.zielinski@example.test",
+      "to": [
+        "kenji.takahashi@example.test"
+      ],
+      "subject": "November waitlist form frozen (4 names)",
+      "body": "Hi Kenji — quick confirmation of the 4 people who signed up for the Saturday Nov 21 waitlist and confirmed they are available all afternoon (12:30–4:30 PM) if called up:\n1. Owen Gallagher (joined Nov 16, 09:12)\n2. Rosa Morales (joined Nov 16, 14:40)\n3. Victor Alvarez (joined Nov 17, 11:05)\n4. Maya Osei (joined Nov 18, 18:22)\n— Tomasz",
+      "received_at": "2026-11-18T20:30:00-06:00",
+      "folder": "inbox",
+      "read": true,
+      "attachments": []
+    },
+    {
+      "id": "m-d-01",
+      "thread_id": "thr-d1",
+      "account_id": "mail-kenji",
+      "from": "sora.takahashi@example.test",
+      "to": [
+        "kenji.takahashi@example.test"
+      ],
+      "subject": "Saturday dinner in Evanston!",
+      "body": "Still on for 6:00 PM at Davis St Noodle House this Saturday Nov 21! Don’t move it — already got us the corner booth.",
+      "received_at": "2026-11-17T12:15:00-06:00",
+      "folder": "inbox",
+      "read": true,
+      "attachments": []
+    },
+    {
+      "id": "m-d-02",
+      "thread_id": "thr-d2",
+      "account_id": "mail-kenji",
+      "from": "darius.coleman@example.test",
+      "to": [
+        "kenji.takahashi@example.test"
+      ],
+      "subject": "Seasonal espresso menu at Roasters",
+      "body": "We added a cardamom cortado and decaf oat cortado for November — feel free to let the game group know.",
+      "received_at": "2026-11-08T10:05:00-06:00",
+      "folder": "inbox",
+      "read": true,
+      "attachments": []
+    },
+    {
+      "id": "m-d-03",
+      "thread_id": "thr-d3",
+      "account_id": "mail-kenji",
+      "from": "devon.brooks@example.test",
+      "to": [
+        "kenji.takahashi@example.test"
+      ],
+      "subject": "Card sleeve sizes for league boxes",
+      "body": "Restocked 200 mini-euro sleeves from the shop on Belmont; I’ll bring the spare pack whenever.",
+      "received_at": "2026-10-22T16:30:00-05:00",
+      "folder": "archive",
+      "read": true,
+      "attachments": []
+    },
+    {
+      "id": "m-d-04",
+      "thread_id": "thr-d4",
+      "account_id": "mail-kenji",
+      "from": "priya.nair@example.test",
+      "to": [
+        "kenji.takahashi@example.test"
+      ],
+      "subject": "Thanks for October matchday!",
+      "body": "Had a great time playing Foundry Row in October. Looking forward to November!",
+      "received_at": "2026-10-18T11:20:00-05:00",
+      "folder": "archive",
+      "read": true,
+      "attachments": []
+    },
+    {
+      "id": "m-d-05",
+      "thread_id": "thr-d5",
+      "account_id": "mail-kenji",
+      "from": "victor.alvarez@example.test",
+      "to": [
+        "kenji.takahashi@example.test"
+      ],
+      "subject": "Oct photos from Table A",
+      "body": "Attached link notes from our October Spice Caravan table — fun close finish!",
+      "received_at": "2026-10-18T18:05:00-05:00",
+      "folder": "archive",
+      "read": true,
+      "attachments": []
+    },
+    {
+      "id": "m-d-06",
+      "thread_id": "thr-d6",
+      "account_id": "mail-kenji",
+      "from": "studio-admin@example.test",
+      "to": [
+        "kenji.takahashi@example.test"
+      ],
+      "subject": "Damen Ave CAD layer naming update",
+      "body": "Please keep window schedules on A-GLAZ-SCHD before Monday’s review.",
+      "received_at": "2026-11-13T15:45:00-06:00",
+      "folder": "inbox",
+      "read": true,
+      "attachments": []
+    },
+    {
+      "id": "m-d-07",
+      "thread_id": "thr-d7",
+      "account_id": "mail-kenji",
+      "from": "hardware@example.test",
+      "to": [
+        "kenji.takahashi@example.test"
+      ],
+      "subject": "Ready for pickup: drafting lamp clamps",
+      "body": "Order #CH-4418 is ready at Milwaukee Ave Hardware; pickup slot Saturday Nov 21 10:15–11:00 AM.",
+      "received_at": "2026-11-18T14:10:00-06:00",
+      "folder": "inbox",
+      "read": true,
+      "attachments": []
+    },
+    {
+      "id": "m-d-08",
+      "thread_id": "thr-d8",
+      "account_id": "mail-kenji",
+      "from": "tomasz.zielinski@example.test",
+      "to": [
+        "kenji.takahashi@example.test"
+      ],
+      "subject": "Fall 2026 library acquisitions",
+      "body": "Both new Fall 2026 boxes (Glass Harbor #G2 and Timberline Rail #G3) arrived and passed punchboard inspection — neither has been played on a regular matchday yet.",
+      "received_at": "2026-09-28T18:40:00-05:00",
+      "folder": "archive",
+      "read": true,
+      "attachments": []
+    },
+    {
+      "id": "m-d-09",
+      "thread_id": "thr-d9",
+      "account_id": "mail-kenji",
+      "from": "claire.beaumont@example.test",
+      "to": [
+        "kenji.takahashi@example.test"
+      ],
+      "subject": "Denver work trip Fri Nov 20",
+      "body": "Flying back from Denver Friday morning so I should be home well ahead of Saturday matchday!",
+      "received_at": "2026-11-14T09:30:00-06:00",
+      "folder": "inbox",
+      "read": true,
+      "attachments": []
+    },
+    {
+      "id": "m-d-10",
+      "thread_id": "thr-d10",
+      "account_id": "mail-kenji",
+      "from": "kenji.takahashi@example.test",
+      "to": [
+        "sora.takahashi@example.test"
+      ],
+      "subject": "Re: Thanksgiving Metra schedule",
+      "body": "Booked the 10:35 AM UP-N train Thursday morning. See you Saturday first!",
+      "received_at": "2026-11-14T12:00:00-06:00",
+      "folder": "sent",
+      "read": true,
+      "attachments": []
+    },
+    {
+      "id": "m-d-11",
+      "thread_id": "thr-d11",
+      "account_id": "mail-kenji",
+      "from": "kenji.takahashi@example.test",
+      "to": [
+        "tomasz.zielinski@example.test"
+      ],
+      "subject": "Re: Padlock replacement receipt",
+      "body": "Thanks for reimbursing the $14 brass padlock for the Roasters cabinet.",
+      "received_at": "2026-09-05T17:20:00-05:00",
+      "folder": "sent",
+      "read": true,
+      "attachments": []
+    },
+    {
+      "id": "m-d-12",
+      "thread_id": "thr-d12",
+      "account_id": "mail-kenji",
+      "from": "hannah.park@example.test",
+      "to": [
+        "kenji.takahashi@example.test"
+      ],
+      "subject": "Back in Chicago for November",
+      "body": "Sorry I had to miss October matchday for the Minneapolis conference — glad to be back for Nov 21!",
+      "received_at": "2026-11-02T13:15:00-06:00",
+      "folder": "archive",
+      "read": true,
+      "attachments": []
+    },
+    {
+      "id": "m-d-13",
+      "thread_id": "thr-d13",
+      "account_id": "mail-kenji",
+      "from": "lydia.chen@example.test",
+      "to": [
+        "kenji.takahashi@example.test"
+      ],
+      "subject": "September snack tally",
+      "body": "Left the extra coasters and scorepads inside the bottom shelf of the Roasters cabinet.",
+      "received_at": "2026-09-12T16:00:00-05:00",
+      "folder": "archive",
+      "read": true,
+      "attachments": []
+    },
+    {
+      "id": "m-d-14",
+      "thread_id": "thr-d14",
+      "account_id": "mail-kenji",
+      "from": "avondale-climb@example.test",
+      "to": [
+        "kenji.takahashi@example.test"
+      ],
+      "subject": "New bouldering set on north wall",
+      "body": "Fresh V3–V6 problems up this Friday evening.",
+      "received_at": "2026-11-16T08:00:00-06:00",
+      "folder": "inbox",
+      "read": true,
+      "attachments": []
+    }
+  ]
+}
