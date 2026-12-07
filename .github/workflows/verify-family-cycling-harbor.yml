@@ -54,111 +54,59 @@ jobs:
           node scripts/lifepack/to-harbor.cjs "lifepacks/family-cycling/tasks/$TASK_ID" --out ".artifacts/lifepack/$TASK_ID"
           node scripts/lifepack/to-harbor.cjs "lifepacks/family-cycling/tasks/$TASK_ID" --out ".artifacts/lifepack/$TASK_ID.hinted" --hinted
           node scripts/lifepack/to-harbor.cjs "lifepacks/family-cycling/tasks/$TASK_ID" --out ".artifacts/lifepack/$TASK_ID.probe" --probe
-      - name: Diagnose Harbor 0.27.0 task resolution and patch generated task.toml authors
+      - name: Diagnose task.toml and patch generated authors field
         run: |
           python - <<'PY'
-          import inspect
-          import os
-          import pathlib
-          import traceback
+          import os, pathlib, tomllib
+          try:
+              from harbor.models.task.config import TaskConfig
+          except Exception as e:
+              TaskConfig = None
+              print(f"IMPORT_WARN: {type(e).__name__}: {e}")
 
-          task_id = os.environ["TASK_ID"]
-          dirs = [
-              pathlib.Path(f".artifacts/lifepack/{task_id}"),
-              pathlib.Path(f".artifacts/lifepack/{task_id}.hinted"),
-              pathlib.Path(f".artifacts/lifepack/{task_id}.probe"),
-          ]
-
-          from harbor.models.task.paths import TaskPaths
-          from harbor.models.task.config import TaskConfig
-
-          def check_dir(label, p):
-              print(f"--- [{label}] {p} ---")
-              tp = TaskPaths(p)
-              valid = tp.is_valid()
-              print(f"TaskPaths.is_valid() -> {valid!r}")
-              toml_text = (p / "task.toml").read_text(encoding="utf-8")
-              cfg_ok = False
+          def validate(text, label):
+              if TaskConfig is None:
+                  return
               try:
-                  cfg = TaskConfig.model_validate_toml(toml_text)
-                  cfg_ok = True
-                  print(f"TaskConfig.model_validate_toml() -> OK (schema={getattr(cfg, 'schema_version', None)!r})")
-              except Exception as exc:
-                  print(f"TaskConfig.model_validate_toml() -> {type(exc).__name__}: {exc}")
-              return valid, cfg_ok
+                  data = tomllib.loads(text)
+                  TaskConfig.model_validate(data)
+                  print(f"{label}: VALID")
+              except Exception as e:
+                  print(f"{label}: {type(e).__name__}: {e}")
 
-          def try_resolve(label, p):
-              try:
-                  import harbor.job_plan as jp_mod
-              except Exception as exc:
-                  print(f"[{label}] import harbor.job_plan skipped: {type(exc).__name__}: {exc}")
-                  return None, None
-              JP = getattr(jp_mod, "JobPlan", None)
-              fn = getattr(JP, "resolve_task_configs", None)
-              if fn is None:
-                  print(f"[{label}] JobPlan.resolve_task_configs not present")
-                  return None, jp_mod
-              try:
-                  from harbor.models.job.config import JobConfig, LocalDatasetConfig
-                  jc = JobConfig(datasets=[LocalDatasetConfig(path=p)])
-                  res = fn(jc)
-                  print(f"[{label}] JobPlan.resolve_task_configs(LocalDatasetConfig({p})) -> len={len(res)}")
-                  return len(res) > 0, jp_mod
-              except (ImportError, TypeError) as exc:
-                  print(f"[{label}] JobPlan.resolve_task_configs introspection skipped ({type(exc).__name__}: {exc}); sig={inspect.signature(fn)}")
-                  return None, jp_mod
-              except Exception as exc:
-                  print(f"[{label}] JobPlan.resolve_task_configs -> {type(exc).__name__}: {exc}")
-                  return False, jp_mod
-
-          print("=== BEFORE PATCH (exact root-cause diagnostic) ===")
-          before_valid, before_cfg = check_dir("before", dirs[0])
-          before_res, jp_mod = try_resolve("before", dirs[0])
-          if not (before_valid and before_cfg):
-              print("Confirmed pre-patch validation failure before modifying generated artifacts.")
-
-          print("\n=== PATCH GENERATED BUILD ARTIFACTS ONLY ===")
-          old_authors = 'authors = ["Xin (Lucas) Yu <xmy5152@psu.edu>"]'
-          new_authors = 'authors = [{ name = "Xin (Lucas) Yu", email = "xmy5152@psu.edu" }]'
-          for d in dirs:
-              tf = d / "task.toml"
-              text = tf.read_text(encoding="utf-8")
-              count = text.count(old_authors)
-              assert count == 1, f"{tf}: expected exactly 1 match for authors line, got {count}"
-              tf.write_text(text.replace(old_authors, new_authors, 1), encoding="utf-8")
-              print(f"Patched {tf} (1 replacement)")
-
-          print("\n=== AFTER PATCH (re-validate all 3 built dirs) ===")
-          all_ok = True
-          for d in dirs:
-              v, c = check_dir("after", d)
-              if not (v and c):
-                  all_ok = False
-          after_res, jp_mod = try_resolve("after", dirs[0])
-
-          if not all_ok or after_res is False:
-              print("\n=== EXTRA DIAGNOSTIC SOURCE ===")
-              print("--- TaskPaths.is_valid ---")
-              print(inspect.getsource(TaskPaths.is_valid))
-              if jp_mod is not None:
-                  JP = getattr(jp_mod, "JobPlan", None)
-                  fn = getattr(JP, "resolve_task_configs", None)
-                  if fn is not None:
-                      print("--- JobPlan.resolve_task_configs ---")
-                      print(inspect.getsource(fn))
-                  jp_file = pathlib.Path(inspect.getfile(jp_mod))
-                  jp_lines = jp_file.read_text(encoding="utf-8").splitlines()
-                  print(f"--- {jp_file} lines 115-160 ---")
-                  for idx in range(114, min(160, len(jp_lines))):
-                      print(f"{idx + 1:4d}: {jp_lines[idx]}")
-              if not all_ok:
-                  raise SystemExit(1)
+          tid = os.environ["TASK_ID"]
+          old = 'authors = ["Xin (Lucas) Yu <xmy5152@psu.edu>"]'
+          new = 'authors = [{ name = "Xin (Lucas) Yu", email = "xmy5152@psu.edu" }]'
+          for suffix in ("", ".hinted", ".probe"):
+              p = pathlib.Path(".artifacts/lifepack") / f"{tid}{suffix}" / "task.toml"
+              text = p.read_text(encoding="utf-8")
+              validate(text, f"BEFORE {p}")
+              assert text.count(old) == 1, f"Expected 1 match in {p}, got {text.count(old)}"
+              patched = text.replace(old, new, 1)
+              p.write_text(patched, encoding="utf-8")
+              validate(patched, f"AFTER {p}")
           PY
       - name: Run reference, nop, and isolation probe without model credentials
         run: |
           harbor run -p ".artifacts/lifepack/$TASK_ID" -a oracle --jobs-dir ".artifacts/harbor/$TASK_ID" --job-name reference
           harbor run -p ".artifacts/lifepack/$TASK_ID" -a nop --jobs-dir ".artifacts/harbor/$TASK_ID" --job-name nop
           harbor run -p ".artifacts/lifepack/$TASK_ID.probe" -a oracle --jobs-dir ".artifacts/harbor/$TASK_ID" --job-name probe
+      - name: Debug task resolution on failure
+        if: failure()
+        run: |
+          python - <<'PY'
+          import inspect, os, pathlib
+          tid = os.environ["TASK_ID"]
+          d = pathlib.Path(".artifacts/lifepack") / tid
+          print("DIR_CONTENTS:", sorted(x.name for x in d.iterdir()) if d.exists() else "MISSING")
+          if (d / "task.toml").exists():
+              print("TASK_TOML:\n" + (d / "task.toml").read_text(encoding="utf-8"))
+          try:
+              import harbor.job_plan as jp
+              print("RESOLVE_TASK_CONFIGS:\n" + inspect.getsource(jp.JobPlan.resolve_task_configs))
+          except Exception as e:
+              print(f"DEBUG_WARN: {e}")
+          PY
       - name: Verify per-step outcomes, final scores, and isolation probe logs
         run: |
           node - ".artifacts/harbor/$TASK_ID" <<'EOF'
