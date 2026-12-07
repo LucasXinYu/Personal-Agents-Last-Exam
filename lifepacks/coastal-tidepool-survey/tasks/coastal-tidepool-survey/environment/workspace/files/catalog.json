@@ -1,0 +1,855 @@
+{
+  "schema_version": "pale.asset-catalog.v1",
+  "catalog_id": "coastal-tidepool-survey-files",
+  "app_id": "files",
+  "dataset_ref": "dataset.json",
+  "assets": [
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "coordinator-checklist",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-miriam",
+          "object_type": "file",
+          "object_id": "file-coordinator-checklist"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/coordinator-checklist.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 2660,
+        "sha256": "84a534ed7cf2bda59e2f748008a784cfa983c00d156be9acd1ddc8865585cff5"
+      },
+      "provenance": {
+        "dataset_id": "coastal-tidepool-survey-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "club-handbook-2025",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-miriam",
+          "object_type": "file",
+          "object_id": "file-club-handbook"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/club-handbook-2025.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 696,
+        "sha256": "1be2161502e5c3c24ff887c6f70632c660a0b1665a268b55c24b8ac35bce9bdc"
+      },
+      "provenance": {
+        "dataset_id": "coastal-tidepool-survey-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "tide-calculation-guide",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-miriam",
+          "object_type": "file",
+          "object_id": "file-tide-guide"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/tide-calculation-guide.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 1608,
+        "sha256": "2ff3b183b48707244eadac453f912d37baaf3e014bc084ef89e6d750f8c11e61"
+      },
+      "provenance": {
+        "dataset_id": "coastal-tidepool-survey-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "casco-bay-site-table",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-miriam",
+          "object_type": "file",
+          "object_id": "file-site-table"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/casco-bay-site-table.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 2371,
+        "sha256": "9034a8fedcbbf76e29b8deb1985492b0eaa37818125a94e2c3d41d65ded79f3a"
+      },
+      "provenance": {
+        "dataset_id": "coastal-tidepool-survey-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "volunteer-roster-2026",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-miriam",
+          "object_type": "file",
+          "object_id": "file-volunteer-roster"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/volunteer-roster-2026.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 1153,
+        "sha256": "785085b3ea085c65c7598c87daf0e0428de890050801fb5085ecda6868dd67cc"
+      },
+      "provenance": {
+        "dataset_id": "coastal-tidepool-survey-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "equipment-inventory",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-miriam",
+          "object_type": "file",
+          "object_id": "file-equipment-inventory"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/equipment-inventory.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 767,
+        "sha256": "29851a9e3a1f47ef9e50fef1c8d79ac2daa5edffd3863e0e3bee163cdb659fbb"
+      },
+      "provenance": {
+        "dataset_id": "coastal-tidepool-survey-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "casco-species-key",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-miriam",
+          "object_type": "file",
+          "object_id": "file-d-species"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/casco-species-key.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 276,
+        "sha256": "d0e9d93ed369d532b36232e43fdd3b0d7da35f3109eba9a3709cb86f6b38dc9e"
+      },
+      "provenance": {
+        "dataset_id": "coastal-tidepool-survey-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "photo-naming-standard",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-miriam",
+          "object_type": "file",
+          "object_id": "file-d-photo-std"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/photo-naming-standard.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 140,
+        "sha256": "83e16640ce61ccdeb63a8f4bc4ea0f80a7a10addf8a5da302f19601ecfe3df0f"
+      },
+      "provenance": {
+        "dataset_id": "coastal-tidepool-survey-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "fall-2025-summary",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-miriam",
+          "object_type": "file",
+          "object_id": "file-d-fall25"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/fall-2025-summary.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 192,
+        "sha256": "264357f40aa581ca858c2a7085b36c6c646a882330a230a0108d6bfa0a96a558"
+      },
+      "provenance": {
+        "dataset_id": "coastal-tidepool-survey-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "spring-2026-summary",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-miriam",
+          "object_type": "file",
+          "object_id": "file-d-spring26"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/spring-2026-summary.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 126,
+        "sha256": "f4f01303a8ab7b3378eaba7bd861e10b9aa8692b66a857cf42d35f3e84e1f5e5"
+      },
+      "provenance": {
+        "dataset_id": "coastal-tidepool-survey-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "summer-2026-summary",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-miriam",
+          "object_type": "file",
+          "object_id": "file-d-summer26"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/summer-2026-summary.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 129,
+        "sha256": "7cf09b669c0ab3eedb3624d8af4b8383e55a565c20db78fb5d4f7d16d4e32260"
+      },
+      "provenance": {
+        "dataset_id": "coastal-tidepool-survey-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "emergency-contacts",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-miriam",
+          "object_type": "file",
+          "object_id": "file-d-emergency"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/emergency-contacts.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 185,
+        "sha256": "a83e72829dc7194c404dab6af1d200efe9e6dae10c20829c27274cca3296dbc3"
+      },
+      "provenance": {
+        "dataset_id": "coastal-tidepool-survey-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "refractometer-calibration",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-miriam",
+          "object_type": "file",
+          "object_id": "file-d-refractometer"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/refractometer-calibration.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 149,
+        "sha256": "50095d5efaf6af74ad9c1da2c92b705ab49b82cd8d8acd348876ec8b4d845504"
+      },
+      "provenance": {
+        "dataset_id": "coastal-tidepool-survey-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "choir-schedule-2026",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-miriam",
+          "object_type": "file",
+          "object_id": "file-d-choir"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/choir-schedule-2026.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 140,
+        "sha256": "a381c27f6fe7ad87671c602725d1e6e3d445b88d4ba071d77b10ed556372f3a9"
+      },
+      "provenance": {
+        "dataset_id": "coastal-tidepool-survey-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "boiler-service-2026",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-miriam",
+          "object_type": "file",
+          "object_id": "file-d-home-heat"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/boiler-service-2026.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 116,
+        "sha256": "dda72061a1f340a7ec2b23204e42142e1c337ff23dbf0324dfcfd17f8d64296b"
+      },
+      "provenance": {
+        "dataset_id": "coastal-tidepool-survey-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "volunteer-mileage-2026",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-miriam",
+          "object_type": "file",
+          "object_id": "file-d-tax-log"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/volunteer-mileage-2026.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 84,
+        "sha256": "9f1561970d734294e092f1b66d462f433f220234d6c7c3c7722476d5fa1ca6c3"
+      },
+      "provenance": {
+        "dataset_id": "coastal-tidepool-survey-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "casco-winter-birds",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-miriam",
+          "object_type": "file",
+          "object_id": "file-d-bird-list"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/casco-winter-birds.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 122,
+        "sha256": "55cd339e2af281d8bd1ea81af963d123aa50c86d773d6b10fb3c777f5f23db08"
+      },
+      "provenance": {
+        "dataset_id": "coastal-tidepool-survey-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "peaks-island-ferry-notes",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-miriam",
+          "object_type": "file",
+          "object_id": "file-d-ferry"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/peaks-island-ferry-notes.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 96,
+        "sha256": "24da4d084a4d3f3d03471e970ad9d4f26818be19d2ff43d81f656e4344664879"
+      },
+      "provenance": {
+        "dataset_id": "coastal-tidepool-survey-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    }
+  ],
+  "extensions": []
+}
