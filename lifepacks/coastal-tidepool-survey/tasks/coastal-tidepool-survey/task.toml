@@ -1,9 +1,9 @@
-# Harbor configuration for coastal-tidepool-survey (v0.1.2). Generated fields are added by to-harbor.cjs.
+# Harbor configuration for coastal-tidepool-survey (v0.1.3). Generated fields are added by to-harbor.cjs.
 schema_version = "1.4"
 
 [task]
 name = "pale/coastal-tidepool-survey"
-version = "0.1.2"
+version = "0.1.3"
 description = "Reconcile a multi-session coastal intertidal photo-transect survey across seven Apps under superseding safety, permit, gear, timing, and privacy constraints"
 authors = [{ name = "Xin (Lucas) Yu", email = "xmy5152@psu.edu" }]
 keywords = ["weather-outdoors", "social-communities", "personal-agent", "multi-app", "multi-session", "privacy"]
