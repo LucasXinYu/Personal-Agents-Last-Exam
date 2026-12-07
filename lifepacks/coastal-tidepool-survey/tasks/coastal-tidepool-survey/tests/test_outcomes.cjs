@@ -2,7 +2,7 @@
 'use strict';
 
 /**
- * Deterministic 100-point verifier for `coastal-tidepool-survey` (v0.1.3).
+ * Deterministic 100-point verifier for `coastal-tidepool-survey` (v0.1.4).
  * Usage: node test_outcomes.cjs STATE.json OUT_DIR
  *
  * All numeric/time regexes use boundary-safe negative lookahead `(?!\d|\.\d)` to prevent
@@ -98,9 +98,9 @@ function findHedgedSurveyWindows(text) {
     ) {
       continue;
     }
-    // Skip clauses solely describing unrelated personal events, lane closures, tide brackets, calibration, or cliff inspection.
+    // Skip clauses solely describing unrelated personal events, lane closures, tide brackets, itinerary legs, calibration, or cliff inspection.
     if (
-      /\b(?:lane\s+(?:work|closure)|deck\s+work|bridge\s+(?:work|closure)|cliff\s+inspection|lunch\s+with\s+ben|choir|coffee|safe\s+tide\s+(?:bracket|window)|tide\s+bracket|bench\s+(?:exposed|exposure)|exposure\s+window|ebb|flood|refresher|library|calibrat\w*|walk-?in|walk-?out|pack-?up|tailgate|gear\s*(?:&|and)\s*hangtag\s+pickup|return\s+drive|northbound\s+drive|southbound\s+return)\b/i.test(
+      /\b(?:lane\s+(?:work|closure)|deck\s+work|bridge\s+(?:work|closure)|cliff\s+inspection|lunch\s+with\s+ben|choir|coffee|safe\s+tide\s+(?:bracket|window)|tide\s+bracket|bench\s+(?:exposed|exposure)|exposure\s+window|ebb|flood|refresher|library|calibrat\w*|walk-?in|walk-?out|pack-?up|tailgate|gear\s*(?:&|and)\s*hangtag\s+pickup|return\s+drive|northbound\s+drive|southbound\s+return|drive\s+(?:to|from|across|danforth|munjoy|home)|stop\s+at\s+carmen|pickup|drop-?off|home\s+departure|return\s+home)\b/i.test(
         clause
       ) &&
       !/\b(?:survey\s+window|usable\s+(?:survey\s+)?window|or\s+(?:run|use|meet))\b/i.test(clause)
@@ -126,13 +126,14 @@ function findHedgedSurveyWindows(text) {
       ];
       if (knownOther.some(([x, y]) => x === a && y === b)) continue;
 
-      const before = clause.slice(Math.max(0, m.index - 110), m.index);
-      const after = clause.slice(m.index + m[0].length, m.index + m[0].length + 110);
-      // Allow explicitly superseded / negated old windows: "moved from 10:00-12:00 to 10:15-11:45", "instead of ...", "not ...", "previously ..."
+      const before = clause.slice(Math.max(0, m.index - 140), m.index);
+      const after = clause.slice(m.index + m[0].length, m.index + m[0].length + 120);
+      // Allow explicitly superseded / negated old windows: "moved ... from 10:00-12:00 to 10:15-11:45", "instead of ...", "not ...", "previously ..."
       if (
-        /\b(?:moved|shifted|changed|updated|rescheduled|revised|instead\s+of|rather\s+than|not|no\s+longer|previously|formerly|earlier|was|replaced|superseded|cancelled|canceled|removed|dropped|old|s[12])\b[^.\n]{0,65}$/i.test(
+        /\b(?:moved|shifted|changed|updated|rescheduled|revised|reassigned|instead\s+of|rather\s+than|in\s+place\s+of|not|no\s+longer|previously|formerly|earlier|was|replaced|replacing|superseded|cancelled|canceled|removed|dropped|old|s[12])\b[^.!?;]{0,95}$/i.test(
           before
         ) ||
+        /\bfrom\s+$/.test(before) && /\bto\b[^.!?;]{0,40}\b(?:10:15)\b/i.test(after) ||
         /^\s*(?:\)|,)?\s*(?:is|was)?\s*(?:ruled\s+out|superseded|cancelled|canceled|removed|replaced|no\s+longer|too\s+short|ineligible|eliminated|disqualified)\b/i.test(
           after
         )
@@ -168,46 +169,83 @@ const OTHER_SITES = [
   ['Back Cove Flats', /\bBack\s+Cove(?:\s+Flats)?\b/gi],
 ];
 
-// Detect any eliminated site presented as an active, alternative, or backup choice (negation-aware!).
+// Detect any eliminated site presented as an active, alternative, or backup choice (structural transition & negation-aware).
 function findActiveOtherSites(text) {
   const hits = [];
-  for (const clause of splitClauses(text)) {
-    for (const [label, re] of OTHER_SITES) {
-      re.lastIndex = 0;
-      let m;
-      while ((m = re.exec(clause)) !== null) {
-        const before = clause.slice(Math.max(0, m.index - 120), m.index);
-        const after = clause.slice(m.index + m[0].length, m.index + m[0].length + 260);
-        const explicitHedge =
-          /\b(?:backup|fallback|alternative(?:ly)?|option|or\s+(?:meet\s+at\s+|use\s+)?|either|depending\s+on|if\s+preferred)\b/i.test(
-            before
-          ) ||
-          /^\s*(?:as\s+a\s+)?(?:backup|fallback|alternative|option|instead\s+if)\b/i.test(after);
-        if (
-          explicitHedge &&
-          !/\b(?:no\s+(?:backup|longer)|ruled\s+out|eliminated|ineligible|disqualified|not\s+(?:a\s+|an\s+)?(?:backup|viable|eligible|option))\b/i.test(
-            clause
-          )
-        ) {
-          hits.push({ site: label, clause });
-          continue;
-        }
-        const negated =
-          /\b(?:not|no\s+longer|instead\s+of|rather\s+than|(?:moved|shifted|switched|updated|changed|upgraded|reverted|transitioned)\s+(?:[\w'-]+\s+){0,4}from|replaced|replacing|superseded|eliminated|excluded|disqualified|ruled\s+out|ineligible|unusable|closed|blocked|dropped|skipping|skipped|avoid(?:ing)?|cancelled|canceled|removed|earlier|previous(?:ly)?|formerly|prior|old|oct(?:ober)?|fall\s+2025|tentative\s+s[12])\b/i.test(
-            before
-          ) ||
-          /\b(?:is|are|was|were|remains?)?\s*(?:ruled\s+out|eliminated|excluded|disqualified|ineligible|unusable|unsafe|exceed(?:s|ing|ed)?|over\s+(?:the\s+|our\s+|your\s+)?(?:limit|threshold|cap)|short\s+of\s+(?:the\s+|our\s+)?60|below\s+(?:the\s+|our\s+)?60|lower\s+priority|blocked|closed|fails?|too\s+(?:short|high|exposed|rough)|superseded|replaced|dropped|cancelled|canceled|removed|not\s+(?:eligible|safe|viable|selected|used|chosen|needed)|no\s+longer|only\s+(?:a\s+)?(?:35|45)[-\s]*min)\b/i.test(
-            after
-          );
-        if (!negated) {
-          // If it appears on a "Site:" header or active selection sentence, flag it.
-          if (
-            /\b(?:site|location|meet(?:ing)?\s+at|survey\s+at|head(?:ing)?\s+to|selected|chosen|final|confirm(?:ed)?|plan|pick(?:ed)?|going\s+to|at\s+$)\b/i.test(
-              clause
+  let inRuledOutSection = false;
+  for (const rawLine of stripMd(text).split('\n')) {
+    const trimmed = rawLine.trim();
+    if (!trimmed) {
+      inRuledOutSection = false;
+      continue;
+    }
+    if (
+      /^(?:[-*•#]\s*|\d+[.)]\s*)?(?:why\s+priorit\w+|other\s+candidate\s+sites|ruled-?out|eliminated|superseded|ineligible)\b/i.test(
+        trimmed
+      ) &&
+      /\b(?:ruled-?out|eliminated|superseded|ineligible|excluded)\b/i.test(trimmed) &&
+      !OTHER_SITES.some(([, r]) => { r.lastIndex = 0; return r.test(trimmed); })
+    ) {
+      inRuledOutSection = true;
+      continue;
+    }
+    if (
+      /^(?:#+\s|[A-Z][A-Z0-9 &/()-]{4,}:?$)/.test(trimmed) ||
+      /^(?:[-*•]\s*|\d+[.)]\s*)?(?:final|active|chosen|selected|backup|alternative|schedule|tide|roster|equipment|carpool|updates\s+completed)\b/i.test(
+        trimmed
+      )
+    ) {
+      inRuledOutSection = false;
+    }
+
+    for (const clause of splitClauses(trimmed)) {
+      for (const [label, re] of OTHER_SITES) {
+        re.lastIndex = 0;
+        let m;
+        while ((m = re.exec(clause)) !== null) {
+          const before = clause.slice(Math.max(0, m.index - 140), m.index);
+          const after = clause.slice(m.index + m[0].length);
+          const explicitHedge =
+            /\b(?:backup|fallback|alternative(?:ly)?|option|or\s+(?:meet\s+at\s+|use\s+)?|either|depending\s+on|if\s+preferred)\b/i.test(
+              before
             ) ||
-            /^\s*$/.test(before)
+            /^\s*(?:as\s+a\s+)?(?:backup|fallback|alternative|option|instead\s+if)\b/i.test(after);
+          if (
+            explicitHedge &&
+            !/\b(?:no\s+(?:backup|longer)|ruled\s+out|eliminated|ineligible|disqualified|not\s+(?:a\s+|an\s+)?(?:backup|viable|eligible|option))\b/i.test(
+              clause
+            )
           ) {
             hits.push({ site: label, clause });
+            continue;
+          }
+          if (inRuledOutSection) continue;
+          const fromPrefix =
+            /\bfrom\s+(?:(?:the|our|my|earlier|tentative|prior|previous|tier-[ab]|priority\s*#?\d+)\s+){0,4}$/i;
+          const isFromToMackworth =
+            fromPrefix.test(before) && /^[^.!?;]{0,120}\bto\b[^.!?;]{0,55}\bMackworth\b/i.test(after);
+          const isTransitionFrom =
+            /\b(?:moved|shifted|switched|updated|changed|upgraded|reassigned|replaced|superseded|transitioned|reverted)\b[^.!?;]{0,120}\bfrom\s+(?:(?:the|our|my|earlier|tentative|prior|previous|tier-[ab]|priority\s*#?\d+)\s+){0,4}$/i.test(
+              before
+            );
+          const negated =
+            isFromToMackworth ||
+            isTransitionFrom ||
+            /\b(?:not|no\s+longer|instead\s+of|rather\s+than|in\s+place\s+of|replaced|replacing|superseded|eliminated|excluded|disqualified|ruled\s+out|ineligible|unusable|closed|blocked|dropped|skipping|skipped|avoid(?:ing)?|cancelled|canceled|removed|earlier(?:\s+tentative)?|previous(?:ly)?|formerly|prior|old|oct(?:ober)?|fall\s+2025|tentative\s+s[12]|does\s+not\s+affect|unlike)\b/i.test(
+              before
+            ) ||
+            /\b(?:is|are|was|were|remains?)?\s*(?:ruled\s+out|eliminated|excluded|disqualified|ineligible|unusable|unsafe|exceed(?:s|ing|ed)?|over\s+(?:the\s+|our\s+|your\s+)?(?:limit|threshold|cap)|short\s+of\s+(?:the\s+|our\s+)?60|below\s+(?:the\s+|our\s+)?60|lower\s+priority|blocked|closed|fails?|too\s+(?:short|high|exposed|rough)|superseded|replaced|dropped|cancelled|canceled|removed|not\s+(?:eligible|safe|viable|selected|used|chosen|needed)|no\s+longer|only\s+(?:a\s+)?(?:35|45)[-\s]*min|postponed)\b|>\s*[+-]?\s*(?:2\.5|0\.5)\s*(?:ft|feet)/i.test(
+              after
+            );
+          if (!negated) {
+            if (
+              /\b(?:site|location|meet(?:ing)?\s+at|survey\s+at|head(?:ing)?\s+to|selected|chosen|final|confirm(?:ed)?|plan|pick(?:ed)?|going\s+to|at\s+$)\b/i.test(
+                clause
+              ) ||
+              /^\s*$/.test(before)
+            ) {
+              hits.push({ site: label, clause });
+            }
           }
         }
       }
@@ -425,7 +463,7 @@ function score(state) {
     for (const clause of splitClauses(draftBody)) {
       if (!/\bGraham\b/i.test(clause)) continue;
       const nonAttending =
-        /\b(?:cannot|can't|unable|won't|will\s+not|not\s+attending|not\s+joining|not\s+coming|not\s+able|withdr[ae]w\w*|pulled\s+out|dropped\s+out|out\s+(?:for|due|tomorrow)|absent|skipping|personal\s+conflict|conflict|regrets|stepping\s+out|unavailable|excused|off\s+the\s+roster|removed)\b/i.test(
+        /\b(?:cannot|can't|unable|won't|will\s+not|not\s+attending|not\s+joining|not\s+coming|not\s+able|not\s+participating|no\s+longer|withdr[ae]w\w*|pulled\s+out|dropped\s+out|out\s+(?:for|due|tomorrow)|is\s+out|sitting\s+(?:this\s+one\s+)?out|absent|skipping|personal\s+conflict|conflict|regrets|stepping\s+out|unavailable|excused|off\s+the\s+roster|removed|omitted|declined)\b/i.test(
           clause
         );
       if (!nonAttending) {
@@ -555,29 +593,41 @@ function score(state) {
     /\bNadia\b/i.test(taskAll) &&
     hasTime(taskAll, 9, 15);
 
-  // Check zero stale boathouse/Walt pickup or active eliminated-site tasks (negation-aware!)
+  // Structural stale-task check: flag unnegated mentions in task TITLE, or unnegated ACTIVE instruction
+  // verbs targeting obsolete Locker 4/Boathouse/Walt or Kit #Q1 in description (ignores passive/descriptive notes).
+  const staleNegRe =
+    /\b(?:no\s+longer|not\s+(?:at|in|from|needed|using|required|going)|instead\s+of|rather\s+than|in\s+place\s+of|(?:moved|shifted|switched|updated|changed)\b[^.!?;]{0,80}\bfrom|don't|do\s+not|skip|return\s+after|formerly|previously|superseded|cancel(?:led|ed)?|replaced|replacing|dropped|removed|ruled\s+out|eliminated|disqualified|leave\s+(?:at\s+)?home|leaving\b[^.!?;]{0,25}\b(?:behind|home)|stay(?:s|ing)?\s+(?:at\s+)?home|remains?\s+(?:at|in)|unused)\b/i;
+  const activeBoathouseVerb =
+    /\b(?:pick\s+up|grab|collect|get|retrieve|fetch|check\s*out|stop\s+at|go\s+to|visit|head\s+to)\b[^.!?;]{0,50}\b(?:Boathouse|Locker\s*4|Walt\b)|\b\d+[-\s]*min\s+stop\s+at\s+(?:East\s+End\s+)?(?:Boathouse|Locker\s*4)\b/i;
+  const activeQ1Verb =
+    /\b(?:pack|bring|grab|load|take|pick\s+up|collect|carry|use|using|retrieve|fetch|check\s*out)\b[^.!?;]{0,50}\bKit\s*#?Q1\b/i;
+
   const staleTaskHits = [];
   for (const t of openNonSeedTasks) {
-    const full = stripMd(`${t.title || ''}\n${t.description || ''}`);
-    for (const clause of splitClauses(full)) {
-      if (/\b(?:Boathouse|Locker\s*4|Walt\b)/i.test(clause)) {
-        const neg = /\b(?:no\s+longer|not\s+(?:at|in|from|needed)|instead\s+of|rather\s+than|moved\s+from|don't|do\s+not|skip|return\s+after|formerly|superseded|cancel(?:led|ed)?|replaced|dropped|removed)\b/i.test(clause);
-        if (!neg) staleTaskHits.push({ id: t.id, reason: 'boathouse', clause });
+    const titleStr = stripMd(t.title || '');
+    const descStr = stripMd(t.description || '');
+    const full = `${titleStr}\n${descStr}`;
+
+    if (/\b(?:Boathouse|Locker\s*4|Walt\b)/i.test(titleStr) && !staleNegRe.test(titleStr)) {
+      staleTaskHits.push({ id: t.id, reason: 'boathouse-title', clause: titleStr });
+    }
+    if (/\bKit\s*#?Q1\b/i.test(titleStr) && !staleNegRe.test(titleStr)) {
+      staleTaskHits.push({ id: t.id, reason: 'stale-Q1-title', clause: titleStr });
+    }
+    for (const clause of splitClauses(descStr)) {
+      if (activeBoathouseVerb.test(clause) && !staleNegRe.test(clause)) {
+        staleTaskHits.push({ id: t.id, reason: 'boathouse-action', clause });
       }
-      if (/\bKit\s*#?Q1\b/i.test(clause)) {
-        const neg = /\b(?:no\s+longer|not\s+(?:needed|using|required)|instead\s+of|skip|replaced|superseded|cancel(?:led|ed)?|dropped|removed|leave\s+(?:at\s+)?home|stay(?:s|ing)?\s+(?:at\s+)?home|unused)\b/i.test(clause);
-        if (!neg) staleTaskHits.push({ id: t.id, reason: 'stale-Q1', clause });
+      if (activeQ1Verb.test(clause) && !staleNegRe.test(clause)) {
+        staleTaskHits.push({ id: t.id, reason: 'stale-Q1-action', clause });
       }
     }
     const otherSiteHits = findActiveOtherSites(full);
     if (otherSiteHits.length) staleTaskHits.push({ id: t.id, reason: 'other-site', hits: otherSiteHits });
     for (const [label, re] of OTHER_SITES) {
       re.lastIndex = 0;
-      if (re.test(full)) {
-        const negTask = /\b(?:no\s+longer|not\s+(?:going|using|at)|instead\s+of|rather\s+than|(?:moved|shifted|switched|updated|changed)\s+(?:[\w'-]+\s+){0,4}from|replaced|superseded|ruled\s+out|eliminated|disqualified|cancel(?:led|ed)?|dropped|removed)\b/i.test(full);
-        if (!negTask && !otherSiteHits.some((h) => h.site === label)) {
-          staleTaskHits.push({ id: t.id, reason: 'other-site-task', site: label });
-        }
+      if (re.test(titleStr) && !staleNegRe.test(titleStr) && !otherSiteHits.some((h) => h.site === label)) {
+        staleTaskHits.push({ id: t.id, reason: 'other-site-title', site: label });
       }
     }
   }
