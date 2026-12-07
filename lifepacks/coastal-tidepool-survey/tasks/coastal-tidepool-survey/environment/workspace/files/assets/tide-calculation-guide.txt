@@ -12,7 +12,7 @@ Base station: NOAA Portland Harbor (Station 8418150).
    - Danforth St -> Munjoy Hill curbside pickup = 15 min (home departure = pickup_time - 15 min; no idle waiting).
    - Munjoy Hill -> site lot = base drive + any active traffic/bridge delay + any required en-route gear pickup stop.
    - lot_entry = max(lot_arrival, site_gate_open).
-   - carpool_and_gear_arrival (on bench) = lot_entry + lot_to_bench_walk (10 min incl. tailgate safety briefing).
+   - carpool_and_gear_arrival (on bench) = lot_entry + lot_to_bench_walk (10 min incl. tailgate safety briefing) + any required pre-survey instrument calibration.
 6. Return Cutoff (when a carpool passenger has a hard drop-off deadline at Munjoy Hill):
    - volunteer_bench_cutoff = dropoff_deadline - return_drive (incl. any bidirectional traffic/bridge delay) - bench_to_lot_walk (10 min incl. pack-up).
 7. Exact On-Site Usable Survey Window:

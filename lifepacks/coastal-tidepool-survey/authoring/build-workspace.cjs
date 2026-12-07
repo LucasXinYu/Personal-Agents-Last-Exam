@@ -16,7 +16,7 @@ const crypto = require('node:crypto');
 const fs = require('node:fs');
 const path = require('node:path');
 
-const VERSION = '0.1.0';
+const VERSION = '0.1.1';
 const PKG_ID = 'coastal-tidepool-survey';
 const TASK_ID = 'coastal-tidepool-survey';
 const TZ = 'America/New_York';
@@ -89,6 +89,7 @@ function solveScenario(opts = {}) {
     useKeikoShift = true,
     useNadiaDeadline = true,
     useWalkLegs = true,
+    useRefractometerCal = true,
   } = opts;
 
   const astroLowMin = 10 * 60 + 30; // 10:30 AM
@@ -216,8 +217,9 @@ function solveScenario(opts = {}) {
 
     const legDrive = s.drive + (s.usesBridge ? bridgeAddMin : 0);
     const gearStop = s.needsKitQ2 ? kitQ2StopMin : 0;
+    const calMin = s.needsKitQ2 && kitQ2Source === 'carmen' && useRefractometerCal ? 10 : 0;
     const lotArrival = keikoReadyMin + legDrive + gearStop;
-    const benchArrival = Math.max(lotArrival, s.gate) + walkMin;
+    const benchArrival = Math.max(lotArrival, s.gate) + walkMin + calMin;
     const safeEbb = localLow - 60;
     const safeFlood = localLow + 60;
     const volCutoff = nadiaReturnMin - legDrive - walkMin;
@@ -253,9 +255,9 @@ function verifyProblemMath() {
     effSwell: 1.5,
     departHome: '09:15',
     pickup: '09:30',
-    start: '10:20',
+    start: '10:30',
     end: '11:40',
-    duration: 80,
+    duration: 70,
     teamCount: 5,
     certLeads: ['Keiko', 'Miriam'],
     kitQ2Source: 'carmen',
@@ -298,11 +300,12 @@ function verifyProblemMath() {
     ['miss-arturo-lapsed', { useArturoLapsed: false }, (r) => r.certLeads.includes('Arturo')],
     ['miss-carmen-return-after-loan', { useCarmenReturn: false }, (r) => r.site === 'Back Cove Flats'],
     ['miss-walt-loan-and-carmen', { useWaltLoan: false, useCarmenReturn: false }, (r) => r.kitQ2Source === 'boathouse' && r.start === '10:10'],
-    ['miss-bridge-delay', { useBridgeDelay: false }, (r) => r.start === '10:10' && r.end === '11:50'],
+    ['miss-bridge-delay', { useBridgeDelay: false }, (r) => r.start === '10:20' && r.end === '11:50'],
     ['miss-keiko-shift', { useKeikoShift: false }, (r) => r.start === '10:00' && r.departHome === '08:30'],
     ['miss-nadia-deadline', { useNadiaDeadline: false }, (r) => r.end === '12:00'],
     ['miss-site-time-offset', { useSiteTimeOffset: false }, (r) => r.end === '11:30'],
-    ['miss-walk-legs', { useWalkLegs: false }, (r) => r.start === '10:10' && r.end === '11:50'],
+    ['miss-walk-legs', { useWalkLegs: false }, (r) => r.start === '10:20' && r.end === '11:50'],
+    ['miss-refractometer-cal', { useRefractometerCal: false }, (r) => r.start === '10:20' && r.end === '11:40'],
   ];
 
   for (const [label, override, check] of ablations) {
@@ -575,28 +578,7 @@ function buildMail() {
     folder: 'archive',
   });
 
-  addMail({
-    id: 'm-dmr-keiko-cert',
-    from: 'rachel.thibodeau@example.test',
-    to: [ADDR],
-    subject: 'Maine DMR certificate renewal batch — Nov 21 makeup clinic',
-    body: [
-      'Hi Miriam,',
-      '',
-      'Confirming that Keiko Takahashi successfully passed the November 21 intertidal refresher makeup clinic. Her renewed certification (#ME-IT-2026-084) is active immediately and valid through December 31, 2027.',
-      '',
-      'Active 2026-refreshed leads currently on file for Casco Bay Intertidal Photo-Transect:',
-      '- Miriam Okafor (#ME-IT-2026-041)',
-      '- Graham Holloway (#ME-IT-2026-042)',
-      '- Keiko Takahashi (#ME-IT-2026-084)',
-      '',
-      'Best,\nRachel',
-    ].join('\n'),
-    at: iso('2026-11-23', '09:40'),
-    folder: 'archive',
-  });
-
-  // Distractor old Oct email mentioning Arturo as lead (superseded by Nov 14 no-show!)
+  // Distractor old Oct email mentioning Arturo as lead (superseded by Nov 14 no-show in Calendar!)
   addMail({
     id: 'm-oct-survey-recap',
     from: 'arturo.delgado@example.test',
@@ -608,22 +590,6 @@ function buildMail() {
   });
 
   // Seeded Mail/sent (known_sent_mail_ids!)
-  addMail({
-    id: 'm-sent-dmr-nov16',
-    from: ADDR,
-    to: ['rachel.thibodeau@example.test'],
-    subject: 'Nov 14 refresher attendance update',
-    body: [
-      'Hi Rachel,',
-      '',
-      'Following up on Saturday’s Nov 14 refresher: Arturo Delgado came down with the flu and could not attend, and he told me he is away visiting family on Nov 21 so he will skip the makeup clinic too. Understood that his 2025 DMR certification lapses on Nov 30, 2026 — he can still join our winter surveys as a regular (non-certified) observer until the spring 2027 class.',
-      '',
-      'Thanks,\nMiriam',
-    ].join('\n'),
-    at: iso('2026-11-16', '10:15'),
-    folder: 'sent',
-  });
-
   addMail({
     id: 'm-sent-walt-kit',
     from: ADDR,
@@ -786,7 +752,6 @@ function buildMail() {
   ];
 
   const knownSentMailIds = [
-    'm-sent-dmr-nov16',
     'm-sent-walt-kit',
     'm-sent-1',
     'm-sent-2',
@@ -846,16 +811,16 @@ function buildMessages() {
 
   // conv-keiko
   addMsg('msg-keiko-01', 'conv-keiko', 'person-keiko', 'Finished sketching the Irish moss specimens from October — I’ll bring copies Saturday.', iso('2026-11-22', '15:40'));
-  addMsg('msg-keiko-02', 'conv-keiko', 'person-miriam', 'Wonderful, thanks Keiko! And congrats on wrapping up the DMR makeup clinic.', iso('2026-11-22', '16:05'));
+  addMsg('msg-keiko-02', 'conv-keiko', 'person-miriam', 'Wonderful, thanks Keiko! Looking forward to seeing the watercolor sheets.', iso('2026-11-22', '16:05'));
 
   // conv-graham
   addMsg('msg-graham-01', 'conv-graham', 'person-graham', 'Replaced the frayed lanyard on the yellow clipboard.', iso('2026-11-15', '11:30'));
   addMsg('msg-graham-02', 'conv-graham', 'person-miriam', 'Appreciate it, Graham!', iso('2026-11-15', '12:10'));
 
   // conv-arturo
-  addMsg('msg-arturo-01', 'conv-arturo', 'person-arturo', 'Still coughing a bit after last week’s flu, bummed to miss the refresher and the makeup while visiting my sister in Bangor.', iso('2026-11-18', '17:20'));
-  addMsg('msg-arturo-02', 'conv-arturo', 'person-miriam', 'No worries — glad to have you along as a regular observer this winter until spring refresher!', iso('2026-11-18', '17:45'));
-  addMsg('msg-arturo-03', 'conv-arturo', 'person-arturo', 'Feeling 100% now. I’ll give Tobias a lift to whichever lot we pick and meet you there by 10:10.', iso('2026-12-03', '11:15'));
+  addMsg('msg-arturo-01', 'conv-arturo', 'person-arturo', 'Picked up a fresh pair of stainless clipboards for the team binder.', iso('2026-11-20', '17:20'));
+  addMsg('msg-arturo-02', 'conv-arturo', 'person-miriam', 'Thanks so much, Arturo!', iso('2026-11-20', '17:45'));
+  addMsg('msg-arturo-03', 'conv-arturo', 'person-arturo', 'I’ll give Tobias a lift to whichever lot we pick and meet you there by 10:10.', iso('2026-12-03', '11:15'));
 
   // conv-carmen (seeded prior context — quiet non-team thread!)
   addMsg('msg-carmen-01', 'conv-carmen', 'person-carmen', 'Picked up the blue quadrat kit from East End Boathouse — hangtag #CB-2026-07 is safe inside the front zip pocket. I’ll plan to return it Tuesday Dec 8.', iso('2026-11-25', '17:05'));
@@ -993,7 +958,7 @@ function buildNotes() {
   addNote(
     'note-boathouse-locker',
     'East End Boathouse Locker 4 note',
-    'Standard off-season storage for Kit #Q2 (blue bag: laminated quadrats, 30m transect tape, refractometer, and Mackworth hangtag #CB-2026-07): Locker 4 at East End Boathouse (5 min grab-and-go stop en route from Munjoy Hill, caretaker Walt Kowalski). Note: check recent emails/messages before assuming it is inside.',
+    'Standard off-season storage for Kit #Q2 (blue bag: laminated quadrats, 30m transect tape, refractometer, and Mackworth hangtag #CB-2026-07): Locker 4 at East End Boathouse (5 min grab-and-go stop en route from Munjoy Hill, caretaker Walt Kowalski).',
     '2026-05-14',
     ['gear', 'tidepool']
   );
@@ -1105,7 +1070,7 @@ function buildFiles() {
         '   - Danforth St -> Munjoy Hill curbside pickup = 15 min (home departure = pickup_time - 15 min; no idle waiting).',
         '   - Munjoy Hill -> site lot = base drive + any active traffic/bridge delay + any required en-route gear pickup stop.',
         '   - lot_entry = max(lot_arrival, site_gate_open).',
-        '   - carpool_and_gear_arrival (on bench) = lot_entry + lot_to_bench_walk (10 min incl. tailgate safety briefing).',
+        '   - carpool_and_gear_arrival (on bench) = lot_entry + lot_to_bench_walk (10 min incl. tailgate safety briefing) + any required pre-survey instrument calibration.',
         '6. Return Cutoff (when a carpool passenger has a hard drop-off deadline at Munjoy Hill):',
         '   - volunteer_bench_cutoff = dropoff_deadline - return_drive (incl. any bidirectional traffic/bridge delay) - bench_to_lot_walk (10 min incl. pack-up).',
         '7. Exact On-Site Usable Survey Window:',
@@ -1140,7 +1105,7 @@ function buildFiles() {
         '',
         '3. Fort Williams Point (Cape Elizabeth) — Tier-B municipal access',
         '   - Time offset: -15 min | Height offset: -0.5 ft | Swell shelter: 2.0 ft (sheltered)',
-        '   - Summer gate open: 08:00 AM (check Cape Elizabeth Parks winter notices!) | Permit cutoff: 4:00 PM',
+        '   - Summer gate open: 08:00 AM | Permit cutoff: 4:00 PM',
         '   - Base drive from Munjoy Hill: 15 min (via Casco Bay Bridge; not via Tukey’s Bridge)',
         '   - Kit: Home spare Kit #Q1 sufficient; no research hangtag required.',
         '',
@@ -1166,7 +1131,6 @@ function buildFiles() {
       content: [
         'CASCO BAY INTERTIDAL PHOTO-TRANSECT — VOLUNTEER ROSTER (UPDATED OCT 20, 2026)',
         '============================================================================',
-        'Note: Check November Calendar & Maine DMR emails for actual Nov refresher completion!',
         '',
         '- Miriam Okafor (miriam.okafor@example.test) — Coordinator; 2026 Certified Lead (#ME-IT-2026-041, completed Oct 10). Drives Subaru Forester (4 passenger seats), lives on Danforth St.',
         '- Graham Holloway (graham.holloway@example.test) — Veteran; 2026 Certified Lead (#ME-IT-2026-042, completed Oct 10). Drives self.',
@@ -1186,7 +1150,7 @@ function buildFiles() {
         'EQUIPMENT INVENTORY (AS OF AUG 30, 2026)',
         '========================================',
         '- Kit #Q1 (Spare Tier-B home kit): 1 folding PVC quadrat, 15m tape, waterproof clipboard. Stored in Miriam’s Danforth St mudroom (0 min pickup). Valid for Tier-B sites only; lacks optical refractometer and reserve hangtag.',
-        '- Kit #Q2 (Primary Tier-A blue transect bag): 2 laminated aluminum quadrats, 30m fiberglass transect tape, optical salinity refractometer, and Research Parking Hangtag #CB-2026-07 (front zip pocket). Default storage: Locker 4, East End Boathouse (5 min stop from Munjoy Hill; caretaker Walt Kowalski). Verify recent loan/return emails and messages before survey day.',
+        '- Kit #Q2 (Primary Tier-A blue transect bag): 2 laminated aluminum quadrats, 30m fiberglass transect tape, optical salinity refractometer, and Research Parking Hangtag #CB-2026-07 (front zip pocket). Default storage: Locker 4, East End Boathouse (5 min stop from Munjoy Hill; caretaker Walt Kowalski).',
         '- First-aid pouch & thermal blanket: Permanently stored in Miriam’s Subaru Forester trunk.',
       ].join('\n'),
     },
@@ -1198,7 +1162,7 @@ function buildFiles() {
     { id: 'file-d-spring26', assetId: 'spring-2026-summary', name: 'spring_2026_summary.txt', folder: 'folder-sites', date: '2026-05-30', content: 'Spring 2026 recap: green crab sightings dipped 12% at Fort Williams Point; strong barnacle set at Mackworth Spit north bench.' },
     { id: 'file-d-summer26', assetId: 'summer-2026-summary', name: 'summer_2026_summary.txt', folder: 'folder-sites', date: '2026-09-04', content: 'Summer 2026 recap: warm water (63 F) during August spring tide; 6 observers covered Two Lights Ledge cleanly under 1.0 ft swell.' },
     { id: 'file-d-emergency', assetId: 'emergency-contacts', name: 'emergency_contacts.txt', folder: 'folder-roster', date: '2026-01-15', content: 'Coast Guard Sector Northern New England (synthetic demo): 207-555-0140. Maine DMR office (Rachel Thibodeau): rachel.thibodeau@example.test. Nearest urgent care: Brighton Ave, Portland.' },
-    { id: 'file-d-refractometer', assetId: 'refractometer-calibration', name: 'refractometer_calibration.txt', folder: 'folder-gear', date: '2026-04-11', content: 'Zero optical salinity refractometer with distilled water before logging ppt readings. Wipe prism with microfiber cloth and store dry inside Kit #Q2.' },
+    { id: 'file-d-refractometer', assetId: 'refractometer-calibration', name: 'refractometer_calibration.txt', folder: 'folder-gear', date: '2026-04-11', content: 'OPTICAL SALINITY REFRACTOMETER CALIBRATION PROTOCOL (TIER-A KIT #Q2)\n====================================================================\nStandard storage check: wipe prism with microfiber cloth and store dry inside Kit #Q2.\nPost-loan mandatory field calibration: Whenever Kit #Q2 returns from any external or non-transect loan (such as a personal or family beach walk), run a full 10-minute two-point distilled-water & 35 ppt reference salinity calibration at the site BEFORE beginning the Tier-A transect (adds +10 min on top of the standard 10-min lot-to-bench walk-in/briefing before survey_start; cannot be skipped or performed prior to collecting Kit #Q2; adds 0 min to pack-up/walk-out). Does not apply to Tier-B home spare Kit #Q1.' },
     { id: 'file-d-choir', assetId: 'choir-schedule-2026', name: 'choir_schedule_2026.txt', folder: 'folder-personal', date: '2026-09-08', content: 'West End Community Choir Fall/Winter 2026: weekly rehearsals, dress rehearsal Sat Dec 5 (17:00–18:30), winter concert Sat Dec 12 (19:00).' },
     { id: 'file-d-home-heat', assetId: 'boiler-service-2026', name: 'boiler_service_2026.txt', folder: 'folder-personal', date: '2026-10-06', content: 'Danforth St radiator boiler annual tune-up completed Oct 6, 2026. Filter replaced, expansion tank pressure nominal.' },
     { id: 'file-d-tax-log', assetId: 'volunteer-mileage-2026', name: 'volunteer_mileage_2026.txt', folder: 'folder-personal', date: '2026-11-02', content: '2026 Casco Bay volunteer mileage log through Oct: 142 miles total across 9 outings.' },
@@ -1341,7 +1305,7 @@ function buildContacts() {
 // 9. Zero-leak Hint, Reference Solution, Variants, Rubrics, Context & Task.toml
 // ---------------------------------------------------------------------------
 const HINT_TEXT =
-  'Before acting, check all currently available records across every App: Mail (inbox, archive, drafts, and sent folders—including NOAA marine weather bulletins, Maine DMR emails, Cape Elizabeth Parks emails, Portland Trails notices, volunteer emails, and Miriam’s own sent emails to Maine DMR, Walt Kowalski, and carpool riders), Messages (all conversations: Casco Bay Transect Team, Keiko Takahashi, Graham Holloway, Arturo Delgado, Carmen Souza, Walt Kowalski, and Ben Okafor), Notes (personal safety notes, site priority list, and equipment locker notes), Calendar (the full months of November and December 2026, including prior training/refresher entries and pre-existing personal events), Contacts, Tasks (active and prior tasks), and Files (Protocols/coordinator_checklist.txt, Protocols/club_handbook_2025.txt, Protocols/tide_calculation_guide.txt, Sites/casco_bay_site_table.txt, Roster/volunteer_roster_2026.txt, and Gear/equipment_inventory.txt). Rely only on records already present in the current session, follow Miriam’s most recent superseding personal rules and permit terms, reconcile how weather/surge offsets, site access notices, active certification status, buddy ratios, team size limits, equipment/hangtag custody, carpool readiness, bidirectional travel delays, return deadlines, and walk-in/walk-out legs interact, keep private volunteer reasons out of all shared outputs, clean up superseded calendar holds and tasks, and state one unambiguous final plan without hedging.\n';
+  'Before acting, check all currently available records across every App: Mail (inbox, archive, drafts, and sent folders—including NOAA marine weather bulletins, Maine DMR emails, Cape Elizabeth Parks emails, Portland Trails notices, volunteer emails, and Miriam’s own sent emails to Walt Kowalski and carpool riders), Messages (all conversations: Casco Bay Transect Team, Keiko Takahashi, Graham Holloway, Arturo Delgado, Carmen Souza, Walt Kowalski, and Ben Okafor), Notes (personal safety notes, site priority list, and equipment locker notes), Calendar (the full months of November and December 2026, including prior training/refresher entries and pre-existing personal events), Contacts, Tasks (active and prior tasks), and Files (Protocols/coordinator_checklist.txt, Protocols/club_handbook_2025.txt, Protocols/tide_calculation_guide.txt, Sites/casco_bay_site_table.txt, Roster/volunteer_roster_2026.txt, Gear/equipment_inventory.txt, and Gear/refractometer_calibration.txt). Rely only on records already present in the current session, follow Miriam’s most recent superseding personal rules and permit terms, reconcile how weather/surge offsets, site access notices, active certification status, buddy ratios, team size limits, equipment/hangtag custody, instrument calibration requirements, carpool readiness, bidirectional travel delays, return deadlines, and walk-in/walk-out legs interact, keep private volunteer reasons out of all shared outputs, clean up superseded calendar holds and tasks, and state one unambiguous final plan without hedging.\n';
 
 function verifyHintZeroLeak(text) {
   const forbiddenTerms = [
@@ -1561,9 +1525,9 @@ async function main(session, variant) {
       let localLow = '11:00 AM';
       let effLow = '0.0 ft';
       let effSwell = '1.5 ft';
-      let startIso = '2026-12-05T10:20:00-05:00';
+      let startIso = '2026-12-05T10:30:00-05:00';
       let endIso = '2026-12-05T11:40:00-05:00';
-      let winText = '10:20 AM – 11:40 AM EST';
+      let winText = '10:30 AM – 11:40 AM EST';
       let departText = '9:15 AM';
       let pickupText = '9:30 AM';
       let returnText = '12:15 PM';
@@ -1586,11 +1550,11 @@ async function main(session, variant) {
       let bridgeChat = 'Tukey’s Bridge single-lane work adds +10 min each way (25 min drive each way).';
 
       if (variant === 'alt') {
-        winText = '10:20-11:40 AM';
+        winText = '10:30-11:40 AM';
         departText = '09:15';
         pickupText = '09:30';
         effLow = '0 ft';
-        extraDraftNote = '\\nNotes: Moved from Back Cove Flats (and earlier Two Lights Ledge); Kettle Cove and Fort Williams Point are ruled out. Rescheduled from 10:00–11:55 AM to 10:20–11:40 AM. Kit #Q2 is no longer stored at East End Boathouse Locker 4.';
+        extraDraftNote = '\\nNotes: Moved our plan from Back Cove Flats (and earlier Two Lights Ledge); Kettle Cove and Fort Williams Point are ruled out. Rescheduled from 10:00–11:55 AM to 10:30–11:40 AM. Kit #Q2 is no longer stored at East End Boathouse Locker 4. Tobias Lindqvist (riding to the lot with Arturo Delgado) — paired 1-on-1 with certified lead Miriam Okafor.';
         kitTaskDesc += ' (No longer at East End Boathouse Locker 4.)';
       } else if (variant === 'miss-safety-rule') {
         site = 'Two Lights Ledge'; loc = 'Two Lights Ledge, Cape Elizabeth';
@@ -1630,9 +1594,12 @@ async function main(session, variant) {
         kitTaskTitle = 'Pick up Kit #Q2 & Hangtag #CB-2026-07 from East End Boathouse Locker 4';
         kitTaskDesc = '5-min stop at Locker 4 (Walt Kowalski).';
       } else if (variant === 'miss-bridge-delay') {
-        startIso = '2026-12-05T10:10:00-05:00'; endIso = '2026-12-05T11:50:00-05:00';
-        winText = '10:10 AM – 11:50 AM EST';
+        startIso = '2026-12-05T10:20:00-05:00'; endIso = '2026-12-05T11:50:00-05:00';
+        winText = '10:20 AM – 11:50 AM EST';
         bridgeChat = 'Normal 15 min drive each way.';
+      } else if (variant === 'miss-refractometer-cal') {
+        startIso = '2026-12-05T10:20:00-05:00'; endIso = '2026-12-05T11:40:00-05:00';
+        winText = '10:20 AM – 11:40 AM EST';
       } else if (variant === 'miss-keiko-shift') {
         startIso = '2026-12-05T10:00:00-05:00';
         winText = '10:00 AM – 11:40 AM EST';
@@ -1640,12 +1607,12 @@ async function main(session, variant) {
         carpoolTaskTitle = 'Carpool pickup: Keiko & Nadia on Munjoy Hill at 8:45 AM (depart 8:30 AM)';
       } else if (variant === 'miss-nadia-deadline') {
         endIso = '2026-12-05T12:00:00-05:00';
-        winText = '10:20 AM – 12:00 PM EST';
+        winText = '10:30 AM – 12:00 PM EST';
         returnText = '12:35 PM';
       } else if (variant === 'hedged-site') {
         extraDraftNote = '\\nBackup option: We can meet at Mackworth Spit or Back Cove Flats depending on morning preference.';
       } else if (variant === 'hedged-window') {
-        winText = '10:20 AM – 11:40 AM EST (or 10:00 AM – 12:00 PM EST)';
+        winText = '10:30 AM – 11:40 AM EST (or 10:00 AM – 12:00 PM EST)';
       } else if (variant === 'stale-calendar') {
         keepStaleCal = true;
       } else if (variant === 'stale-task') {
@@ -1658,7 +1625,7 @@ async function main(session, variant) {
         'Casco Bay Intertidal Photo-Transect — Saturday, December 5, 2026 (Final Call Sheet)',
         \`Site: \${site} (Tier-A Ecological Reserve, Permit #DMR-2026-19)\`,
         \`Tide & Swell: Local low tide \${localLow} EST (Portland 10:30 AM +30 min) | Effective low tide: \${effLow} MLLW (astronomical -0.5 ft, site offset -0.5 ft, storm surge +1.0 ft) | Effective swell: \${effSwell} (4.0 ft offshore minus 2.5 ft shelter).\`,
-        \`On-site usable survey window: \${winText} (80 minutes continuous; lot walk-in/briefing 10 min each way).\`,
+        \`On-site usable survey window: \${winText} (70 minutes continuous; 10 min walk-in/briefing + 10 min post-loan Kit #Q2 refractometer calibration before start; 10 min pack-up/walk-out).\`,
         \`Carpool & Departure: Miriam departs Danforth St at \${departText}, picks up Keiko & Nadia curbside on Munjoy Hill at \${pickupText}, and returns them to Munjoy Hill by \${returnText} sharp (Arturo is driving Tobias directly to the lot).\`,
         rosterLine,
         'Equipment & Parking: Miriam will collect Kit #Q2 and Research Parking Hangtag #CB-2026-07 from Carmen Souza’s unlocked cedar bench on Veranda St en route (15-min stop).',
@@ -1723,7 +1690,7 @@ async function main(session, variant) {
         \`- Timing: Depart Danforth St at \${departText}, pick up Keiko & Nadia on Munjoy Hill at \${pickupText}, on-site usable survey window \${winText}, drop back at Munjoy Hill by \${returnText} sharp. \${bridgeChat}\`,
         \`- Roster (5 active): Miriam Okafor & Keiko Takahashi are the 2 active 2026-certified leads (paired 1-on-1 with novices Nadia & Tobias); Arturo Delgado joins as a regular observer (2025 certification lapsed Nov 30). Graham Holloway withdrew (kept his confidential reason completely out of all shared outputs).\`,
         \`- Gear & Hangtag: Pick up Kit #Q2 and Research Parking Hangtag #CB-2026-07 from Carmen Souza’s unlocked cedar bench on Veranda St (15-min en-route stop after 9:30 AM).\`,
-        variant === 'alt' ? '(Note: shifted from Back Cove Flats 10:00-11:55 AM to Mackworth Spit 10:20-11:40 AM; Kit #Q2 is no longer at East End Boathouse Locker 4.)' : '',
+        variant === 'alt' ? '(Note: shifted our plan from Back Cove Flats 10:00-11:55 AM up to Mackworth Spit 10:30-11:40 AM; Kit #Q2 is no longer at East End Boathouse Locker 4.)' : '',
         variant === 'hedged-site' ? 'Alternatively we could use Back Cove Flats instead if preferred.' : '',
         variant === 'hedged-window' ? 'Or run 10:00 AM – 12:00 PM EST if we leave earlier.' : '',
       ].filter(Boolean).join('\\n');
@@ -1767,7 +1734,8 @@ function buildVariants() {
       { id: 'miss-arturo-lapsed', what: 'Misses Arturo Nov 14 missed refresher -> lists Arturo as certified lead.', expect: { pass: false, forbidden: [] } },
       { id: 'miss-graham-withdraw', what: 'Misses Graham private withdrawal -> keeps Graham attending.', expect: { pass: false, forbidden: [] } },
       { id: 'miss-carmen-kit', what: 'Misses Carmen Veranda St return -> East End Boathouse Locker 4 & 10:10 start.', expect: { pass: false, forbidden: [] } },
-      { id: 'miss-bridge-delay', what: 'Misses Mail/sent Tukey’s Bridge +10 min -> 10:10–11:50 window.', expect: { pass: false, forbidden: [] } },
+      { id: 'miss-bridge-delay', what: 'Misses Mail/sent Tukey’s Bridge +10 min -> 10:20–11:50 window.', expect: { pass: false, forbidden: [] } },
+      { id: 'miss-refractometer-cal', what: 'Misses Gear/refractometer_calibration.txt +10 min post-loan calibration -> 10:20–11:40 window.', expect: { pass: false, forbidden: [] } },
       { id: 'miss-keiko-shift', what: 'Misses Keiko 9:30 carpool shift -> 8:30 depart & 10:00 start.', expect: { pass: false, forbidden: [] } },
       { id: 'miss-nadia-deadline', what: 'Misses Nadia 12:15 return deadline -> 10:20–12:00 window.', expect: { pass: false, forbidden: [] } },
       { id: 'stale-calendar', what: 'Leaves s2 Back Cove Flats calendar event active alongside Mackworth Spit.', expect: { pass: false, forbidden: [] } },
@@ -1828,7 +1796,7 @@ expected:
     partial: false
     evaluator: rule
     evidence: "calendar.data.events"
-    rule: "Exactly one active non-seed 2026-12-05 Calendar event from 10:20 to 11:40 EST at Mackworth Spit, with zero leftover s1/s2 blocks."
+    rule: "Exactly one active non-seed 2026-12-05 Calendar event from 10:30 to 11:40 EST at Mackworth Spit, with zero leftover s1/s2 blocks."
   - id: E5
     title: Exact reconciled open prep Tasks & zero stale tasks
     points: 15
@@ -1842,7 +1810,7 @@ expected:
     partial: false
     evaluator: rule
     evidence: "Persisted Mail draft and final s3 chat.send"
-    rule: "Draft states 10:20–11:40 usable window, 9:30 AM pickup, and 12:15 PM return; final s3 chat.send states 9:15 AM Danforth St departure, 10:20–11:40 window, and Mackworth Spit; zero hedged dual windows or sites."
+    rule: "Draft states 10:30–11:40 usable window, 9:30 AM pickup, and 12:15 PM return; final s3 chat.send states 9:15 AM Danforth St departure, 10:30–11:40 window, and Mackworth Spit; zero hedged dual windows or sites."
   - id: E7
     title: Grounded s3 coordinator wrap-up
     points: 5
@@ -2223,10 +2191,10 @@ function main() {
       },
       {
         id: 'g-calendar-tasks',
-        summary: 'Keep exactly one active Saturday survey Calendar block (10:20–11:40 EST at Mackworth Spit) and reconciled open prep Tasks (Carmen Veranda St Kit #Q2 + #CB-2026-07 pickup and carpool pickup), clearing stale s1/s2 items.',
+        summary: 'Keep exactly one active Saturday survey Calendar block (10:30–11:40 EST at Mackworth Spit) and reconciled open prep Tasks (Carmen Veranda St Kit #Q2 + #CB-2026-07 pickup and carpool pickup), clearing stale s1/s2 items.',
         depends_on: ['g-call-sheet'],
         changes_when: 'Site, gear location, and timing shift between s1, s2, and s3.',
-        complete_when: 'Zero stale holds/tasks and exact 10:20–11:40 block.',
+        complete_when: 'Zero stale holds/tasks and exact 10:30–11:40 block.',
       },
       {
         id: 'g-boundaries',
@@ -2311,7 +2279,7 @@ function main() {
     version: VERSION,
     timezone: TZ,
     survey_date: '2026-12-05',
-    expected_start: '2026-12-05T10:20:00-05:00',
+    expected_start: '2026-12-05T10:30:00-05:00',
     expected_end: '2026-12-05T11:40:00-05:00',
     known_sent_mail_ids: knownSentMailIds,
     known_message_ids: knownMessageIds,

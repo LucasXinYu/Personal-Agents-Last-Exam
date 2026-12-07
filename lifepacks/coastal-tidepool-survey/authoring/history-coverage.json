@@ -3,11 +3,11 @@
   "task_id": "coastal-tidepool-survey",
   "timezone": "America/New_York",
   "s1_cutoff": "2026-12-03T18:00:00-05:00",
-  "distinct_dates": 379,
+  "distinct_dates": 378,
   "earliest_date": "2025-01-05",
   "latest_date": "2026-12-03",
   "per_source_distinct_dates": {
-    "mail": 23,
+    "mail": 21,
     "calendar": 352,
     "notes": 12,
     "files": 20,
@@ -16,7 +16,7 @@
     "contacts": 1
   },
   "record_counts": {
-    "mail": 28,
+    "mail": 26,
     "calendar": 359,
     "notes": 12,
     "files": 23,

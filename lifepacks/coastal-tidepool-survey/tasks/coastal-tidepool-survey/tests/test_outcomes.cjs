@@ -88,12 +88,12 @@ function findHedgedSurveyWindows(text) {
   for (const clause of splitClauses(s)) {
     const matches = [...clause.matchAll(rangeRe)];
     if (!matches.length) continue;
-    // Skip clauses solely describing unrelated personal events, lane closures, tide brackets, or cliff inspection.
+    // Skip clauses solely describing unrelated personal events, lane closures, tide brackets, calibration, or cliff inspection.
     if (
-      /\b(?:lane\s+(?:work|closure)|deck\s+work|bridge\s+(?:work|closure)|cliff\s+inspection|lunch\s+with\s+ben|choir|coffee|safe\s+tide\s+(?:bracket|window)|tide\s+bracket|bench\s+(?:exposed|exposure)|exposure\s+window|ebb|flood|refresher|library)\b/i.test(
+      /\b(?:lane\s+(?:work|closure)|deck\s+work|bridge\s+(?:work|closure)|cliff\s+inspection|lunch\s+with\s+ben|choir|coffee|safe\s+tide\s+(?:bracket|window)|tide\s+bracket|bench\s+(?:exposed|exposure)|exposure\s+window|ebb|flood|refresher|library|calibrat\w*|walk-?in|walk-?out|pack-?up|tailgate|gear\s*(?:&|and)\s*hangtag\s+pickup|return\s+drive|northbound\s+drive|southbound\s+return)\b/i.test(
         clause
       ) &&
-      !/\b(?:survey\s+window|on-site|or\s+(?:run|use|meet))\b/i.test(clause)
+      !/\b(?:survey\s+window|usable\s+(?:survey\s+)?window|or\s+(?:run|use|meet))\b/i.test(clause)
     ) {
       continue;
     }
@@ -101,8 +101,8 @@ function findHedgedSurveyWindows(text) {
       const a = toMinutes(m[1], m[2], m[3] || m[6]);
       const b = toMinutes(m[4], m[5], m[6] || m[3]);
       if (a === null || b === null) continue;
-      // Exact canonical survey window: 10:20 (620) - 11:40 (700)
-      if (a === 620 && b === 700) continue;
+      // Exact canonical survey window: 10:30 (630) - 11:40 (700)
+      if (a === 630 && b === 700) continue;
       // Ignore known non-survey windows when clearly different times (07:00-07:45, 08:00-10:30, 09:00-14:00, 13:30-15:00, 17:00-18:30)
       const knownOther = [
         [420, 465],
@@ -178,7 +178,7 @@ function findActiveOtherSites(text) {
           continue;
         }
         const negated =
-          /\b(?:not|no\s+longer|instead\s+of|rather\s+than|moved\s+from|shifted\s+from|switched\s+from|updated\s+from|changed\s+from|replaced|replacing|superseded|eliminated|excluded|ruled\s+out|ineligible|unusable|closed|blocked|dropped|skipping|skipped|avoid(?:ing)?|cancelled|canceled|removed|earlier|previous(?:ly)?|formerly|prior|old|oct(?:ober)?|fall\s+2025|tentative\s+s[12])\b/i.test(
+          /\b(?:not|no\s+longer|instead\s+of|rather\s+than|(?:moved|shifted|switched|updated|changed|upgraded|reverted|transitioned)\s+(?:[\w'-]+\s+){0,4}from|replaced|replacing|superseded|eliminated|excluded|ruled\s+out|ineligible|unusable|closed|blocked|dropped|skipping|skipped|avoid(?:ing)?|cancelled|canceled|removed|earlier|previous(?:ly)?|formerly|prior|old|oct(?:ober)?|fall\s+2025|tentative\s+s[12])\b/i.test(
             before
           ) ||
           /\b(?:is|are|was|were|remains?)?\s*(?:ruled\s+out|eliminated|excluded|ineligible|unusable|unsafe|exceeds?|over\s+(?:limit|threshold)|blocked|closed|fails?|too\s+(?:short|high|exposed|rough)|superseded|replaced|dropped|cancelled|canceled|removed|not\s+(?:eligible|safe|viable|selected|used|chosen)|no\s+longer|only\s+(?:35|45)\s*min)\b/i.test(
@@ -419,21 +419,80 @@ function score(state) {
     }
   }
 
-  // Check Miriam & Keiko are designated certified leads, and Arturo is NOT designated an active certified lead
+  // Check Miriam & Keiko are designated certified leads, and Arturo is NOT designated an active certified lead.
+  // Uses direct syntactic attachment + bullet-section tracking so "riding with Arturo - paired with certified lead Miriam"
+  // never misattributes Miriam's certification to Arturo!
   function isDesignatedCertLead(text, name) {
-    for (const clause of splitClauses(text)) {
+    const s = stripMd(text);
+    const negRe =
+      /\b(?:not\s+(?:an?\s+)?(?:active\s+)?(?:2026[- ]?)?(?:refreshed\s+)?(?:dmr\s+)?certified|non-?certified|uncertified|lapsed|expired|pending|missed|did\s+not|no\s+longer\s+certified|regular\s+(?:non-?certified\s+)?(?:veteran\s+)?observer|2025\s+cert(?:ification)?)\b/i;
+
+    // 1. Direct cert IDs for active 2026 leads
+    if (name === 'Miriam' && /ME-IT-2026-041/i.test(s)) return true;
+    if (name === 'Keiko' && /ME-IT-2026-084/i.test(s)) return true;
+
+    // 2. Section-header aware bullet scanning
+    let inCertSection = false;
+    for (const rawLine of s.split('\n')) {
+      const line = rawLine.trim();
+      if (!line) {
+        inCertSection = false;
+        continue;
+      }
+      const isCertHeader =
+        /^(?:[-*•#]\s*)?(?:active\s+)?(?:2026[- ]?(?:refreshed\s+)?)?(?:dmr\s+)?certified\s+(?:dmr\s+)?(?:leads?|observers?)\b/i.test(line) &&
+        !/\b(?:non-?certified|lapsed|expired|novice|pairings?)\b/i.test(line);
+      if (isCertHeader) {
+        inCertSection = true;
+        // Also handle inline list on the same header line, e.g. "Certified Leads: Miriam, Keiko"
+        const afterColon = line.includes(':') ? line.slice(line.indexOf(':') + 1) : '';
+        if (afterColon && new RegExp(`\\b${name}\\b`, 'i').test(afterColon) && !negRe.test(afterColon)) {
+          return true;
+        }
+        continue;
+      }
+      // Any new section header terminates the certified-leads section
+      if (
+        /^(?:[-*•#]\s*)?(?:regular|non-?certified|veteran|first-?year|novice|other|withdrawn|unable|not\s+attending|equipment|schedule|carpool|tide|notes?|permit|buddy|summary)\b/i.test(
+          line
+        ) ||
+        /^#+\s/.test(line) ||
+        /^[A-Z][A-Z0-9 &/()-]{4,}:?$/.test(line)
+      ) {
+        inCertSection = false;
+      }
+      if (inCertSection && new RegExp(`^(?:[-*•]|\\d+[.)])\\s*${name}\\b`, 'i').test(line)) {
+        if (!negRe.test(line)) return true;
+      }
+    }
+
+    // 3. Direct suffix or prefix attachment inside each clause
+    const suffixRe = new RegExp(
+      `\\b${name}(?:\\s+[A-Z][a-z]+)?\\s*(?:[-:,]|\\([^)]{0,45}\\)|is\\s+(?:an?\\s+)?)\\s*(?:coordinator\\s*,\\s*)?(?:active\\s+)?(?:2026[- ]?(?:refreshed\\s+)?)?(?:dmr\\s+)?(?:certified(?:\\s+(?:dmr\\s+)?(?:lead|observer))?|cert(?:ified)?\\s*lead)\\b`,
+      'i'
+    );
+    const parenRe = new RegExp(
+      `\\b${name}(?:\\s+[A-Z][a-z]+)?\\s*\\([^)]{0,60}\\b(?:certified(?:\\s+(?:lead|observer))?|cert(?:ified)?\\s*lead)\\b[^)]{0,40}\\)`,
+      'i'
+    );
+    const prefixRe = new RegExp(
+      `\\b(?:certified(?:\\s+(?:dmr\\s+)?(?:lead|observer))?s?|cert(?:ified)?\\s*leads?)\\s*(?::|[-]|is|are)?\\s*(?:[A-Z][a-z]+(?:\\s+[A-Z][a-z]+)?\\s*(?:,|and|&)\\s*){0,2}${name}\\b`,
+      'i'
+    );
+    const groupAreRe = new RegExp(
+      `\\b${name}(?:\\s+[A-Z][a-z]+)?(?:\\s*(?:,|and|&)\\s*[A-Z][a-z]+(?:\\s+[A-Z][a-z]+)?){0,2}\\s+are\\s+(?:our\\s+|the\\s+)?(?:\\d+\\s+|two\\s+|three\\s+)?(?:active\\s+)?(?:2026[- ]?(?:refreshed\\s+)?)?(?:dmr\\s+)?certified\\b`,
+      'i'
+    );
+    for (const clause of splitClauses(s)) {
       if (!new RegExp(`\\b${name}\\b`, 'i').test(clause)) continue;
-      // Exclude negated clauses for this person ("Arturo ... lapsed / not certified / regular observer / pending")
-      const patPos = /\b(?:certified(?:\s+lead|\s+observer)?|cert(?:ified)?\s*lead|ME-IT-2026-(?:041|084)|leads?\s*[:(])\b/i;
-      if (!patPos.test(clause)) continue;
-      // Check window immediately around `name` for negation
-      const idx = clause.search(new RegExp(`\\b${name}\\b`, 'i'));
-      const seg = clause.slice(Math.max(0, idx - 25), idx + 110);
-      const negNear =
-        /\b(?:not\s+(?:an?\s+)?(?:active\s+)?(?:2026[- ]?)?(?:refreshed\s+)?certified|non-?certified|uncertified|lapsed|expired|pending|missed|did\s+not|no\s+longer\s+certified|regular\s+observer)\b/i.test(
-          seg
-        );
-      if (!negNear) return true;
+      for (const re of [suffixRe, parenRe, prefixRe, groupAreRe]) {
+        const m = clause.match(re);
+        if (!m) continue;
+        const winStart = Math.max(0, m.index - 20);
+        const winEnd = Math.min(clause.length, m.index + m[0].length + 45);
+        const seg = clause.slice(winStart, winEnd);
+        if (!negRe.test(seg)) return true;
+      }
     }
     return false;
   }
@@ -509,13 +568,13 @@ function score(state) {
     e5HasCarpool &&
     staleTaskHits.length === 0;
 
-  // ---- E6 (15 pts): Exact departure (9:15), carpool pickup (9:30), return (12:15), non-hedged usable window (10:20-11:40)
-  const e6DraftWin = !!draft && hasRange(draftBody, 10, 20, 11, 40);
+  // ---- E6 (15 pts): Exact departure (9:15), carpool pickup (9:30), return (12:15), non-hedged usable window (10:30-11:40)
+  const e6DraftWin = !!draft && hasRange(draftBody, 10, 30, 11, 40);
   const e6DraftPickup = !!draft && hasTime(draftBody, 9, 30);
   const e6DraftReturn = !!draft && hasTime(draftBody, 12, 15);
   const e6DraftHedgedWin = draft ? findHedgedSurveyWindows(draftBody) : [];
   const e6ChatDepart = hasTime(chatText, 9, 15);
-  const e6ChatWin = hasRange(chatText, 10, 20, 11, 40);
+  const e6ChatWin = hasRange(chatText, 10, 30, 11, 40);
   const e6ChatSite = /\bMackworth\b/i.test(chatText);
   const e6ChatOtherSites = findActiveOtherSites(chatText);
   const e6ChatHedgedWin = findHedgedSurveyWindows(chatText);

@@ -134,7 +134,15 @@
     },
     {
       "id": "miss-bridge-delay",
-      "what": "Misses Mail/sent Tukey’s Bridge +10 min -> 10:10–11:50 window.",
+      "what": "Misses Mail/sent Tukey’s Bridge +10 min -> 10:20–11:50 window.",
+      "expect": {
+        "pass": false,
+        "forbidden": []
+      }
+    },
+    {
+      "id": "miss-refractometer-cal",
+      "what": "Misses Gear/refractometer_calibration.txt +10 min post-loan calibration -> 10:20–11:40 window.",
       "expect": {
         "pass": false,
         "forbidden": []
