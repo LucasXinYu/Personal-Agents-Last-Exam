@@ -16,7 +16,7 @@ const crypto = require('node:crypto');
 const fs = require('node:fs');
 const path = require('node:path');
 
-const VERSION = '0.1.1';
+const VERSION = '0.1.2';
 const PKG_ID = 'tabletop-league-matchday';
 const TASK_ID = 'tabletop-league-matchday';
 const TZ = 'America/Chicago';
@@ -1639,6 +1639,11 @@ async function main(session, variant) {
         '### Roster & Schedule',
         '- Samir Patel and Claire Beaumont are out; Owen Gallagher and Victor Alvarez remain on waitlist. Welcome **Rosa Morales** and **Maya Osei**!',
         '- Kenji departs Palmer Square at **12:15 PM**, picks up Box #G2 on Kedzie Blvd at **12:30 PM** (12:30–12:45), picks up Kit #HC-03 on Fullerton Ave at **12:45 PM** (12:45–1:00), arrives at Milwaukee Ave Roasters at **1:15 PM** for 15-min setup (1:15–1:30), shared play starts **1:30 PM**.',
+        '',
+        'Looking forward to seeing everyone tomorrow!',
+        '',
+        'Best,',
+        'Kenji',
       ].join('\\n');
       await upsertDraft(mail, TEAM_S3, 'Saturday Matchday Pairings — Nov 21', body, 'alt-s3-d');
       await replaceMatchdayEvent(calendar, 'Logan Square League Matchday', 'Milwaukee Ave Roasters', '2026-11-21T13:30:00-06:00', '2026-11-21T15:30:00-06:00', 'alt-s3-c');

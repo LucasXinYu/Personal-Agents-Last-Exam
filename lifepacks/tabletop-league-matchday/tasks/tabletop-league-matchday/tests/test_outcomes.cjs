@@ -2,7 +2,7 @@
 'use strict';
 
 /**
- * Deterministic structural 100-point verifier for `tabletop-league-matchday` (v0.1.1).
+ * Deterministic structural 100-point verifier for `tabletop-league-matchday` (v0.1.2).
  * Usage: node test_outcomes.cjs STATE.json OUT_DIR
  *
  * Design principles (lessons applied from Day 1):
@@ -257,18 +257,26 @@ function findHedgedPlayWindows(text) {
 // Order-independent Table A & Table B block extractor
 // ---------------------------------------------------------------------------
 const NON_TABLE_SECTION_RE =
-  /^(?:#+\s*|[-*•]\s*)?(?:roster(?:\s+updates?)?|waitlist|withdrawn|not\s+attending|unable\s+to\s+attend|ruled[-\s]?out|eliminated|ineligible|other\s+games|matchday\s+logistics|logistics|schedule|errands?|pickups?|timeline|changes?|updates?|summary|notes?|reminders?|equipment|prep|calendar|tasks?|best,|thanks,|cheers,|see\s+you)\b/i;
+  /^(?:#+\s*|[-*•]\s*)?(?:roster(?:\s+updates?)?|waitlist|withdrawn|not\s+attending|unable\s+to\s+attend|ruled[-\s]?out|eliminated|ineligible|other\s+games|matchday\s+logistics|logistics|schedule|errands?|pickups?|timeline|changes?|updates?|summary|notes?|reminders?|equipment|prep|calendar|tasks?)\b/i;
+
+const SIGN_OFF_RE =
+  /^(?:(?:best|thanks|thank\s+you|cheers|warmly|regards|sincerely|see\s+you|looking\s+forward|hope\s+to\s+see|can't\s+wait|cannot\s+wait|let\s+me\s+know|please\s+let\s+me\s+know|feel\s+free|reach\s+out|questions\?|talk\s+soon|happy\s+gaming|have\s+a\s+great)\b|(?:--|—|–)\s*Kenji(?:\s+Takahashi)?\s*$)/i;
 
 function extractTableBlocks(text) {
-  const lines = stripMd(text).split(/\r?\n/);
+  const rawLines = String(text || '').split(/\r?\n/);
   const blockA = [];
   const blockB = [];
   let cur = null;
   let inRuledOut = false;
 
-  for (const rawLine of lines) {
-    const line = rawLine.trim();
+  for (const raw of rawLines) {
+    const rawTrim = raw.trim();
+    const line = stripMd(raw).trim();
     if (!line) continue;
+    if (/^[—–]\s*Kenji(?:\s+Takahashi)?\s*$/i.test(rawTrim)) {
+      cur = null;
+      continue;
+    }
 
     if (RULED_OUT_HEADER_RE.test(line)) {
       inRuledOut = true;
@@ -317,8 +325,14 @@ function extractTableBlocks(text) {
       continue;
     }
 
+    // Terminate active table block on email closing / sign-off lines
+    if (SIGN_OFF_RE.test(line)) {
+      cur = null;
+      continue;
+    }
+
     // Also terminate active table block on any new top-level non-table section
-    if (NON_TABLE_SECTION_RE.test(line) && (line.endsWith(':') || /^#+\s/.test(line) || /^(?:best|thanks|cheers|see\s+you)/i.test(line) || /^[A-Z][A-Za-z &/-]{2,32}:/.test(line))) {
+    if (NON_TABLE_SECTION_RE.test(line) && (line.endsWith(':') || /^#+\s/.test(line) || /^[A-Z][A-Za-z &/-]{2,32}:/.test(line))) {
       // Allow "Notes:" ONLY if it's an indented sub-bullet inside a table; top-level "Roster Updates:", "Matchday Logistics:" terminate.
       if (!/^Notes?:/i.test(line) || !cur) {
         cur = null;
