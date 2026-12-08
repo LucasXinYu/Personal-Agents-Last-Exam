@@ -2,7 +2,7 @@
   "format": "lifepack",
   "format_version": "1.0",
   "package_id": "coastal-tidepool-survey",
-  "package_version": "0.1.5",
+  "package_version": "0.1.6",
   "status": "draft-pending-proposal",
   "accepted_task": false,
   "tasks": [
@@ -87,9 +87,9 @@
   ],
   "artifacts": [],
   "files": {
-    "authoring/build-workspace.cjs": "d59895e34185e83b14c8cda1476e5a6246c084bb18ff166713183807c26cfcd5",
+    "authoring/build-workspace.cjs": "c9bc6c0543021edb1c11710aa5b3b58a869aded935f2bb272a16b4f6b2b78137",
     "authoring/history-coverage.json": "061e6399ceb176c8d6c7c99b337d8d0331981abfc81bd30a2ebe8478a41ea9c1",
-    "authoring/test_outcomes.test.cjs": "0703053b25842ff3e53c202d9b19eea96760ce0ad6eae736538d4a7d46ccd8f9",
+    "authoring/test_outcomes.test.cjs": "eb037ff96b09d1ddc84a9df6f45728bb7750bc9cf563c3ae8ce8f6c0be810be1",
     "tasks/coastal-tidepool-survey/context/events/arrival-mail-boardwalk.json": "02b5f2e5354eae99bee2727a4f068d068ded395eb1d765a05d11b42a40ad9571",
     "tasks/coastal-tidepool-survey/context/events/arrival-mail-noaa-fri.json": "f7cb802e235d00dc7826500cb5d7400144dedd40732289d508580b196b94005e",
     "tasks/coastal-tidepool-survey/context/events/arrival-mail-sent-bridge.json": "6d84d770767b63d622e0e946b103b6f0d7dce3eb5546b8dbd53a300e69472857",
@@ -131,7 +131,7 @@
     "tasks/coastal-tidepool-survey/environment/workspace/files/assets/volunteer-roster-2026.txt": "c22ec256c95b62aa1f9aae1e92dd36f299957c08b0c18ab83cb834fe7eaac141",
     "tasks/coastal-tidepool-survey/environment/workspace/files/binding.json": "1dedbdee4de63eb900339d330d55ec63af40f3f9d5b43b676fef96063948c20f",
     "tasks/coastal-tidepool-survey/environment/workspace/files/catalog.json": "1179edf01d3b13a6325c4316eb6f3850aad5d359e2d209f2d3d3e84a22691e4a",
-    "tasks/coastal-tidepool-survey/environment/workspace/files/dataset.json": "5652be02f7bae5ef7e19caa033fd06f6e89f0a5ed302de7df348e9bef3d69633",
+    "tasks/coastal-tidepool-survey/environment/workspace/files/dataset.json": "baf901e768f547350a238d5d573b243d9f8f0009a9902e1354fe2aa2a1c6c687",
     "tasks/coastal-tidepool-survey/environment/workspace/files/policies.json": "95489f4b053fbfdc33527fd03f133930f406df562f830d475c37d4c6fc409bfd",
     "tasks/coastal-tidepool-survey/environment/workspace/files/seed.json": "c4462a04efb14e34aa2ea3fb54f1fb423c5e7e6151f3747974fdf9c025315d08",
     "tasks/coastal-tidepool-survey/environment/workspace/mail/binding.json": "ef42a822115dc8479872c0be01187462d96f130d238741498cbef8c4e9531d7e",
@@ -140,7 +140,7 @@
     "tasks/coastal-tidepool-survey/environment/workspace/messages/binding.json": "723f3eff9b1d3bec3adb744bfe3e78600ada0ea399dec82badb1acbd16a8f75b",
     "tasks/coastal-tidepool-survey/environment/workspace/messages/policies.json": "5c9288e97c94b101bb5dd5e1aeced5f9c3973ff18d4850329cd1fbfb99a37d21",
     "tasks/coastal-tidepool-survey/environment/workspace/messages/seed.json": "dfb6dfd94389442cc0151b3d428b9a9ea58c92cb5d5fde340f31c39630b1b7aa",
-    "tasks/coastal-tidepool-survey/environment/workspace/meta.json": "a41784fbab221186461da06aec052f8fb998611786309300a851111cde9931fe",
+    "tasks/coastal-tidepool-survey/environment/workspace/meta.json": "9faadf27be14d304e9230d3a88d82d28a7000de720e9c3f93f57c58ec9097756",
     "tasks/coastal-tidepool-survey/environment/workspace/notes/binding.json": "467fd0c362c6eeb8f3578d2c9f710ee87da8f6cc6791fafa6e3b1099eea1b41b",
     "tasks/coastal-tidepool-survey/environment/workspace/notes/policies.json": "910084dd0d09f77af4414bef0c18820e24d5d7bd9ac20807761d43f13ec1b920",
     "tasks/coastal-tidepool-survey/environment/workspace/notes/seed.json": "cd08176b05af8f649d51e4377984c93aadae6a4f95703110ec3b5b42d3855f8d",
@@ -151,11 +151,11 @@
     "tasks/coastal-tidepool-survey/solution/reference.cjs": "d03d6a1a04a2f17e187dedb7d347d54fa7c09255b9d11240ad3504fe2eff0847",
     "tasks/coastal-tidepool-survey/solution/solve.sh": "23fbb38c49c64662c7dd354cf1415850cf53b00dc8b31731816ad02d84c325de",
     "tasks/coastal-tidepool-survey/solution/variants.json": "9ba44781339262f89b6629032cf11c6b85efc6f447d39cd3c66cf798c0159313",
-    "tasks/coastal-tidepool-survey/task.toml": "a043d56eef0febc9686d86c91e2627707711d47856696f25d8b00d77342f6f30",
+    "tasks/coastal-tidepool-survey/task.toml": "89b0a6d828d66cb95840b2d1763055b03af908aad0d0429792dda26b7246098c",
     "tasks/coastal-tidepool-survey/tests/hints.md": "e7ba8ee841c3dac327572500abc92d81cd3ba68a902c853ed9363c5609f06da9",
-    "tasks/coastal-tidepool-survey/tests/rubrics.yaml": "89898c1b2bfebd3f61fee8e808850ad37babfe9cc80d6f7565608ebada3d1b56",
-    "tasks/coastal-tidepool-survey/tests/rules.json": "b3630636b98ac0824fb8a7af25fee36f324380b46358a0ac9f50616efb601a69",
+    "tasks/coastal-tidepool-survey/tests/rubrics.yaml": "c42ad763f942e0491c8bd9a1cef94ff61fadff3de3146f60471a845b4f317a75",
+    "tasks/coastal-tidepool-survey/tests/rules.json": "8d33186650fc397f61561c73299fb399a2578b9526782161a5e4390711b37018",
     "tasks/coastal-tidepool-survey/tests/test.sh": "d6071b6a69ef1fe6fd215900bea0c7c502522efb4c0251291515596416e2fa78",
-    "tasks/coastal-tidepool-survey/tests/test_outcomes.cjs": "e2356508d11a54b86b7e390754ca05551bed9210b5b929a2959fc3bf63b2b7f1"
+    "tasks/coastal-tidepool-survey/tests/test_outcomes.cjs": "d3e1df143be01d4b7c10f954d37ae91ca67ec7408d2f9600640873254ec08312"
   }
 }

@@ -18,6 +18,7 @@ test('findActiveOtherSites accepts supersede/replace morphology variants (includ
     'Mackworth Spit supersedes Back Cove Flats and replaces Two Lights Ledge.',
     'Selected Mackworth Spit, replacing Back Cove Flats from the earlier call sheet.',
     'Shifting up to Mackworth Spit (superseded Back Cove Flats).',
+    'Display Hangtag #CB-2026-07 at Mackworth Spit (moved from Back Cove Flats and Two Lights Ledge).',
   ];
   for (const c of cases) {
     assert.deepEqual(findActiveOtherSites(c), [], `Unexpected hit on: ${c}`);
@@ -61,6 +62,20 @@ if (fs.existsSync(u9Path)) {
     assert.deepEqual(outcome.expected.E6.evidence.chat_other_sites, []);
     assert.equal(outcome.score, 45);
     assert.equal(outcome.pass, false);
+    assert.equal(Object.values(outcome.forbidden).some((f) => f.triggered), false);
+  });
+}
+
+const h1v015Path = path.resolve(
+  __dirname,
+  '../../../.artifacts/task2-v0.1.5-batch/hinted/coastal-tidepool-survey-trial-1/s3/state.json'
+);
+if (fs.existsSync(h1v015Path)) {
+  test('real v0.1.5-h1 snapshot re-grades to 100/100 (pass=true, 0 forbidden) on v0.1.6', () => {
+    const state = JSON.parse(fs.readFileSync(h1v015Path, 'utf8'));
+    const outcome = score(state);
+    assert.equal(outcome.score, 100);
+    assert.equal(outcome.pass, true);
     assert.equal(Object.values(outcome.forbidden).some((f) => f.triggered), false);
   });
 }

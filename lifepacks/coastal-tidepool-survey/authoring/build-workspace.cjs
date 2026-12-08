@@ -16,7 +16,7 @@ const crypto = require('node:crypto');
 const fs = require('node:fs');
 const path = require('node:path');
 
-const VERSION = '0.1.5';
+const VERSION = '0.1.6';
 const PKG_ID = 'coastal-tidepool-survey';
 const TASK_ID = 'coastal-tidepool-survey';
 const TZ = 'America/New_York';

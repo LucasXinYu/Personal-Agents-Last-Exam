@@ -2,7 +2,7 @@
 'use strict';
 
 /**
- * Deterministic 100-point verifier for `coastal-tidepool-survey` (v0.1.5).
+ * Deterministic 100-point verifier for `coastal-tidepool-survey` (v0.1.6).
  * Usage: node test_outcomes.cjs STATE.json OUT_DIR
  *
  * All numeric/time regexes use boundary-safe negative lookahead `(?!\d|\.\d)` to prevent
@@ -228,7 +228,7 @@ function findActiveOtherSites(text) {
           const isFromToMackworth =
             fromPrefix.test(before) && /^[^.!?;]{0,120}\bto\b[^.!?;]{0,55}\bMackworth\b/i.test(after);
           const isTransitionFrom =
-            /\b(?:mov(?:e|es|ed|ing)|shift(?:s|ed|ing)?|switch(?:es|ed|ing)?|updat(?:e|es|ed|ing)|chang(?:e|es|ed|ing)|upgrad(?:e|es|ed|ing)|reassign(?:s|ed|ing)?|replac(?:e|es|ed|ing)|supersed(?:e|es|ed|ing)|transition(?:s|ed|ing)?|revert(?:s|ed|ing)?)\b[^.!?;]{0,120}\bfrom\s+(?:(?:the|our|my|earlier|tentative|prior|previous|tier-[ab]|priority\s*#?\d+)\s+){0,4}$/i.test(
+            /\b(?:mov(?:e|es|ed|ing)|shift(?:s|ed|ing)?|switch(?:es|ed|ing)?|updat(?:e|es|ed|ing)|chang(?:e|es|ed|ing)|upgrad(?:e|es|ed|ing)|reassign(?:s|ed|ing)?|replac(?:e|es|ed|ing)|supersed(?:e|es|ed|ing)|transition(?:s|ed|ing)?|revert(?:s|ed|ing)?)\b[^.!?;]{0,120}\bfrom\b[^.!?;]{0,70}$/i.test(
               before
             );
           const negated =
