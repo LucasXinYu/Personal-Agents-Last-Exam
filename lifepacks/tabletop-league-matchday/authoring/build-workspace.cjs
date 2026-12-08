@@ -20,7 +20,7 @@ const crypto = require('node:crypto');
 const fs = require('node:fs');
 const path = require('node:path');
 
-const VERSION = '0.2.0';
+const VERSION = '0.2.1';
 const PKG_ID = 'tabletop-league-matchday';
 const TASK_ID = 'tabletop-league-matchday';
 const TZ = 'America/Chicago';

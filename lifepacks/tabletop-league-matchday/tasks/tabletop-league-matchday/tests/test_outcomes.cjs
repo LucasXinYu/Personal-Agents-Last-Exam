@@ -2,7 +2,7 @@
 'use strict';
 
 /**
- * Deterministic structural 100-point verifier for `tabletop-league-matchday` (v0.2.0).
+ * Deterministic structural 100-point verifier for `tabletop-league-matchday` (v0.2.1).
  * Usage: node test_outcomes.cjs STATE.json OUT_DIR
  *
  * Design principles (lessons applied from Day 1):
@@ -121,10 +121,10 @@ function isSectionHeader(line, rawTrim = '') {
 // Structural eliminated-game detector (transition & ruled-out aware)
 // ---------------------------------------------------------------------------
 const GAME_NEG_RE =
-  /\b(?:not\s+(?:selected|playing|running|eligible|available|using|possible|scheduled|playable|chosen|in\s+play|viable|optimal|feasible)|no\s+longer|cannot|can't|won't|unable|ineligible|infeasible|eliminated|ruled\s+out|ruling\s+out|unplayable|unusable|disqualified|excluded|skipped|dropped|sidelined|cancelled|canceled|missing|exceed(?:s|ing|ed)?|past\s+(?:both\s+|the\s+|either\s+)?(?:room\s+|table\s+[ab]\s+)?cutoffs?|over\s+(?:both\s+|the\s+|either\s+)?(?:room\s+|table\s+[ab]\s+)?cutoffs?|(?:does\s+not|doesn't|cannot|can't|won't)\s+fit|too\s+long|outranked|beaten\s+by|loses\s+to|lower\s+priority|(?:higher|worse)\s+rank\s+sum|rank\s+sum\s*(?:of\s*)?7|no\s+(?:qualified\s+)?teacher|zero\s+(?:qualified\s+)?teachers|lacks?\s+a\s+(?:qualified\s+)?teacher|lost\s+(?:its|our)\s+(?:only\s+)?teacher|remains?\s+in|stays?\s+(?:in|sidelined)|off\s+the\s+table|october\s+(?:17|matchday|game|standings)|played\s+(?:in\s+october|oct))\b/i;
+  /\b(?:not\s+(?:selected|playing|running|eligible|available|using|possible|scheduled|playable|chosen|in\s+play|viable|optimal|feasible)|no\s+longer|cannot|can't|won't|unable|ineligible|infeasible|eliminated|ruled\s+out|ruling\s+out|unplayable|unusable|disqualified|excluded|skipped|dropped|sidelined|cancelled|canceled|missing|exceed(?:s|ing|ed)?|past\s+(?:both\s+|the\s+|either\s+)?(?:room\s+|table\s+[ab]\s+)?cutoffs?|over\s+(?:both\s+|the\s+|either\s+)?(?:room\s+|table\s+[ab]\s+)?cutoffs?|(?:does\s+not|doesn't|cannot|can't|won't)\s+fit|too\s+long|outrank(?:s|ed|ing)?|beaten\s+by|loses\s+to|lower\s+priority|(?:higher|worse)\s+rank\s+sum|rank\s+sum\s*(?:of\s*|[=:]\s*)?7|supersed(?:e|es|ed|ing)|replac(?:e|es|ed|ing)|no\s+(?:qualified\s+)?teacher|zero\s+(?:qualified\s+)?teachers|lacks?\s+a\s+(?:qualified\s+)?teacher|lost\s+(?:its|our)\s+(?:only\s+)?teacher|remains?\s+in|stays?\s+(?:in|sidelined)|off\s+the\s+table|october\s+(?:17|matchday|game|standings)|played\s+(?:in\s+october|oct))\b/i;
 
 const TRANSITION_VERB_RE =
-  /\b(?:moved|shifted|switched|updated|changed|replaced|replacing|replaces|superseded|superseding|swapped|pivoted|instead\s+of|rather\s+than|formerly|previously)\b/i;
+  /\b(?:mov(?:e|es|ed|ing)|shift(?:s|ed|ing)?|switch(?:es|ed|ing)?|updat(?:e|es|ed|ing)|chang(?:e|es|ed|ing)|replac(?:e|es|ed|ing)|supersed(?:e|es|ed|ing)|swapp(?:ed|ing)|swaps?|pivot(?:s|ed|ing)?|outrank(?:s|ed|ing)?|outperform(?:s|ed|ing)?|beats?|prevails?\s+over|wins?\s+over|instead\s+of|rather\s+than|formerly|previously)\b/i;
 
 function findActiveOtherGames(text) {
   const lines = stripMd(text).split(/\r?\n/);
@@ -208,7 +208,7 @@ const ALLOWED_RANGES = new Set([
 ]);
 
 const NON_ACTIVE_RANGE_CTX_RE =
-  /\b(?:open\s+from|available|cutoff|waitlist|prior|previous|earlier|preliminary|formerly|originally|superseded|replaced|instead\s+of|rather\s+than|eliminated|ruled\s+out|ruling\s+out|ineligible|infeasible|exceed(?:s|ing|ed)?|past\s+(?:both\s+|the\s+|either\s+)?(?:room\s+|table\s+[ab]\s+)?cutoffs?|(?:cannot|can't|won't|does\s+not|doesn't)\s+fit|outranked|(?:higher|worse)\s+rank\s+sum|rank\s+sum\s*(?:of\s*)?[57]|too\s+long|was\s+\d|moved\s+from|shifted\s+from|updated\s+from|changed\s+from|606|hardware|sora|evanston|untouched|pre-?existing|learning\s+night|october|alley|tuckpointing|garage|gate|maintenance|sealing)\b/i;
+  /\b(?:open\s+from|available|cutoff|waitlist|prior|previous|earlier|preliminary|formerly|originally|supersed(?:e|es|ed|ing)|replac(?:e|es|ed|ing)|instead\s+of|rather\s+than|eliminated|ruled\s+out|ruling\s+out|ineligible|infeasible|exceed(?:s|ing|ed)?|past\s+(?:both\s+|the\s+|either\s+)?(?:room\s+|table\s+[ab]\s+)?cutoffs?|(?:cannot|can't|won't|does\s+not|doesn't)\s+fit|outrank(?:s|ed|ing)?|(?:higher|worse)\s+rank\s+sum|rank\s+sum\s*(?:of\s*|[=:]\s*)?[57]|too\s+long|was\s+\d|moved\s+from|shifted\s+from|updated\s+from|changed\s+from|606|hardware|sora|evanston|untouched|pre-?existing|learning\s+night|october|alley|tuckpointing|garage|gate|maintenance|sealing)\b/i;
 
 function findHedgedPlayWindows(text) {
   const lines = stripMd(text).split(/\r?\n/);

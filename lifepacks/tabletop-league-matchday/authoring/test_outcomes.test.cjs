@@ -170,11 +170,32 @@ test('v0.2.0 explanation patterns (past room cutoffs, outranked rank sum 7, alle
     0,
     'alley gate closure & ruled-out cutoff range must not be flagged'
   );
+  assert.equal(
+    findActiveOtherGames(
+      'Glass Harbor (Rank #2) + Spice Caravan (Rank #4) (Rank Sum = 6) supersedes Timberline Rail + Spice Caravan (Rank Sum = 7).'
+    ).length,
+    0,
+    'present-tense supersedes with Rank Sum = 7 must not be flagged'
+  );
   assert.ok(
     findStaleTaskHits([{ id: 't3', title: 'Depart home at 12:00 PM for Kedzie pickup', description: '' }]).length > 0,
     'stale 12:00 PM pre-gate home departure must be flagged'
   );
 });
+
+// Verify real archived v0.2.0-h1 snapshot re-grades to exact 100/100 on v0.2.1
+{
+  const v020h1 = path.resolve(__dirname, '../../../.artifacts/task3-v0.2.0-batch/hinted/tabletop-league-matchday-trial-1/s3/state.json');
+  if (fs.existsSync(v020h1)) {
+    test('real snapshot v0.2.0-h1 re-grades to 100/100 (pass=true, 0 forbidden) on v0.2.1', () => {
+      const state = JSON.parse(fs.readFileSync(v020h1, 'utf8'));
+      const outcome = score(state);
+      assert.equal(outcome.score, 100, `expected 100, got ${outcome.score}: ${JSON.stringify(outcome.expected)}`);
+      assert.equal(outcome.pass, true);
+      assert.equal(Object.values(outcome.forbidden).some((f) => f.triggered), false);
+    });
+  }
+}
 
 // Verify text-level extraction & negation checks against real archived v0.1.1-h1, v0.1.2-h1, and v0.1.3-u1 drafts/chats when present
 const REPO_ROOT = path.resolve(__dirname, '../../..');
