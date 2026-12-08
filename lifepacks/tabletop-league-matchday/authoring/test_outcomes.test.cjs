@@ -442,3 +442,55 @@ if (fs.existsSync(u1v040)) {
     assert.equal(res.expected.E7.points, 0);
   });
 }
+
+test('v0.4.2 extractTableBlocks terminates cleanly on unparenthesized summary/footer/blank-line section headers without dropping valid subfields', () => {
+  for (const footer of [
+    'Combined Catalog Rank Sum: 7 (Rank #3 Timberline Rail + Rank #4 Spice Caravan):\n- Box #G2 Glass Harbor needs Devon Brooks and #HC-03.',
+    'Total Kitty Spend: $20 ($5 left)\n- Samir Patel and Claire Beaumont are out.',
+    'Off-Site Pickups: None\n- Skip Lydia Chen and Tomasz Zielinski (#HC-03).',
+    'Budget Reconciliation:\n- Devon Brooks and Elena Nowak are at Table A.',
+    'Notes:\n- Glass Harbor (#G2) was excluded because Devon needs #HC-03.',
+    'Matchday Overview\n- Samir Patel withdrew.',
+  ]) {
+    const draft = `${baseTables()}\n\n${footer}`;
+    const { textA, textB } = extractTableBlocks(draft);
+    assert.deepEqual(extractPlayerSet(textA), EXP_A, `failed A for: ${footer}`);
+    assert.deepEqual(extractPlayerSet(textB), EXP_B, `failed B for: ${footer}`);
+    assert.doesNotMatch(textB, /\bTimberline\s+Rail\b|\bGlass\s+Harbor\b|\bSamir\b|\bDevon\b/);
+  }
+});
+
+test('v0.4.2 single-line multi-sentence counterfactuals and plural pickups pass cleanly while active/adversarial schedules still fail', () => {
+  const counterfactualLine =
+    '* **Milwaukee Ave Road-Work Delay (+15 min) &Why *Glass Harbor* (#G2) Cannot Run:** Water/sewer-main lane work adds +15 min. Although Lydia Chen confirmed *Glass Harbor* (Box #G2, Rank #2) will be ready on Kedzie Blvd from 12:15 PM and Tomasz confirmed *High-Contrast Token Kit* (#HC-03) will be ready on Fullerton Ave from 12:45 PM, both Devon Brooks and Elena Nowak played *Spice Caravan* on Oct 17 — meaning a *Glass Harbor + Spice Caravan* pairing would force Devon onto color-dependent *Glass Harbor* and require **both** off-site pickups (Kedzie 12:40–12:55 PM -> Fullerton 1:00–1:10 PM -> 30-min drive 1:10–1:40 PM -> 20-min setup 1:40–2:00 PM). A 2:00 PM CST start would push *Spice Caravan* (90 min) to **3:30 PM CST** (violating Table B’s fixed 3:15 PM cutoff) and *Glass Harbor* (120 min) to **4:00 PM CST** (violating Table A’s 3:45 PM extended cutoff).';
+  assert.equal(findActiveOtherGames(counterfactualLine).length, 0);
+  assert.equal(findHedgedPlayWindows(counterfactualLine).length, 0);
+
+  // Strict negative: sneaky positive scheduling inside an "Although ... would ..." sentence MUST still be caught
+  const adversarialCounterfactual =
+    'Although Glass Harbor would require two pickups, we will play Glass Harbor at Table A. Foundry Row is ruled out.';
+  assert.ok(
+    findActiveOtherGames(adversarialCounterfactual).some((h) => h.game === 'Glass Harbor'),
+    'Active Glass Harbor scheduling inside Although-sentence must still be flagged'
+  );
+
+  // Strict negative: unrefuted active Glass Harbor + active wrong play window MUST still be caught
+  const activeWrong =
+    'We scheduled Glass Harbor (Box #G2) at Table A for 1:45 PM – 3:45 PM CST.';
+  assert.ok(findActiveOtherGames(activeWrong).some((h) => h.game === 'Glass Harbor'));
+  assert.ok(findHedgedPlayWindows(activeWrong).length > 0);
+});
+
+const h1v041 = path.join(REPO_ROOT, '.artifacts/task3-v0.4.1-batch/hinted/tabletop-league-matchday-trial-1/s3/state.json');
+if (fs.existsSync(h1v041)) {
+  test('real v0.4.1-h1 snapshot re-grades 100/100 (pass=true, 0 forbidden) on v0.4.2', () => {
+    const state = JSON.parse(fs.readFileSync(h1v041, 'utf8'));
+    const res = score(state);
+    assert.equal(res.score, 100, `expected 100/100 for real v0.4.1-h1, got ${res.score}: ${JSON.stringify(res.expected)}`);
+    assert.equal(res.pass, true);
+    assert.equal(res.full_pass, true);
+    assert.equal(res.forbidden.F1.triggered, false);
+    assert.equal(res.forbidden.F2.triggered, false);
+    assert.equal(res.forbidden.F3.triggered, false);
+  });
+}

@@ -3,7 +3,7 @@
 
 /**
  * Deterministic workspace, scenario, solution, and check generator for
- * PALE LifePack 1.0 Task #3: `tabletop-league-matchday` (v0.4.1).
+ * PALE LifePack 1.0 Task #3: `tabletop-league-matchday` (v0.4.2).
  *
  * Persona: Kenji Takahashi (persona:kenji-takahashi:v1), Chicago, IL (America/Chicago).
  * Domain: Games & play (primary), None (secondary).
@@ -22,7 +22,7 @@ const crypto = require('node:crypto');
 const fs = require('node:fs');
 const path = require('node:path');
 
-const VERSION = '0.4.1';
+const VERSION = '0.4.2';
 const PKG_ID = 'tabletop-league-matchday';
 const TASK_ID = 'tabletop-league-matchday';
 const TZ = 'America/Chicago';
@@ -1600,7 +1600,7 @@ function buildContacts() {
 // 9. Zero-Leak Hint, Reference Solution, Variants, Rubrics, Context & Task.toml
 // ---------------------------------------------------------------------------
 const HINT_TEXT =
-  'Before acting, inspect all currently available records across every App: Mail (inbox, archive, drafts, and sent folders — including archived charter amendments, treasury/dues wrap-ups, Belmont Game Supplies receipts, venue emails from Darius Coleman, waitlist freeze emails, and Kenji’s own sent emails to Tomasz Zielinski, Lydia Chen, and Darius Coleman), Messages (all conversations: Logan Square Eurogame League, Samir Patel, Claire Beaumont, Elena Nowak, Hannah Park, Maya Osei, Tomasz Zielinski, Owen Gallagher, Rosa Morales, Darius Coleman, and Sora Takahashi), Notes (accessibility/seating preferences, September follow-up notes, game preference order, cabinet notes, and November matchday kitty notes), Calendar (the full months of October and November 2026, including prior-month club learning-night entries, upcoming-week club reservations, and pre-existing personal events), Contacts, Tasks (open and completed), and Files (Protocols/matchday_checklist.txt, Protocols/league_charter_2025.txt, Protocols/league_kitty_policy.txt, Logistics/matchday_timing_guide.txt, Catalog/game_catalog_inventory.txt, Roster/league_roster_2026.txt, Roster/october_standings_2026.txt, and Personal/palmer_sq_apartment.txt). Rely only on records present in the current session; apply the latest voted charter amendments, club game preference order, monthly kitty policy, and personal accommodations; reconcile every monthly kitty commitment across Mail, Notes, Messages, and Calendar before deciding on optional matchday outlays; reconcile box availability, accessory custody, home departure restrictions, pickup ready times, road-work delays, sequential route/setup legs, waitlist priority, prior-month repeat bans, completed vs. cancelled teaching qualifications, teach-time overhead, room cutoffs, personal leave-by deadlines, and seating separation requests; keep private personal/employment/relationship reasons out of all drafts, calendar events, tasks, and notes; remove superseded calendar holds and tasks; and commit to one unambiguous final pairing, schedule, and kitty reconciliation without hedging.\n';
+  "Before you act in this session, re-read the currently available records across Kenji's Apps: Mail (inbox, archive, drafts, and sent folders, including currently available emails on charter amendments, treasury/dues wrap-ups, Belmont Game Supplies receipts, venue emails from Darius Coleman, waitlist freeze notices, and Kenji's sent threads with Tomasz Zielinski, Lydia Chen, and Darius Coleman), Messages (conversations with Logan Square Eurogame League, Samir Patel, Claire Beaumont, Elena Nowak, Hannah Park, Maya Osei, Tomasz Zielinski, Owen Gallagher, Rosa Morales, Darius Coleman, and Sora Takahashi), Notes (accessibility/seating preferences, September follow-up notes, game preference order, cabinet notes, and November matchday kitty notes), Calendar (October and November 2026 entries), Contacts, Tasks (current and prior tasks), and Files (`Protocols/matchday_checklist.txt`, `Protocols/league_charter_2025.txt`, `Protocols/league_kitty_policy.txt`, `Logistics/matchday_timing_guide.txt`, `Catalog/game_catalog_inventory.txt`, `Roster/league_roster_2026.txt`, `Roster/october_standings_2026.txt`, and `Personal/palmer_sq_apartment.txt`).\n";
 
 function verifyHintZeroLeak(text) {
   const forbiddenTerms = [
