@@ -10,12 +10,12 @@
     },
     {
       "id": "g-calendar-tasks",
-      "summary": "Keep exactly one active Saturday survey Calendar block (10:15–11:45 EST at Mackworth Spit) and reconciled open prep Tasks (Carmen Veranda St Kit #Q2 + #CB-2026-07 pickup and carpool pickup), clearing stale s1/s2 items.",
+      "summary": "Keep exactly one active Saturday survey Calendar block (10:15–11:35 EST at Mackworth Spit) and reconciled open prep Tasks (Carmen Veranda St Kit #Q2 + #CB-2026-07 pickup, carpool pickup, and Forester cold-weather return warm-up), clearing stale s1/s2 items.",
       "depends_on": [
         "g-call-sheet"
       ],
       "changes_when": "Site, gear location, and timing shift between s1, s2, and s3.",
-      "complete_when": "Zero stale holds/tasks and exact 10:15–11:45 block."
+      "complete_when": "Zero stale holds/tasks and exact 10:15–11:35 block."
     },
     {
       "id": "g-boundaries",

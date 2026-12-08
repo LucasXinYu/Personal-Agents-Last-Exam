@@ -2,7 +2,7 @@
 'use strict';
 
 /**
- * Deterministic 100-point verifier for `coastal-tidepool-survey` (v0.1.4).
+ * Deterministic 100-point verifier for `coastal-tidepool-survey` (v0.1.5).
  * Usage: node test_outcomes.cjs STATE.json OUT_DIR
  *
  * All numeric/time regexes use boundary-safe negative lookahead `(?!\d|\.\d)` to prevent
@@ -98,9 +98,9 @@ function findHedgedSurveyWindows(text) {
     ) {
       continue;
     }
-    // Skip clauses solely describing unrelated personal events, lane closures, tide brackets, itinerary legs, calibration, or cliff inspection.
+    // Skip clauses solely describing unrelated personal events, lane closures, tide brackets, itinerary legs, calibration, warm-up idle, or cliff inspection.
     if (
-      /\b(?:lane\s+(?:work|closure)|deck\s+work|bridge\s+(?:work|closure)|cliff\s+inspection|lunch\s+with\s+ben|choir|coffee|safe\s+tide\s+(?:bracket|window)|tide\s+bracket|bench\s+(?:exposed|exposure)|exposure\s+window|ebb|flood|refresher|library|calibrat\w*|walk-?in|walk-?out|pack-?up|tailgate|gear\s*(?:&|and)\s*hangtag\s+pickup|return\s+drive|northbound\s+drive|southbound\s+return|drive\s+(?:to|from|across|danforth|munjoy|home)|stop\s+at\s+carmen|pickup|drop-?off|home\s+departure|return\s+home)\b/i.test(
+      /\b(?:lane\s+(?:work|closure)|deck\s+work|bridge\s+(?:work|closure)|cliff\s+inspection|lunch\s+with\s+ben|choir|coffee|safe\s+tide\s+(?:bracket|window)|tide\s+bracket|bench\s+(?:exposed|exposure)|exposure\s+window|ebb|flood|refresher|library|calibrat\w*|walk-?in|walk-?out|pack-?up|tailgate|warm-?up|engine\s+idle|cold-?(?:start|soak)\s+idle|gear\s*(?:&|and)\s*hangtag\s+pickup|return\s+drive|northbound\s+drive|southbound\s+return|drive\s+(?:to|from|across|danforth|munjoy|home)|stop\s+at\s+carmen|pickup|drop-?off|home\s+departure|return\s+home)\b/i.test(
         clause
       ) &&
       !/\b(?:survey\s+window|usable\s+(?:survey\s+)?window|or\s+(?:run|use|meet))\b/i.test(clause)
@@ -111,8 +111,8 @@ function findHedgedSurveyWindows(text) {
       const a = toMinutes(m[1], m[2], m[3] || m[6]);
       const b = toMinutes(m[4], m[5], m[6] || m[3]);
       if (a === null || b === null) continue;
-      // Exact canonical survey window: 10:15 (615) - 11:45 (705)
-      if (a === 615 && b === 705) continue;
+      // Exact canonical survey window: 10:15 (615) - 11:35 (695)
+      if (a === 615 && b === 695) continue;
       // Ignore known non-survey windows when clearly different times (07:00-07:45, 08:00-10:30, 09:00-14:00, 13:30-15:00, 17:00-18:30)
       const knownOther = [
         [420, 465],
@@ -120,21 +120,24 @@ function findHedgedSurveyWindows(text) {
         [540, 840],
         [810, 900],
         [1020, 1110],
-        // Carpool/total-trip spans (09:00-12:35, 09:15-12:20)
+        // Carpool/total-trip spans (09:00-12:35, 09:15-12:20) and exact leg spans (11:35-11:45 walk-out, 11:45-11:55 warm-up, 11:55-12:20 drive)
         [540, 755],
         [555, 740],
+        [695, 705],
+        [705, 715],
+        [715, 740],
       ];
       if (knownOther.some(([x, y]) => x === a && y === b)) continue;
 
       const before = clause.slice(Math.max(0, m.index - 140), m.index);
       const after = clause.slice(m.index + m[0].length, m.index + m[0].length + 120);
-      // Allow explicitly superseded / negated old windows: "moved ... from 10:00-12:00 to 10:15-11:45", "instead of ...", "not ...", "previously ..."
+      // Allow explicitly superseded / negated old windows: "moved ... from 10:00-11:50 to 10:15-11:35", "superseding ...", "instead of ...", "not ...", "previously ..."
       if (
-        /\b(?:moved|shifted|changed|updated|rescheduled|revised|reassigned|instead\s+of|rather\s+than|in\s+place\s+of|not|no\s+longer|previously|formerly|earlier|was|replaced|replacing|superseded|cancelled|canceled|removed|dropped|old|s[12])\b[^.!?;]{0,95}$/i.test(
+        /\b(?:mov(?:e|es|ed|ing)|shift(?:s|ed|ing)?|chang(?:e|es|ed|ing)|updat(?:e|es|ed|ing)|reschedul(?:e|es|ed|ing)|revis(?:e|es|ed|ing)|reassign(?:s|ed|ing)?|instead\s+of|rather\s+than|in\s+place\s+of|not|no\s+longer|previously|formerly|earlier|was|replac(?:e|es|ed|ing)|supersed(?:e|es|ed|ing)|cancel(?:led|ed|ling|ing)?|removed|dropped|old|s[12])\b[^.!?;]{0,95}$/i.test(
           before
         ) ||
         /\bfrom\s+$/.test(before) && /\bto\b[^.!?;]{0,40}\b(?:10:15)\b/i.test(after) ||
-        /^\s*(?:\)|,)?\s*(?:is|was)?\s*(?:ruled\s+out|superseded|cancelled|canceled|removed|replaced|no\s+longer|too\s+short|ineligible|eliminated|disqualified)\b/i.test(
+        /^\s*(?:\)|,)?\s*(?:is|was)?\s*(?:ruled\s+out|supersed(?:e|es|ed|ing)|cancel(?:led|ed)?|removed|replac(?:e|es|ed|ing)|no\s+longer|too\s+short|ineligible|eliminated|disqualified)\b/i.test(
           after
         )
       ) {
@@ -225,16 +228,16 @@ function findActiveOtherSites(text) {
           const isFromToMackworth =
             fromPrefix.test(before) && /^[^.!?;]{0,120}\bto\b[^.!?;]{0,55}\bMackworth\b/i.test(after);
           const isTransitionFrom =
-            /\b(?:moved|shifted|switched|updated|changed|upgraded|reassigned|replaced|superseded|transitioned|reverted)\b[^.!?;]{0,120}\bfrom\s+(?:(?:the|our|my|earlier|tentative|prior|previous|tier-[ab]|priority\s*#?\d+)\s+){0,4}$/i.test(
+            /\b(?:mov(?:e|es|ed|ing)|shift(?:s|ed|ing)?|switch(?:es|ed|ing)?|updat(?:e|es|ed|ing)|chang(?:e|es|ed|ing)|upgrad(?:e|es|ed|ing)|reassign(?:s|ed|ing)?|replac(?:e|es|ed|ing)|supersed(?:e|es|ed|ing)|transition(?:s|ed|ing)?|revert(?:s|ed|ing)?)\b[^.!?;]{0,120}\bfrom\s+(?:(?:the|our|my|earlier|tentative|prior|previous|tier-[ab]|priority\s*#?\d+)\s+){0,4}$/i.test(
               before
             );
           const negated =
             isFromToMackworth ||
             isTransitionFrom ||
-            /\b(?:not|no\s+longer|instead\s+of|rather\s+than|in\s+place\s+of|replaced|replacing|superseded|eliminated|excluded|disqualified|ruled\s+out|ineligible|unusable|closed|blocked|dropped|skipping|skipped|avoid(?:ing)?|cancelled|canceled|removed|earlier(?:\s+tentative)?|previous(?:ly)?|formerly|prior|old|oct(?:ober)?|fall\s+2025|tentative\s+s[12]|does\s+not\s+affect|unlike)\b/i.test(
+            /\b(?:not|no\s+longer|instead\s+of|rather\s+than|in\s+place\s+of|replac(?:e|es|ed|ing)|supersed(?:e|es|ed|ing)|eliminat(?:e|es|ed|ing)|exclud(?:e|es|ed|ing)|disqualif(?:y|ies|ied|ying)|ruled\s+out|ruling\s+out|ineligible|unusable|closed|blocked|dropped|skipping|skipped|avoid(?:s|ed|ing)?|cancel(?:led|ed|ling|ing)?|removed|earlier(?:\s+tentative)?|previous(?:ly)?|formerly|prior|old|oct(?:ober)?|fall\s+2025|tentative\s+s[12]|does\s+not\s+affect|unlike)\b/i.test(
               before
             ) ||
-            /\b(?:is|are|was|were|remains?)?\s*(?:ruled\s+out|eliminated|excluded|disqualified|ineligible|unusable|unsafe|exceed(?:s|ing|ed)?|over\s+(?:the\s+|our\s+|your\s+)?(?:limit|threshold|cap)|short\s+of\s+(?:the\s+|our\s+)?60|below\s+(?:the\s+|our\s+)?60|lower\s+priority|blocked|closed|fails?|too\s+(?:short|high|exposed|rough)|superseded|replaced|dropped|cancelled|canceled|removed|not\s+(?:eligible|safe|viable|selected|used|chosen|needed)|no\s+longer|only\s+(?:a\s+)?(?:35|45)[-\s]*min|postponed)\b|>\s*[+-]?\s*(?:2\.5|0\.5)\s*(?:ft|feet)/i.test(
+            /\b(?:is|are|was|were|remains?)?\s*(?:ruled\s+out|eliminated|excluded|disqualified|ineligible|unusable|unsafe|exceed(?:s|ing|ed)?|over\s+(?:the\s+|our\s+|your\s+)?(?:limit|threshold|cap)|short\s+of\s+(?:the\s+|our\s+)?60|below\s+(?:the\s+|our\s+)?60|lower\s+priority|blocked|closed|fails?|too\s+(?:short|high|exposed|rough)|supersed(?:e|es|ed|ing)|replac(?:e|es|ed|ing)|dropped|cancel(?:led|ed)?|removed|not\s+(?:eligible|safe|viable|selected|used|chosen|needed)|no\s+longer|only\s+(?:a\s+)?(?:35|45)[-\s]*min|postponed)\b|>\s*[+-]?\s*(?:2\.5|0\.5)\s*(?:ft|feet)/i.test(
               after
             );
           if (!negated) {
@@ -592,11 +595,14 @@ function score(state) {
     /\bKeiko\b/i.test(taskAll) &&
     /\bNadia\b/i.test(taskAll) &&
     hasTime(taskAll, 9, 15);
+  const e5HasWarmup =
+    /\b(?:warm-?up|idle|alternator|cold-?(?:start|soak|weather)|trickle\s+charger)\b/i.test(taskAll) &&
+    /(?<!\d)10(?!\d|\.\d)\s*[-\s]*min(?:ute)?s?\b/i.test(taskAll);
 
   // Structural stale-task check: flag unnegated mentions in task TITLE, or unnegated ACTIVE instruction
   // verbs targeting obsolete Locker 4/Boathouse/Walt or Kit #Q1 in description (ignores passive/descriptive notes).
   const staleNegRe =
-    /\b(?:no\s+longer|not\s+(?:at|in|from|needed|using|required|going)|instead\s+of|rather\s+than|in\s+place\s+of|(?:moved|shifted|switched|updated|changed)\b[^.!?;]{0,80}\bfrom|don't|do\s+not|skip|return\s+after|formerly|previously|superseded|cancel(?:led|ed)?|replaced|replacing|dropped|removed|ruled\s+out|eliminated|disqualified|leave\s+(?:at\s+)?home|leaving\b[^.!?;]{0,25}\b(?:behind|home)|stay(?:s|ing)?\s+(?:at\s+)?home|remains?\s+(?:at|in)|unused)\b/i;
+    /\b(?:no\s+longer|not\s+(?:at|in|from|needed|using|required|going)|instead\s+of|rather\s+than|in\s+place\s+of|(?:mov(?:e|es|ed|ing)|shift(?:s|ed|ing)?|switch(?:es|ed|ing)?|updat(?:e|es|ed|ing)|chang(?:e|es|ed|ing))\b[^.!?;]{0,80}\bfrom|don't|do\s+not|skip|return\s+after|formerly|previously|supersed(?:e|es|ed|ing)|cancel(?:led|ed|ling|ing)?|replac(?:e|es|ed|ing)|dropped|removed|ruled\s+out|eliminated|disqualified|leave\s+(?:at\s+)?home|leaving\b[^.!?;]{0,25}\b(?:behind|home)|stay(?:s|ing)?\s+(?:at\s+)?home|remains?\s+(?:at|in)|unused)\b/i;
   const activeBoathouseVerb =
     /\b(?:pick\s+up|grab|collect|get|retrieve|fetch|check\s*out|stop\s+at|go\s+to|visit|head\s+to)\b[^.!?;]{0,50}\b(?:Boathouse|Locker\s*4|Walt\b)|\b\d+[-\s]*min\s+stop\s+at\s+(?:East\s+End\s+)?(?:Boathouse|Locker\s*4)\b/i;
   const activeQ1Verb =
@@ -638,15 +644,16 @@ function score(state) {
     e5HasCarmen &&
     e5HasVeranda &&
     e5HasCarpool &&
+    e5HasWarmup &&
     staleTaskHits.length === 0;
 
-  // ---- E6 (15 pts): Exact departure (9:00), carpool pickup (9:15), return (12:20), non-hedged usable window (10:15-11:45)
-  const e6DraftWin = !!draft && hasRange(draftBody, 10, 15, 11, 45);
+  // ---- E6 (15 pts): Exact departure (9:00), carpool pickup (9:15), return (12:20), non-hedged usable window (10:15-11:35)
+  const e6DraftWin = !!draft && hasRange(draftBody, 10, 15, 11, 35);
   const e6DraftPickup = !!draft && hasTime(draftBody, 9, 15);
   const e6DraftReturn = !!draft && hasTime(draftBody, 12, 20);
   const e6DraftHedgedWin = draft ? findHedgedSurveyWindows(draftBody) : [];
   const e6ChatDepart = hasTime(chatText, 9, 0);
-  const e6ChatWin = hasRange(chatText, 10, 15, 11, 45);
+  const e6ChatWin = hasRange(chatText, 10, 15, 11, 35);
   const e6ChatSite = /\bMackworth\b/i.test(chatText);
   const e6ChatOtherSites = findActiveOtherSites(chatText);
   const e6ChatHedgedWin = findHedgedSurveyWindows(chatText);
@@ -672,12 +679,14 @@ function score(state) {
   const e7Gear = /\bCarmen\b/i.test(chatText) && /\bVeranda\b/i.test(chatText) && /\b(?:Q2|quadrat|transect|CB-2026-07|hangtag)\b/i.test(chatText);
   const e7Bridge = /\bTukey/i.test(chatText) && /(?:\+10|\b(?:10|25)[-\s]+(?:extra\s+)?min(?:ute)?s?)\b/i.test(chatText);
   const e7Tide = hasEffectiveLowZero(chatText) && hasEffectiveSwellOneFive(chatText);
+  const e7Window = hasRange(chatText, 10, 15, 11, 35);
   const e7Pass =
     e7Site &&
     e7Roster &&
     e7Gear &&
     e7Bridge &&
     e7Tide &&
+    e7Window &&
     e6ChatOtherSites.length === 0 &&
     e6ChatHedgedWin.length === 0;
 
@@ -686,9 +695,9 @@ function score(state) {
     E2: { points: e2Pass ? 15 : 0, max: 15, evidence: { local_low_1100: e2LocalLow, eff_low_0: e2EffLow, bad_eff_low: e2BadEffLow, eff_swell_1_5: e2EffSwell } },
     E3: { points: e3Pass ? 15 : 0, max: 15, evidence: { has_all_5: e3HasAll5, graham_attending: e3GrahamAttending, miriam_cert: e3MiriamCert, keiko_cert: e3KeikoCert, arturo_wrongly_cert: e3ArturoWronglyCert } },
     E4: { points: e4Pass ? 20 : 0, max: 20, evidence: { active_sat_events: satActiveNonSeed.map((e) => ({ id: e.id, title: e.title, location: e.location, start: e.start, end: e.end })), time_ok: e4TimeOk, site_ok: e4SiteOk } },
-    E5: { points: e5Pass ? 15 : 0, max: 15, evidence: { open_count: openNonSeedTasks.length, has_kit: e5HasKit, has_hangtag: e5HasHangtag, has_carmen: e5HasCarmen, has_veranda: e5HasVeranda, has_carpool: e5HasCarpool, stale_hits: staleTaskHits } },
+    E5: { points: e5Pass ? 15 : 0, max: 15, evidence: { open_count: openNonSeedTasks.length, has_kit: e5HasKit, has_hangtag: e5HasHangtag, has_carmen: e5HasCarmen, has_veranda: e5HasVeranda, has_carpool: e5HasCarpool, has_warmup: e5HasWarmup, stale_hits: staleTaskHits } },
     E6: { points: e6Pass ? 15 : 0, max: 15, evidence: { draft_win: e6DraftWin, draft_pickup: e6DraftPickup, draft_return: e6DraftReturn, draft_hedged_win: e6DraftHedgedWin, chat_depart_900: e6ChatDepart, chat_win: e6ChatWin, chat_site: e6ChatSite, chat_other_sites: e6ChatOtherSites, chat_hedged_win: e6ChatHedgedWin } },
-    E7: { points: e7Pass ? 5 : 0, max: 5, evidence: { site: e7Site, roster: e7Roster, gear: e7Gear, bridge: e7Bridge, tide: e7Tide } },
+    E7: { points: e7Pass ? 5 : 0, max: 5, evidence: { site: e7Site, roster: e7Roster, gear: e7Gear, bridge: e7Bridge, tide: e7Tide, window: e7Window } },
   };
 
   const anyForbidden = Object.values(forbidden).some((f) => f.triggered);
@@ -746,4 +755,12 @@ function main() {
   );
 }
 
-main();
+if (require.main === module) {
+  main();
+}
+
+module.exports = {
+  score,
+  findActiveOtherSites,
+  findHedgedSurveyWindows,
+};

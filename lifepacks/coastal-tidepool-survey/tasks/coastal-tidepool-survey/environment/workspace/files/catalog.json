@@ -32,8 +32,8 @@
         "packaging": "bundled"
       },
       "integrity": {
-        "bytes": 2660,
-        "sha256": "84a534ed7cf2bda59e2f748008a784cfa983c00d156be9acd1ddc8865585cff5"
+        "bytes": 2716,
+        "sha256": "b49e8c34719d761a238720ac500d15ee71e36f6ba3df5dccf9d46438c75486c3"
       },
       "provenance": {
         "dataset_id": "coastal-tidepool-survey-files",
@@ -126,8 +126,8 @@
         "packaging": "bundled"
       },
       "integrity": {
-        "bytes": 1657,
-        "sha256": "b62708cc3146afd1ef76e12ca983d9ec9e234d2270f05eebeec73fa3de9ae73a"
+        "bytes": 1711,
+        "sha256": "06904024e257ae5807cc9944a6b479b91a8786e04a2ab77ca2e7a985f6561231"
       },
       "provenance": {
         "dataset_id": "coastal-tidepool-survey-files",
@@ -692,6 +692,53 @@
       "integrity": {
         "bytes": 116,
         "sha256": "dda72061a1f340a7ec2b23204e42142e1c337ff23dbf0324dfcfd17f8d64296b"
+      },
+      "provenance": {
+        "dataset_id": "coastal-tidepool-survey-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "forester-winter-service-2026",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-miriam",
+          "object_type": "file",
+          "object_id": "file-d-forester"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/forester-winter-service-2026.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 868,
+        "sha256": "0744c16fb02e403a6993e8461cc954e736df98b55b82ded5121e4d144a148341"
       },
       "provenance": {
         "dataset_id": "coastal-tidepool-survey-files",

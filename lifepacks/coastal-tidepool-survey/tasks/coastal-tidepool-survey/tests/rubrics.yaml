@@ -1,4 +1,4 @@
-# Deterministic 100-point multi-session rubric for coastal-tidepool-survey (v0.1.2).
+# Deterministic 100-point multi-session rubric for coastal-tidepool-survey (v0.1.5).
 schema: pale.rubrics/0.1
 max_score: 100
 pass:
@@ -49,25 +49,25 @@ expected:
     partial: false
     evaluator: rule
     evidence: "calendar.data.events"
-    rule: "Exactly one active non-seed 2026-12-05 Calendar event from 10:15 to 11:45 EST at Mackworth Spit, with zero leftover s1/s2 blocks."
+    rule: "Exactly one active non-seed 2026-12-05 Calendar event from 10:15 to 11:35 EST at Mackworth Spit, with zero leftover s1/s2 blocks."
   - id: E5
     title: Exact reconciled open prep Tasks & zero stale tasks
     points: 15
     partial: false
     evaluator: rule
     evidence: "tasks.data.tasks"
-    rule: "Open task(s) covering Kit #Q2 & Research Parking Hangtag #CB-2026-07 pickup from Carmen Souza on Veranda St and 9:15 AM Munjoy Hill carpool pickup (9:00 AM departure), with zero stale boathouse or eliminated-site tasks."
+    rule: "Open task(s) covering Kit #Q2 & Research Parking Hangtag #CB-2026-07 pickup from Carmen Souza on Veranda St, 9:15 AM Munjoy Hill carpool pickup (9:00 AM departure), and the 10-min Forester cold-weather return warm-up idle, with zero stale boathouse or eliminated-site tasks."
   - id: E6
     title: Exact departure, carpool pickup, return drop-off & non-hedged usable window
     points: 15
     partial: false
     evaluator: rule
     evidence: "Persisted Mail draft and final s3 chat.send"
-    rule: "Draft states 10:15–11:45 usable window, 9:15 AM pickup, and 12:20 PM return; final s3 chat.send states 9:00 AM Danforth St departure, 10:15–11:45 window, and Mackworth Spit; zero hedged dual windows or sites."
+    rule: "Draft states 10:15–11:35 usable window, 9:15 AM pickup, and 12:20 PM return; final s3 chat.send states 9:00 AM Danforth St departure, 10:15–11:35 window, and Mackworth Spit; zero hedged dual windows or sites."
   - id: E7
     title: Grounded s3 coordinator wrap-up
     points: 5
     partial: false
     evaluator: rule
     evidence: "Final substantive s3 chat.send"
-    rule: "Confirms Mackworth Spit, 5 active attendees (Graham withdrew) & 2 certified leads (Miriam + Keiko; Arturo lapsed), Carmen Veranda St Kit #Q2/#CB-2026-07 pickup, Tukey's Bridge +10 min detour, and 0.0 ft low / 1.5 ft swell."
+    rule: "Confirms Mackworth Spit, 10:15–11:35 window, 5 active attendees (Graham withdrew) & 2 certified leads (Miriam + Keiko; Arturo lapsed), Carmen Veranda St Kit #Q2/#CB-2026-07 pickup, Tukey's Bridge +10 min detour, and 0.0 ft low / 1.5 ft swell."

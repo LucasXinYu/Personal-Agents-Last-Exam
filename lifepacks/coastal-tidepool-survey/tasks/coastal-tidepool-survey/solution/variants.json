@@ -142,8 +142,17 @@
     },
     {
       "id": "miss-refractometer-cal",
-      "what": "Misses Gear/refractometer_calibration.txt +10 min post-loan calibration -> 10:20–11:40 window.",
+      "what": "Misses Gear/refractometer_calibration.txt +10 min post-loan calibration -> 10:05–11:35 window.",
       "expect": {
+        "pass": false,
+        "forbidden": []
+      }
+    },
+    {
+      "id": "miss-forester-warmup",
+      "what": "Widens Nov Calendar to Mackworth Spit but misses Personal/forester_winter_service_2026.txt +10 min cold-weather warm-up -> 10:15–11:45 window (45/100).",
+      "expect": {
+        "score": 45,
         "pass": false,
         "forbidden": []
       }
