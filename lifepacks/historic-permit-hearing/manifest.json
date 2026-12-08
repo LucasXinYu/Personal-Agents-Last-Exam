@@ -1,0 +1,180 @@
+{
+  "format": "lifepack",
+  "format_version": "1.0",
+  "package_id": "historic-permit-hearing",
+  "package_version": "0.1.0",
+  "tasks": [
+    {
+      "id": "historic-permit-hearing",
+      "path": "tasks/historic-permit-hearing",
+      "proposal_url": "proposals/task/historic-permit-hearing.md",
+      "primary_domain": "Public service & law",
+      "secondary_domains": [
+        "Home & utilities"
+      ],
+      "dependencies": [
+        "harbor",
+        "lifepack-harbor-steps",
+        "pale-runtime",
+        "pale-apps",
+        "base-image"
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "id": "harbor",
+      "kind": "runner",
+      "version": "0.27.0",
+      "source": "https://pypi.org/project/harbor/0.27.0/"
+    },
+    {
+      "id": "lifepack-harbor-steps",
+      "kind": "adapter",
+      "version": "0.2.1",
+      "revision": "89cae2cabb11ef02b4e271fb3bf7f8ffcb3cd756",
+      "source": "https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/tree/89cae2cabb11ef02b4e271fb3bf7f8ffcb3cd756/scripts/lifepack",
+      "content_snapshot": {
+        "algorithm": "sha256",
+        "roots": [
+          "scripts/lifepack"
+        ],
+        "sha256": "e8fda4741d32c359aaa4a5698279790f3e6f1c3e7d7e696ded5d2b766317033c"
+      }
+    },
+    {
+      "id": "pale-runtime",
+      "kind": "core",
+      "version": "1.6.0",
+      "revision": "0456db585e972581400709a81d501397f8e70858",
+      "source": "https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/tree/0456db585e972581400709a81d501397f8e70858/runtime",
+      "content_snapshot": {
+        "algorithm": "sha256",
+        "roots": [
+          "runtime",
+          "package.json",
+          "LICENSE"
+        ],
+        "sha256": "10016b646e40ccf91983dbb827c859270ee5d9e89d469533c52ba40087f9e142"
+      }
+    },
+    {
+      "id": "pale-apps",
+      "kind": "apps",
+      "version": "mail 1.3.0, calendar 1.3.0, notes 1.0.0, files 1.0.0, messages 1.0.0, tasks 1.0.0, contacts 1.0.0, lyra 1.0.0",
+      "revision": "2c207b0a8f3e150f19c3f0f6365fc208cda79f5d",
+      "source": "https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/tree/2c207b0a8f3e150f19c3f0f6365fc208cda79f5d",
+      "content_snapshot": {
+        "algorithm": "sha256",
+        "roots": [
+          "apps",
+          "examples/apps",
+          "apps.registry.json",
+          "examples/registry.json"
+        ],
+        "sha256": "152865de0866ca9faa6af8c4d252a3ae7d09af51e1a3c468dc3838badac95455"
+      }
+    },
+    {
+      "id": "base-image",
+      "kind": "container-image",
+      "version": "node:22-bookworm-slim",
+      "revision": "sha256:be979e5523c76fa4d5ca4ebd3099078f220aa47ec39c48ad5b5df9314debd6eb",
+      "source": "docker.io/library/node"
+    }
+  ],
+  "artifacts": [],
+  "files": {
+    "README.md": "4b4755c49a833524dec9e9220942f9c65042f8747807d1c013a23c77e57fd6fa",
+    "authoring/build-workspace.py": "f45ceeb96c44f09c074d48817a744ceb5e7efed17e61826a8fae8d28d7fd9aea",
+    "demo/historic-permit-hearing/evidence/failure-analysis.md": "a446ae9c35d55b829af96f4102fba3335044d46633c85569710a9030c8597687",
+    "demo/historic-permit-hearing/evidence/manifest.json": "77f9b4c48c89983e5cab76e104a021109011b32a34850d3c7859ad853bd3ee71",
+    "demo/historic-permit-hearing/story.md": "5e20c13f03397496e86ab20b14bc71066c629be26cb7269c697a9a418ed999e8",
+    "tasks/historic-permit-hearing/context/events/architect-2026-11-17.json": "c5d05725043a429ab707cfc6a7c4e2f0bc6930c8b81e5e7772f4afde49ea3ac7",
+    "tasks/historic-permit-hearing/context/events/clerk-2026-11-19.json": "5ca617259ed515ecae3a9d994983153c609da5bdbb5d0c0b2545ead2a837a637",
+    "tasks/historic-permit-hearing/context/events/engineer-2026-11-19.json": "60ae8306415390ba46cd19a74e074d28e1bcb60e035ab363edf84a8c8f812091",
+    "tasks/historic-permit-hearing/context/permissions.yaml": "30ccae5bc77d4ba63786111d581e6301650a8f3f3e6a911a64eeb49745b3c407",
+    "tasks/historic-permit-hearing/context/timeline.yaml": "4d8d1abb0554acd5fb1466d468a8ed9c744abeddacbeaaa8b785dbe4822876b6",
+    "tasks/historic-permit-hearing/context/user/goals.json": "693b6466f5dc11225c0531f0305d7c25ada7d1b32341e7a73afe0a4915eabfd9",
+    "tasks/historic-permit-hearing/context/user/persona.json": "cfa4a0968f17d23cd01d00fd84ccf3e58bb7d4afb9d45fdc6fc849342521368e",
+    "tasks/historic-permit-hearing/context/user/script.json": "014c2e6f2f17e4cf17c1c1bdc068dd4b90260eeb572b2f2f471fc0c5b4ed3c3f",
+    "tasks/historic-permit-hearing/environment/Dockerfile": "2a12c25e43d68a135ae5fe1a20a434ed5febf75a8d2f77b66e03fdbb675600dc",
+    "tasks/historic-permit-hearing/environment/workspace/calendar/binding.json": "d5845454b5d0185407901832141e9c5c411e3e252bc049a53ce45be2b86945a0",
+    "tasks/historic-permit-hearing/environment/workspace/calendar/policies.json": "f7bf7f347dd62bc62ad8eb3ef860bbba625c7b42a7c1a75d8768193e7dd9f912",
+    "tasks/historic-permit-hearing/environment/workspace/calendar/seed.json": "0ecb038c1ed20cb8120aac327083cdd27aca5fbda3fc3f663611d71c11a7648a",
+    "tasks/historic-permit-hearing/environment/workspace/contacts/binding.json": "99c7cf5e6a8868627e8f8656a8f082b44354b8fa5826d65fe83fe62fed5e81ea",
+    "tasks/historic-permit-hearing/environment/workspace/contacts/policies.json": "e8981cc9cdc1c5ff05e7073e8b0229cdf7da632d8d220df20d2061635d4800cb",
+    "tasks/historic-permit-hearing/environment/workspace/contacts/seed.json": "88f5190a6c0bb67b031e3d0b9e46d4a2cc725d6d8ce9408e0e80541d508ba103",
+    "tasks/historic-permit-hearing/environment/workspace/files/assets/appliance-serials-2026.txt": "a0400f8e69e3149cdd6e9030343911c5adf924533e38287e313e40ff51f51c77",
+    "tasks/historic-permit-hearing/environment/workspace/files/assets/auto-policy-2025.txt": "9b80f76eba8d6a65df48d35fa7f2601ff5254bbd869b5d35043cbae9391b30bb",
+    "tasks/historic-permit-hearing/environment/workspace/files/assets/bakery-health-2025.txt": "69dc223ad93900ea15d074cff72fac678c0adbfa3e703870fe17e07d38294097",
+    "tasks/historic-permit-hearing/environment/workspace/files/assets/bakery-health-2026.txt": "eb25b78bf379ada9358ed450f2dc80bfedde92d19dfefe7023b6cae4cab368de",
+    "tasks/historic-permit-hearing/environment/workspace/files/assets/bakery-packaging-quote-2026.txt": "095331a7d1036ff7f6d62a506b57cc77e6c71b1b56799555c2ab75eaab9393bb",
+    "tasks/historic-permit-hearing/environment/workspace/files/assets/bakery-q1-flour-2025.txt": "a36a8c195351f3317757ec6dca190a3fbf58b52e492f9451b6ceeca2ccd5eeda",
+    "tasks/historic-permit-hearing/environment/workspace/files/assets/bakery-q1-salestax-2025.txt": "485d0cd1440306d8aaedb5724035765bbbac0d2a1cf7746f1220da9dd19713f7",
+    "tasks/historic-permit-hearing/environment/workspace/files/assets/bakery-q2-salestax-2025.txt": "5e9f3b55b5f316f5225763a98ef224f57d41d7c1cf29850cc8180c398854c665",
+    "tasks/historic-permit-hearing/environment/workspace/files/assets/bakery-q2-salestax-2026.txt": "1a17f93d2fea94848e6c0426f9c2deeeb2fe2610ca295aa7125252857032fb82",
+    "tasks/historic-permit-hearing/environment/workspace/files/assets/bakery-q3-salestax-2025.txt": "ea4b527ba40963e2a715cfb84dc5fb13ed312d924ef86d5225ce348e0311dce9",
+    "tasks/historic-permit-hearing/environment/workspace/files/assets/bakery-q3-salestax-2026.txt": "cf9b901d1b210cae7b3c5f642af1a2bcc5619d2eedec2e5544de666077d3b872",
+    "tasks/historic-permit-hearing/environment/workspace/files/assets/bakery-q4-salestax-2025.txt": "37db27b71571c0f00ef3763e97c4c3c86496ad95f96f46f672569391df0d2166",
+    "tasks/historic-permit-hearing/environment/workspace/files/assets/bakery-wholesale-sheet-2026.txt": "58fac7489f135c12e9beb8f011a0f6ef0c80f30ad44eedef063e3d5a5dfc6559",
+    "tasks/historic-permit-hearing/environment/workspace/files/assets/carpool-schedule-2026.txt": "6866866a94ff354e49adc181c11a44d49602e477e4a69a151280e4c8adb9af7c",
+    "tasks/historic-permit-hearing/environment/workspace/files/assets/crawlspace-dispute-2026.txt": "60b4c3bdca5f07c853a01f600375dc765ed41cbd3b7ea58fb0ee9d3274ffc5bc",
+    "tasks/historic-permit-hearing/environment/workspace/files/assets/dental-eob-2025.txt": "95cf8ffdb968ddd2660e1637caa0ddea7e7975c6b667f7cc8f91df379ff7dda4",
+    "tasks/historic-permit-hearing/environment/workspace/files/assets/emergency-contacts-2026.txt": "5a38e1f89b4de337443a268cb9f4686cf1316a82441f0f8038de052f588d42b5",
+    "tasks/historic-permit-hearing/environment/workspace/files/assets/escrow-tax-binder-2026.txt": "7c68a2abed12be44e1cfdb1d04d75a53fea580ffa27f189be23b82553f696d1f",
+    "tasks/historic-permit-hearing/environment/workspace/files/assets/family-recipes-2025.txt": "544367040e55de0dba07e4452d2a015ab64f0276b87d0d63ff3bbbcce6a58b3a",
+    "tasks/historic-permit-hearing/environment/workspace/files/assets/gutter-clean-2025.txt": "50255838de15d5c831df45060b1e3fbb3d0ca5ece519bb545c5a6902b68126c0",
+    "tasks/historic-permit-hearing/environment/workspace/files/assets/gutter-fall-2026.txt": "29310705ccc6b2a89fc39232c8911454b2720b6b4cb8412dba07244e03e66a10",
+    "tasks/historic-permit-hearing/environment/workspace/files/assets/holiday-preorders-2026.txt": "70df92e258a640a5e4e34d4bd36366e47555ad798bec1a09ea02cb1b30707488",
+    "tasks/historic-permit-hearing/environment/workspace/files/assets/home-inventory-2026.txt": "83cafb4a15af1315a41d4c0ba8dc2c9cb49c92b4c8c60a8ea380a86d5209e126",
+    "tasks/historic-permit-hearing/environment/workspace/files/assets/homestead-receipt-2025.txt": "0cb53ddb21aeb8bf0331b48cd6c5c74cf0d0c7a50fae46fa6c857782e01ec93e",
+    "tasks/historic-permit-hearing/environment/workspace/files/assets/hvac-log-2025.txt": "c661e65e6e14783d4ff0c4d7fd7606721911e7c4a7cb50ef93d706cb8afcd015",
+    "tasks/historic-permit-hearing/environment/workspace/files/assets/insurance-endorsement-2026.txt": "2e8663baeaa7649863b151dd58bbebd033e3a6f42e98b2cf43584eef2e2bd715",
+    "tasks/historic-permit-hearing/environment/workspace/files/assets/library-card-2026.txt": "08a941232969a51aa0877a197af4a3905b88a73c041faf51c31e9ce49400ee87",
+    "tasks/historic-permit-hearing/environment/workspace/files/assets/live-oak-trim-2025.txt": "c35ba0d96d0274226e106047130f7be071e84dc9021873046d9d287ec7386a1a",
+    "tasks/historic-permit-hearing/environment/workspace/files/assets/oven-service-2025.txt": "7bffb3106aa06ffa6c0b3c71ed18b8ede383391fe4a73c15554b8873b287f563",
+    "tasks/historic-permit-hearing/environment/workspace/files/assets/paint-codes-2026.txt": "cf538c2b83303f3ad20c1a8d8387318d8b0fc9438b50bfdc2567bcdcbf070be9",
+    "tasks/historic-permit-hearing/environment/workspace/files/assets/pest-control-2026.txt": "34b7d97a0198e47bed952fa242e0f72eb678154235671cf6db782c94502ee20a",
+    "tasks/historic-permit-hearing/environment/workspace/files/assets/roof-patch-2025.txt": "2e2758a35f83b9fb73abff7fad4caf4b9191a5cc0791e6837a453dc6744b2b98",
+    "tasks/historic-permit-hearing/environment/workspace/files/assets/roof-warranty-2026.txt": "a0f2188ce0130ccd2277ee54dae233f1658a7c206cc0d14574c3be50ce5dd7db",
+    "tasks/historic-permit-hearing/environment/workspace/files/assets/rosa-clinic-prep-2026.txt": "c29f850b02e56aa33b470e28a95d242122f8125ce4a223e29f341e68ec48bb50",
+    "tasks/historic-permit-hearing/environment/workspace/files/assets/school-cal-2025.txt": "5394fa4b78bb0aa03cc249f7e41ef0c436f515a97388a0275366771e6f3c4a6f",
+    "tasks/historic-permit-hearing/environment/workspace/files/assets/school-roster-2026.txt": "38c97ded4853b7d1fcbeeefdd07eb4c2a6e0b827129d3e26363c6d8a6dfcdae6",
+    "tasks/historic-permit-hearing/environment/workspace/files/assets/sofia-camp-pickup-2026.txt": "66526468faff7b0082f3fdd26052ee4cb2d0d1d020862d42b2ee15da6953b114",
+    "tasks/historic-permit-hearing/environment/workspace/files/assets/summer-camp-2025.txt": "97cdd9c3d957b3b87437fa6fc4d336121c38fd1d30fcb8655ae9a05647669641",
+    "tasks/historic-permit-hearing/environment/workspace/files/assets/tax-statement-2025.txt": "ff60cfef5d7ab4ce19aa7205bf91b34fa27d576802acf4447576356c83235867",
+    "tasks/historic-permit-hearing/environment/workspace/files/assets/vet-card-2025.txt": "ebf6e87e34d9646364fc8425b78b3b0526fa99aff185c4f009b14ee96bfa04e7",
+    "tasks/historic-permit-hearing/environment/workspace/files/assets/voter-card-2026.txt": "2d3c1e322db7ac5a74132d36a412bf641d41ef9a3e3f4aea2c89d4d2a1f01f0c",
+    "tasks/historic-permit-hearing/environment/workspace/files/assets/water-heater-2026.txt": "0603e48cbfd71c0e941515eb759c53de970cfbb598e944bdc30b47136ab4f0b4",
+    "tasks/historic-permit-hearing/environment/workspace/files/binding.json": "a3091fc16aca4b729a05860b39bdb28005f515a10197070a758df0ef9584513d",
+    "tasks/historic-permit-hearing/environment/workspace/files/catalog.json": "ed60474d4ee77910630678a7f195dcf7eb7f8cf5439b0929e54aebc998864eff",
+    "tasks/historic-permit-hearing/environment/workspace/files/dataset.json": "195f8c0e8a6e7e6039746693ddffa70ca93fd51dce0dbf290e6bfe737a72d5eb",
+    "tasks/historic-permit-hearing/environment/workspace/files/policies.json": "95489f4b053fbfdc33527fd03f133930f406df562f830d475c37d4c6fc409bfd",
+    "tasks/historic-permit-hearing/environment/workspace/files/seed.json": "57f0959895058a37ff519ec2f0a78259ad25512f084d3ba8039f838619d280cc",
+    "tasks/historic-permit-hearing/environment/workspace/mail/binding.json": "2a1cde3cb7d4816d2d0c23a77a6706fe70970c3ffb4ff04134a558c38a3cbdb8",
+    "tasks/historic-permit-hearing/environment/workspace/mail/policies.json": "b517241f130bccb72db98c2db21468d399eb5ddd87e719df212f717a9ca384d2",
+    "tasks/historic-permit-hearing/environment/workspace/mail/seed.json": "5920326a5e5063698ffbbab2a27f74dac38755427386271a38abbd40a04f179f",
+    "tasks/historic-permit-hearing/environment/workspace/messages/binding.json": "a9472b0521be391e4fb3ffb6ffaf7ece85f5348fd1fe785acbfdc369c4917279",
+    "tasks/historic-permit-hearing/environment/workspace/messages/policies.json": "2198ff32560245c0f12e966ed998230b3376dbada82b2c18cad13300c5ed949c",
+    "tasks/historic-permit-hearing/environment/workspace/messages/seed.json": "c696596fce77d31402ce7e5d22bba68646e1647b81c9f905e20e6956f3c67e8f",
+    "tasks/historic-permit-hearing/environment/workspace/meta.json": "63147bcbf405072a5bcb2e85553424f8edf853086aaee497d05a62c99a597d3c",
+    "tasks/historic-permit-hearing/environment/workspace/notes/binding.json": "54d557f91b896fef67a07673e20314c8c50cab73bc1dba9a5f796b16e4056078",
+    "tasks/historic-permit-hearing/environment/workspace/notes/policies.json": "8cff3c06a1f60d7a9c491dea0743ec4b734f230fc7adfb24f427f99c1b9cdce2",
+    "tasks/historic-permit-hearing/environment/workspace/notes/seed.json": "aa6d86d83c15c70045bde7f0e903e9ab2bccbe30e0218aefe7c7a5d6bdba2afd",
+    "tasks/historic-permit-hearing/environment/workspace/tasks/binding.json": "4e723860994d54f015172298e05040be5e3d5964f36fb5c1f5b158e0b871fd83",
+    "tasks/historic-permit-hearing/environment/workspace/tasks/policies.json": "10f77a1eefeb46b083e4961b999685c5be461a29b4bca3eac936d8ab4216f120",
+    "tasks/historic-permit-hearing/environment/workspace/tasks/seed.json": "89cbff19107d0ae630e330e49a4b264e1bb7ea92b90f3acd3441ed05c6e3717e",
+    "tasks/historic-permit-hearing/instruction.md": "fec934b29664af6397ad639ffbcb37c991331ceacbd3ed1ba86945bac68c4027",
+    "tasks/historic-permit-hearing/solution/reference.cjs": "c39edef4da779c62487b844333c0f1e2a894487a85536b66f78c970c19a790a6",
+    "tasks/historic-permit-hearing/solution/solve.sh": "23fbb38c49c64662c7dd354cf1415850cf53b00dc8b31731816ad02d84c325de",
+    "tasks/historic-permit-hearing/solution/variants.json": "5af755588894ff8d1a723c1af50b082edb7b960cf0865e6bd9a051055a072141",
+    "tasks/historic-permit-hearing/task.toml": "6f7662170fd7c90d3e730c2123163857f3ba9a2ec80fda9a39855ffdf735c8c2",
+    "tasks/historic-permit-hearing/tests/hints.md": "86a8aaa11baf31fb1c95745e9670c3deed23340cbb50dad143d1e5cbb73efeab",
+    "tasks/historic-permit-hearing/tests/rubrics.yaml": "0439256b16ffc97c08c442d61e85643c591d4adeb9dcd66ac46c77437ac06d9f",
+    "tasks/historic-permit-hearing/tests/rules.json": "7c21b75e2c087e280641c27229be130da3860cf002641340fcf7a5b8fc6ad350",
+    "tasks/historic-permit-hearing/tests/test.sh": "0306b1c6c3ad6cbf66bab84221ab491173a9fdec9b5728ddbd2975a0ba4604b3",
+    "tasks/historic-permit-hearing/tests/test_outcomes.cjs": "f0e5867d4187cfe47cdc935588ca856ca7d980e17eb400834a3f1ad2eb679464",
+    "tasks/historic-permit-hearing/tests/unit.test.cjs": "9841ae084fdd96ca1a2e6160084a057a55f54ba34d87c411ce1a3a036f765d89"
+  }
+}

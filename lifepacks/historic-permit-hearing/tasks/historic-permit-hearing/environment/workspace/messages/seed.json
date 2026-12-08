@@ -1,0 +1,2428 @@
+{
+  "account_id": "messages-elena",
+  "owner_person_id": "person-elena-morales",
+  "conversations": [
+    {
+      "id": "conv-mateo",
+      "title": "Mateo Morales",
+      "participant_ids": [
+        "person-elena-morales",
+        "person-mateo-morales"
+      ],
+      "archived": false
+    },
+    {
+      "id": "conv-nadia",
+      "title": "Nadia Alvarez (Bakehouse)",
+      "participant_ids": [
+        "person-elena-morales",
+        "person-nadia-alvarez"
+      ],
+      "archived": false
+    },
+    {
+      "id": "conv-laura",
+      "title": "Laura Garza (Carpool & Ceramics)",
+      "participant_ids": [
+        "person-elena-morales",
+        "person-laura-garza"
+      ],
+      "archived": false
+    },
+    {
+      "id": "conv-derek",
+      "title": "Derek Holt (Hill Country Flour)",
+      "participant_ids": [
+        "person-elena-morales",
+        "person-derek-holt"
+      ],
+      "archived": false
+    },
+    {
+      "id": "conv-marcus",
+      "title": "Marcus Chen",
+      "participant_ids": [
+        "person-elena-morales",
+        "person-marcus-chen"
+      ],
+      "archived": false
+    },
+    {
+      "id": "conv-arthur",
+      "title": "Arthur Pendleton",
+      "participant_ids": [
+        "person-elena-morales",
+        "person-arthur-pendleton"
+      ],
+      "archived": false
+    }
+  ],
+  "messages": [
+    {
+      "id": "msg-mateo-rx-1",
+      "account_id": "messages-elena",
+      "created_at": "2026-10-28T18:40:00-05:00",
+      "updated_at": "2026-10-28T18:40:00-05:00",
+      "history": [
+        {
+          "at": "2026-10-28T18:40:00-05:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-mateo",
+      "author_person_id": "person-mateo-morales",
+      "text": "Hey sis - Mom's outpatient knee clinic just locked in her follow-up discharge check for Tuesday, November 24. Can you cover her post-op prescription pickup at the compounding pharmacy and drive her home from St. David's North between 12:30 PM and 3:30 PM? I have a client site audit in San Antonio that whole afternoon.",
+      "sent_at": "2026-10-28T18:40:00-05:00",
+      "received_at": "2026-10-28T18:40:00-05:00",
+      "read_by": [
+        "person-elena-morales",
+        "person-mateo-morales"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-mateo-rx-2",
+      "account_id": "messages-elena",
+      "created_at": "2026-10-28T18:45:00-05:00",
+      "updated_at": "2026-10-28T18:45:00-05:00",
+      "history": [
+        {
+          "at": "2026-10-28T18:45:00-05:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-mateo",
+      "author_person_id": "person-elena-morales",
+      "text": "Locked in on my side - I'll handle Mom's post-op prescription pickup and ride home on Tuesday, November 24 from 12:30 PM to 3:30 PM. Don't worry about rushing back from San Antonio.",
+      "sent_at": "2026-10-28T18:45:00-05:00",
+      "received_at": "2026-10-28T18:45:00-05:00",
+      "read_by": [
+        "person-elena-morales"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-arthur-oak-1",
+      "account_id": "messages-elena",
+      "created_at": "2026-03-28T11:15:00-05:00",
+      "updated_at": "2026-03-28T11:15:00-05:00",
+      "history": [
+        {
+          "at": "2026-03-28T11:15:00-05:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-arthur",
+      "author_person_id": "person-arthur-pendleton",
+      "text": "Hi Elena, quick neighborhood note: city forestry crews are trimming street-edge live oaks on Cedar Bend next Tuesday morning.",
+      "sent_at": "2026-03-28T11:15:00-05:00",
+      "received_at": "2026-03-28T11:15:00-05:00",
+      "read_by": [
+        "person-elena-morales",
+        "person-arthur-pendleton"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-arthur-oak-2",
+      "account_id": "messages-elena",
+      "created_at": "2026-03-28T11:40:00-05:00",
+      "updated_at": "2026-03-28T11:40:00-05:00",
+      "history": [
+        {
+          "at": "2026-03-28T11:40:00-05:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-arthur",
+      "author_person_id": "person-elena-morales",
+      "text": "Thanks for the heads-up, Arthur - I'll move my car off the curb before 8 AM.",
+      "sent_at": "2026-03-28T11:40:00-05:00",
+      "received_at": "2026-03-28T11:40:00-05:00",
+      "read_by": [
+        "person-elena-morales"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-marcus-key-1",
+      "account_id": "messages-elena",
+      "created_at": "2026-11-13T16:20:00-06:00",
+      "updated_at": "2026-11-13T16:20:00-06:00",
+      "history": [
+        {
+          "at": "2026-11-13T16:20:00-06:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-marcus",
+      "author_person_id": "person-marcus-chen",
+      "text": "Hey Elena, is the side gate unlocked for Tuesday morning's probe opening?",
+      "sent_at": "2026-11-13T16:20:00-06:00",
+      "received_at": "2026-11-13T16:20:00-06:00",
+      "read_by": [
+        "person-elena-morales",
+        "person-marcus-chen"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-marcus-key-2",
+      "account_id": "messages-elena",
+      "created_at": "2026-11-13T16:28:00-06:00",
+      "updated_at": "2026-11-13T16:28:00-06:00",
+      "history": [
+        {
+          "at": "2026-11-13T16:28:00-06:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-marcus",
+      "author_person_id": "person-elena-morales",
+      "text": "Yes, side latch is unlocked and I'll leave the porch light on before heading to the kitchen.",
+      "sent_at": "2026-11-13T16:28:00-06:00",
+      "received_at": "2026-11-13T16:28:00-06:00",
+      "read_by": [
+        "person-elena-morales"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-001",
+      "account_id": "messages-elena",
+      "created_at": "2025-01-06T10:09:00-06:00",
+      "updated_at": "2025-01-06T10:09:00-06:00",
+      "history": [
+        {
+          "at": "2025-01-06T10:09:00-06:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-laura",
+      "author_person_id": "person-laura-garza",
+      "text": "Sofia finished glazing her cobalt mug at ceramics club (#1) - see you at pickup! [Jan 06, 2025]",
+      "sent_at": "2025-01-06T10:09:00-06:00",
+      "received_at": "2025-01-06T10:09:00-06:00",
+      "read_by": [
+        "person-elena-morales",
+        "person-laura-garza"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-002",
+      "account_id": "messages-elena",
+      "created_at": "2025-01-13T11:18:00-06:00",
+      "updated_at": "2025-01-13T11:18:00-06:00",
+      "history": [
+        {
+          "at": "2025-01-13T11:18:00-06:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-derek",
+      "author_person_id": "person-derek-holt",
+      "text": "Pulling into the Maplewood alley with 8 sacks of stone-ground rye (run #2). [Jan 13, 2025]",
+      "sent_at": "2025-01-13T11:18:00-06:00",
+      "received_at": "2025-01-13T11:18:00-06:00",
+      "read_by": [
+        "person-elena-morales",
+        "person-derek-holt"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-003",
+      "account_id": "messages-elena",
+      "created_at": "2025-01-20T12:27:00-06:00",
+      "updated_at": "2025-01-20T12:27:00-06:00",
+      "history": [
+        {
+          "at": "2025-01-20T12:27:00-06:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-mateo",
+      "author_person_id": "person-mateo-morales",
+      "text": "Mom says bring an extra seeded loaf to Sunday supper (#3) if you have leftovers. [Jan 20, 2025]",
+      "sent_at": "2025-01-20T12:27:00-06:00",
+      "received_at": "2025-01-20T12:27:00-06:00",
+      "read_by": [
+        "person-elena-morales",
+        "person-mateo-morales"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-004",
+      "account_id": "messages-elena",
+      "created_at": "2025-01-27T13:36:00-06:00",
+      "updated_at": "2025-01-27T13:36:00-06:00",
+      "history": [
+        {
+          "at": "2025-01-27T13:36:00-06:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-nadia",
+      "author_person_id": "person-elena-morales",
+      "text": "Thanks Nadia - save two country boules for Barton Springs Coffee pickup (#4). [Jan 27, 2025]",
+      "sent_at": "2025-01-27T13:36:00-06:00",
+      "received_at": "2025-01-27T13:36:00-06:00",
+      "read_by": [
+        "person-elena-morales"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-005",
+      "account_id": "messages-elena",
+      "created_at": "2025-02-03T14:45:00-06:00",
+      "updated_at": "2025-02-03T14:45:00-06:00",
+      "history": [
+        {
+          "at": "2025-02-03T14:45:00-06:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-laura",
+      "author_person_id": "person-elena-morales",
+      "text": "On my way to the north kiln courtyard for Sofia's pickup (#5), traffic on Duval is light. [Feb 03, 2025]",
+      "sent_at": "2025-02-03T14:45:00-06:00",
+      "received_at": "2025-02-03T14:45:00-06:00",
+      "read_by": [
+        "person-elena-morales"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-006",
+      "account_id": "messages-elena",
+      "created_at": "2025-02-10T15:54:00-06:00",
+      "updated_at": "2025-02-10T15:54:00-06:00",
+      "history": [
+        {
+          "at": "2025-02-10T15:54:00-06:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-nadia",
+      "author_person_id": "person-nadia-alvarez",
+      "text": "Starter levain doubled right on time at 5:30 AM - batch #6 is in the deck oven. [Feb 10, 2025]",
+      "sent_at": "2025-02-10T15:54:00-06:00",
+      "received_at": "2025-02-10T15:54:00-06:00",
+      "read_by": [
+        "person-elena-morales",
+        "person-nadia-alvarez"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-007",
+      "account_id": "messages-elena",
+      "created_at": "2025-02-17T16:08:00-06:00",
+      "updated_at": "2025-02-17T16:08:00-06:00",
+      "history": [
+        {
+          "at": "2025-02-17T16:08:00-06:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-laura",
+      "author_person_id": "person-laura-garza",
+      "text": "Sofia finished glazing her cobalt mug at ceramics club (#7) - see you at pickup! [Feb 17, 2025]",
+      "sent_at": "2025-02-17T16:08:00-06:00",
+      "received_at": "2025-02-17T16:08:00-06:00",
+      "read_by": [
+        "person-elena-morales",
+        "person-laura-garza"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-008",
+      "account_id": "messages-elena",
+      "created_at": "2025-02-24T17:17:00-06:00",
+      "updated_at": "2025-02-24T17:17:00-06:00",
+      "history": [
+        {
+          "at": "2025-02-24T17:17:00-06:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-derek",
+      "author_person_id": "person-derek-holt",
+      "text": "Pulling into the Maplewood alley with 6 sacks of stone-ground rye (run #8). [Feb 24, 2025]",
+      "sent_at": "2025-02-24T17:17:00-06:00",
+      "received_at": "2025-02-24T17:17:00-06:00",
+      "read_by": [
+        "person-elena-morales",
+        "person-derek-holt"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-009",
+      "account_id": "messages-elena",
+      "created_at": "2025-03-03T18:26:00-06:00",
+      "updated_at": "2025-03-03T18:26:00-06:00",
+      "history": [
+        {
+          "at": "2025-03-03T18:26:00-06:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-mateo",
+      "author_person_id": "person-mateo-morales",
+      "text": "Mom says bring an extra seeded loaf to Sunday supper (#9) if you have leftovers. [Mar 03, 2025]",
+      "sent_at": "2025-03-03T18:26:00-06:00",
+      "received_at": "2025-03-03T18:26:00-06:00",
+      "read_by": [
+        "person-elena-morales",
+        "person-mateo-morales"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-010",
+      "account_id": "messages-elena",
+      "created_at": "2025-03-10T09:35:00-05:00",
+      "updated_at": "2025-03-10T09:35:00-05:00",
+      "history": [
+        {
+          "at": "2025-03-10T09:35:00-05:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-nadia",
+      "author_person_id": "person-elena-morales",
+      "text": "Thanks Nadia - save two country boules for Barton Springs Coffee pickup (#10). [Mar 10, 2025]",
+      "sent_at": "2025-03-10T09:35:00-05:00",
+      "received_at": "2025-03-10T09:35:00-05:00",
+      "read_by": [
+        "person-elena-morales"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-011",
+      "account_id": "messages-elena",
+      "created_at": "2025-03-17T10:44:00-05:00",
+      "updated_at": "2025-03-17T10:44:00-05:00",
+      "history": [
+        {
+          "at": "2025-03-17T10:44:00-05:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-laura",
+      "author_person_id": "person-elena-morales",
+      "text": "On my way to the north kiln courtyard for Sofia's pickup (#11), traffic on Duval is light. [Mar 17, 2025]",
+      "sent_at": "2025-03-17T10:44:00-05:00",
+      "received_at": "2025-03-17T10:44:00-05:00",
+      "read_by": [
+        "person-elena-morales"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-012",
+      "account_id": "messages-elena",
+      "created_at": "2025-03-24T11:53:00-05:00",
+      "updated_at": "2025-03-24T11:53:00-05:00",
+      "history": [
+        {
+          "at": "2025-03-24T11:53:00-05:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-nadia",
+      "author_person_id": "person-nadia-alvarez",
+      "text": "Starter levain doubled right on time at 5:30 AM - batch #12 is in the deck oven. [Mar 24, 2025]",
+      "sent_at": "2025-03-24T11:53:00-05:00",
+      "received_at": "2025-03-24T11:53:00-05:00",
+      "read_by": [
+        "person-elena-morales",
+        "person-nadia-alvarez"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-013",
+      "account_id": "messages-elena",
+      "created_at": "2025-03-31T12:07:00-05:00",
+      "updated_at": "2025-03-31T12:07:00-05:00",
+      "history": [
+        {
+          "at": "2025-03-31T12:07:00-05:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-laura",
+      "author_person_id": "person-laura-garza",
+      "text": "Sofia finished glazing her cobalt mug at ceramics club (#13) - see you at pickup! [Mar 31, 2025]",
+      "sent_at": "2025-03-31T12:07:00-05:00",
+      "received_at": "2025-03-31T12:07:00-05:00",
+      "read_by": [
+        "person-elena-morales",
+        "person-laura-garza"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-014",
+      "account_id": "messages-elena",
+      "created_at": "2025-04-07T13:16:00-05:00",
+      "updated_at": "2025-04-07T13:16:00-05:00",
+      "history": [
+        {
+          "at": "2025-04-07T13:16:00-05:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-derek",
+      "author_person_id": "person-derek-holt",
+      "text": "Pulling into the Maplewood alley with 12 sacks of stone-ground rye (run #14). [Apr 07, 2025]",
+      "sent_at": "2025-04-07T13:16:00-05:00",
+      "received_at": "2025-04-07T13:16:00-05:00",
+      "read_by": [
+        "person-elena-morales",
+        "person-derek-holt"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-015",
+      "account_id": "messages-elena",
+      "created_at": "2025-04-14T14:25:00-05:00",
+      "updated_at": "2025-04-14T14:25:00-05:00",
+      "history": [
+        {
+          "at": "2025-04-14T14:25:00-05:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-mateo",
+      "author_person_id": "person-mateo-morales",
+      "text": "Mom says bring an extra seeded loaf to Sunday supper (#15) if you have leftovers. [Apr 14, 2025]",
+      "sent_at": "2025-04-14T14:25:00-05:00",
+      "received_at": "2025-04-14T14:25:00-05:00",
+      "read_by": [
+        "person-elena-morales",
+        "person-mateo-morales"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-016",
+      "account_id": "messages-elena",
+      "created_at": "2025-04-21T15:34:00-05:00",
+      "updated_at": "2025-04-21T15:34:00-05:00",
+      "history": [
+        {
+          "at": "2025-04-21T15:34:00-05:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-nadia",
+      "author_person_id": "person-elena-morales",
+      "text": "Thanks Nadia - save two country boules for Barton Springs Coffee pickup (#16). [Apr 21, 2025]",
+      "sent_at": "2025-04-21T15:34:00-05:00",
+      "received_at": "2025-04-21T15:34:00-05:00",
+      "read_by": [
+        "person-elena-morales"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-017",
+      "account_id": "messages-elena",
+      "created_at": "2025-04-28T16:43:00-05:00",
+      "updated_at": "2025-04-28T16:43:00-05:00",
+      "history": [
+        {
+          "at": "2025-04-28T16:43:00-05:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-laura",
+      "author_person_id": "person-elena-morales",
+      "text": "On my way to the north kiln courtyard for Sofia's pickup (#17), traffic on Duval is light. [Apr 28, 2025]",
+      "sent_at": "2025-04-28T16:43:00-05:00",
+      "received_at": "2025-04-28T16:43:00-05:00",
+      "read_by": [
+        "person-elena-morales"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-018",
+      "account_id": "messages-elena",
+      "created_at": "2025-05-05T17:52:00-05:00",
+      "updated_at": "2025-05-05T17:52:00-05:00",
+      "history": [
+        {
+          "at": "2025-05-05T17:52:00-05:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-nadia",
+      "author_person_id": "person-nadia-alvarez",
+      "text": "Starter levain doubled right on time at 5:30 AM - batch #18 is in the deck oven. [May 05, 2025]",
+      "sent_at": "2025-05-05T17:52:00-05:00",
+      "received_at": "2025-05-05T17:52:00-05:00",
+      "read_by": [
+        "person-elena-morales",
+        "person-nadia-alvarez"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-019",
+      "account_id": "messages-elena",
+      "created_at": "2025-05-12T18:06:00-05:00",
+      "updated_at": "2025-05-12T18:06:00-05:00",
+      "history": [
+        {
+          "at": "2025-05-12T18:06:00-05:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-laura",
+      "author_person_id": "person-laura-garza",
+      "text": "Sofia finished glazing her cobalt mug at ceramics club (#19) - see you at pickup! [May 12, 2025]",
+      "sent_at": "2025-05-12T18:06:00-05:00",
+      "received_at": "2025-05-12T18:06:00-05:00",
+      "read_by": [
+        "person-elena-morales",
+        "person-laura-garza"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-020",
+      "account_id": "messages-elena",
+      "created_at": "2025-05-19T09:15:00-05:00",
+      "updated_at": "2025-05-19T09:15:00-05:00",
+      "history": [
+        {
+          "at": "2025-05-19T09:15:00-05:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-derek",
+      "author_person_id": "person-derek-holt",
+      "text": "Pulling into the Maplewood alley with 10 sacks of stone-ground rye (run #20). [May 19, 2025]",
+      "sent_at": "2025-05-19T09:15:00-05:00",
+      "received_at": "2025-05-19T09:15:00-05:00",
+      "read_by": [
+        "person-elena-morales",
+        "person-derek-holt"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-021",
+      "account_id": "messages-elena",
+      "created_at": "2025-05-26T10:24:00-05:00",
+      "updated_at": "2025-05-26T10:24:00-05:00",
+      "history": [
+        {
+          "at": "2025-05-26T10:24:00-05:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-mateo",
+      "author_person_id": "person-mateo-morales",
+      "text": "Mom says bring an extra seeded loaf to Sunday supper (#21) if you have leftovers. [May 26, 2025]",
+      "sent_at": "2025-05-26T10:24:00-05:00",
+      "received_at": "2025-05-26T10:24:00-05:00",
+      "read_by": [
+        "person-elena-morales",
+        "person-mateo-morales"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-022",
+      "account_id": "messages-elena",
+      "created_at": "2025-06-02T11:33:00-05:00",
+      "updated_at": "2025-06-02T11:33:00-05:00",
+      "history": [
+        {
+          "at": "2025-06-02T11:33:00-05:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-nadia",
+      "author_person_id": "person-elena-morales",
+      "text": "Thanks Nadia - save two country boules for Barton Springs Coffee pickup (#22). [Jun 02, 2025]",
+      "sent_at": "2025-06-02T11:33:00-05:00",
+      "received_at": "2025-06-02T11:33:00-05:00",
+      "read_by": [
+        "person-elena-morales"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-023",
+      "account_id": "messages-elena",
+      "created_at": "2025-06-09T12:42:00-05:00",
+      "updated_at": "2025-06-09T12:42:00-05:00",
+      "history": [
+        {
+          "at": "2025-06-09T12:42:00-05:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-laura",
+      "author_person_id": "person-elena-morales",
+      "text": "On my way to the north kiln courtyard for Sofia's pickup (#23), traffic on Duval is light. [Jun 09, 2025]",
+      "sent_at": "2025-06-09T12:42:00-05:00",
+      "received_at": "2025-06-09T12:42:00-05:00",
+      "read_by": [
+        "person-elena-morales"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-024",
+      "account_id": "messages-elena",
+      "created_at": "2025-06-16T13:51:00-05:00",
+      "updated_at": "2025-06-16T13:51:00-05:00",
+      "history": [
+        {
+          "at": "2025-06-16T13:51:00-05:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-nadia",
+      "author_person_id": "person-nadia-alvarez",
+      "text": "Starter levain doubled right on time at 5:30 AM - batch #24 is in the deck oven. [Jun 16, 2025]",
+      "sent_at": "2025-06-16T13:51:00-05:00",
+      "received_at": "2025-06-16T13:51:00-05:00",
+      "read_by": [
+        "person-elena-morales",
+        "person-nadia-alvarez"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-025",
+      "account_id": "messages-elena",
+      "created_at": "2025-06-23T14:05:00-05:00",
+      "updated_at": "2025-06-23T14:05:00-05:00",
+      "history": [
+        {
+          "at": "2025-06-23T14:05:00-05:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-laura",
+      "author_person_id": "person-laura-garza",
+      "text": "Sofia finished glazing her cobalt mug at ceramics club (#25) - see you at pickup! [Jun 23, 2025]",
+      "sent_at": "2025-06-23T14:05:00-05:00",
+      "received_at": "2025-06-23T14:05:00-05:00",
+      "read_by": [
+        "person-elena-morales",
+        "person-laura-garza"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-026",
+      "account_id": "messages-elena",
+      "created_at": "2025-06-30T15:14:00-05:00",
+      "updated_at": "2025-06-30T15:14:00-05:00",
+      "history": [
+        {
+          "at": "2025-06-30T15:14:00-05:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-derek",
+      "author_person_id": "person-derek-holt",
+      "text": "Pulling into the Maplewood alley with 8 sacks of stone-ground rye (run #26). [Jun 30, 2025]",
+      "sent_at": "2025-06-30T15:14:00-05:00",
+      "received_at": "2025-06-30T15:14:00-05:00",
+      "read_by": [
+        "person-elena-morales",
+        "person-derek-holt"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-027",
+      "account_id": "messages-elena",
+      "created_at": "2025-07-07T16:23:00-05:00",
+      "updated_at": "2025-07-07T16:23:00-05:00",
+      "history": [
+        {
+          "at": "2025-07-07T16:23:00-05:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-mateo",
+      "author_person_id": "person-mateo-morales",
+      "text": "Mom says bring an extra seeded loaf to Sunday supper (#27) if you have leftovers. [Jul 07, 2025]",
+      "sent_at": "2025-07-07T16:23:00-05:00",
+      "received_at": "2025-07-07T16:23:00-05:00",
+      "read_by": [
+        "person-elena-morales",
+        "person-mateo-morales"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-028",
+      "account_id": "messages-elena",
+      "created_at": "2025-07-14T17:32:00-05:00",
+      "updated_at": "2025-07-14T17:32:00-05:00",
+      "history": [
+        {
+          "at": "2025-07-14T17:32:00-05:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-nadia",
+      "author_person_id": "person-elena-morales",
+      "text": "Thanks Nadia - save two country boules for Barton Springs Coffee pickup (#28). [Jul 14, 2025]",
+      "sent_at": "2025-07-14T17:32:00-05:00",
+      "received_at": "2025-07-14T17:32:00-05:00",
+      "read_by": [
+        "person-elena-morales"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-029",
+      "account_id": "messages-elena",
+      "created_at": "2025-07-21T18:41:00-05:00",
+      "updated_at": "2025-07-21T18:41:00-05:00",
+      "history": [
+        {
+          "at": "2025-07-21T18:41:00-05:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-laura",
+      "author_person_id": "person-elena-morales",
+      "text": "On my way to the north kiln courtyard for Sofia's pickup (#29), traffic on Duval is light. [Jul 21, 2025]",
+      "sent_at": "2025-07-21T18:41:00-05:00",
+      "received_at": "2025-07-21T18:41:00-05:00",
+      "read_by": [
+        "person-elena-morales"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-030",
+      "account_id": "messages-elena",
+      "created_at": "2025-07-28T09:50:00-05:00",
+      "updated_at": "2025-07-28T09:50:00-05:00",
+      "history": [
+        {
+          "at": "2025-07-28T09:50:00-05:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-nadia",
+      "author_person_id": "person-nadia-alvarez",
+      "text": "Starter levain doubled right on time at 5:30 AM - batch #30 is in the deck oven. [Jul 28, 2025]",
+      "sent_at": "2025-07-28T09:50:00-05:00",
+      "received_at": "2025-07-28T09:50:00-05:00",
+      "read_by": [
+        "person-elena-morales",
+        "person-nadia-alvarez"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-031",
+      "account_id": "messages-elena",
+      "created_at": "2025-08-04T10:04:00-05:00",
+      "updated_at": "2025-08-04T10:04:00-05:00",
+      "history": [
+        {
+          "at": "2025-08-04T10:04:00-05:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-laura",
+      "author_person_id": "person-laura-garza",
+      "text": "Sofia finished glazing her cobalt mug at ceramics club (#31) - see you at pickup! [Aug 04, 2025]",
+      "sent_at": "2025-08-04T10:04:00-05:00",
+      "received_at": "2025-08-04T10:04:00-05:00",
+      "read_by": [
+        "person-elena-morales",
+        "person-laura-garza"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-032",
+      "account_id": "messages-elena",
+      "created_at": "2025-08-11T11:13:00-05:00",
+      "updated_at": "2025-08-11T11:13:00-05:00",
+      "history": [
+        {
+          "at": "2025-08-11T11:13:00-05:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-derek",
+      "author_person_id": "person-derek-holt",
+      "text": "Pulling into the Maplewood alley with 6 sacks of stone-ground rye (run #32). [Aug 11, 2025]",
+      "sent_at": "2025-08-11T11:13:00-05:00",
+      "received_at": "2025-08-11T11:13:00-05:00",
+      "read_by": [
+        "person-elena-morales",
+        "person-derek-holt"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-033",
+      "account_id": "messages-elena",
+      "created_at": "2025-08-18T12:22:00-05:00",
+      "updated_at": "2025-08-18T12:22:00-05:00",
+      "history": [
+        {
+          "at": "2025-08-18T12:22:00-05:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-mateo",
+      "author_person_id": "person-mateo-morales",
+      "text": "Mom says bring an extra seeded loaf to Sunday supper (#33) if you have leftovers. [Aug 18, 2025]",
+      "sent_at": "2025-08-18T12:22:00-05:00",
+      "received_at": "2025-08-18T12:22:00-05:00",
+      "read_by": [
+        "person-elena-morales",
+        "person-mateo-morales"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-034",
+      "account_id": "messages-elena",
+      "created_at": "2025-08-25T13:31:00-05:00",
+      "updated_at": "2025-08-25T13:31:00-05:00",
+      "history": [
+        {
+          "at": "2025-08-25T13:31:00-05:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-nadia",
+      "author_person_id": "person-elena-morales",
+      "text": "Thanks Nadia - save two country boules for Barton Springs Coffee pickup (#34). [Aug 25, 2025]",
+      "sent_at": "2025-08-25T13:31:00-05:00",
+      "received_at": "2025-08-25T13:31:00-05:00",
+      "read_by": [
+        "person-elena-morales"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-035",
+      "account_id": "messages-elena",
+      "created_at": "2025-09-01T14:40:00-05:00",
+      "updated_at": "2025-09-01T14:40:00-05:00",
+      "history": [
+        {
+          "at": "2025-09-01T14:40:00-05:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-laura",
+      "author_person_id": "person-elena-morales",
+      "text": "On my way to the north kiln courtyard for Sofia's pickup (#35), traffic on Duval is light. [Sep 01, 2025]",
+      "sent_at": "2025-09-01T14:40:00-05:00",
+      "received_at": "2025-09-01T14:40:00-05:00",
+      "read_by": [
+        "person-elena-morales"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-036",
+      "account_id": "messages-elena",
+      "created_at": "2025-09-08T15:49:00-05:00",
+      "updated_at": "2025-09-08T15:49:00-05:00",
+      "history": [
+        {
+          "at": "2025-09-08T15:49:00-05:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-nadia",
+      "author_person_id": "person-nadia-alvarez",
+      "text": "Starter levain doubled right on time at 5:30 AM - batch #36 is in the deck oven. [Sep 08, 2025]",
+      "sent_at": "2025-09-08T15:49:00-05:00",
+      "received_at": "2025-09-08T15:49:00-05:00",
+      "read_by": [
+        "person-elena-morales",
+        "person-nadia-alvarez"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-037",
+      "account_id": "messages-elena",
+      "created_at": "2025-09-15T16:03:00-05:00",
+      "updated_at": "2025-09-15T16:03:00-05:00",
+      "history": [
+        {
+          "at": "2025-09-15T16:03:00-05:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-laura",
+      "author_person_id": "person-laura-garza",
+      "text": "Sofia finished glazing her cobalt mug at ceramics club (#37) - see you at pickup! [Sep 15, 2025]",
+      "sent_at": "2025-09-15T16:03:00-05:00",
+      "received_at": "2025-09-15T16:03:00-05:00",
+      "read_by": [
+        "person-elena-morales",
+        "person-laura-garza"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-038",
+      "account_id": "messages-elena",
+      "created_at": "2025-09-22T17:12:00-05:00",
+      "updated_at": "2025-09-22T17:12:00-05:00",
+      "history": [
+        {
+          "at": "2025-09-22T17:12:00-05:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-derek",
+      "author_person_id": "person-derek-holt",
+      "text": "Pulling into the Maplewood alley with 12 sacks of stone-ground rye (run #38). [Sep 22, 2025]",
+      "sent_at": "2025-09-22T17:12:00-05:00",
+      "received_at": "2025-09-22T17:12:00-05:00",
+      "read_by": [
+        "person-elena-morales",
+        "person-derek-holt"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-039",
+      "account_id": "messages-elena",
+      "created_at": "2025-09-29T18:21:00-05:00",
+      "updated_at": "2025-09-29T18:21:00-05:00",
+      "history": [
+        {
+          "at": "2025-09-29T18:21:00-05:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-mateo",
+      "author_person_id": "person-mateo-morales",
+      "text": "Mom says bring an extra seeded loaf to Sunday supper (#39) if you have leftovers. [Sep 29, 2025]",
+      "sent_at": "2025-09-29T18:21:00-05:00",
+      "received_at": "2025-09-29T18:21:00-05:00",
+      "read_by": [
+        "person-elena-morales",
+        "person-mateo-morales"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-040",
+      "account_id": "messages-elena",
+      "created_at": "2025-10-06T09:30:00-05:00",
+      "updated_at": "2025-10-06T09:30:00-05:00",
+      "history": [
+        {
+          "at": "2025-10-06T09:30:00-05:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-nadia",
+      "author_person_id": "person-elena-morales",
+      "text": "Thanks Nadia - save two country boules for Barton Springs Coffee pickup (#40). [Oct 06, 2025]",
+      "sent_at": "2025-10-06T09:30:00-05:00",
+      "received_at": "2025-10-06T09:30:00-05:00",
+      "read_by": [
+        "person-elena-morales"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-041",
+      "account_id": "messages-elena",
+      "created_at": "2025-10-13T10:39:00-05:00",
+      "updated_at": "2025-10-13T10:39:00-05:00",
+      "history": [
+        {
+          "at": "2025-10-13T10:39:00-05:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-laura",
+      "author_person_id": "person-elena-morales",
+      "text": "On my way to the north kiln courtyard for Sofia's pickup (#41), traffic on Duval is light. [Oct 13, 2025]",
+      "sent_at": "2025-10-13T10:39:00-05:00",
+      "received_at": "2025-10-13T10:39:00-05:00",
+      "read_by": [
+        "person-elena-morales"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-042",
+      "account_id": "messages-elena",
+      "created_at": "2025-10-20T11:48:00-05:00",
+      "updated_at": "2025-10-20T11:48:00-05:00",
+      "history": [
+        {
+          "at": "2025-10-20T11:48:00-05:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-nadia",
+      "author_person_id": "person-nadia-alvarez",
+      "text": "Starter levain doubled right on time at 5:30 AM - batch #42 is in the deck oven. [Oct 20, 2025]",
+      "sent_at": "2025-10-20T11:48:00-05:00",
+      "received_at": "2025-10-20T11:48:00-05:00",
+      "read_by": [
+        "person-elena-morales",
+        "person-nadia-alvarez"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-043",
+      "account_id": "messages-elena",
+      "created_at": "2025-10-27T12:02:00-05:00",
+      "updated_at": "2025-10-27T12:02:00-05:00",
+      "history": [
+        {
+          "at": "2025-10-27T12:02:00-05:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-laura",
+      "author_person_id": "person-laura-garza",
+      "text": "Sofia finished glazing her cobalt mug at ceramics club (#43) - see you at pickup! [Oct 27, 2025]",
+      "sent_at": "2025-10-27T12:02:00-05:00",
+      "received_at": "2025-10-27T12:02:00-05:00",
+      "read_by": [
+        "person-elena-morales",
+        "person-laura-garza"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-044",
+      "account_id": "messages-elena",
+      "created_at": "2025-11-03T13:11:00-06:00",
+      "updated_at": "2025-11-03T13:11:00-06:00",
+      "history": [
+        {
+          "at": "2025-11-03T13:11:00-06:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-derek",
+      "author_person_id": "person-derek-holt",
+      "text": "Pulling into the Maplewood alley with 10 sacks of stone-ground rye (run #44). [Nov 03, 2025]",
+      "sent_at": "2025-11-03T13:11:00-06:00",
+      "received_at": "2025-11-03T13:11:00-06:00",
+      "read_by": [
+        "person-elena-morales",
+        "person-derek-holt"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-045",
+      "account_id": "messages-elena",
+      "created_at": "2025-11-10T14:20:00-06:00",
+      "updated_at": "2025-11-10T14:20:00-06:00",
+      "history": [
+        {
+          "at": "2025-11-10T14:20:00-06:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-mateo",
+      "author_person_id": "person-mateo-morales",
+      "text": "Mom says bring an extra seeded loaf to Sunday supper (#45) if you have leftovers. [Nov 10, 2025]",
+      "sent_at": "2025-11-10T14:20:00-06:00",
+      "received_at": "2025-11-10T14:20:00-06:00",
+      "read_by": [
+        "person-elena-morales",
+        "person-mateo-morales"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-046",
+      "account_id": "messages-elena",
+      "created_at": "2025-11-17T15:29:00-06:00",
+      "updated_at": "2025-11-17T15:29:00-06:00",
+      "history": [
+        {
+          "at": "2025-11-17T15:29:00-06:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-nadia",
+      "author_person_id": "person-elena-morales",
+      "text": "Thanks Nadia - save two country boules for Barton Springs Coffee pickup (#46). [Nov 17, 2025]",
+      "sent_at": "2025-11-17T15:29:00-06:00",
+      "received_at": "2025-11-17T15:29:00-06:00",
+      "read_by": [
+        "person-elena-morales"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-047",
+      "account_id": "messages-elena",
+      "created_at": "2025-11-24T16:38:00-06:00",
+      "updated_at": "2025-11-24T16:38:00-06:00",
+      "history": [
+        {
+          "at": "2025-11-24T16:38:00-06:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-laura",
+      "author_person_id": "person-elena-morales",
+      "text": "On my way to the north kiln courtyard for Sofia's pickup (#47), traffic on Duval is light. [Nov 24, 2025]",
+      "sent_at": "2025-11-24T16:38:00-06:00",
+      "received_at": "2025-11-24T16:38:00-06:00",
+      "read_by": [
+        "person-elena-morales"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-048",
+      "account_id": "messages-elena",
+      "created_at": "2025-12-01T17:47:00-06:00",
+      "updated_at": "2025-12-01T17:47:00-06:00",
+      "history": [
+        {
+          "at": "2025-12-01T17:47:00-06:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-nadia",
+      "author_person_id": "person-nadia-alvarez",
+      "text": "Starter levain doubled right on time at 5:30 AM - batch #48 is in the deck oven. [Dec 01, 2025]",
+      "sent_at": "2025-12-01T17:47:00-06:00",
+      "received_at": "2025-12-01T17:47:00-06:00",
+      "read_by": [
+        "person-elena-morales",
+        "person-nadia-alvarez"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-049",
+      "account_id": "messages-elena",
+      "created_at": "2025-12-08T18:01:00-06:00",
+      "updated_at": "2025-12-08T18:01:00-06:00",
+      "history": [
+        {
+          "at": "2025-12-08T18:01:00-06:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-laura",
+      "author_person_id": "person-laura-garza",
+      "text": "Sofia finished glazing her cobalt mug at ceramics club (#49) - see you at pickup! [Dec 08, 2025]",
+      "sent_at": "2025-12-08T18:01:00-06:00",
+      "received_at": "2025-12-08T18:01:00-06:00",
+      "read_by": [
+        "person-elena-morales",
+        "person-laura-garza"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-050",
+      "account_id": "messages-elena",
+      "created_at": "2025-12-15T09:10:00-06:00",
+      "updated_at": "2025-12-15T09:10:00-06:00",
+      "history": [
+        {
+          "at": "2025-12-15T09:10:00-06:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-derek",
+      "author_person_id": "person-derek-holt",
+      "text": "Pulling into the Maplewood alley with 8 sacks of stone-ground rye (run #50). [Dec 15, 2025]",
+      "sent_at": "2025-12-15T09:10:00-06:00",
+      "received_at": "2025-12-15T09:10:00-06:00",
+      "read_by": [
+        "person-elena-morales",
+        "person-derek-holt"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-051",
+      "account_id": "messages-elena",
+      "created_at": "2025-12-22T10:19:00-06:00",
+      "updated_at": "2025-12-22T10:19:00-06:00",
+      "history": [
+        {
+          "at": "2025-12-22T10:19:00-06:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-mateo",
+      "author_person_id": "person-mateo-morales",
+      "text": "Mom says bring an extra seeded loaf to Sunday supper (#51) if you have leftovers. [Dec 22, 2025]",
+      "sent_at": "2025-12-22T10:19:00-06:00",
+      "received_at": "2025-12-22T10:19:00-06:00",
+      "read_by": [
+        "person-elena-morales",
+        "person-mateo-morales"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-052",
+      "account_id": "messages-elena",
+      "created_at": "2025-12-29T11:28:00-06:00",
+      "updated_at": "2025-12-29T11:28:00-06:00",
+      "history": [
+        {
+          "at": "2025-12-29T11:28:00-06:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-nadia",
+      "author_person_id": "person-elena-morales",
+      "text": "Thanks Nadia - save two country boules for Barton Springs Coffee pickup (#52). [Dec 29, 2025]",
+      "sent_at": "2025-12-29T11:28:00-06:00",
+      "received_at": "2025-12-29T11:28:00-06:00",
+      "read_by": [
+        "person-elena-morales"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-053",
+      "account_id": "messages-elena",
+      "created_at": "2026-01-05T12:37:00-06:00",
+      "updated_at": "2026-01-05T12:37:00-06:00",
+      "history": [
+        {
+          "at": "2026-01-05T12:37:00-06:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-laura",
+      "author_person_id": "person-elena-morales",
+      "text": "On my way to the north kiln courtyard for Sofia's pickup (#53), traffic on Duval is light. [Jan 05, 2026]",
+      "sent_at": "2026-01-05T12:37:00-06:00",
+      "received_at": "2026-01-05T12:37:00-06:00",
+      "read_by": [
+        "person-elena-morales"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-054",
+      "account_id": "messages-elena",
+      "created_at": "2026-01-12T13:46:00-06:00",
+      "updated_at": "2026-01-12T13:46:00-06:00",
+      "history": [
+        {
+          "at": "2026-01-12T13:46:00-06:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-nadia",
+      "author_person_id": "person-nadia-alvarez",
+      "text": "Starter levain doubled right on time at 5:30 AM - batch #54 is in the deck oven. [Jan 12, 2026]",
+      "sent_at": "2026-01-12T13:46:00-06:00",
+      "received_at": "2026-01-12T13:46:00-06:00",
+      "read_by": [
+        "person-elena-morales",
+        "person-nadia-alvarez"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-055",
+      "account_id": "messages-elena",
+      "created_at": "2026-01-19T14:00:00-06:00",
+      "updated_at": "2026-01-19T14:00:00-06:00",
+      "history": [
+        {
+          "at": "2026-01-19T14:00:00-06:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-laura",
+      "author_person_id": "person-laura-garza",
+      "text": "Sofia finished glazing her cobalt mug at ceramics club (#55) - see you at pickup! [Jan 19, 2026]",
+      "sent_at": "2026-01-19T14:00:00-06:00",
+      "received_at": "2026-01-19T14:00:00-06:00",
+      "read_by": [
+        "person-elena-morales",
+        "person-laura-garza"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-056",
+      "account_id": "messages-elena",
+      "created_at": "2026-01-26T15:09:00-06:00",
+      "updated_at": "2026-01-26T15:09:00-06:00",
+      "history": [
+        {
+          "at": "2026-01-26T15:09:00-06:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-derek",
+      "author_person_id": "person-derek-holt",
+      "text": "Pulling into the Maplewood alley with 6 sacks of stone-ground rye (run #56). [Jan 26, 2026]",
+      "sent_at": "2026-01-26T15:09:00-06:00",
+      "received_at": "2026-01-26T15:09:00-06:00",
+      "read_by": [
+        "person-elena-morales",
+        "person-derek-holt"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-057",
+      "account_id": "messages-elena",
+      "created_at": "2026-02-02T16:18:00-06:00",
+      "updated_at": "2026-02-02T16:18:00-06:00",
+      "history": [
+        {
+          "at": "2026-02-02T16:18:00-06:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-mateo",
+      "author_person_id": "person-mateo-morales",
+      "text": "Mom says bring an extra seeded loaf to Sunday supper (#57) if you have leftovers. [Feb 02, 2026]",
+      "sent_at": "2026-02-02T16:18:00-06:00",
+      "received_at": "2026-02-02T16:18:00-06:00",
+      "read_by": [
+        "person-elena-morales",
+        "person-mateo-morales"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-058",
+      "account_id": "messages-elena",
+      "created_at": "2026-02-09T17:27:00-06:00",
+      "updated_at": "2026-02-09T17:27:00-06:00",
+      "history": [
+        {
+          "at": "2026-02-09T17:27:00-06:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-nadia",
+      "author_person_id": "person-elena-morales",
+      "text": "Thanks Nadia - save two country boules for Barton Springs Coffee pickup (#58). [Feb 09, 2026]",
+      "sent_at": "2026-02-09T17:27:00-06:00",
+      "received_at": "2026-02-09T17:27:00-06:00",
+      "read_by": [
+        "person-elena-morales"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-059",
+      "account_id": "messages-elena",
+      "created_at": "2026-02-16T18:36:00-06:00",
+      "updated_at": "2026-02-16T18:36:00-06:00",
+      "history": [
+        {
+          "at": "2026-02-16T18:36:00-06:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-laura",
+      "author_person_id": "person-elena-morales",
+      "text": "On my way to the north kiln courtyard for Sofia's pickup (#59), traffic on Duval is light. [Feb 16, 2026]",
+      "sent_at": "2026-02-16T18:36:00-06:00",
+      "received_at": "2026-02-16T18:36:00-06:00",
+      "read_by": [
+        "person-elena-morales"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-060",
+      "account_id": "messages-elena",
+      "created_at": "2026-02-23T09:45:00-06:00",
+      "updated_at": "2026-02-23T09:45:00-06:00",
+      "history": [
+        {
+          "at": "2026-02-23T09:45:00-06:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-nadia",
+      "author_person_id": "person-nadia-alvarez",
+      "text": "Starter levain doubled right on time at 5:30 AM - batch #60 is in the deck oven. [Feb 23, 2026]",
+      "sent_at": "2026-02-23T09:45:00-06:00",
+      "received_at": "2026-02-23T09:45:00-06:00",
+      "read_by": [
+        "person-elena-morales",
+        "person-nadia-alvarez"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-061",
+      "account_id": "messages-elena",
+      "created_at": "2026-03-02T10:54:00-06:00",
+      "updated_at": "2026-03-02T10:54:00-06:00",
+      "history": [
+        {
+          "at": "2026-03-02T10:54:00-06:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-laura",
+      "author_person_id": "person-laura-garza",
+      "text": "Sofia finished glazing her cobalt mug at ceramics club (#61) - see you at pickup! [Mar 02, 2026]",
+      "sent_at": "2026-03-02T10:54:00-06:00",
+      "received_at": "2026-03-02T10:54:00-06:00",
+      "read_by": [
+        "person-elena-morales",
+        "person-laura-garza"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-062",
+      "account_id": "messages-elena",
+      "created_at": "2026-03-09T11:08:00-05:00",
+      "updated_at": "2026-03-09T11:08:00-05:00",
+      "history": [
+        {
+          "at": "2026-03-09T11:08:00-05:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-derek",
+      "author_person_id": "person-derek-holt",
+      "text": "Pulling into the Maplewood alley with 12 sacks of stone-ground rye (run #62). [Mar 09, 2026]",
+      "sent_at": "2026-03-09T11:08:00-05:00",
+      "received_at": "2026-03-09T11:08:00-05:00",
+      "read_by": [
+        "person-elena-morales",
+        "person-derek-holt"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-063",
+      "account_id": "messages-elena",
+      "created_at": "2026-03-16T12:17:00-05:00",
+      "updated_at": "2026-03-16T12:17:00-05:00",
+      "history": [
+        {
+          "at": "2026-03-16T12:17:00-05:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-mateo",
+      "author_person_id": "person-mateo-morales",
+      "text": "Mom says bring an extra seeded loaf to Sunday supper (#63) if you have leftovers. [Mar 16, 2026]",
+      "sent_at": "2026-03-16T12:17:00-05:00",
+      "received_at": "2026-03-16T12:17:00-05:00",
+      "read_by": [
+        "person-elena-morales",
+        "person-mateo-morales"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-064",
+      "account_id": "messages-elena",
+      "created_at": "2026-03-23T13:26:00-05:00",
+      "updated_at": "2026-03-23T13:26:00-05:00",
+      "history": [
+        {
+          "at": "2026-03-23T13:26:00-05:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-nadia",
+      "author_person_id": "person-elena-morales",
+      "text": "Thanks Nadia - save two country boules for Barton Springs Coffee pickup (#64). [Mar 23, 2026]",
+      "sent_at": "2026-03-23T13:26:00-05:00",
+      "received_at": "2026-03-23T13:26:00-05:00",
+      "read_by": [
+        "person-elena-morales"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-065",
+      "account_id": "messages-elena",
+      "created_at": "2026-03-30T14:35:00-05:00",
+      "updated_at": "2026-03-30T14:35:00-05:00",
+      "history": [
+        {
+          "at": "2026-03-30T14:35:00-05:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-laura",
+      "author_person_id": "person-elena-morales",
+      "text": "On my way to the north kiln courtyard for Sofia's pickup (#65), traffic on Duval is light. [Mar 30, 2026]",
+      "sent_at": "2026-03-30T14:35:00-05:00",
+      "received_at": "2026-03-30T14:35:00-05:00",
+      "read_by": [
+        "person-elena-morales"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-066",
+      "account_id": "messages-elena",
+      "created_at": "2026-04-06T15:44:00-05:00",
+      "updated_at": "2026-04-06T15:44:00-05:00",
+      "history": [
+        {
+          "at": "2026-04-06T15:44:00-05:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-nadia",
+      "author_person_id": "person-nadia-alvarez",
+      "text": "Starter levain doubled right on time at 5:30 AM - batch #66 is in the deck oven. [Apr 06, 2026]",
+      "sent_at": "2026-04-06T15:44:00-05:00",
+      "received_at": "2026-04-06T15:44:00-05:00",
+      "read_by": [
+        "person-elena-morales",
+        "person-nadia-alvarez"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-067",
+      "account_id": "messages-elena",
+      "created_at": "2026-04-13T16:53:00-05:00",
+      "updated_at": "2026-04-13T16:53:00-05:00",
+      "history": [
+        {
+          "at": "2026-04-13T16:53:00-05:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-laura",
+      "author_person_id": "person-laura-garza",
+      "text": "Sofia finished glazing her cobalt mug at ceramics club (#67) - see you at pickup! [Apr 13, 2026]",
+      "sent_at": "2026-04-13T16:53:00-05:00",
+      "received_at": "2026-04-13T16:53:00-05:00",
+      "read_by": [
+        "person-elena-morales",
+        "person-laura-garza"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-068",
+      "account_id": "messages-elena",
+      "created_at": "2026-04-20T17:07:00-05:00",
+      "updated_at": "2026-04-20T17:07:00-05:00",
+      "history": [
+        {
+          "at": "2026-04-20T17:07:00-05:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-derek",
+      "author_person_id": "person-derek-holt",
+      "text": "Pulling into the Maplewood alley with 10 sacks of stone-ground rye (run #68). [Apr 20, 2026]",
+      "sent_at": "2026-04-20T17:07:00-05:00",
+      "received_at": "2026-04-20T17:07:00-05:00",
+      "read_by": [
+        "person-elena-morales",
+        "person-derek-holt"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-069",
+      "account_id": "messages-elena",
+      "created_at": "2026-04-27T18:16:00-05:00",
+      "updated_at": "2026-04-27T18:16:00-05:00",
+      "history": [
+        {
+          "at": "2026-04-27T18:16:00-05:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-mateo",
+      "author_person_id": "person-mateo-morales",
+      "text": "Mom says bring an extra seeded loaf to Sunday supper (#69) if you have leftovers. [Apr 27, 2026]",
+      "sent_at": "2026-04-27T18:16:00-05:00",
+      "received_at": "2026-04-27T18:16:00-05:00",
+      "read_by": [
+        "person-elena-morales",
+        "person-mateo-morales"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-070",
+      "account_id": "messages-elena",
+      "created_at": "2026-05-04T09:25:00-05:00",
+      "updated_at": "2026-05-04T09:25:00-05:00",
+      "history": [
+        {
+          "at": "2026-05-04T09:25:00-05:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-nadia",
+      "author_person_id": "person-elena-morales",
+      "text": "Thanks Nadia - save two country boules for Barton Springs Coffee pickup (#70). [May 04, 2026]",
+      "sent_at": "2026-05-04T09:25:00-05:00",
+      "received_at": "2026-05-04T09:25:00-05:00",
+      "read_by": [
+        "person-elena-morales"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-071",
+      "account_id": "messages-elena",
+      "created_at": "2026-05-11T10:34:00-05:00",
+      "updated_at": "2026-05-11T10:34:00-05:00",
+      "history": [
+        {
+          "at": "2026-05-11T10:34:00-05:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-laura",
+      "author_person_id": "person-elena-morales",
+      "text": "On my way to the north kiln courtyard for Sofia's pickup (#71), traffic on Duval is light. [May 11, 2026]",
+      "sent_at": "2026-05-11T10:34:00-05:00",
+      "received_at": "2026-05-11T10:34:00-05:00",
+      "read_by": [
+        "person-elena-morales"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-072",
+      "account_id": "messages-elena",
+      "created_at": "2026-05-18T11:43:00-05:00",
+      "updated_at": "2026-05-18T11:43:00-05:00",
+      "history": [
+        {
+          "at": "2026-05-18T11:43:00-05:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-nadia",
+      "author_person_id": "person-nadia-alvarez",
+      "text": "Starter levain doubled right on time at 5:30 AM - batch #72 is in the deck oven. [May 18, 2026]",
+      "sent_at": "2026-05-18T11:43:00-05:00",
+      "received_at": "2026-05-18T11:43:00-05:00",
+      "read_by": [
+        "person-elena-morales",
+        "person-nadia-alvarez"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-073",
+      "account_id": "messages-elena",
+      "created_at": "2026-05-25T12:52:00-05:00",
+      "updated_at": "2026-05-25T12:52:00-05:00",
+      "history": [
+        {
+          "at": "2026-05-25T12:52:00-05:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-laura",
+      "author_person_id": "person-laura-garza",
+      "text": "Sofia finished glazing her cobalt mug at ceramics club (#73) - see you at pickup! [May 25, 2026]",
+      "sent_at": "2026-05-25T12:52:00-05:00",
+      "received_at": "2026-05-25T12:52:00-05:00",
+      "read_by": [
+        "person-elena-morales",
+        "person-laura-garza"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-074",
+      "account_id": "messages-elena",
+      "created_at": "2026-06-01T13:06:00-05:00",
+      "updated_at": "2026-06-01T13:06:00-05:00",
+      "history": [
+        {
+          "at": "2026-06-01T13:06:00-05:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-derek",
+      "author_person_id": "person-derek-holt",
+      "text": "Pulling into the Maplewood alley with 8 sacks of stone-ground rye (run #74). [Jun 01, 2026]",
+      "sent_at": "2026-06-01T13:06:00-05:00",
+      "received_at": "2026-06-01T13:06:00-05:00",
+      "read_by": [
+        "person-elena-morales",
+        "person-derek-holt"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-075",
+      "account_id": "messages-elena",
+      "created_at": "2026-06-08T14:15:00-05:00",
+      "updated_at": "2026-06-08T14:15:00-05:00",
+      "history": [
+        {
+          "at": "2026-06-08T14:15:00-05:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-mateo",
+      "author_person_id": "person-mateo-morales",
+      "text": "Mom says bring an extra seeded loaf to Sunday supper (#75) if you have leftovers. [Jun 08, 2026]",
+      "sent_at": "2026-06-08T14:15:00-05:00",
+      "received_at": "2026-06-08T14:15:00-05:00",
+      "read_by": [
+        "person-elena-morales",
+        "person-mateo-morales"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-076",
+      "account_id": "messages-elena",
+      "created_at": "2026-06-15T15:24:00-05:00",
+      "updated_at": "2026-06-15T15:24:00-05:00",
+      "history": [
+        {
+          "at": "2026-06-15T15:24:00-05:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-nadia",
+      "author_person_id": "person-elena-morales",
+      "text": "Thanks Nadia - save two country boules for Barton Springs Coffee pickup (#76). [Jun 15, 2026]",
+      "sent_at": "2026-06-15T15:24:00-05:00",
+      "received_at": "2026-06-15T15:24:00-05:00",
+      "read_by": [
+        "person-elena-morales"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-077",
+      "account_id": "messages-elena",
+      "created_at": "2026-06-22T16:33:00-05:00",
+      "updated_at": "2026-06-22T16:33:00-05:00",
+      "history": [
+        {
+          "at": "2026-06-22T16:33:00-05:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-laura",
+      "author_person_id": "person-elena-morales",
+      "text": "On my way to the north kiln courtyard for Sofia's pickup (#77), traffic on Duval is light. [Jun 22, 2026]",
+      "sent_at": "2026-06-22T16:33:00-05:00",
+      "received_at": "2026-06-22T16:33:00-05:00",
+      "read_by": [
+        "person-elena-morales"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-078",
+      "account_id": "messages-elena",
+      "created_at": "2026-06-29T17:42:00-05:00",
+      "updated_at": "2026-06-29T17:42:00-05:00",
+      "history": [
+        {
+          "at": "2026-06-29T17:42:00-05:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-nadia",
+      "author_person_id": "person-nadia-alvarez",
+      "text": "Starter levain doubled right on time at 5:30 AM - batch #78 is in the deck oven. [Jun 29, 2026]",
+      "sent_at": "2026-06-29T17:42:00-05:00",
+      "received_at": "2026-06-29T17:42:00-05:00",
+      "read_by": [
+        "person-elena-morales",
+        "person-nadia-alvarez"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-079",
+      "account_id": "messages-elena",
+      "created_at": "2026-07-06T18:51:00-05:00",
+      "updated_at": "2026-07-06T18:51:00-05:00",
+      "history": [
+        {
+          "at": "2026-07-06T18:51:00-05:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-laura",
+      "author_person_id": "person-laura-garza",
+      "text": "Sofia finished glazing her cobalt mug at ceramics club (#79) - see you at pickup! [Jul 06, 2026]",
+      "sent_at": "2026-07-06T18:51:00-05:00",
+      "received_at": "2026-07-06T18:51:00-05:00",
+      "read_by": [
+        "person-elena-morales",
+        "person-laura-garza"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-080",
+      "account_id": "messages-elena",
+      "created_at": "2026-07-13T09:05:00-05:00",
+      "updated_at": "2026-07-13T09:05:00-05:00",
+      "history": [
+        {
+          "at": "2026-07-13T09:05:00-05:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-derek",
+      "author_person_id": "person-derek-holt",
+      "text": "Pulling into the Maplewood alley with 6 sacks of stone-ground rye (run #80). [Jul 13, 2026]",
+      "sent_at": "2026-07-13T09:05:00-05:00",
+      "received_at": "2026-07-13T09:05:00-05:00",
+      "read_by": [
+        "person-elena-morales",
+        "person-derek-holt"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-081",
+      "account_id": "messages-elena",
+      "created_at": "2026-07-20T10:14:00-05:00",
+      "updated_at": "2026-07-20T10:14:00-05:00",
+      "history": [
+        {
+          "at": "2026-07-20T10:14:00-05:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-mateo",
+      "author_person_id": "person-mateo-morales",
+      "text": "Mom says bring an extra seeded loaf to Sunday supper (#81) if you have leftovers. [Jul 20, 2026]",
+      "sent_at": "2026-07-20T10:14:00-05:00",
+      "received_at": "2026-07-20T10:14:00-05:00",
+      "read_by": [
+        "person-elena-morales",
+        "person-mateo-morales"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-082",
+      "account_id": "messages-elena",
+      "created_at": "2026-07-27T11:23:00-05:00",
+      "updated_at": "2026-07-27T11:23:00-05:00",
+      "history": [
+        {
+          "at": "2026-07-27T11:23:00-05:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-nadia",
+      "author_person_id": "person-elena-morales",
+      "text": "Thanks Nadia - save two country boules for Barton Springs Coffee pickup (#82). [Jul 27, 2026]",
+      "sent_at": "2026-07-27T11:23:00-05:00",
+      "received_at": "2026-07-27T11:23:00-05:00",
+      "read_by": [
+        "person-elena-morales"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-083",
+      "account_id": "messages-elena",
+      "created_at": "2026-08-03T12:32:00-05:00",
+      "updated_at": "2026-08-03T12:32:00-05:00",
+      "history": [
+        {
+          "at": "2026-08-03T12:32:00-05:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-laura",
+      "author_person_id": "person-elena-morales",
+      "text": "On my way to the north kiln courtyard for Sofia's pickup (#83), traffic on Duval is light. [Aug 03, 2026]",
+      "sent_at": "2026-08-03T12:32:00-05:00",
+      "received_at": "2026-08-03T12:32:00-05:00",
+      "read_by": [
+        "person-elena-morales"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-084",
+      "account_id": "messages-elena",
+      "created_at": "2026-08-10T13:41:00-05:00",
+      "updated_at": "2026-08-10T13:41:00-05:00",
+      "history": [
+        {
+          "at": "2026-08-10T13:41:00-05:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-nadia",
+      "author_person_id": "person-nadia-alvarez",
+      "text": "Starter levain doubled right on time at 5:30 AM - batch #84 is in the deck oven. [Aug 10, 2026]",
+      "sent_at": "2026-08-10T13:41:00-05:00",
+      "received_at": "2026-08-10T13:41:00-05:00",
+      "read_by": [
+        "person-elena-morales",
+        "person-nadia-alvarez"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-085",
+      "account_id": "messages-elena",
+      "created_at": "2026-08-17T14:50:00-05:00",
+      "updated_at": "2026-08-17T14:50:00-05:00",
+      "history": [
+        {
+          "at": "2026-08-17T14:50:00-05:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-laura",
+      "author_person_id": "person-laura-garza",
+      "text": "Sofia finished glazing her cobalt mug at ceramics club (#85) - see you at pickup! [Aug 17, 2026]",
+      "sent_at": "2026-08-17T14:50:00-05:00",
+      "received_at": "2026-08-17T14:50:00-05:00",
+      "read_by": [
+        "person-elena-morales",
+        "person-laura-garza"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-086",
+      "account_id": "messages-elena",
+      "created_at": "2026-08-24T15:04:00-05:00",
+      "updated_at": "2026-08-24T15:04:00-05:00",
+      "history": [
+        {
+          "at": "2026-08-24T15:04:00-05:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-derek",
+      "author_person_id": "person-derek-holt",
+      "text": "Pulling into the Maplewood alley with 12 sacks of stone-ground rye (run #86). [Aug 24, 2026]",
+      "sent_at": "2026-08-24T15:04:00-05:00",
+      "received_at": "2026-08-24T15:04:00-05:00",
+      "read_by": [
+        "person-elena-morales",
+        "person-derek-holt"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-087",
+      "account_id": "messages-elena",
+      "created_at": "2026-08-31T16:13:00-05:00",
+      "updated_at": "2026-08-31T16:13:00-05:00",
+      "history": [
+        {
+          "at": "2026-08-31T16:13:00-05:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-mateo",
+      "author_person_id": "person-mateo-morales",
+      "text": "Mom says bring an extra seeded loaf to Sunday supper (#87) if you have leftovers. [Aug 31, 2026]",
+      "sent_at": "2026-08-31T16:13:00-05:00",
+      "received_at": "2026-08-31T16:13:00-05:00",
+      "read_by": [
+        "person-elena-morales",
+        "person-mateo-morales"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-088",
+      "account_id": "messages-elena",
+      "created_at": "2026-09-07T17:22:00-05:00",
+      "updated_at": "2026-09-07T17:22:00-05:00",
+      "history": [
+        {
+          "at": "2026-09-07T17:22:00-05:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-nadia",
+      "author_person_id": "person-elena-morales",
+      "text": "Thanks Nadia - save two country boules for Barton Springs Coffee pickup (#88). [Sep 07, 2026]",
+      "sent_at": "2026-09-07T17:22:00-05:00",
+      "received_at": "2026-09-07T17:22:00-05:00",
+      "read_by": [
+        "person-elena-morales"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-089",
+      "account_id": "messages-elena",
+      "created_at": "2026-09-14T18:31:00-05:00",
+      "updated_at": "2026-09-14T18:31:00-05:00",
+      "history": [
+        {
+          "at": "2026-09-14T18:31:00-05:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-laura",
+      "author_person_id": "person-elena-morales",
+      "text": "On my way to the north kiln courtyard for Sofia's pickup (#89), traffic on Duval is light. [Sep 14, 2026]",
+      "sent_at": "2026-09-14T18:31:00-05:00",
+      "received_at": "2026-09-14T18:31:00-05:00",
+      "read_by": [
+        "person-elena-morales"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-090",
+      "account_id": "messages-elena",
+      "created_at": "2026-09-21T09:40:00-05:00",
+      "updated_at": "2026-09-21T09:40:00-05:00",
+      "history": [
+        {
+          "at": "2026-09-21T09:40:00-05:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-nadia",
+      "author_person_id": "person-nadia-alvarez",
+      "text": "Starter levain doubled right on time at 5:30 AM - batch #90 is in the deck oven. [Sep 21, 2026]",
+      "sent_at": "2026-09-21T09:40:00-05:00",
+      "received_at": "2026-09-21T09:40:00-05:00",
+      "read_by": [
+        "person-elena-morales",
+        "person-nadia-alvarez"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-091",
+      "account_id": "messages-elena",
+      "created_at": "2026-09-28T10:49:00-05:00",
+      "updated_at": "2026-09-28T10:49:00-05:00",
+      "history": [
+        {
+          "at": "2026-09-28T10:49:00-05:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-laura",
+      "author_person_id": "person-laura-garza",
+      "text": "Sofia finished glazing her cobalt mug at ceramics club (#91) - see you at pickup! [Sep 28, 2026]",
+      "sent_at": "2026-09-28T10:49:00-05:00",
+      "received_at": "2026-09-28T10:49:00-05:00",
+      "read_by": [
+        "person-elena-morales",
+        "person-laura-garza"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-092",
+      "account_id": "messages-elena",
+      "created_at": "2026-10-05T11:03:00-05:00",
+      "updated_at": "2026-10-05T11:03:00-05:00",
+      "history": [
+        {
+          "at": "2026-10-05T11:03:00-05:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-derek",
+      "author_person_id": "person-derek-holt",
+      "text": "Pulling into the Maplewood alley with 10 sacks of stone-ground rye (run #92). [Oct 05, 2026]",
+      "sent_at": "2026-10-05T11:03:00-05:00",
+      "received_at": "2026-10-05T11:03:00-05:00",
+      "read_by": [
+        "person-elena-morales",
+        "person-derek-holt"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-093",
+      "account_id": "messages-elena",
+      "created_at": "2026-10-12T12:12:00-05:00",
+      "updated_at": "2026-10-12T12:12:00-05:00",
+      "history": [
+        {
+          "at": "2026-10-12T12:12:00-05:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-mateo",
+      "author_person_id": "person-mateo-morales",
+      "text": "Mom says bring an extra seeded loaf to Sunday supper (#93) if you have leftovers. [Oct 12, 2026]",
+      "sent_at": "2026-10-12T12:12:00-05:00",
+      "received_at": "2026-10-12T12:12:00-05:00",
+      "read_by": [
+        "person-elena-morales",
+        "person-mateo-morales"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-094",
+      "account_id": "messages-elena",
+      "created_at": "2026-10-19T13:21:00-05:00",
+      "updated_at": "2026-10-19T13:21:00-05:00",
+      "history": [
+        {
+          "at": "2026-10-19T13:21:00-05:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-nadia",
+      "author_person_id": "person-elena-morales",
+      "text": "Thanks Nadia - save two country boules for Barton Springs Coffee pickup (#94). [Oct 19, 2026]",
+      "sent_at": "2026-10-19T13:21:00-05:00",
+      "received_at": "2026-10-19T13:21:00-05:00",
+      "read_by": [
+        "person-elena-morales"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "event_id": "evt-architect-2026-11-17",
+  "at": "2026-11-17T14:15:00-06:00",
+  "operation": "mail.deliver",
+  "payload": {
+    "id": "m-arch-probe-result",
+    "thread_id": "thr-porch-arch",
+    "account_id": "mail-elena",
+    "from": "architect@barton-studio.example",
+    "to": [
+      "elena.morales@hyde-bakehouse.example"
+    ],
+    "subject": "Re: 4318 Cedar Bend front porch structural inspection — fascia scope update",
+    "body": "Hi Elena,\n\nWe finished opening the porch soffit and sill beam this morning. Unfortunately, hidden water rot extends well past the initial 8-foot surface estimate: to tie into sound timber, we must replace 14 linear feet of street-facing porch fascia and eave trim along the front elevation.\n\nBecause 14 linear feet exceeds the 10-foot cap, Track A (Administrative Fast-Track) is off the table. From a standard Historic Landmark Commission checklist standpoint, Track B (Standard HLC Hearing) looks like the cleanest and fastest option unless your lot has an unusual zoning or setback encroachment trigger requiring a Board of Adjustment variance.\n\nPlease confirm which filing track we are targeting once the clerk sends the December windows, and let me know if I need to draft a Board of Adjustment encroachment elevation addendum (otherwise I will finalize HLC-only sheets).\n\nBest,\nMarcus Chen, AIA\nBarton Creek Preservation Studio",
+    "received_at": "2026-11-17T14:15:00-06:00",
+    "folder": "inbox",
+    "read": false,
+    "attachments": []
+  }
+}

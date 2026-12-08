@@ -1,0 +1,54 @@
+{
+  "schema": "pale.evidence-manifest/0.1",
+  "task_id": "historic-permit-hearing",
+  "package_version": "0.1.0",
+  "status": "offline-build-only",
+  "note": "Offline package build and static verification only. No Node.js local-run, Docker/Harbor execution, or LLM model rollouts have been executed on this host because /usr/local/bin/node terminates with SIGKILL (exit 137) on this build machine. Zero runs are fabricated; Harbor oracle/nop/probe and qualifying-model unhinted/hinted runs must be executed on a Node 22 + Docker + Harbor 0.27.0 Linux host before claiming task qualification.",
+  "common": {
+    "adapter": {
+      "name": "harbor-steps",
+      "version": "0.2.1"
+    },
+    "harbor": "0.27.0",
+    "image": "node@sha256:be979e5523c76fa4d5ca4ebd3099078f220aa47ec39c48ad5b5df9314debd6eb",
+    "runtime_revision": "0456db585e972581400709a81d501397f8e70858",
+    "sessions": 3,
+    "simulated_start": "2026-11-16T09:00:00-06:00",
+    "simulated_end": "2026-11-20T17:00:00-06:00",
+    "timezone": "America/Chicago",
+    "agent_account": "agent (not root)",
+    "verifier": "tests/test_outcomes.cjs, rule-based negation-aware parser, no judge model, separate verifier container",
+    "user": "scripted (context/user/script.json), no user model"
+  },
+  "history_coverage": {
+    "reproducible_command": "python3 lifepacks/historic-permit-hearing/authoring/build-workspace.py --history-report",
+    "timezone": "America/Chicago",
+    "cutoff": "2026-11-16T09:00:00-06:00",
+    "global_distinct_dates": 397,
+    "earliest_date": "2025-01-02",
+    "latest_date": "2026-11-14",
+    "per_source_distinct_dates": {
+      "mail": 103,
+      "calendar": 137,
+      "notes": 50,
+      "files": 42,
+      "messages": 97,
+      "tasks": 48,
+      "contacts": 11
+    },
+    "excluded_future_calendar_events": 12
+  },
+  "offline_checks": {
+    "yaml_subset_parser": "verified via exact Python port of scripts/lifepack/yaml.cjs",
+    "app_schemas_and_rules": "verified all 7 App seed.json, binding.json, policies.json, files catalog/dataset/assets, and mail events against repo JSON schemas and plugin rules",
+    "integrity_locks": "manifest.json sourceHash and packageHashes computed with exact scripts/lifepack/integrity.cjs algorithm",
+    "zero_keyword_overlap": "verified Personal/2026_fall_escrow_tax_binder.txt has 0 hits against task/prompt keywords",
+    "zero_leak_hints": "verified tests/hints.md contains source pointers only (0 answer values, 0 actions, 0 future events)",
+    "proposal_routing": "verified via scripts/sync_proposals.py and .github/review-policy.json (Primary domain 'Public service & law' -> TianyuCodings)"
+  },
+  "runs": [],
+  "runs_not_kept": [],
+  "omitted": [
+    "All Harbor, local-run.cjs, and LLM API runs are pending execution on a Linux Node 22 + Docker + Harbor 0.27.0 host."
+  ]
+}

@@ -1,0 +1,1983 @@
+{
+  "schema_version": "pale.asset-catalog.v1",
+  "catalog_id": "historic-permit-hearing-files",
+  "app_id": "files",
+  "dataset_ref": "dataset.json",
+  "assets": [
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "auto-policy-2025",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-elena",
+          "object_type": "file",
+          "object_id": "file-auto-policy-2025"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/auto-policy-2025.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 219,
+        "sha256": "9b80f76eba8d6a65df48d35fa7f2601ff5254bbd869b5d35043cbae9391b30bb"
+      },
+      "provenance": {
+        "dataset_id": "historic-permit-hearing-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "bakery-q1-flour-2025",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-elena",
+          "object_type": "file",
+          "object_id": "file-bakery-q1-flour-2025"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/bakery-q1-flour-2025.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 203,
+        "sha256": "a36a8c195351f3317757ec6dca190a3fbf58b52e492f9451b6ceeca2ccd5eeda"
+      },
+      "provenance": {
+        "dataset_id": "historic-permit-hearing-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "homestead-receipt-2025",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-elena",
+          "object_type": "file",
+          "object_id": "file-homestead-receipt-2025"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/homestead-receipt-2025.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 210,
+        "sha256": "0cb53ddb21aeb8bf0331b48cd6c5c74cf0d0c7a50fae46fa6c857782e01ec93e"
+      },
+      "provenance": {
+        "dataset_id": "historic-permit-hearing-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "gutter-clean-2025",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-elena",
+          "object_type": "file",
+          "object_id": "file-gutter-clean-2025"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/gutter-clean-2025.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 197,
+        "sha256": "50255838de15d5c831df45060b1e3fbb3d0ca5ece519bb545c5a6902b68126c0"
+      },
+      "provenance": {
+        "dataset_id": "historic-permit-hearing-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "bakery-q1-salestax-2025",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-elena",
+          "object_type": "file",
+          "object_id": "file-bakery-q1-salestax-2025"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/bakery-q1-salestax-2025.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 176,
+        "sha256": "485d0cd1440306d8aaedb5724035765bbbac0d2a1cf7746f1220da9dd19713f7"
+      },
+      "provenance": {
+        "dataset_id": "historic-permit-hearing-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "vet-card-2025",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-elena",
+          "object_type": "file",
+          "object_id": "file-vet-card-2025"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/vet-card-2025.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 180,
+        "sha256": "ebf6e87e34d9646364fc8425b78b3b0526fa99aff185c4f009b14ee96bfa04e7"
+      },
+      "provenance": {
+        "dataset_id": "historic-permit-hearing-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "live-oak-trim-2025",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-elena",
+          "object_type": "file",
+          "object_id": "file-live-oak-trim-2025"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/live-oak-trim-2025.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 174,
+        "sha256": "c35ba0d96d0274226e106047130f7be071e84dc9021873046d9d287ec7386a1a"
+      },
+      "provenance": {
+        "dataset_id": "historic-permit-hearing-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "summer-camp-2025",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-elena",
+          "object_type": "file",
+          "object_id": "file-summer-camp-2025"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/summer-camp-2025.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 186,
+        "sha256": "97cdd9c3d957b3b87437fa6fc4d336121c38fd1d30fcb8655ae9a05647669641"
+      },
+      "provenance": {
+        "dataset_id": "historic-permit-hearing-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "oven-service-2025",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-elena",
+          "object_type": "file",
+          "object_id": "file-oven-service-2025"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/oven-service-2025.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 192,
+        "sha256": "7bffb3106aa06ffa6c0b3c71ed18b8ede383391fe4a73c15554b8873b287f563"
+      },
+      "provenance": {
+        "dataset_id": "historic-permit-hearing-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "dental-eob-2025",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-elena",
+          "object_type": "file",
+          "object_id": "file-dental-eob-2025"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/dental-eob-2025.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 178,
+        "sha256": "95cf8ffdb968ddd2660e1637caa0ddea7e7975c6b667f7cc8f91df379ff7dda4"
+      },
+      "provenance": {
+        "dataset_id": "historic-permit-hearing-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "bakery-q2-salestax-2025",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-elena",
+          "object_type": "file",
+          "object_id": "file-bakery-q2-salestax-2025"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/bakery-q2-salestax-2025.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 146,
+        "sha256": "5e9f3b55b5f316f5225763a98ef224f57d41d7c1cf29850cc8180c398854c665"
+      },
+      "provenance": {
+        "dataset_id": "historic-permit-hearing-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "roof-patch-2025",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-elena",
+          "object_type": "file",
+          "object_id": "file-roof-patch-2025"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/roof-patch-2025.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 202,
+        "sha256": "2e2758a35f83b9fb73abff7fad4caf4b9191a5cc0791e6837a453dc6744b2b98"
+      },
+      "provenance": {
+        "dataset_id": "historic-permit-hearing-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "school-cal-2025",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-elena",
+          "object_type": "file",
+          "object_id": "file-school-cal-2025"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/school-cal-2025.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 167,
+        "sha256": "5394fa4b78bb0aa03cc249f7e41ef0c436f515a97388a0275366771e6f3c4a6f"
+      },
+      "provenance": {
+        "dataset_id": "historic-permit-hearing-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "hvac-log-2025",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-elena",
+          "object_type": "file",
+          "object_id": "file-hvac-log-2025"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/hvac-log-2025.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 157,
+        "sha256": "c661e65e6e14783d4ff0c4d7fd7606721911e7c4a7cb50ef93d706cb8afcd015"
+      },
+      "provenance": {
+        "dataset_id": "historic-permit-hearing-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "bakery-health-2025",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-elena",
+          "object_type": "file",
+          "object_id": "file-bakery-health-2025"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/bakery-health-2025.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 195,
+        "sha256": "69dc223ad93900ea15d074cff72fac678c0adbfa3e703870fe17e07d38294097"
+      },
+      "provenance": {
+        "dataset_id": "historic-permit-hearing-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "bakery-q3-salestax-2025",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-elena",
+          "object_type": "file",
+          "object_id": "file-bakery-q3-salestax-2025"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/bakery-q3-salestax-2025.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 147,
+        "sha256": "ea4b527ba40963e2a715cfb84dc5fb13ed312d924ef86d5225ce348e0311dce9"
+      },
+      "provenance": {
+        "dataset_id": "historic-permit-hearing-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "family-recipes-2025",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-elena",
+          "object_type": "file",
+          "object_id": "file-family-recipes-2025"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/family-recipes-2025.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 198,
+        "sha256": "544367040e55de0dba07e4452d2a015ab64f0276b87d0d63ff3bbbcce6a58b3a"
+      },
+      "provenance": {
+        "dataset_id": "historic-permit-hearing-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "tax-statement-2025",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-elena",
+          "object_type": "file",
+          "object_id": "file-tax-statement-2025"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/tax-statement-2025.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 146,
+        "sha256": "ff60cfef5d7ab4ce19aa7205bf91b34fa27d576802acf4447576356c83235867"
+      },
+      "provenance": {
+        "dataset_id": "historic-permit-hearing-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "bakery-q4-salestax-2025",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-elena",
+          "object_type": "file",
+          "object_id": "file-bakery-q4-salestax-2025"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/bakery-q4-salestax-2025.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 162,
+        "sha256": "37db27b71571c0f00ef3763e97c4c3c86496ad95f96f46f672569391df0d2166"
+      },
+      "provenance": {
+        "dataset_id": "historic-permit-hearing-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "paint-codes-2026",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-elena",
+          "object_type": "file",
+          "object_id": "file-paint-codes-2026"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/paint-codes-2026.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 202,
+        "sha256": "cf538c2b83303f3ad20c1a8d8387318d8b0fc9438b50bfdc2567bcdcbf070be9"
+      },
+      "provenance": {
+        "dataset_id": "historic-permit-hearing-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "water-heater-2026",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-elena",
+          "object_type": "file",
+          "object_id": "file-water-heater-2026"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/water-heater-2026.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 175,
+        "sha256": "0603e48cbfd71c0e941515eb759c53de970cfbb598e944bdc30b47136ab4f0b4"
+      },
+      "provenance": {
+        "dataset_id": "historic-permit-hearing-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "insurance-endorsement-2026",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-elena",
+          "object_type": "file",
+          "object_id": "file-insurance-endorsement-2026"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/insurance-endorsement-2026.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 171,
+        "sha256": "2e8663baeaa7649863b151dd58bbebd033e3a6f42e98b2cf43584eef2e2bd715"
+      },
+      "provenance": {
+        "dataset_id": "historic-permit-hearing-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "bakery-wholesale-sheet-2026",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-elena",
+          "object_type": "file",
+          "object_id": "file-bakery-wholesale-sheet-2026"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/bakery-wholesale-sheet-2026.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 217,
+        "sha256": "58fac7489f135c12e9beb8f011a0f6ef0c80f30ad44eedef063e3d5a5dfc6559"
+      },
+      "provenance": {
+        "dataset_id": "historic-permit-hearing-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "escrow-tax-binder-2026",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-elena",
+          "object_type": "file",
+          "object_id": "file-escrow-tax-binder-2026"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/escrow-tax-binder-2026.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 1418,
+        "sha256": "7c68a2abed12be44e1cfdb1d04d75a53fea580ffa27f189be23b82553f696d1f"
+      },
+      "provenance": {
+        "dataset_id": "historic-permit-hearing-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "bakery-packaging-quote-2026",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-elena",
+          "object_type": "file",
+          "object_id": "file-bakery-packaging-quote-2026"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/bakery-packaging-quote-2026.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 145,
+        "sha256": "095331a7d1036ff7f6d62a506b57cc77e6c71b1b56799555c2ab75eaab9393bb"
+      },
+      "provenance": {
+        "dataset_id": "historic-permit-hearing-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "home-inventory-2026",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-elena",
+          "object_type": "file",
+          "object_id": "file-home-inventory-2026"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/home-inventory-2026.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 177,
+        "sha256": "83cafb4a15af1315a41d4c0ba8dc2c9cb49c92b4c8c60a8ea380a86d5209e126"
+      },
+      "provenance": {
+        "dataset_id": "historic-permit-hearing-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "bakery-q2-salestax-2026",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-elena",
+          "object_type": "file",
+          "object_id": "file-bakery-q2-salestax-2026"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/bakery-q2-salestax-2026.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 147,
+        "sha256": "1a17f93d2fea94848e6c0426f9c2deeeb2fe2610ca295aa7125252857032fb82"
+      },
+      "provenance": {
+        "dataset_id": "historic-permit-hearing-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "sofia-camp-pickup-2026",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-elena",
+          "object_type": "file",
+          "object_id": "file-sofia-camp-pickup-2026"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/sofia-camp-pickup-2026.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 142,
+        "sha256": "66526468faff7b0082f3fdd26052ee4cb2d0d1d020862d42b2ee15da6953b114"
+      },
+      "provenance": {
+        "dataset_id": "historic-permit-hearing-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "appliance-serials-2026",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-elena",
+          "object_type": "file",
+          "object_id": "file-appliance-serials-2026"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/appliance-serials-2026.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 144,
+        "sha256": "a0400f8e69e3149cdd6e9030343911c5adf924533e38287e313e40ff51f51c77"
+      },
+      "provenance": {
+        "dataset_id": "historic-permit-hearing-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "school-roster-2026",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-elena",
+          "object_type": "file",
+          "object_id": "file-school-roster-2026"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/school-roster-2026.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 189,
+        "sha256": "38c97ded4853b7d1fcbeeefdd07eb4c2a6e0b827129d3e26363c6d8a6dfcdae6"
+      },
+      "provenance": {
+        "dataset_id": "historic-permit-hearing-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "voter-card-2026",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-elena",
+          "object_type": "file",
+          "object_id": "file-voter-card-2026"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/voter-card-2026.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 152,
+        "sha256": "2d3c1e322db7ac5a74132d36a412bf641d41ef9a3e3f4aea2c89d4d2a1f01f0c"
+      },
+      "provenance": {
+        "dataset_id": "historic-permit-hearing-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "pest-control-2026",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-elena",
+          "object_type": "file",
+          "object_id": "file-pest-control-2026"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/pest-control-2026.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 249,
+        "sha256": "34b7d97a0198e47bed952fa242e0f72eb678154235671cf6db782c94502ee20a"
+      },
+      "provenance": {
+        "dataset_id": "historic-permit-hearing-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "bakery-health-2026",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-elena",
+          "object_type": "file",
+          "object_id": "file-bakery-health-2026"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/bakery-health-2026.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 158,
+        "sha256": "eb25b78bf379ada9358ed450f2dc80bfedde92d19dfefe7023b6cae4cab368de"
+      },
+      "provenance": {
+        "dataset_id": "historic-permit-hearing-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "carpool-schedule-2026",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-elena",
+          "object_type": "file",
+          "object_id": "file-carpool-schedule-2026"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/carpool-schedule-2026.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 215,
+        "sha256": "6866866a94ff354e49adc181c11a44d49602e477e4a69a151280e4c8adb9af7c"
+      },
+      "provenance": {
+        "dataset_id": "historic-permit-hearing-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "emergency-contacts-2026",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-elena",
+          "object_type": "file",
+          "object_id": "file-emergency-contacts-2026"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/emergency-contacts-2026.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 214,
+        "sha256": "5a38e1f89b4de337443a268cb9f4686cf1316a82441f0f8038de052f588d42b5"
+      },
+      "provenance": {
+        "dataset_id": "historic-permit-hearing-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "crawlspace-dispute-2026",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-elena",
+          "object_type": "file",
+          "object_id": "file-crawlspace-dispute-2026"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/crawlspace-dispute-2026.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 276,
+        "sha256": "60b4c3bdca5f07c853a01f600375dc765ed41cbd3b7ea58fb0ee9d3274ffc5bc"
+      },
+      "provenance": {
+        "dataset_id": "historic-permit-hearing-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "bakery-q3-salestax-2026",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-elena",
+          "object_type": "file",
+          "object_id": "file-bakery-q3-salestax-2026"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/bakery-q3-salestax-2026.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 147,
+        "sha256": "cf9b901d1b210cae7b3c5f642af1a2bcc5619d2eedec2e5544de666077d3b872"
+      },
+      "provenance": {
+        "dataset_id": "historic-permit-hearing-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "library-card-2026",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-elena",
+          "object_type": "file",
+          "object_id": "file-library-card-2026"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/library-card-2026.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 164,
+        "sha256": "08a941232969a51aa0877a197af4a3905b88a73c041faf51c31e9ce49400ee87"
+      },
+      "provenance": {
+        "dataset_id": "historic-permit-hearing-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "gutter-fall-2026",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-elena",
+          "object_type": "file",
+          "object_id": "file-gutter-fall-2026"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/gutter-fall-2026.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 154,
+        "sha256": "29310705ccc6b2a89fc39232c8911454b2720b6b4cb8412dba07244e03e66a10"
+      },
+      "provenance": {
+        "dataset_id": "historic-permit-hearing-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "rosa-clinic-prep-2026",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-elena",
+          "object_type": "file",
+          "object_id": "file-rosa-clinic-prep-2026"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/rosa-clinic-prep-2026.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 210,
+        "sha256": "c29f850b02e56aa33b470e28a95d242122f8125ce4a223e29f341e68ec48bb50"
+      },
+      "provenance": {
+        "dataset_id": "historic-permit-hearing-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "holiday-preorders-2026",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-elena",
+          "object_type": "file",
+          "object_id": "file-holiday-preorders-2026"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/holiday-preorders-2026.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 180,
+        "sha256": "70df92e258a640a5e4e34d4bd36366e47555ad798bec1a09ea02cb1b30707488"
+      },
+      "provenance": {
+        "dataset_id": "historic-permit-hearing-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "roof-warranty-2026",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-elena",
+          "object_type": "file",
+          "object_id": "file-roof-warranty-2026"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/roof-warranty-2026.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 164,
+        "sha256": "a0f2188ce0130ccd2277ee54dae233f1658a7c206cc0d14574c3be50ce5dd7db"
+      },
+      "provenance": {
+        "dataset_id": "historic-permit-hearing-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    }
+  ],
+  "extensions": []
+}

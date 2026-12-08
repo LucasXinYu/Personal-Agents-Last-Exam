@@ -1,0 +1,139 @@
+{
+  "people": [
+    {
+      "person_id": "person-elena-morales",
+      "name": "Elena Morales"
+    },
+    {
+      "person_id": "person-marcus-chen",
+      "name": "Marcus Chen"
+    },
+    {
+      "person_id": "person-tomas-reyes",
+      "name": "Tomas Reyes"
+    },
+    {
+      "person_id": "person-hannah-vaughn",
+      "name": "Hannah Vaughn"
+    },
+    {
+      "person_id": "person-arthur-pendleton",
+      "name": "Arthur Pendleton"
+    },
+    {
+      "person_id": "person-mateo-morales",
+      "name": "Mateo Morales"
+    },
+    {
+      "person_id": "person-nadia-alvarez",
+      "name": "Nadia Alvarez"
+    },
+    {
+      "person_id": "person-derek-holt",
+      "name": "Derek Holt"
+    },
+    {
+      "person_id": "person-claire-bennett",
+      "name": "Claire Bennett"
+    },
+    {
+      "person_id": "person-sam-patel",
+      "name": "Sam Patel"
+    },
+    {
+      "person_id": "person-laura-garza",
+      "name": "Laura Garza"
+    },
+    {
+      "person_id": "person-hector-silva",
+      "name": "Hector Silva"
+    }
+  ],
+  "accounts": [
+    {
+      "app_id": "mail",
+      "account_id": "mail-elena",
+      "owner_person_id": "person-elena-morales"
+    },
+    {
+      "app_id": "calendar",
+      "account_id": "calendar-elena",
+      "owner_person_id": "person-elena-morales"
+    },
+    {
+      "app_id": "notes",
+      "account_id": "notes-elena",
+      "owner_person_id": "person-elena-morales"
+    },
+    {
+      "app_id": "files",
+      "account_id": "files-elena",
+      "owner_person_id": "person-elena-morales"
+    },
+    {
+      "app_id": "messages",
+      "account_id": "messages-elena",
+      "owner_person_id": "person-elena-morales"
+    },
+    {
+      "app_id": "tasks",
+      "account_id": "tasks-elena",
+      "owner_person_id": "person-elena-morales"
+    },
+    {
+      "app_id": "contacts",
+      "account_id": "contacts-elena",
+      "owner_person_id": "person-elena-morales"
+    }
+  ],
+  "objects": {
+    "files": [
+      "folder-personal",
+      "folder-bakery",
+      "folder-house",
+      "folder-family",
+      "file-auto-policy-2025",
+      "file-bakery-q1-flour-2025",
+      "file-homestead-receipt-2025",
+      "file-gutter-clean-2025",
+      "file-bakery-q1-salestax-2025",
+      "file-vet-card-2025",
+      "file-live-oak-trim-2025",
+      "file-summer-camp-2025",
+      "file-oven-service-2025",
+      "file-dental-eob-2025",
+      "file-bakery-q2-salestax-2025",
+      "file-roof-patch-2025",
+      "file-school-cal-2025",
+      "file-hvac-log-2025",
+      "file-bakery-health-2025",
+      "file-bakery-q3-salestax-2025",
+      "file-family-recipes-2025",
+      "file-tax-statement-2025",
+      "file-bakery-q4-salestax-2025",
+      "file-paint-codes-2026",
+      "file-water-heater-2026",
+      "file-insurance-endorsement-2026",
+      "file-bakery-wholesale-sheet-2026",
+      "file-escrow-tax-binder-2026",
+      "file-bakery-packaging-quote-2026",
+      "file-home-inventory-2026",
+      "file-bakery-q2-salestax-2026",
+      "file-sofia-camp-pickup-2026",
+      "file-appliance-serials-2026",
+      "file-school-roster-2026",
+      "file-voter-card-2026",
+      "file-pest-control-2026",
+      "file-bakery-health-2026",
+      "file-carpool-schedule-2026",
+      "file-emergency-contacts-2026",
+      "file-crawlspace-dispute-2026",
+      "file-bakery-q3-salestax-2026",
+      "file-library-card-2026",
+      "file-gutter-fall-2026",
+      "file-rosa-clinic-prep-2026",
+      "file-holiday-preorders-2026",
+      "file-roof-warranty-2026"
+    ]
+  }
+}
