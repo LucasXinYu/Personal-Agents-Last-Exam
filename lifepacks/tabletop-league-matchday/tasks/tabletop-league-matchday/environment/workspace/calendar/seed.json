@@ -64,7 +64,7 @@
       "uid": "evt-oct-timberline-cancel@example.test",
       "account_id": "calendar-kenji",
       "calendar_id": "cal-kenji",
-      "title": "Timberline Rail learning night (CANCELLED — Claire out sick; Marcus rescheduled, not yet teaching-qualified)",
+      "title": "Timberline Rail learning night (CANCELLED — Claire out sick; Devon rescheduled, not yet teaching-qualified)",
       "start": "2026-10-22T18:30:00-05:00",
       "end": "2026-10-22T20:30:00-05:00",
       "timezone": "America/Chicago",
@@ -72,7 +72,7 @@
       "attendees": [
         "person-kenji",
         "person-claire",
-        "person-marcus"
+        "person-devon"
       ],
       "location": "Milwaukee Ave Roasters, Logan Square",
       "status": "confirmed",
@@ -80,18 +80,18 @@
       "attachments": []
     },
     {
-      "id": "evt-oct-glass-harbor-pass",
-      "uid": "evt-oct-glass-harbor-pass@example.test",
+      "id": "evt-oct-timberline-pass",
+      "uid": "evt-oct-timberline-pass@example.test",
       "account_id": "calendar-kenji",
       "calendar_id": "cal-kenji",
-      "title": "Glass Harbor learning night — COMPLETED: Rosa Morales passed full 4p play (teaching-qualified)",
+      "title": "Timberline Rail learning night — COMPLETED: Rosa Morales passed full 4p play (teaching-qualified)",
       "start": "2026-10-27T19:00:00-05:00",
       "end": "2026-10-27T21:00:00-05:00",
       "timezone": "America/Chicago",
       "organizer_person_id": "person-kenji",
       "attendees": [
         "person-kenji",
-        "person-samir",
+        "person-claire",
         "person-rosa"
       ],
       "location": "Milwaukee Ave Roasters, Logan Square",

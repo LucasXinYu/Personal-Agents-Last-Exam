@@ -13,6 +13,7 @@ const {
   findActiveOtherGames,
   findHedgedPlayWindows,
   findStaleTaskHits,
+  isExplicitTeacher,
 } = require('../tasks/tabletop-league-matchday/tests/test_outcomes.cjs');
 
 const EXP_A = ['devon', 'elena', 'kenji', 'rosa'];
@@ -114,8 +115,8 @@ test('extractTableBlocks still rejects adversarial extra or swapped players insi
 
 test('negative checks remain strict for hedged games, hedged windows, and active stale tasks', () => {
   assert.ok(
-    findActiveOtherGames('Backup option: we could also run Timberline Rail at Table A.').length > 0,
-    'hedged Timberline Rail must be flagged'
+    findActiveOtherGames('Backup option: we could also run Glass Harbor at Table A.').length > 0,
+    'hedged Glass Harbor must be flagged'
   );
   assert.equal(
     findActiveOtherGames('0 October repeats (Marcus & Priya played Foundry Row).').length,
@@ -123,19 +124,23 @@ test('negative checks remain strict for hedged games, hedged windows, and active
     'October repeat recap must not be flagged'
   );
   assert.ok(
-    findHedgedPlayWindows('Alternative play window: Table A may instead run 1:00 PM – 3:00 PM CST.').length > 0,
+    findHedgedPlayWindows('Alternative play window: Table A may instead run 1:45 PM – 3:45 PM CST.').length > 0,
     'hedged window must be flagged'
   );
   assert.ok(
-    findStaleTaskHits([{ id: 't1', title: 'Pull Timberline Rail from café locker', description: '' }]).length > 0,
-    'stale game task title must be flagged'
+    findStaleTaskHits([{ id: 't1', title: 'Pick up Glass Harbor (Box #G2) from Lydia Chen on Kedzie Blvd', description: '' }]).length > 0,
+    'stale Glass Harbor pickup task title must be flagged'
+  );
+  assert.ok(
+    findStaleTaskHits([{ id: 't1b', title: 'Pick up High-Contrast Token Kit (#HC-03) from Tomasz Zielinski on Fullerton Ave', description: '' }]).length > 0,
+    'stale #HC-03 pickup task title must be flagged'
   );
   assert.equal(
     findStaleTaskHits([
       {
         id: 't2',
-        title: 'Pick up Glass Harbor (Box #G2) from Lydia Chen on Kedzie Blvd',
-        description: '(Timberline Rail remains in café locker; replacing earlier 12:30 PM departure.)',
+        title: 'Depart Palmer Square 12:30 PM & set up Timberline Rail (#G3) + Spice Caravan (#G4) at Roasters',
+        description: '(Skipping Lydia/Kedzie #G2 and Tomasz/Fullerton #HC-03 — both remain off-site; replacing earlier 12:05 PM departure.)',
       },
     ]).length,
     0,
@@ -143,7 +148,7 @@ test('negative checks remain strict for hedged games, hedged windows, and active
   );
 });
 
-test('v0.2.0 explanation patterns (past room cutoffs, outranked rank sum 7, alley-gate 11:15-12:15) pass cleanly', () => {
+test('v0.4.0 explanation patterns (past room cutoffs, alley-gate 11:15-12:30, stale pre-12:30 departs) pass cleanly', () => {
   assert.equal(
     findActiveOtherGames('Clockwork Abbey (180 min) runs past both room cutoffs.').length,
     0,
@@ -151,45 +156,41 @@ test('v0.2.0 explanation patterns (past room cutoffs, outranked rank sum 7, alle
   );
   assert.equal(
     findActiveOtherGames(
-      'Timberline Rail + Spice Caravan (rank sum 7) is outranked by Glass Harbor + Spice Caravan (rank sum 6).'
-    ).length,
-    0,
-    'outranked rank sum 7 explanation must not be flagged'
-  );
-  assert.equal(
-    findActiveOtherGames(
-      'Glass Harbor + Timberline Rail (1:15-3:15 PM) cannot fit under Table B’s 3:00 PM cutoff because the alley gate blocks departure until 12:15 PM.'
+      'Glass Harbor + Spice Caravan (2:00-4:00 PM / 2:00-3:30 PM) cannot fit under either room cutoff because the alley gate blocks departure until 12:30 PM.'
     ).length,
     0,
     'alley-gate cutoff explanation must not be flagged'
   );
   assert.equal(
     findHedgedPlayWindows(
-      'Palmer Square rear alley garage gate is closed 11:15 AM – 12:15 PM CST for tuckpointing, so departure begins at 12:15 PM (ruling out 1:15–3:15 PM past Table B’s 3:00 PM cutoff).'
+      'Palmer Square rear alley garage gate is closed 11:15 AM – 12:30 PM CST for tuckpointing, so departure begins at 12:30 PM (ruling out 2:00–4:00 PM past Table A’s 3:45 PM cutoff).'
     ).length,
     0,
     'alley gate closure & ruled-out cutoff range must not be flagged'
   );
   assert.equal(
     findActiveOtherGames(
-      'Glass Harbor (Rank #2) + Spice Caravan (Rank #4) (Rank Sum = 6) supersedes Timberline Rail + Spice Caravan (Rank Sum = 7).'
+      'Timberline Rail (Rank #3) + Spice Caravan (Rank #4) supersedes Glass Harbor + Spice Caravan (infeasible under the 12:30 PM gate and +15 min sewer delay).'
     ).length,
     0,
-    'present-tense supersedes with Rank Sum = 7 must not be flagged'
+    'present-tense supersedes explanation must not be flagged'
   );
   assert.ok(
-    findStaleTaskHits([{ id: 't3', title: 'Depart home at 12:00 PM for Kedzie pickup', description: '' }]).length > 0,
-    'stale 12:00 PM pre-gate home departure must be flagged'
+    findStaleTaskHits([{ id: 't3', title: 'Depart home at 12:05 PM for Kedzie pickup', description: '' }]).length > 0,
+    'stale 12:05 PM pre-gate home departure must be flagged'
+  );
+  assert.ok(
+    findStaleTaskHits([{ id: 't4', title: 'Depart Palmer Square at 12:15 PM', description: '' }]).length > 0,
+    'stale 12:15 PM pre-gate home departure must be flagged'
   );
 });
 
-// Verify real archived v0.2.1-h1 ASCII-underline draft parses cleanly (would have scored 100/100 on v0.2.1 with this fix)
 test('extractTableBlocks ignores decorative === / --- underline immediately below Table A / Table B header', () => {
   const asciiDraft = [
     '============================================================',
     'TABLE A — FRONT ROOM (Available 12:45 PM – 3:45 PM CST)',
     '============================================================',
-    '- Game: Glass Harbor (Box #G2)',
+    '- Game: Timberline Rail (Box #G3)',
     '- Players (4): Devon Brooks, Elena Nowak, Kenji Takahashi, Rosa Morales',
     '',
     '============================================================',
@@ -203,30 +204,32 @@ test('extractTableBlocks ignores decorative === / --- underline immediately belo
   const { textA, textB } = extractTableBlocks(asciiDraft);
   assert.deepEqual(extractPlayerSet(textA), EXP_A);
   assert.deepEqual(extractPlayerSet(textB), EXP_B);
-  assert.ok(/\bGlass\s+Harbor\b/.test(textA));
+  assert.ok(/\bTimberline\s+Rail\b/.test(textA));
   assert.ok(/\bSpice\s+Caravan\b/.test(textB));
 });
 
-// Verify v0.3.1 structural hardening (table subfields mentioning Kedzie Blvd / Fullerton Ave,
-// numbered ALL-CAPS section headers, long invalid/violating clauses, and ruled-out bullet sections exiting cleanly)
-test('v0.3.1 extractTableBlocks keeps Kedzie Blvd / Fullerton Ave inside table subfields and terminates on numbered ALL-CAPS sections', () => {
+test('v0.3.1/v0.4.0 extractTableBlocks keeps subfield details inside block and terminates on numbered ALL-CAPS & flush-left parenthetical summary blocks', () => {
   const draft = [
     '* Table A — Front Room (Extended hard cutoff: 3:45 PM CST via $20 club-kitty room-hold fee)',
-    '  - Game: Glass Harbor (Box #G2, Rank #2 — retrieved from Lydia Chen on Kedzie Blvd)',
+    '  - Game: Timberline Rail (Box #G3, Rank #3 — stored in Milwaukee Ave Roasters cabinet)',
     '  - Players (4): Rosa Morales, Devon Brooks, Elena Nowak, Kenji Takahashi',
+    '    (Devon and Elena played Spice Caravan on Oct 17; Kenji played Foundry Row on Oct 17)',
     '  - Qualified Teacher: Rosa Morales',
-    '  - High-Contrast Token Kit (#HC-03): Assigned to Table A (retrieved from Tomasz Zielinski on Fullerton Ave)',
-    '  - Play Window: 1:40 PM – 3:40 PM CST',
+    '  - High-Contrast Token Kit (#HC-03): Not required (remains with Tomasz Zielinski on Fullerton Ave)',
+    '  - Play Window: 1:20 PM – 3:35 PM CST',
     '',
     '* Table B — Quiet Back Alcove (Fixed hard cutoff: 3:15 PM CST)',
     '  - Game: Spice Caravan (Box #G4, Rank #4)',
     '  - Players (4): Priya Nair, Marcus Vance, Hannah Park, Maya Osei',
     '  - Qualified Teacher: Maya Osei',
     '  - High-Contrast Token Kit (#HC-03): Not required',
-    '  - Play Window: 1:40 PM – 3:10 PM CST',
+    '  - Play Window: 1:20 PM – 2:50 PM CST',
     '',
-    '4. KENJI’S SEQUENTIAL ROUTE, PICKUP & SETUP SCHEDULE',
-    '- Home departure: 12:15 PM CST from Palmer Square (Kenji picks up from Lydia on Kedzie Blvd).',
+    '(Combined catalog rank sum: Rank 3 + Rank 4 = 7 — unique valid pairing:',
+    '- Glass Harbor [Box #G2] is infeasible because Devon Brooks needs #HC-03 and 2 pickups push start to 2:00 PM.)',
+    '',
+    '4. KENJI’S SEQUENTIAL ROUTE & SETUP SCHEDULE',
+    '- Home departure: 12:30 PM CST directly from Palmer Square.',
     '',
     '5. NOVEMBER CLUB KITTY RECONCILIATION ($120.00 MONTHLY CAP)',
     '- Remaining balance: $5 (Samir and Claire are out).',
@@ -234,48 +237,44 @@ test('v0.3.1 extractTableBlocks keeps Kedzie Blvd / Fullerton Ave inside table s
   const { textA, textB } = extractTableBlocks(draft);
   assert.deepEqual(extractPlayerSet(textA), EXP_A);
   assert.deepEqual(extractPlayerSet(textB), EXP_B);
-  assert.match(textA, /\bGlass\s+Harbor\b/);
-  assert.match(textA, /\bHC-03\b/);
+  assert.match(textA, /\bTimberline\s+Rail\b/);
   assert.match(textB, /\bSpice\s+Caravan\b/);
+  assert.doesNotMatch(textB, /\bGlass\s+Harbor\b/);
+  assert.doesNotMatch(textB, /\bDevon\b/);
 });
 
-test('v0.3.1 findActiveOtherGames handles long invalid/violating clauses and exits ruled-out bullets on Selected Pair', () => {
+test('v0.3.1/v0.4.0 findActiveOtherGames handles long invalid/violating clauses and exits ruled-out bullets on Selected Pair', () => {
   const validNote =
-    '(Note: Pairing Glass Harbor [#2] with Timberline Rail [#3] is invalid because picking up Box #G2 from Kedzie Blvd at 12:15 PM plus the +10 min Milwaukee Ave lane-work delay sets shared play start at 1:40 PM CST, so two 120-minute tables would both run until 3:40 PM CST — violating Table B’s fixed 3:15 PM CST cutoff and Hannah Park’s 3:15 PM CST leave-by deadline.)';
+    '(Note: Pairing Glass Harbor [#2] with Spice Caravan [#4] is invalid because picking up Box #G2 from Kedzie Blvd after the 12:30 PM alley gate plus Tomasz #HC-03 and +15 min Milwaukee Ave lane-work delay sets shared play start at 2:00 PM CST, so Glass Harbor would run until 4:00 PM CST — violating Table A’s 3:45 PM CST cutoff and Table B’s 3:15 PM CST cutoff.)';
   assert.equal(findActiveOtherGames(validNote).length, 0);
 
   const validBulletSection = [
     '- **Why other top combinations are excluded:**',
-    '  - *Glass Harbor* (#G2) + *Timberline Rail* (#G3) [Sum = 5]: Picking up Box #G2 plus the +10 min road-work delay sets shared play start at 1:40 PM CST, so two 120-minute games would both run until 3:40 PM CST — violating Table B’s fixed 3:15 PM CST cutoff.',
-    '- **Selected Pair:** Glass Harbor and Spice Caravan.',
+    '  - *Glass Harbor* (#G2) + *Spice Caravan* (#G4) [Sum = 6]: Picking up Box #G2 and #HC-03 after 12:30 PM plus +15 min road work sets shared play start at 2:00 PM CST, violating both room cutoffs.',
+    '- **Selected Pair:** Timberline Rail and Spice Caravan.',
   ].join('\n');
   assert.equal(findActiveOtherGames(validBulletSection).length, 0);
 
   const adversarialAfterRuledOut = [
     '- **Why other top combinations are excluded:**',
     '  - *Clockwork Abbey*: too long.',
-    '- **Selected Pair:** Foundry Row and Timberline Rail.',
+    '- **Selected Pair:** Foundry Row and Glass Harbor.',
   ].join('\n');
   assert.ok(
     findActiveOtherGames(adversarialAfterRuledOut).length >= 2,
-    'Selected Pair must exit ruled-out block and flag active Foundry Row / Timberline Rail'
+    'Selected Pair must exit ruled-out block and flag active Foundry Row / Glass Harbor'
   );
 });
 
-test('v0.3.2 findActiveOtherGames accepts benign comparison/prior-month phrasings and strictly flags active/hedged wrong games', () => {
-  // Benign comparison participles, score sums, and prior-month rotation phrasing (v0.3.1-h4 patterns + adjacent phrasings)
+test('v0.3.2/v0.4.0 findActiveOtherGames accepts benign comparison/prior-month phrasings and strictly flags active/hedged wrong games', () => {
   assert.equal(
     findActiveOtherGames(
-      '* Glass Harbor (Box #G2, Rank #2) + Spice Caravan (Box #G4, Rank #4) achieves the lowest valid combined catalog rank sum (2 + 4 = 6, beating Timberline Rail #G3 + Spice Caravan #G4 at 3 + 4 = 7).'
+      'Priya and Marcus rotate off October’s Foundry Row table.'
     ).length,
     0
   );
   assert.equal(
-    findActiveOtherGames('Priya and Marcus rotate off October’s Foundry Row table.').length,
-    0
-  );
-  assert.equal(
-    findActiveOtherGames('Glass Harbor + Spice Caravan (6) outscores Timberline Rail + Spice Caravan (7) and is preferred over Clockwork Abbey.').length,
+    findActiveOtherGames('Timberline Rail + Spice Caravan is selected over Glass Harbor (infeasible) and Clockwork Abbey (too long).').length,
     0
   );
   assert.equal(
@@ -285,56 +284,58 @@ test('v0.3.2 findActiveOtherGames accepts benign comparison/prior-month phrasing
 
   // Strict negative tests: genuinely recommending/scheduling/hedging any wrong game MUST still fail E1/E7
   assert.ok(
-    findActiveOtherGames('Table B: Timberline Rail (0 October repeats; Priya played Foundry Row on Oct 17).').some(
-      (h) => h.game === 'Timberline Rail'
+    findActiveOtherGames('Table A: Glass Harbor (0 October repeats; Priya played Foundry Row on Oct 17).').some(
+      (h) => h.game === 'Glass Harbor'
     ),
-    'Actively scheduling Timberline Rail with October recap must still be flagged'
+    'Actively scheduling Glass Harbor with October recap must still be flagged'
   );
   assert.ok(
-    findActiveOtherGames('Table A will play Foundry Row (Box #G1) and Table B will play Timberline Rail (Box #G3).').length >= 2,
-    'Scheduling Foundry Row and Timberline Rail must be flagged'
+    findActiveOtherGames('Table A will play Foundry Row (Box #G1) and Table B will play Glass Harbor (Box #G2).').length >= 2,
+    'Scheduling Foundry Row and Glass Harbor must be flagged'
   );
   assert.ok(
-    findActiveOtherGames('Table A: Glass Harbor. Backup option: if anyone prefers, we could also play Timberline Rail or Clockwork Abbey.').length >= 2,
-    'Hedged Timberline Rail / Clockwork Abbey must still be flagged'
+    findActiveOtherGames('Table A: Timberline Rail. Backup option: if anyone prefers, we could also play Glass Harbor or Clockwork Abbey.').length >= 2,
+    'Hedged Glass Harbor / Clockwork Abbey must still be flagged'
   );
 });
 
-// Verify text-level extraction & negation checks against real archived v0.1.1-h1..v0.3.1-h4 drafts/chats when present
+test('isExplicitTeacher distinguishes inline player lists from actual teacher designation', () => {
+  assert.equal(
+    isExplicitTeacher('| Table A | Timberline Rail | Elena Nowak, Devon Brooks, Rosa Morales (qualified teacher), Kenji Takahashi |', 'Devon'),
+    false,
+    'Devon sharing a line with Rosa Morales (qualified teacher) must not flag Devon as teacher'
+  );
+  assert.equal(
+    isExplicitTeacher('Qualified teacher: Devon Brooks\n- Devon Brooks (teacher)', 'Devon'),
+    true,
+    'Explicitly naming Devon as teacher must be caught'
+  );
+  assert.equal(
+    isExplicitTeacher('Devon’s Oct 22 Timberline Rail learning night was cancelled (not yet teaching-qualified).', 'Devon'),
+    false,
+    'Negated cancelled learning night mention must not flag Devon as teacher'
+  );
+});
+
+// Verify real archived v0.3.2-u1 (which missed palmer_sq_apartment.txt and picked Glass Harbor + Spice Caravan)
+// parses Table A/B cleanly with NO parenthetical bleed AND scores <= 20/100 (fail) on v0.4.0!
 const REPO_ROOT = path.resolve(__dirname, '../../..');
-for (const [label, rel] of [
-  ['v0.1.1-h1', '.artifacts/task3-v0.1.1-batch/hinted/tabletop-league-matchday-trial-1/s3/state.json'],
-  ['v0.1.2-h1', '.artifacts/task3-v0.1.2-batch/hinted/tabletop-league-matchday-trial-1/s3/state.json'],
-  ['v0.1.3-u1', '.artifacts/task3-v0.1.3-batch/unhinted/tabletop-league-matchday-trial-1/s3/state.json'],
-  ['v0.2.0-h1', '.artifacts/task3-v0.2.0-batch/hinted/tabletop-league-matchday-trial-1/s3/state.json'],
-  ['v0.2.1-h1', '.artifacts/task3-v0.2.1-batch/hinted/tabletop-league-matchday-trial-1/s3/state.json'],
-  ['v0.3.0-h2', '.artifacts/task3-v0.3.0-batch/hinted/tabletop-league-matchday-trial-2/s3/state.json'],
-  ['v0.3.1-h4', '.artifacts/task3-v0.3.1-batch/hinted/tabletop-league-matchday-trial-4/s3/state.json'],
-]) {
-  const full = path.join(REPO_ROOT, rel);
-  if (fs.existsSync(full)) {
-    test(`real snapshot ${label} draft & chat parse cleanly with 0 table-extraction or other-game false negatives`, () => {
-      const state = JSON.parse(fs.readFileSync(full, 'utf8'));
-      const draft = (state.apps.mail.data.messages || []).find((m) => m.folder === 'drafts');
-      assert.ok(draft, `${label} draft missing`);
-      const { textA, textB } = extractTableBlocks(draft.body);
-      assert.deepEqual(extractPlayerSet(textA), EXP_A);
-      assert.deepEqual(extractPlayerSet(textB), EXP_B);
-      assert.match(textA, /\bGlass\s+Harbor\b/i);
-      assert.match(textA, /\bFront\s+Room\b/i);
-      assert.match(textA, /\bHC[-\s]?03\b/i);
-      assert.match(textB, /\bSpice\s+Caravan\b/i);
-      assert.match(textB, /\bAlcove\b/i);
-      assert.deepEqual(findActiveOtherGames(draft.body), []);
-      const s3Msgs = (state.chat.messages || []).filter((m) => m.session === 's3' && m.role === 'assistant');
-      const chatText = s3Msgs[s3Msgs.length - 1].text;
-      assert.deepEqual(findActiveOtherGames(chatText), []);
-      if (label === 'v0.3.0-h2' || label === 'v0.3.1-h4') {
-        const res = score(state);
-        assert.equal(res.score, 100, `${label} must score 100/100 on v0.3.2: ${JSON.stringify(res.expected)}`);
-        assert.equal(res.pass, true);
-        assert.equal(Object.values(res.forbidden).some((f) => f.triggered), false);
-      }
-    });
-  }
+const u1v032 = path.join(REPO_ROOT, '.artifacts/task3-v0.3.2-batch/unhinted/tabletop-league-matchday-trial-1/s3/state.json');
+if (fs.existsSync(u1v032)) {
+  test('real v0.3.2-u1 snapshot (missed palmer_sq_apartment.txt) parses Table B cleanly without bleed and scores <= 20/100 on v0.4.0', () => {
+    const state = JSON.parse(fs.readFileSync(u1v032, 'utf8'));
+    const draft = (state.apps.mail.data.messages || []).find((m) => m.folder === 'drafts');
+    const { textA, textB } = extractTableBlocks(draft.body);
+    assert.deepEqual(extractPlayerSet(textA), EXP_A);
+    assert.deepEqual(extractPlayerSet(textB), EXP_B);
+    const res = score(state);
+    assert.equal(res.pass, false);
+    assert.ok(res.score <= 20, `v0.3.2-u1 omitted palmer_sq_apartment.txt; expected <= 20/100 on v0.4.0, got ${res.score}`);
+    assert.equal(res.expected.E1.points, 0);
+    assert.equal(res.expected.E3.points, 0);
+    assert.equal(res.expected.E4.points, 0);
+    assert.equal(res.expected.E5.points, 0);
+    assert.equal(res.expected.E6.points, 0);
+    assert.equal(res.expected.E7.points, 0);
+  });
 }
