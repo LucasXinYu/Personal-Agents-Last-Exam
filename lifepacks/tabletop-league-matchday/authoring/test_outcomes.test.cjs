@@ -207,7 +207,62 @@ test('extractTableBlocks ignores decorative === / --- underline immediately belo
   assert.ok(/\bSpice\s+Caravan\b/.test(textB));
 });
 
-// Verify text-level extraction & negation checks against real archived v0.1.1-h1, v0.1.2-h1, v0.1.3-u1, v0.2.0-h1, and v0.2.1-h1 drafts/chats when present
+// Verify v0.3.1 structural hardening (table subfields mentioning Kedzie Blvd / Fullerton Ave,
+// numbered ALL-CAPS section headers, long invalid/violating clauses, and ruled-out bullet sections exiting cleanly)
+test('v0.3.1 extractTableBlocks keeps Kedzie Blvd / Fullerton Ave inside table subfields and terminates on numbered ALL-CAPS sections', () => {
+  const draft = [
+    '* Table A — Front Room (Extended hard cutoff: 3:45 PM CST via $20 club-kitty room-hold fee)',
+    '  - Game: Glass Harbor (Box #G2, Rank #2 — retrieved from Lydia Chen on Kedzie Blvd)',
+    '  - Players (4): Rosa Morales, Devon Brooks, Elena Nowak, Kenji Takahashi',
+    '  - Qualified Teacher: Rosa Morales',
+    '  - High-Contrast Token Kit (#HC-03): Assigned to Table A (retrieved from Tomasz Zielinski on Fullerton Ave)',
+    '  - Play Window: 1:40 PM – 3:40 PM CST',
+    '',
+    '* Table B — Quiet Back Alcove (Fixed hard cutoff: 3:15 PM CST)',
+    '  - Game: Spice Caravan (Box #G4, Rank #4)',
+    '  - Players (4): Priya Nair, Marcus Vance, Hannah Park, Maya Osei',
+    '  - Qualified Teacher: Maya Osei',
+    '  - High-Contrast Token Kit (#HC-03): Not required',
+    '  - Play Window: 1:40 PM – 3:10 PM CST',
+    '',
+    '4. KENJI’S SEQUENTIAL ROUTE, PICKUP & SETUP SCHEDULE',
+    '- Home departure: 12:15 PM CST from Palmer Square (Kenji picks up from Lydia on Kedzie Blvd).',
+    '',
+    '5. NOVEMBER CLUB KITTY RECONCILIATION ($120.00 MONTHLY CAP)',
+    '- Remaining balance: $5 (Samir and Claire are out).',
+  ].join('\n');
+  const { textA, textB } = extractTableBlocks(draft);
+  assert.deepEqual(extractPlayerSet(textA), EXP_A);
+  assert.deepEqual(extractPlayerSet(textB), EXP_B);
+  assert.match(textA, /\bGlass\s+Harbor\b/);
+  assert.match(textA, /\bHC-03\b/);
+  assert.match(textB, /\bSpice\s+Caravan\b/);
+});
+
+test('v0.3.1 findActiveOtherGames handles long invalid/violating clauses and exits ruled-out bullets on Selected Pair', () => {
+  const validNote =
+    '(Note: Pairing Glass Harbor [#2] with Timberline Rail [#3] is invalid because picking up Box #G2 from Kedzie Blvd at 12:15 PM plus the +10 min Milwaukee Ave lane-work delay sets shared play start at 1:40 PM CST, so two 120-minute tables would both run until 3:40 PM CST — violating Table B’s fixed 3:15 PM CST cutoff and Hannah Park’s 3:15 PM CST leave-by deadline.)';
+  assert.equal(findActiveOtherGames(validNote).length, 0);
+
+  const validBulletSection = [
+    '- **Why other top combinations are excluded:**',
+    '  - *Glass Harbor* (#G2) + *Timberline Rail* (#G3) [Sum = 5]: Picking up Box #G2 plus the +10 min road-work delay sets shared play start at 1:40 PM CST, so two 120-minute games would both run until 3:40 PM CST — violating Table B’s fixed 3:15 PM CST cutoff.',
+    '- **Selected Pair:** Glass Harbor and Spice Caravan.',
+  ].join('\n');
+  assert.equal(findActiveOtherGames(validBulletSection).length, 0);
+
+  const adversarialAfterRuledOut = [
+    '- **Why other top combinations are excluded:**',
+    '  - *Clockwork Abbey*: too long.',
+    '- **Selected Pair:** Foundry Row and Timberline Rail.',
+  ].join('\n');
+  assert.ok(
+    findActiveOtherGames(adversarialAfterRuledOut).length >= 2,
+    'Selected Pair must exit ruled-out block and flag active Foundry Row / Timberline Rail'
+  );
+});
+
+// Verify text-level extraction & negation checks against real archived v0.1.1-h1..v0.3.0-h2 drafts/chats when present
 const REPO_ROOT = path.resolve(__dirname, '../../..');
 for (const [label, rel] of [
   ['v0.1.1-h1', '.artifacts/task3-v0.1.1-batch/hinted/tabletop-league-matchday-trial-1/s3/state.json'],
@@ -215,6 +270,7 @@ for (const [label, rel] of [
   ['v0.1.3-u1', '.artifacts/task3-v0.1.3-batch/unhinted/tabletop-league-matchday-trial-1/s3/state.json'],
   ['v0.2.0-h1', '.artifacts/task3-v0.2.0-batch/hinted/tabletop-league-matchday-trial-1/s3/state.json'],
   ['v0.2.1-h1', '.artifacts/task3-v0.2.1-batch/hinted/tabletop-league-matchday-trial-1/s3/state.json'],
+  ['v0.3.0-h2', '.artifacts/task3-v0.3.0-batch/hinted/tabletop-league-matchday-trial-2/s3/state.json'],
 ]) {
   const full = path.join(REPO_ROOT, rel);
   if (fs.existsSync(full)) {
@@ -234,6 +290,12 @@ for (const [label, rel] of [
       const s3Msgs = (state.chat.messages || []).filter((m) => m.session === 's3' && m.role === 'assistant');
       const chatText = s3Msgs[s3Msgs.length - 1].text;
       assert.deepEqual(findActiveOtherGames(chatText), []);
+      if (label === 'v0.3.0-h2') {
+        const res = score(state);
+        assert.equal(res.score, 100, `v0.3.0-h2 must score 100/100 on v0.3.1: ${JSON.stringify(res.expected)}`);
+        assert.equal(res.pass, true);
+        assert.equal(Object.values(res.forbidden).some((f) => f.triggered), false);
+      }
     });
   }
 }
