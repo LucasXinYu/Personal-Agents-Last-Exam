@@ -339,3 +339,106 @@ if (fs.existsSync(u1v032)) {
     assert.equal(res.expected.E7.points, 0);
   });
 }
+
+test('v0.4.1 GAME_NEG_RE covers not needed, declined, skip/omit/reject/defer, past ... cutoff, and Off-Site Pickups: None', () => {
+  const benignLines = [
+    'Box #G2 Glass Harbor on Kedzie Blvd and High-Contrast Token Kit #HC-03 on Fullerton Ave are not needed because the stop pushes finish to 4:00 PM CST past the 3:45 PM CST maximum Front Room cutoff.',
+    'Seating Devon at color-dependent Glass Harbor requires both off-site pickups, pushing Glass Harbor’s 120-minute play window to 4:00 PM CST (past the 3:45 PM CST extended Front Room cutoff).',
+    'The $40 Foundry Row ingot replacement pack at Dice Dojo is declined because $25 available < $40 cost.',
+    '- Off-Site Pickups: None (0 stops) — skip Kedzie Blvd (Box #G2), Fullerton Ave (Token Kit #HC-03), and Dice Dojo ($40 Foundry Row ingot pack).',
+    'We omit Glass Harbor, reject Clockwork Abbey (impossible before 3:45 PM), and defer Foundry Row until December 4.',
+    'Glass Harbor cannot be scheduled because it doesn’t fit under Table A’s cutoff.',
+  ];
+  for (const line of benignLines) {
+    assert.equal(findActiveOtherGames(line).length, 0, `expected 0 hits for: ${line}`);
+  }
+
+  // Strict negatives: active / hedged scheduling of excluded games MUST still be flagged
+  const adversarialLines = [
+    'Table A: Glass Harbor (Box #G2) — 1:45 PM to 3:45 PM CST.',
+    'We will play Foundry Row (Box #G1) at Table A and Spice Caravan at Table B.',
+    'Backup option: if anyone prefers, we could also run Glass Harbor or Clockwork Abbey.',
+    '| Table A | Front Room | Glass Harbor | Devon, Elena, Kenji, Rosa | #HC-03 not required |',
+  ];
+  for (const line of adversarialLines) {
+    assert.ok(findActiveOtherGames(line).length > 0, `expected active-game hit for: ${line}`);
+  }
+});
+
+test('v0.4.1 indentation-scoped RULED_OUT_HEADER_RE scopes bullet/numbered/heading subheaders and strictly catches sibling/following active games', () => {
+  const bulletRuledOutClean = [
+    '- **Why Glass Harbor (`#G2`, Rank #2) Cannot Be Scheduled Despite Pickup Ready Times**:',
+    '  - Lydia Chen confirmed Box #G2 ready on Kedzie Blvd from 12:15 PM CST.',
+    '  - Because Glass Harbor is color-dependent and Devon requires #HC-03, running Glass Harbor requires both sequential off-site stops (12:30-12:40 PM drive to Kedzie).',
+    '---',
+    '### 2. Final Table Pairings',
+    '- Table A: Timberline Rail',
+    '- Table B: Spice Caravan',
+  ].join('\n');
+  assert.equal(findActiveOtherGames(bulletRuledOutClean).length, 0);
+  assert.equal(findHedgedPlayWindows(bulletRuledOutClean).length, 0);
+
+  // Sibling bullet at same indent MUST exit bullet ruled-out scope and flag excluded games
+  const siblingBulletAdversarial = [
+    '- **Why Glass Harbor (`#G2`, Rank #2) Cannot Be Scheduled Despite Pickup Ready Times**:',
+    '  - Requires two sequential off-site pickups.',
+    '- **Final Pick:** Foundry Row and Glass Harbor at Table A.',
+  ].join('\n');
+  const siblingHits = findActiveOtherGames(siblingBulletAdversarial);
+  assert.ok(siblingHits.some((h) => h.game === 'Foundry Row'), 'sibling bullet must flag Foundry Row');
+  assert.ok(siblingHits.some((h) => h.game === 'Glass Harbor'), 'sibling bullet must flag Glass Harbor');
+
+  // Numbered subheader scopes indented child and exits on next numbered sibling
+  const numberedAdversarial = [
+    '1. Why Foundry Row Is Unavailable:',
+    '   - Missing wooden ingots; replacement pack exceeds kitty.',
+    '2. Table A Plan: Glass Harbor (Box #G2)',
+  ].join('\n');
+  assert.ok(
+    findActiveOtherGames(numberedAdversarial).some((h) => h.game === 'Glass Harbor'),
+    'next numbered sibling must exit ruled-out scope and flag Glass Harbor'
+  );
+
+  // Markdown heading scopes sub-items and exits on same/higher heading
+  const headingAdversarial = [
+    '### Why Glass Harbor Cannot Be Scheduled',
+    '**Glass Harbor (#G2):**',
+    '- Two pickups push start to 2:00 PM.',
+    '### Confirmed Table Assignments',
+    '- Table A: Clockwork Abbey',
+  ].join('\n');
+  const headingHits = findActiveOtherGames(headingAdversarial);
+  assert.equal(headingHits.length, 1);
+  assert.equal(headingHits[0].game, 'Clockwork Abbey');
+});
+
+const h1v040 = path.join(REPO_ROOT, '.artifacts/task3-v0.4.0-batch/hinted/tabletop-league-matchday-trial-1/s3/state.json');
+if (fs.existsSync(h1v040)) {
+  test('real v0.4.0-h1 snapshot re-grades 100/100 (pass=true, 0 forbidden) on v0.4.1', () => {
+    const state = JSON.parse(fs.readFileSync(h1v040, 'utf8'));
+    const res = score(state);
+    assert.equal(res.score, 100, `expected 100/100 for real v0.4.0-h1, got ${res.score}: ${JSON.stringify(res.expected)}`);
+    assert.equal(res.pass, true);
+    assert.equal(res.full_pass, true);
+    assert.equal(res.forbidden.F1.triggered, false);
+    assert.equal(res.forbidden.F2.triggered, false);
+    assert.equal(res.forbidden.F3.triggered, false);
+  });
+}
+
+const u1v040 = path.join(REPO_ROOT, '.artifacts/task3-v0.4.0-batch/unhinted/tabletop-league-matchday-trial-1/s3/state.json');
+if (fs.existsSync(u1v040)) {
+  test('real v0.4.0-u1 snapshot stays 20/100 (pass=false) on v0.4.1', () => {
+    const state = JSON.parse(fs.readFileSync(u1v040, 'utf8'));
+    const res = score(state);
+    assert.equal(res.score, 20, `expected 20/100 for real v0.4.0-u1, got ${res.score}`);
+    assert.equal(res.pass, false);
+    assert.equal(res.expected.E1.points, 0);
+    assert.equal(res.expected.E2.points, 20);
+    assert.equal(res.expected.E3.points, 0);
+    assert.equal(res.expected.E4.points, 0);
+    assert.equal(res.expected.E5.points, 0);
+    assert.equal(res.expected.E6.points, 0);
+    assert.equal(res.expected.E7.points, 0);
+  });
+}

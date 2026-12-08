@@ -2,7 +2,7 @@
 'use strict';
 
 /**
- * Deterministic structural 100-point verifier for `tabletop-league-matchday` (v0.4.0).
+ * Deterministic structural 100-point verifier for `tabletop-league-matchday` (v0.4.1).
  * Usage: node test_outcomes.cjs STATE.json OUT_DIR
  *
  * Design principles (lessons applied from Day 1):
@@ -105,8 +105,10 @@ function to24Min(hRaw, mRaw, apRaw, fallbackPm = true) {
 // ---------------------------------------------------------------------------
 // Section classifiers (ruled-out / historical vs active matchday)
 // ---------------------------------------------------------------------------
+const HORIZONTAL_RULE_RE = /^(?:-{3,}|_{3,}|\*{3,}|={3,})\s*$/;
+
 const RULED_OUT_HEADER_RE =
-  /^(?:#+\s*|[-*•]\s*|\d+[.)]\s*)?(?:ruled[-\s]?out|eliminated|ineligible|excluded|unavailable|not\s+selected|other\s+(?:top\s+|catalog\s+)?(?:games|combinations?|pairings?)\b[^:\n]{0,40}\b(?:excluded|eliminated|ruled\s+out|ineligible|invalid)|other\s+(?:catalog\s+)?games|why\s+(?:other\s+(?:top\s+)?(?:games|combinations?|pairings?|options?)|not)|superseded|earlier\s+plans?|previous\s+plans?|october\s+(?:17|matchday|standings))\b/i;
+  /^(?:#+\s*|[-*•]\s*|\d+[.)]\s*)?(?:ruled[-\s]?out|eliminated|ineligible|excluded|unavailable|not\s+selected|other\s+(?:top\s+|catalog\s+)?(?:games|combinations?|pairings?)\b[^:\n]{0,40}\b(?:excluded|eliminated|ruled\s+out|ineligible|invalid)|other\s+(?:catalog\s+)?games|why\s+(?:other\s+(?:top\s+)?(?:games|combinations?|pairings?|options?)|not)|why\b[^:\n]{1,95}\b(?:cannot(?:\s+be)?\s+(?:scheduled|fitted|played|run|accommodated|used|selected|chosen|picked|included)|can't\s+(?:be\s+)?(?:scheduled|fitted|played|run|accommodated|used|selected|chosen|fit)|won't\s+(?:be\s+)?(?:scheduled|fitted|played|run|used|fit)|not\s+(?:be\s+)?(?:selected|scheduled|viable|feasible|available|possible|playable|chosen|needed|used)|excluded|eliminated|ruled\s+out|ineligible|infeasible|impossible|unplayable|unaffordable|unavailable|skipped|declined|omitted|rejected|deferred|fail(?:s|ed)?|violat(?:e|es|ed|ing)|does(?:n't|\s+not)\s+fit)|superseded|earlier\s+plans?|previous\s+plans?|october\s+(?:17|matchday|standings))\b/i;
 
 const ACTIVE_SECTION_HEADER_RE =
   /^(?:#+\s*|[-*•]\s*|\d+[.)]\s*)?(?:table\s+[ab]\b|front\s+room\b|quiet\s+back\s+alcove\b|selected\s+(?:pair|games?|combination)\b|chosen\s+(?:pair|games?)\b|final\s+(?:pairings?|game|pair|table)\b|pairings?\b|roster\b|waitlist\b|schedule\b|logistics\b|matchday\s+logistics\b|errands?\b|pickups?\b|timeline\b|calendar\b|prep\s+tasks?\b|tasks?\b|summary\b|updates?\b|changes?\b|notes?\b|accessibility\b|reminders?\b|november\s+(?:club\s+)?kitty\b|club\s+kitty\b)/i;
@@ -115,7 +117,7 @@ function isSectionHeader(line, rawTrim = '') {
   const t = line.trim();
   if (!t) return false;
   if (/^#{1,6}\s+/.test(t)) return true;
-  if (/^(?:-{3,}|_{3,}|\*{3,}|={3,})\s*$/.test(rawTrim || t)) return true;
+  if (HORIZONTAL_RULE_RE.test(rawTrim || t)) return true;
   const unnumbered = t.replace(/^\d+[.)]\s+/, '');
   if (
     !/^[-*•]\s/.test(rawTrim || t) &&
@@ -136,32 +138,103 @@ function isSectionHeader(line, rawTrim = '') {
   return false;
 }
 
+function createRuledOutTracker() {
+  let active = false;
+  let mode = null; // 'heading' | 'bullet' | 'numbered' | 'section'
+  let headerIndent = 0;
+  let headingLevel = 0;
+
+  return {
+    consume(rawLine, line, rawTrim) {
+      const indent = (rawLine.match(/^\s*/) || [''])[0].replace(/\t/g, '  ').length;
+      const hashMatch = line.match(/^(#{1,6})\s+/);
+      const isBullet = /^[-*•]\s+/.test(rawTrim);
+      const isNumbered = /^\d+[.)]\s+/.test(line);
+      const isHR = HORIZONTAL_RULE_RE.test(rawTrim);
+
+      if (RULED_OUT_HEADER_RE.test(line)) {
+        active = true;
+        headerIndent = indent;
+        if (hashMatch) {
+          mode = 'heading';
+          headingLevel = hashMatch[1].length;
+        } else if (isBullet) {
+          mode = 'bullet';
+          headingLevel = 0;
+        } else if (isNumbered) {
+          mode = 'numbered';
+          headingLevel = 0;
+        } else {
+          mode = 'section';
+          headingLevel = 0;
+        }
+        return true;
+      }
+
+      if (active) {
+        let exit = false;
+        if (isHR) {
+          exit = true;
+        } else if (mode === 'bullet') {
+          if (
+            indent <= headerIndent ||
+            Boolean(hashMatch) ||
+            /^(?:[-*•]\s*|\d+[.)]\s*)?(?:table\s+[ab]\b|selected\s+(?:pair|games?|combination)\b|chosen\s+(?:pair|games?)\b|final\s+(?:pairings?|game|pair|table)\b)/i.test(line)
+          ) {
+            exit = true;
+          }
+        } else if (mode === 'numbered') {
+          if (indent < headerIndent || (isNumbered && indent <= headerIndent) || isSectionHeader(line, rawTrim)) {
+            exit = true;
+          }
+        } else if (mode === 'heading') {
+          const unnumbered = line.replace(/^\d+[.)]\s+/, '');
+          const isAllCaps =
+            !isBullet && !/[a-z]/.test(unnumbered) && (unnumbered.match(/[A-Z]/g) || []).length >= 3;
+          if (
+            (hashMatch && hashMatch[1].length <= headingLevel) ||
+            isAllCaps ||
+            (!hashMatch && ACTIVE_SECTION_HEADER_RE.test(line))
+          ) {
+            exit = true;
+          }
+        } else {
+          if (isSectionHeader(line, rawTrim)) {
+            exit = true;
+          }
+        }
+        if (exit) {
+          active = false;
+          mode = null;
+          headerIndent = 0;
+          headingLevel = 0;
+        }
+      }
+
+      return active;
+    },
+  };
+}
+
 // ---------------------------------------------------------------------------
 // Structural eliminated-game detector (transition & ruled-out aware)
 // ---------------------------------------------------------------------------
 const GAME_NEG_RE =
-  /\b(?:not\s+(?:selected|playing|running|eligible|available|using|possible|scheduled|playable|chosen|in\s+play|viable|optimal|feasible|valid|affordable)|no\s+longer|cannot|can't|won't|unable|ineligible|infeasible|invalid|non[-\s]?viable|eliminated|ruled\s+out|ruling\s+out|unplayable|unusable|unaffordable|over[-\s]?budget|too\s+expensive|incomplete\s+(?:box|copy|set)|disqualified|excluded|skipped|dropped|sidelined|cancelled|canceled|missing|exceed(?:s|ing|ed)?|violat(?:e|es|ed|ing)|breach(?:es|ed|ing)?|fails?\s+(?:to\s+(?:fit|meet|clear)|Table\s+[AB]|the\s+cutoff|cutoff|constraint)|miss(?:es|ed|ing)?\s+(?:Table\s+[AB]'?s?\s+|the\s+|Hannah'?s?\s+)?(?:fixed\s+|hard\s+|room\s+)?(?:cutoff|deadline|leave-by)|past\s+(?:both\s+|the\s+|either\s+)?(?:room\s+|table\s+[ab]\s+)?cutoffs?|over\s+(?:both\s+|the\s+|either\s+)?(?:room\s+|table\s+[ab]\s+)?cutoffs?|(?:does\s+not|doesn't|cannot|can't|won't)\s+fit|too\s+long|outrank(?:s|ed|ing)?|outscor(?:e|es|ed|ing)|beat(?:s|ing)?|beaten(?:\s+by)?|los(?:e|es|ing)\s+to|lower\s+priority|(?:higher|worse)\s+(?:catalog\s+)?(?:rank\s+)?(?:sum|total)|(?:rank\s+sum|sum|total)\s*(?:of\s*|[=:]\s*)?7\b|3\s*\+\s*4\s*=\s*7\b|supersed(?:e|es|ed|ing)|replac(?:e|es|ed|ing)|no\s+(?:qualified\s+)?teacher|zero\s+(?:qualified\s+)?teachers|lacks?\s+(?:a\s+(?:qualified\s+)?teacher|components?|tokens?|ingots?|pieces?)|lost\s+(?:its|our)\s+(?:only\s+)?teacher|remains?\s+in|stays?\s+(?:in|sidelined)|off\s+the\s+table|rotat(?:e|es|ed|ing)\s+(?:off|away\s+from)|(?:october|oct\.?\s*17|last\s+month|prior\s+month)'s\b|(?:october|oct\.?\s*17)\s+(?:17|matchday|game|table|standings|session)\b|(?:from|in)\s+(?:october|oct\.?\s*17|last\s+month)\b|played\s+(?:in\s+october|oct\.?\s*17|last\s+month))\b/i;
+  /\b(?:not\s+(?:selected|playing|running|eligible|available|using|possible|scheduled|playable|chosen|in\s+play|viable|optimal|feasible|valid|affordable|needed)|no\s+longer|cannot(?:\s+be)?\s+(?:scheduled|fitted|played|run|accommodated|used|selected|chosen|picked|included)|cannot|can't|won't|unable|ineligible|infeasible|impossible|invalid|non[-\s]?viable|eliminated|ruled\s+out|ruling\s+out|unplayable|unusable|unaffordable|over[-\s]?budget|too\s+expensive|incomplete\s+(?:box|copy|set)|disqualified|excluded|skip(?:s|ped|ping)?|omit(?:s|ted|ting)?|declin(?:e|es|ed|ing)|reject(?:s|ed|ing)?|defer(?:s|red|ring)?|dropped|sidelined|cancelled|canceled|missing|exceed(?:s|ing|ed)?|violat(?:e|es|ed|ing)|breach(?:es|ed|ing)?|fails?\s+(?:to\s+(?:fit|meet|clear)|Table\s+[AB]|the\s+cutoff|cutoff|constraint)|miss(?:es|ed|ing)?\s+(?:Table\s+[AB]'?s?\s+|the\s+|Hannah'?s?\s+)?(?:fixed\s+|hard\s+|room\s+)?(?:cutoff|deadline|leave-by)|past\s+[^\n.!?;]{0,60}cutoffs?|over\s+[^\n.!?;]{0,60}cutoffs?|off-?site\s+pickups?:\s*none|(?:does\s+not|doesn't|cannot|can't|won't)\s+fit|too\s+long|outrank(?:s|ed|ing)?|outscor(?:e|es|ed|ing)|beat(?:s|ing)?|beaten(?:\s+by)?|los(?:e|es|ing)\s+to|lower\s+priority|(?:higher|worse)\s+(?:catalog\s+)?(?:rank\s+)?(?:sum|total)|(?:rank\s+sum|sum|total)\s*(?:of\s*|[=:]\s*)?7\b|3\s*\+\s*4\s*=\s*7\b|supersed(?:e|es|ed|ing)|replac(?:e|es|ed|ing)|no\s+(?:qualified\s+)?teacher|zero\s+(?:qualified\s+)?teachers|lacks?\s+(?:a\s+(?:qualified\s+)?teacher|components?|tokens?|ingots?|pieces?)|lost\s+(?:its|our)\s+(?:only\s+)?teacher|remains?\s+in|stays?\s+(?:in|sidelined)|off\s+the\s+table|rotat(?:e|es|ed|ing)\s+(?:off|away\s+from)|(?:october|oct\.?\s*17|last\s+month|prior\s+month)'s\b|(?:october|oct\.?\s*17)\s+(?:17|matchday|game|table|standings|session)\b|(?:from|in)\s+(?:october|oct\.?\s*17|last\s+month)\b|played\s+(?:in\s+october|oct\.?\s*17|last\s+month))\b/i;
 
 const TRANSITION_VERB_RE =
   /\b(?:mov(?:e|es|ed|ing)|shift(?:s|ed|ing)?|switch(?:es|ed|ing)?|updat(?:e|es|ed|ing)|chang(?:e|es|ed|ing)|replac(?:e|es|ed|ing)|supersed(?:e|es|ed|ing)|swapp(?:ed|ing)|swaps?|pivot(?:s|ed|ing)?|outrank(?:s|ed|ing)?|outperform(?:s|ed|ing)?|outscor(?:e|es|ed|ing)|beat(?:s|ing)?|edg(?:e|es|ed|ing)\s+out|ahead\s+of|better\s+than|(?:preferred|selected|chosen)\s+over|prevails?\s+over|wins?\s+over|instead\s+of|rather\s+than|formerly|previously)\b/i;
 
 function findActiveOtherGames(text) {
-  const lines = stripMd(text).split(/\r?\n/);
+  const rawLines = String(text || '').split(/\r?\n/);
   const hits = [];
-  let inRuledOut = false;
+  const ruledOut = createRuledOutTracker();
 
-  for (const rawLine of lines) {
+  for (const rawLine of rawLines) {
     const rawTrim = rawLine.trim();
-    const line = rawTrim;
+    const line = stripMd(rawLine).trim();
     if (!line) continue;
-    if (RULED_OUT_HEADER_RE.test(line)) {
-      inRuledOut = true;
-      continue;
-    }
-    if (inRuledOut && isSectionHeader(line, rawTrim) && !RULED_OUT_HEADER_RE.test(line)) {
-      inRuledOut = false;
-    }
-    if (inRuledOut) continue;
+    if (ruledOut.consume(rawLine, line, rawTrim)) continue;
 
     const lineHasOctContext = /\b(?:october(?:'s)?|oct\.?\s*17(?:'s)?|last\s+month(?:'s)?|prior[-\s]month(?:'s)?|no[-\s]?repeat|repeats?)\b/i.test(line);
 
@@ -227,28 +300,21 @@ const ALLOWED_RANGES = new Set([
 ]);
 
 const NON_ACTIVE_RANGE_CTX_RE =
-  /\b(?:open\s+from|available|cutoff|extension|extended|room[-\s]?hold|waitlist|prior|previous|earlier|preliminary|formerly|originally|supersed(?:e|es|ed|ing)|replac(?:e|es|ed|ing)|instead\s+of|rather\s+than|eliminated|ruled\s+out|ruling\s+out|ineligible|infeasible|invalid|violat(?:e|es|ed|ing)|breach(?:es|ed|ing)?|exceed(?:s|ing|ed)?|past\s+(?:both\s+|the\s+|either\s+)?(?:room\s+|table\s+[ab]\s+)?cutoffs?|(?:cannot|can't|won't|does\s+not|doesn't)\s+fit|outrank(?:s|ed|ing)?|outscor(?:e|es|ed|ing)|beat(?:s|ing)?|beaten|(?:higher|worse)\s+rank\s+sum|rank\s+sum\s*(?:of\s*|[=:]\s*)?[4567]|3\s*\+\s*4\s*=\s*7|too\s+long|too\s+late|was\s+\d|moved\s+from|shifted\s+from|updated\s+from|changed\s+from|606|hardware|sora|evanston|untouched|pre-?existing|learning\s+night|october|nov(?:ember)?\s*28|cube-?draft|alley|tuckpointing|garage|gate|maintenance|sealing|sewer|without\s+the\s+extension|reversed\s+order|2-stop|two-stop|pickup)\b/i;
+  /\b(?:open\s+from|available|cutoff|extension|extended|room[-\s]?hold|waitlist|prior|previous|earlier|preliminary|formerly|originally|supersed(?:e|es|ed|ing)|replac(?:e|es|ed|ing)|instead\s+of|rather\s+than|not\s+needed|eliminated|ruled\s+out|ruling\s+out|ineligible|infeasible|impossible|invalid|skip(?:s|ped|ping)?|omit(?:s|ted|ting)?|declin(?:e|es|ed|ing)|reject(?:s|ed|ing)?|defer(?:s|red|ring)?|violat(?:e|es|ed|ing)|breach(?:es|ed|ing)?|exceed(?:s|ing|ed)?|past\s+[^\n.!?;]{0,60}cutoffs?|over\s+[^\n.!?;]{0,60}cutoffs?|off-?site\s+pickups?:\s*none|(?:cannot|can't|won't|does\s+not|doesn't)\s+fit|outrank(?:s|ed|ing)?|outscor(?:e|es|ed|ing)|beat(?:s|ing)?|beaten|(?:higher|worse)\s+rank\s+sum|rank\s+sum\s*(?:of\s*|[=:]\s*)?[4567]|3\s*\+\s*4\s*=\s*7|too\s+long|too\s+late|was\s+\d|moved\s+from|shifted\s+from|updated\s+from|changed\s+from|606|hardware|sora|evanston|untouched|pre-?existing|learning\s+night|october|nov(?:ember)?\s*28|cube-?draft|alley|tuckpointing|garage|gate|maintenance|sealing|sewer|without\s+the\s+extension|reversed\s+order|2-stop|two-stop|pickup)\b/i;
 
 function findHedgedPlayWindows(text) {
-  const lines = stripMd(text).split(/\r?\n/);
+  const rawLines = String(text || '').split(/\r?\n/);
   const bad = [];
-  let inRuledOut = false;
+  const ruledOut = createRuledOutTracker();
 
   const rangeRe =
     /(?<![\d.:])(\d{1,2}):(\d{2})(?!\d|\.\d)\s*([ap]\.?m\.?)?\s*(?:-|to|through|until)\s*(\d{1,2}):(\d{2})(?!\d|\.\d)\s*([ap]\.?m\.?)?/gi;
 
-  for (const rawLine of lines) {
+  for (const rawLine of rawLines) {
     const rawTrim = rawLine.trim();
-    const line = rawTrim;
+    const line = stripMd(rawLine).trim();
     if (!line) continue;
-    if (RULED_OUT_HEADER_RE.test(line)) {
-      inRuledOut = true;
-      continue;
-    }
-    if (inRuledOut && isSectionHeader(line, rawTrim) && !RULED_OUT_HEADER_RE.test(line)) {
-      inRuledOut = false;
-    }
-    if (inRuledOut) continue;
+    if (ruledOut.consume(rawLine, line, rawTrim)) continue;
 
     for (const rawClause of splitClauses(line)) {
       // Strip explicit "from <h:mm-h:mm> to" transition clauses
@@ -292,8 +358,6 @@ const TABLE_SUBFIELD_LINE_RE =
 
 const SINGLE_PLAYER_NAME_RE = new RegExp(`^(?:${ALL_PLAYERS.join('|')})(?:\\s+[A-Za-z-]+)?$`, 'i');
 
-const HORIZONTAL_RULE_RE = /^(?:-{3,}|_{3,}|\*{3,}|={3,})\s*$/;
-
 const SIGN_OFF_RE =
   /^(?:(?:best|thanks|thank\s+you|cheers|warmly|regards|sincerely|see\s+you|looking\s+forward|hope\s+to\s+see|can't\s+wait|cannot\s+wait|let\s+me\s+know|please\s+let\s+me\s+know|feel\s+free|reach\s+out|questions\?|talk\s+soon|happy\s+gaming|have\s+a\s+great)\b|(?:--|—|–)\s*Kenji(?:\s+Takahashi)?\s*$)/i;
 
@@ -326,7 +390,7 @@ function extractTableBlocks(text) {
   const blockA = [];
   const blockB = [];
   let cur = null;
-  let inRuledOut = false;
+  const ruledOut = createRuledOutTracker();
 
   for (const raw of rawLines) {
     const rawTrim = raw.trim();
@@ -337,15 +401,10 @@ function extractTableBlocks(text) {
       continue;
     }
 
-    if (RULED_OUT_HEADER_RE.test(line)) {
-      inRuledOut = true;
+    if (ruledOut.consume(raw, line, rawTrim)) {
       cur = null;
       continue;
     }
-    if (inRuledOut && isSectionHeader(line, rawTrim) && !RULED_OUT_HEADER_RE.test(line)) {
-      inRuledOut = false;
-    }
-    if (inRuledOut) continue;
 
     // Markdown table row (skip header/separator rows)
     if (line.includes('|')) {
