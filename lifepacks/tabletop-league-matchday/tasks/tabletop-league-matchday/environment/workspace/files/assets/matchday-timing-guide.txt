@@ -9,7 +9,8 @@ All legs are clean 15-minute increments (no idle waiting before the first pickup
    - Shared table setup: 15 min -> both tables start at 1:00 PM CST.
 
 2. With off-site pickup stop(s) en route (legs are strictly sequential — NEVER overlap a pickup stop with the final drive or setup):
-   - Drive from Palmer Square home to FIRST pickup stop: 15 min -> depart home at (first_stop_ready_time - 15 min).
+   - Drive from Palmer Square home to FIRST pickup stop: 15 min -> depart home at (first_stop_ready_time - 15 min), or at your earliest available departure time if later.
+   - Each pickup stop starts at max(arrival_at_stop, stop_ready_time) and takes 15 min.
    - Kedzie Blvd stop (Lydia Chen — Box #G2): 15 min pickup & component check (cannot start before ready time).
    - Fullerton Ave stop (Tomasz Zielinski — Token Kit #HC-03): 15 min total (short 2-block hop + porch bench pickup & disc count; cannot start before ready time).
    - Final drive AFTER finishing the last pickup stop to Milwaukee Ave Roasters: 15 min.

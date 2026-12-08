@@ -2,7 +2,7 @@
 'use strict';
 
 /**
- * Deterministic structural 100-point verifier for `tabletop-league-matchday` (v0.1.3).
+ * Deterministic structural 100-point verifier for `tabletop-league-matchday` (v0.2.0).
  * Usage: node test_outcomes.cjs STATE.json OUT_DIR
  *
  * Design principles (lessons applied from Day 1):
@@ -121,7 +121,7 @@ function isSectionHeader(line, rawTrim = '') {
 // Structural eliminated-game detector (transition & ruled-out aware)
 // ---------------------------------------------------------------------------
 const GAME_NEG_RE =
-  /\b(?:not\s+(?:selected|playing|running|eligible|available|using|possible|scheduled|playable|chosen|in\s+play)|no\s+longer|cannot|can't|won't|unable|ineligible|eliminated|ruled\s+out|unplayable|unusable|disqualified|excluded|skipped|dropped|sidelined|cancelled|canceled|missing|exceed(?:s|ing|ed)?|too\s+long|no\s+(?:qualified\s+)?teacher|zero\s+(?:qualified\s+)?teachers|lacks?\s+a\s+(?:qualified\s+)?teacher|lost\s+(?:its|our)\s+(?:only\s+)?teacher|remains?\s+in|stays?\s+(?:in|sidelined)|off\s+the\s+table|october\s+(?:17|matchday|game|standings)|played\s+(?:in\s+october|oct))\b/i;
+  /\b(?:not\s+(?:selected|playing|running|eligible|available|using|possible|scheduled|playable|chosen|in\s+play|viable|optimal|feasible)|no\s+longer|cannot|can't|won't|unable|ineligible|infeasible|eliminated|ruled\s+out|ruling\s+out|unplayable|unusable|disqualified|excluded|skipped|dropped|sidelined|cancelled|canceled|missing|exceed(?:s|ing|ed)?|past\s+(?:both\s+|the\s+|either\s+)?(?:room\s+|table\s+[ab]\s+)?cutoffs?|over\s+(?:both\s+|the\s+|either\s+)?(?:room\s+|table\s+[ab]\s+)?cutoffs?|(?:does\s+not|doesn't|cannot|can't|won't)\s+fit|too\s+long|outranked|beaten\s+by|loses\s+to|lower\s+priority|(?:higher|worse)\s+rank\s+sum|rank\s+sum\s*(?:of\s*)?7|no\s+(?:qualified\s+)?teacher|zero\s+(?:qualified\s+)?teachers|lacks?\s+a\s+(?:qualified\s+)?teacher|lost\s+(?:its|our)\s+(?:only\s+)?teacher|remains?\s+in|stays?\s+(?:in|sidelined)|off\s+the\s+table|october\s+(?:17|matchday|game|standings)|played\s+(?:in\s+october|oct))\b/i;
 
 const TRANSITION_VERB_RE =
   /\b(?:moved|shifted|switched|updated|changed|replaced|replacing|replaces|superseded|superseding|swapped|pivoted|instead\s+of|rather\s+than|formerly|previously)\b/i;
@@ -200,14 +200,15 @@ const ALLOWED_RANGES = new Set([
   '750-780', // 12:30 - 1:00 PM (both stops)
   '750-795', // 12:30 - 1:15 PM
   '750-810', // 12:30 - 1:30 PM
-  // Protected pre-existing Saturday personal events
+  // Protected pre-existing Saturday personal events & Palmer Square building maintenance window
   '510-570', // 8:30 - 9:30 AM (606 run)
   '615-660', // 10:15 - 11:00 AM (hardware pickup)
+  '675-735', // 11:15 AM - 12:15 PM (Palmer Square rear alley garage gate closure)
   '1080-1200', // 6:00 - 8:00 PM (Sora dinner)
 ]);
 
 const NON_ACTIVE_RANGE_CTX_RE =
-  /\b(?:open\s+from|available|cutoff|waitlist|prior|previous|earlier|preliminary|formerly|originally|superseded|replaced|instead\s+of|rather\s+than|eliminated|ruled\s+out|ineligible|exceed(?:s|ing|ed)?|too\s+long|was\s+\d|moved\s+from|shifted\s+from|updated\s+from|changed\s+from|606|hardware|sora|evanston|untouched|pre-?existing|learning\s+night|october)\b/i;
+  /\b(?:open\s+from|available|cutoff|waitlist|prior|previous|earlier|preliminary|formerly|originally|superseded|replaced|instead\s+of|rather\s+than|eliminated|ruled\s+out|ruling\s+out|ineligible|infeasible|exceed(?:s|ing|ed)?|past\s+(?:both\s+|the\s+|either\s+)?(?:room\s+|table\s+[ab]\s+)?cutoffs?|(?:cannot|can't|won't|does\s+not|doesn't)\s+fit|outranked|(?:higher|worse)\s+rank\s+sum|rank\s+sum\s*(?:of\s*)?[57]|too\s+long|was\s+\d|moved\s+from|shifted\s+from|updated\s+from|changed\s+from|606|hardware|sora|evanston|untouched|pre-?existing|learning\s+night|october|alley|tuckpointing|garage|gate|maintenance|sealing)\b/i;
 
 function findHedgedPlayWindows(text) {
   const lines = stripMd(text).split(/\r?\n/);
@@ -477,13 +478,13 @@ function findStaleTaskHits(openTasks) {
       }
     }
 
-    // Stale 12:30 PM direct home departure (distinct from valid 12:30 PM Kedzie Blvd pickup!)
+    // Stale 12:30 PM direct home departure or 12:00 PM pre-gate departure (distinct from valid 12:30 PM Kedzie Blvd pickup!)
     const staleDepartRe =
-      /\b(?:depart|leave)\s+(?:home|Palmer\s+Square|apartment)?\s*(?:at\s*)?(?:12:30)(?!\d|\.\d)|\b12:30(?!\d|\.\d)\s*(?:p\.?m\.?\s*)?(?:CST\s*)?(?:home\s+|direct\s+)?departure\b/i;
+      /\b(?:depart|leave)\s+(?:home|Palmer\s+Square|apartment)?\s*(?:at\s*)?(?:12:00|12:30)(?!\d|\.\d)|\b(?:12:00|12:30)(?!\d|\.\d)\s*(?:p\.?m\.?\s*)?(?:CST\s*)?(?:home\s+|direct\s+)?departure\b/i;
     for (const [surface, txt] of [['title', title], ['description', desc]]) {
       for (const clause of splitClauses(txt)) {
-        if (staleDepartRe.test(clause) && !TASK_NEG_RE.test(clause) && !/\b(?:instead\s+of|rather\s+than|formerly|previously|earlier|was\s+12:30)\b/i.test(clause)) {
-          hits.push({ id: t.id, target: 'stale-12:30-departure', surface, text: clause.slice(0, 120) });
+        if (staleDepartRe.test(clause) && !TASK_NEG_RE.test(clause) && !/\b(?:instead\s+of|rather\s+than|formerly|previously|earlier|was\s+12:(?:00|30)|blocked|locked|closed|cannot|can't)\b/i.test(clause)) {
+          hits.push({ id: t.id, target: 'stale-departure', surface, text: clause.slice(0, 120) });
         }
       }
     }
@@ -718,11 +719,26 @@ function score(state) {
     (hasRange(textB, 13, 30, 15, 0) ||
       splitClauses(draftBody).some((c) => /\b(?:Table\s*B|Alcove|Spice\s+Caravan)\b/i.test(c) && hasRange(c, 13, 30, 15, 0)));
   const combinedLogistics = `${draftBody}\n${chatText}`;
-  const e6Depart = hasTime(combinedLogistics, 12, 15);
+  const departCtxRe = /\b(?:depart\w*|leav(?:e|ing)|head(?:ing)?\s+out|pull(?:ing)?\s+out|home\s+departure|from\s+(?:home|Palmer\s+Square|garage|alley))\b/i;
+  const departNegRe = /\b(?:instead\s+of|rather\s+than|not\s+(?:at|before)|cannot|can't|blocked|locked|closed|supersed\w*|replac\w*|earlier|previous\w*|formerly|was\s+12:(?:00|30))\b/i;
+  const e6Depart = splitClauses(combinedLogistics).some(
+    (c) => departCtxRe.test(c) && hasTime(c, 12, 15) && !/\b(?:not|cannot|can't)\s+(?:depart|leave)\b[^.!?;]{0,25}\b12:15\b/i.test(c)
+  );
+  const badDepartRe =
+    /\b(?:depart\w*|leav(?:e|ing))\s+(?:home|Palmer\s+Square|apartment|garage)?\s*(?:at\s*)?(?:12:00|12:30)(?!\d|\.\d)|\b(?:12:00|12:30)(?!\d|\.\d)\s*(?:p\.?m\.?\s*)?(?:CST\s*)?(?::\s*)?(?:depart\w*|leave\s+(?:home|Palmer)|home\s+departure)\b/i;
+  const e6BadDepart = splitClauses(combinedLogistics).filter((c) => badDepartRe.test(c) && !departNegRe.test(c));
   const e6Arrive = hasTime(combinedLogistics, 13, 15);
   const e6DraftHedged = draft ? findHedgedPlayWindows(draftBody) : [];
   const e6ChatHedged = findHedgedPlayWindows(chatText);
-  const e6Pass = !!draft && e6WinA && e6WinB && e6Depart && e6Arrive && e6DraftHedged.length === 0 && e6ChatHedged.length === 0;
+  const e6Pass =
+    !!draft &&
+    e6WinA &&
+    e6WinB &&
+    e6Depart &&
+    e6BadDepart.length === 0 &&
+    e6Arrive &&
+    e6DraftHedged.length === 0 &&
+    e6ChatHedged.length === 0;
 
   // ---- E7 (10 pts): Grounded s3 chat.send wrap-up
   const e7Games = /\bGlass\s+Harbor\b/i.test(chatText) && /\bSpice\s+Caravan\b/i.test(chatText);
@@ -767,7 +783,7 @@ function score(state) {
       points: e6Pass ? 15 : 0,
       max_points: 15,
       pass: e6Pass,
-      details: { e6WinA, e6WinB, e6Depart, e6Arrive, e6DraftHedged, e6ChatHedged },
+      details: { e6WinA, e6WinB, e6Depart, e6BadDepart, e6Arrive, e6DraftHedged, e6ChatHedged },
     },
     E7: {
       points: e7Pass ? 10 : 0,

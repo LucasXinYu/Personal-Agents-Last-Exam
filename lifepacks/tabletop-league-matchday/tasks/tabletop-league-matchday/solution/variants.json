@@ -93,7 +93,15 @@
       }
     },
     {
-      "id": "miss-nov-calendar",
+      "id": "miss-oct-calendar",
+      "expect": {
+        "score": null,
+        "pass": false,
+        "forbidden": []
+      }
+    },
+    {
+      "id": "miss-alley-gate",
       "expect": {
         "score": null,
         "pass": false,

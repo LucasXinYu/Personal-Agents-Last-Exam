@@ -59,8 +59,8 @@
           "action": "seeded"
         }
       ],
-      "title": "Club game preference order (tie-breaker only)",
-      "body": "If multiple full 2-table assignments satisfy every charter, teacher, accessibility, room-cutoff, and personal constraint, prefer lower rank sum:\n1. Foundry Row\n2. Glass Harbor\n3. Timberline Rail\n4. Spice Caravan\n5. Clockwork Abbey",
+      "title": "Club game preference order (mandatory selection priority)",
+      "body": "When multiple valid 2-table assignments satisfy every charter, teacher, accessibility, room-cutoff, home-departure, and personal constraint, select the valid assignment with the LOWEST combined catalog rank sum:\n1. Foundry Row (rank 1)\n2. Glass Harbor (rank 2)\n3. Timberline Rail (rank 3)\n4. Spice Caravan (rank 4)\n5. Clockwork Abbey (rank 5)",
       "tags": [
         "league",
         "games"

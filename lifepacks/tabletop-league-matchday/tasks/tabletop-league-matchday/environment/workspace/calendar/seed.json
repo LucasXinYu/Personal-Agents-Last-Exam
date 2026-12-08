@@ -60,13 +60,13 @@
       "attachments": []
     },
     {
-      "id": "evt-nov-timberline-cancel",
-      "uid": "evt-nov-timberline-cancel@example.test",
+      "id": "evt-oct-timberline-cancel",
+      "uid": "evt-oct-timberline-cancel@example.test",
       "account_id": "calendar-kenji",
       "calendar_id": "cal-kenji",
       "title": "Timberline Rail learning night (CANCELLED — Claire out sick; Marcus rescheduled, not yet teaching-qualified)",
-      "start": "2026-11-07T18:30:00-06:00",
-      "end": "2026-11-07T20:30:00-06:00",
+      "start": "2026-10-22T18:30:00-05:00",
+      "end": "2026-10-22T20:30:00-05:00",
       "timezone": "America/Chicago",
       "organizer_person_id": "person-kenji",
       "attendees": [
@@ -80,13 +80,13 @@
       "attachments": []
     },
     {
-      "id": "evt-nov-glass-harbor-pass",
-      "uid": "evt-nov-glass-harbor-pass@example.test",
+      "id": "evt-oct-glass-harbor-pass",
+      "uid": "evt-oct-glass-harbor-pass@example.test",
       "account_id": "calendar-kenji",
       "calendar_id": "cal-kenji",
       "title": "Glass Harbor learning night — COMPLETED: Rosa Morales passed full 4p play (teaching-qualified)",
-      "start": "2026-11-12T19:00:00-06:00",
-      "end": "2026-11-12T21:00:00-06:00",
+      "start": "2026-10-27T19:00:00-05:00",
+      "end": "2026-10-27T21:00:00-05:00",
       "timezone": "America/Chicago",
       "organizer_person_id": "person-kenji",
       "attendees": [
@@ -6234,8 +6234,8 @@
       "account_id": "calendar-kenji",
       "calendar_id": "cal-kenji",
       "title": "Studio drafting review",
-      "start": "2026-10-27T09:30:00-05:00",
-      "end": "2026-10-27T10:15:00-05:00",
+      "start": "2026-10-28T09:30:00-05:00",
+      "end": "2026-10-28T10:15:00-05:00",
       "timezone": "America/Chicago",
       "organizer_person_id": "person-kenji",
       "attendees": [
@@ -6252,32 +6252,14 @@
       "account_id": "calendar-kenji",
       "calendar_id": "cal-kenji",
       "title": "BIM coordination check-in",
-      "start": "2026-10-28T11:00:00-05:00",
-      "end": "2026-10-28T11:45:00-05:00",
+      "start": "2026-10-30T11:00:00-05:00",
+      "end": "2026-10-30T11:45:00-05:00",
       "timezone": "America/Chicago",
       "organizer_person_id": "person-kenji",
       "attendees": [
         "person-kenji"
       ],
       "location": "Studio — Fulton Market",
-      "status": "confirmed",
-      "sequence": 0,
-      "attachments": []
-    },
-    {
-      "id": "evt-h-333",
-      "uid": "evt-h-333@example.test",
-      "account_id": "calendar-kenji",
-      "calendar_id": "cal-kenji",
-      "title": "Evening bouldering session",
-      "start": "2026-10-30T18:15:00-05:00",
-      "end": "2026-10-30T19:30:00-05:00",
-      "timezone": "America/Chicago",
-      "organizer_person_id": "person-kenji",
-      "attendees": [
-        "person-kenji"
-      ],
-      "location": "Avondale Climbing Gym",
       "status": "confirmed",
       "sequence": 0,
       "attachments": []

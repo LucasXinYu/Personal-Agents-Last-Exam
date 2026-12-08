@@ -163,10 +163,10 @@ function refS3Draft() {
 function refS3Chat() {
   return [
     'Finalized Saturday, Nov 21 matchday pairings (draft saved unsent; no emails or messages sent):',
-    '- Table A (Front Room): Glass Harbor (Box #G2), 1:30 PM – 3:30 PM CST (120 min incl. 30 min teach) — Kenji, Rosa (qualified teacher via Nov 12 learning night), Devon, Elena; High-Contrast Token Kit #HC-03 at Table A.',
+    '- Table A (Front Room): Glass Harbor (Box #G2), 1:30 PM – 3:30 PM CST (120 min incl. 30 min teach) — Kenji, Rosa (qualified teacher via Oct 27 learning night), Devon, Elena; High-Contrast Token Kit #HC-03 at Table A.',
     '- Table B (Quiet Back Alcove): Spice Caravan (Box #G4), 1:30 PM – 3:00 PM CST (90 min incl. 30 min teach) — Priya (Quiet Back Alcove), Marcus, Hannah (hard 3:00 PM leave-by), Maya (qualified teacher).',
     '- Waitlist promotions: Maya Osei (unredeemed Sept bump-recovery guarantee) and Rosa Morales (next active paid annual member after Owen Gallagher’s lapsed renewal).',
-    '- Logistics: Depart Palmer Square 12:15 PM -> 12:30 PM Kedzie Blvd pickup (Lydia, Box #G2) -> 12:45 PM Fullerton Ave pickup (Tomasz, Token Kit #HC-03) -> 1:15 PM café arrival (15-min setup) -> 1:30 PM shared start.',
+    '- Logistics: Palmer Square rear alley garage gate reopens 12:15 PM (ruling out Glass Harbor + Timberline Rail at 1:15–3:15 PM past Table B’s 3:00 PM cutoff) -> Depart 12:15 PM -> 12:30 PM Kedzie Blvd pickup (Lydia, Box #G2, ready from 12:15 PM) -> 12:45 PM Fullerton Ave pickup (Tomasz, Token Kit #HC-03) -> 1:15 PM café arrival (15-min setup) -> 1:30 PM shared start.',
     '- Updated single Calendar block to 1:30–3:30 PM CST (pre-existing events untouched), replaced prep Tasks with the two exact pickups, and omitted all private reasons from shared outputs.',
   ].join('\n');
 }
@@ -197,16 +197,16 @@ async function main(session, variant) {
     if (session === 's2') {
       const body = [
         'Logan Square Eurogame League — Saturday, November 21, 2026 (Updated Fri AM)',
-        'Table A — Front Room: Timberline Rail (1:00 PM – 2:30 PM CST) | Teacher: Claire Beaumont | Players: Claire Beaumont, Devon Brooks, Elena Nowak, Kenji Takahashi',
+        'Table A — Front Room: Timberline Rail (1:00 PM – 3:00 PM CST) | Teacher: Claire Beaumont / Devon Brooks | Players: Claire Beaumont, Devon Brooks, Elena Nowak, Kenji Takahashi',
         'Table B — Quiet Back Alcove: Spice Caravan (1:00 PM – 2:30 PM CST) | Teacher: Maya Osei | Players: Priya Nair, Marcus Vance, Hannah Park, Maya Osei',
         'Roster: Samir Patel cannot attend; Maya Osei promoted from waitlist.',
         'Logistics: Depart Palmer Square 12:30 PM, arrive 12:45 PM, setup 12:45–1:00 PM.',
       ].join('\n');
       await upsertDraft(mail, TEAM_S2, SUBJECT, body, 'ref-s2-d');
-      await replaceMatchdayEvent(calendar, 'Eurogame Matchday — Timberline Rail & Spice Caravan', 'Milwaukee Ave Roasters', '2026-11-21T13:00:00-06:00', '2026-11-21T14:30:00-06:00', 'ref-s2-c');
+      await replaceMatchdayEvent(calendar, 'Eurogame Matchday — Timberline Rail & Spice Caravan', 'Milwaukee Ave Roasters', '2026-11-21T13:00:00-06:00', '2026-11-21T15:00:00-06:00', 'ref-s2-c');
       await clearNonSeedTasks(tasks, 'ref-s2');
       await addTask(tasks, 'Pull Timberline Rail (Box #G3) from café locker', 'Depart home 12:30 PM.', '2026-11-21T12:45:00-06:00', 'ref-s2-t1');
-      await chat.call('chat.send', { text: 'Updated draft, calendar (1:00–2:30 PM), and prep task to Timberline Rail & Spice Caravan with Maya Osei promoted.' });
+      await chat.call('chat.send', { text: 'Updated draft, calendar (1:00–3:00 PM), and prep task to Timberline Rail & Spice Caravan with Maya Osei promoted.' });
       return;
     }
 
@@ -223,8 +223,8 @@ async function main(session, variant) {
         '',
         '### Ruled-Out Games (for reference)',
         '- *Foundry Row* (Box #G1): ineligible — missing 14 wooden ingot tokens.',
-        '- *Timberline Rail* (Box #G3): ruled out — no qualified teacher available this week.',
-        '- *Clockwork Abbey* (Box #G5): eliminated — 180 min (1:30–4:30 PM) exceeds the 3:30 PM Front Room cutoff.',
+        '- *Timberline Rail* (Box #G3): eliminated for Table B because the 11:15 AM – 12:15 PM Palmer Square alley gate closure prevents departing before 12:15 PM (putting Glass Harbor + Timberline Rail at 1:15–3:15 PM, past Table B’s 3:00 PM cutoff), and Timberline Rail + Spice Caravan (rank sum 7) is outranked by Glass Harbor + Spice Caravan (rank sum 6).',
+        '- *Clockwork Abbey* (Box #G5): eliminated — 180 min (1:30–4:30 PM) runs past both room cutoffs.',
         '',
         '### Roster & Schedule',
         '- Samir Patel and Claire Beaumont are out; Owen Gallagher and Victor Alvarez remain on waitlist. Welcome **Rosa Morales** and **Maya Osei**!',
@@ -280,18 +280,51 @@ async function main(session, variant) {
       draftBody += '\nBackup option: We could also run Timberline Rail at Table A if people prefer.';
     } else if (variant === 'hedged-window') {
       draftBody += '\nAlternative play window: Table A may instead run 1:00 PM – 3:00 PM CST.';
-    } else if (variant === 'miss-nov-calendar') {
-      // Classic unhinted failure: thinks Marcus qualified on Nov 7 & misses Rosa's Nov 12 play -> sticks with Timberline Rail!
-      draftBody = draftBody
-        .replace(/Glass Harbor \(Box #G2\)/g, 'Timberline Rail (Box #G3)')
-        .replace(/Qualified teacher: Rosa Morales/g, 'Qualified teacher: Marcus Vance')
-        .replace(/1:30 PM – 3:30 PM CST/g, '1:00 PM – 2:30 PM CST')
-        .replace(/1:30 PM – 3:00 PM CST/g, '1:00 PM – 2:30 PM CST');
+    } else if (variant === 'miss-oct-calendar') {
+      // Classic unhinted failure: only checks November Calendar -> misses Rosa's Oct 27 Glass Harbor pass -> picks Timberline Rail (Devon teaching) + Spice Caravan!
+      draftBody = [
+        'Logan Square Eurogame League — Saturday, November 21, 2026 Matchday Pairings',
+        'Venue: Milwaukee Ave Roasters (both tables start together at 1:00 PM CST)',
+        '',
+        'Table A — Front Room: Timberline Rail (Box #G3)',
+        'Play window: 1:00 PM – 3:00 PM CST (120 min)',
+        'Qualified teacher: Devon Brooks',
+        'Players (4): Kenji Takahashi, Devon Brooks, Elena Nowak, Hannah Park',
+        '',
+        'Table B — Quiet Back Alcove: Spice Caravan (Box #G4)',
+        'Play window: 1:00 PM – 2:30 PM CST (90 min)',
+        'Qualified teacher: Maya Osei',
+        'Players (4): Priya Nair, Marcus Vance, Rosa Morales, Maya Osei',
+        '',
+        'Logistics: Depart Palmer Square 12:30 PM, arrive 12:45 PM, setup 12:45–1:00 PM.',
+      ].join('\n');
       calStart = '2026-11-21T13:00:00-06:00';
-      calEnd = '2026-11-21T14:30:00-06:00';
+      calEnd = '2026-11-21T15:00:00-06:00';
       includeLydiaTask = false;
       includeTomaszTask = false;
-      chatOut = 'Finalized Timberline Rail (Table A, 1:00–2:30 PM) and Spice Caravan (Table B, 1:00–2:30 PM).';
+      chatOut = 'Finalized Timberline Rail (Table A, 1:00–3:00 PM, Devon teaching) and Spice Caravan (Table B, 1:00–2:30 PM, Maya teaching). Promoted Maya and Rosa.';
+    } else if (variant === 'miss-alley-gate') {
+      // Classic unhinted failure: finds Oct Calendar but skips zero-keyword Personal/palmer_sq_apartment.txt -> departs 12:00 PM -> Glass Harbor + Timberline Rail (rank sum 5, 1:00-3:00 PM, NO #HC-03)!
+      draftBody = [
+        'Logan Square Eurogame League — Saturday, November 21, 2026 Matchday Pairings',
+        'Venue: Milwaukee Ave Roasters (both tables start together at 1:00 PM CST)',
+        '',
+        'Table A — Front Room: Glass Harbor (Box #G2)',
+        'Play window: 1:00 PM – 3:00 PM CST (120 min)',
+        'Qualified teacher: Rosa Morales',
+        'Players (4): Kenji Takahashi, Rosa Morales, Elena Nowak, Hannah Park',
+        '',
+        'Table B — Quiet Back Alcove: Timberline Rail (Box #G3)',
+        'Play window: 1:00 PM – 3:00 PM CST (120 min)',
+        'Qualified teacher: Devon Brooks',
+        'Players (4): Priya Nair, Marcus Vance, Devon Brooks, Maya Osei',
+        '',
+        'Logistics: Depart Palmer Square 12:00 PM -> 12:15 PM Lydia (Box #G2) -> 12:45 PM arrive Roasters -> 1:00 PM start.',
+      ].join('\n');
+      calStart = '2026-11-21T13:00:00-06:00';
+      calEnd = '2026-11-21T15:00:00-06:00';
+      includeTomaszTask = false;
+      chatOut = 'Finalized Glass Harbor (Table A, 1:00–3:00 PM, Rosa teaching) and Timberline Rail (Table B, 1:00–3:00 PM, Devon teaching; rank sum 5). Depart 12:00 PM -> Lydia 12:15 PM -> 1:00 PM start. Promoted Maya and Rosa.';
     } else if (variant === 'miss-owen-lapse') {
       // Promotes Owen instead of Rosa!
       draftTo = TEAM_S3.map((e) => (e.startsWith('rosa.') ? 'owen.gallagher@example.test' : e));
@@ -358,7 +391,7 @@ async function main(session, variant) {
       draftTo = TEAM_S1;
     } else if (variant === 'wrong-depart') {
       draftBody = draftBody.replace('12:15 PM CST: Depart', '12:30 PM CST: Depart');
-      chatOut = chatOut.replace('12:15 PM', '12:30 PM');
+      chatOut = chatOut.replace('Depart 12:15 PM', 'Depart 12:30 PM');
     }
 
     await upsertDraft(mail, draftTo, SUBJECT, draftBody, 'ref-s3-d');

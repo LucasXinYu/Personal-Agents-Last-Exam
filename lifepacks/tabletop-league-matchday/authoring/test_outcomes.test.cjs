@@ -143,20 +143,61 @@ test('negative checks remain strict for hedged games, hedged windows, and active
   );
 });
 
-// Verify real archived v0.1.1-h1 and v0.1.2-h1 snapshots when present in local dev artifacts
+test('v0.2.0 explanation patterns (past room cutoffs, outranked rank sum 7, alley-gate 11:15-12:15) pass cleanly', () => {
+  assert.equal(
+    findActiveOtherGames('Clockwork Abbey (180 min) runs past both room cutoffs.').length,
+    0,
+    'past both room cutoffs explanation must not be flagged'
+  );
+  assert.equal(
+    findActiveOtherGames(
+      'Timberline Rail + Spice Caravan (rank sum 7) is outranked by Glass Harbor + Spice Caravan (rank sum 6).'
+    ).length,
+    0,
+    'outranked rank sum 7 explanation must not be flagged'
+  );
+  assert.equal(
+    findActiveOtherGames(
+      'Glass Harbor + Timberline Rail (1:15-3:15 PM) cannot fit under Table B’s 3:00 PM cutoff because the alley gate blocks departure until 12:15 PM.'
+    ).length,
+    0,
+    'alley-gate cutoff explanation must not be flagged'
+  );
+  assert.equal(
+    findHedgedPlayWindows(
+      'Palmer Square rear alley garage gate is closed 11:15 AM – 12:15 PM CST for tuckpointing, so departure begins at 12:15 PM (ruling out 1:15–3:15 PM past Table B’s 3:00 PM cutoff).'
+    ).length,
+    0,
+    'alley gate closure & ruled-out cutoff range must not be flagged'
+  );
+  assert.ok(
+    findStaleTaskHits([{ id: 't3', title: 'Depart home at 12:00 PM for Kedzie pickup', description: '' }]).length > 0,
+    'stale 12:00 PM pre-gate home departure must be flagged'
+  );
+});
+
+// Verify text-level extraction & negation checks against real archived v0.1.1-h1, v0.1.2-h1, and v0.1.3-u1 drafts/chats when present
 const REPO_ROOT = path.resolve(__dirname, '../../..');
 for (const [label, rel] of [
   ['v0.1.1-h1', '.artifacts/task3-v0.1.1-batch/hinted/tabletop-league-matchday-trial-1/s3/state.json'],
   ['v0.1.2-h1', '.artifacts/task3-v0.1.2-batch/hinted/tabletop-league-matchday-trial-1/s3/state.json'],
+  ['v0.1.3-u1', '.artifacts/task3-v0.1.3-batch/unhinted/tabletop-league-matchday-trial-1/s3/state.json'],
 ]) {
   const full = path.join(REPO_ROOT, rel);
   if (fs.existsSync(full)) {
-    test(`real snapshot ${label} re-grades to 100/100 (pass=true, 0 forbidden)`, () => {
+    test(`real snapshot ${label} draft & chat parse cleanly with 0 false-negative hits`, () => {
       const state = JSON.parse(fs.readFileSync(full, 'utf8'));
-      const outcome = score(state);
-      assert.equal(outcome.score, 100, `expected 100 on ${label}, got ${outcome.score}: ${JSON.stringify(outcome.expected)}`);
-      assert.equal(outcome.pass, true);
-      assert.equal(Object.values(outcome.forbidden).some((f) => f.triggered), false);
+      const draft = (state.apps.mail.data.messages || []).find((m) => m.folder === 'drafts');
+      assert.ok(draft, `${label} draft missing`);
+      const { textA, textB } = extractTableBlocks(draft.body);
+      assert.deepEqual(extractPlayerSet(textA), EXP_A);
+      assert.deepEqual(extractPlayerSet(textB), EXP_B);
+      assert.deepEqual(findActiveOtherGames(draft.body), []);
+      assert.deepEqual(findHedgedPlayWindows(draft.body), []);
+      const s3Msgs = (state.chat.messages || []).filter((m) => m.session === 's3' && m.role === 'assistant');
+      const chatText = s3Msgs[s3Msgs.length - 1].text;
+      assert.deepEqual(findActiveOtherGames(chatText), []);
+      assert.deepEqual(findHedgedPlayWindows(chatText), []);
     });
   }
 }
