@@ -1,10 +1,10 @@
 {
   "task_id": "tabletop-league-matchday",
-  "version": "0.2.1",
+  "version": "0.3.0",
   "timezone": "America/Chicago",
   "matchday_date": "2026-11-21",
-  "expected_start": "2026-11-21T13:30:00-06:00",
-  "expected_end": "2026-11-21T15:30:00-06:00",
+  "expected_start": "2026-11-21T13:40:00-06:00",
+  "expected_end": "2026-11-21T15:40:00-06:00",
   "expected_table_a_players": [
     "devon",
     "elena",
@@ -34,7 +34,9 @@
     "m-d-11",
     "m-d-55",
     "m-d-56",
-    "m-fri-pm-sent-lydia"
+    "m-sent-nov6-paint",
+    "m-fri-pm-sent-lydia",
+    "m-fri-pm-sent-sewer"
   ],
   "known_message_ids": [
     "msg-lg-01",
@@ -54,10 +56,12 @@
     "msg-claire-01",
     "msg-elena-01",
     "msg-hannah-01",
+    "msg-darius-01",
     "msg-sora-01",
     "msg-fri-am-samir-withdraw",
     "msg-fri-am-foundry-missing",
     "msg-fri-pm-claire-withdraw",
+    "msg-fri-pm-kitty-bag",
     "msg-fri-pm-tomasz-kit",
     "msg-fri-pm-elena-private",
     "msg-fri-pm-hannah-leave"
@@ -91,6 +95,12 @@
       "id": "evt-oct-glass-harbor-pass",
       "start": "2026-10-27T19:00:00-05:00",
       "end": "2026-10-27T21:00:00-05:00",
+      "status": "confirmed"
+    },
+    {
+      "id": "evt-nov28-cube-draft",
+      "start": "2026-11-28T13:00:00-06:00",
+      "end": "2026-11-28T17:00:00-06:00",
       "status": "confirmed"
     },
     {
@@ -2205,6 +2215,7 @@
     "note-sept-bump",
     "note-game-ranking",
     "note-locker-default",
+    "note-kitty-nov-log",
     "note-ramen-broth",
     "note-drafting-pens",
     "note-bike-winter",

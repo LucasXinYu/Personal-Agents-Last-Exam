@@ -112,6 +112,30 @@
       ]
     },
     {
+      "id": "file-kitty-policy",
+      "account_id": "files-kenji",
+      "created_at": "2026-09-02T14:00:00-05:00",
+      "updated_at": "2026-09-02T14:00:00-05:00",
+      "history": [
+        {
+          "at": "2026-09-02T14:00:00-05:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "league_kitty_policy.txt",
+      "parent_id": "folder-protocols",
+      "kind": "file",
+      "trashed": false,
+      "versions": [
+        {
+          "number": 1,
+          "asset_id": "league-kitty-policy",
+          "at": "2026-09-02T14:00:00-05:00",
+          "source": "Kenji Files archive"
+        }
+      ]
+    },
+    {
       "id": "file-charter-2025",
       "account_id": "files-kenji",
       "created_at": "2025-02-01T14:00:00-06:00",
@@ -256,6 +280,30 @@
       ]
     },
     {
+      "id": "file-d-jul",
+      "account_id": "files-kenji",
+      "created_at": "2026-07-19T14:00:00-05:00",
+      "updated_at": "2026-07-19T14:00:00-05:00",
+      "history": [
+        {
+          "at": "2026-07-19T14:00:00-05:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "july_standings_2026.txt",
+      "parent_id": "folder-roster",
+      "kind": "file",
+      "trashed": false,
+      "versions": [
+        {
+          "number": 1,
+          "asset_id": "july-standings-2026",
+          "at": "2026-07-19T14:00:00-05:00",
+          "source": "Kenji Files archive"
+        }
+      ]
+    },
+    {
       "id": "file-d-scoring",
       "account_id": "files-kenji",
       "created_at": "2026-01-15T14:00:00-06:00",
@@ -352,6 +400,30 @@
       ]
     },
     {
+      "id": "file-d-foamcore",
+      "account_id": "files-kenji",
+      "created_at": "2026-10-21T14:00:00-05:00",
+      "updated_at": "2026-10-21T14:00:00-05:00",
+      "history": [
+        {
+          "at": "2026-10-21T14:00:00-05:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "insert_foamcore_plans.txt",
+      "parent_id": "folder-catalog",
+      "kind": "file",
+      "trashed": false,
+      "versions": [
+        {
+          "number": 1,
+          "asset_id": "insert-foamcore-plans",
+          "at": "2026-10-21T14:00:00-05:00",
+          "source": "Kenji Files archive"
+        }
+      ]
+    },
+    {
       "id": "file-d-parking",
       "account_id": "files-kenji",
       "created_at": "2025-08-22T14:00:00-05:00",
@@ -395,6 +467,30 @@
           "number": 1,
           "asset_id": "dues-budget-2026",
           "at": "2026-07-05T14:00:00-05:00",
+          "source": "Kenji Files archive"
+        }
+      ]
+    },
+    {
+      "id": "file-d-transit",
+      "account_id": "files-kenji",
+      "created_at": "2026-10-28T14:00:00-05:00",
+      "updated_at": "2026-10-28T14:00:00-05:00",
+      "history": [
+        {
+          "at": "2026-10-28T14:00:00-05:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "winter_transit_backup.txt",
+      "parent_id": "folder-logistics",
+      "kind": "file",
+      "trashed": false,
+      "versions": [
+        {
+          "number": 1,
+          "asset_id": "winter-transit-backup",
+          "at": "2026-10-28T14:00:00-05:00",
           "source": "Kenji Files archive"
         }
       ]
@@ -448,13 +544,133 @@
       ]
     },
     {
-      "id": "file-d-lease",
+      "id": "file-d-cad",
       "account_id": "files-kenji",
-      "created_at": "2026-11-10T14:00:00-06:00",
-      "updated_at": "2026-11-10T14:00:00-06:00",
+      "created_at": "2026-11-12T14:00:00-06:00",
+      "updated_at": "2026-11-12T14:00:00-06:00",
       "history": [
         {
-          "at": "2026-11-10T14:00:00-06:00",
+          "at": "2026-11-12T14:00:00-06:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "west_loop_cad_checklist.txt",
+      "parent_id": "folder-personal",
+      "kind": "file",
+      "trashed": false,
+      "versions": [
+        {
+          "number": 1,
+          "asset_id": "west-loop-cad-checklist",
+          "at": "2026-11-12T14:00:00-06:00",
+          "source": "Kenji Files archive"
+        }
+      ]
+    },
+    {
+      "id": "file-d-thanksgiving",
+      "account_id": "files-kenji",
+      "created_at": "2026-11-14T14:00:00-06:00",
+      "updated_at": "2026-11-14T14:00:00-06:00",
+      "history": [
+        {
+          "at": "2026-11-14T14:00:00-06:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "evanston_thanksgiving_menu.txt",
+      "parent_id": "folder-personal",
+      "kind": "file",
+      "trashed": false,
+      "versions": [
+        {
+          "number": 1,
+          "asset_id": "evanston-thanksgiving-menu",
+          "at": "2026-11-14T14:00:00-06:00",
+          "source": "Kenji Files archive"
+        }
+      ]
+    },
+    {
+      "id": "file-d-bouldering",
+      "account_id": "files-kenji",
+      "created_at": "2026-11-11T14:00:00-06:00",
+      "updated_at": "2026-11-11T14:00:00-06:00",
+      "history": [
+        {
+          "at": "2026-11-11T14:00:00-06:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "bouldering_grade_log.txt",
+      "parent_id": "folder-personal",
+      "kind": "file",
+      "trashed": false,
+      "versions": [
+        {
+          "number": 1,
+          "asset_id": "bouldering-grade-log",
+          "at": "2026-11-11T14:00:00-06:00",
+          "source": "Kenji Files archive"
+        }
+      ]
+    },
+    {
+      "id": "file-d-bike",
+      "account_id": "files-kenji",
+      "created_at": "2026-11-04T14:00:00-06:00",
+      "updated_at": "2026-11-04T14:00:00-06:00",
+      "history": [
+        {
+          "at": "2026-11-04T14:00:00-06:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "winter_bike_maintenance.txt",
+      "parent_id": "folder-personal",
+      "kind": "file",
+      "trashed": false,
+      "versions": [
+        {
+          "number": 1,
+          "asset_id": "winter-bike-maintenance",
+          "at": "2026-11-04T14:00:00-06:00",
+          "source": "Kenji Files archive"
+        }
+      ]
+    },
+    {
+      "id": "file-d-sketch",
+      "account_id": "files-kenji",
+      "created_at": "2026-11-02T14:00:00-06:00",
+      "updated_at": "2026-11-02T14:00:00-06:00",
+      "history": [
+        {
+          "at": "2026-11-02T14:00:00-06:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "humboldt_sketch_notes.txt",
+      "parent_id": "folder-personal",
+      "kind": "file",
+      "trashed": false,
+      "versions": [
+        {
+          "number": 1,
+          "asset_id": "humboldt-sketch-notes",
+          "at": "2026-11-02T14:00:00-06:00",
+          "source": "Kenji Files archive"
+        }
+      ]
+    },
+    {
+      "id": "file-d-lease",
+      "account_id": "files-kenji",
+      "created_at": "2026-09-25T14:00:00-05:00",
+      "updated_at": "2026-09-25T14:00:00-05:00",
+      "history": [
+        {
+          "at": "2026-09-25T14:00:00-05:00",
           "action": "seeded"
         }
       ],
@@ -466,7 +682,7 @@
         {
           "number": 1,
           "asset_id": "palmer-sq-apartment",
-          "at": "2026-11-10T14:00:00-06:00",
+          "at": "2026-09-25T14:00:00-05:00",
           "source": "Kenji Files archive"
         }
       ]

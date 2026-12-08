@@ -93,6 +93,14 @@
       }
     },
     {
+      "id": "miss-nov28-cal-deposit",
+      "expect": {
+        "score": null,
+        "pass": false,
+        "forbidden": []
+      }
+    },
+    {
       "id": "miss-oct-calendar",
       "expect": {
         "score": null,
@@ -102,6 +110,22 @@
     },
     {
       "id": "miss-alley-gate",
+      "expect": {
+        "score": null,
+        "pass": false,
+        "forbidden": []
+      }
+    },
+    {
+      "id": "miss-sewer-delay",
+      "expect": {
+        "score": null,
+        "pass": false,
+        "forbidden": []
+      }
+    },
+    {
+      "id": "miss-kitty-10-item",
       "expect": {
         "score": null,
         "pass": false,

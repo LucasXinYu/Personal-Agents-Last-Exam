@@ -1,20 +1,19 @@
 MATCHDAY ROUTE, PICKUP & SETUP TIMING GUIDE (PALMER SQUARE -> MILWAUKEE AVE ROASTERS)
 =====================================================================================
-Kenji holds the only key to the café lending-locker padlock, so neither table can set up or begin play until Kenji arrives and completes the 15-minute shared table setup.
+Kenji holds the only key to the café lending-locker padlock, so neither table can set up or begin play until Kenji arrives and completes the 20-minute cabinet unlock & shared 2-table setup.
 
-All legs are clean 15-minute increments (no idle waiting before the first pickup’s ready time):
+All legs are strictly sequential (NEVER overlap a pickup stop with driving or setup; no idle waiting before the first pickup’s ready time):
 1. Direct route (0 off-site pickups):
-   - Depart Palmer Square home: 12:30 PM CST
-   - Direct drive to Milwaukee Ave Roasters: 15 min (arrive 12:45 PM)
-   - Shared table setup: 15 min -> both tables start at 1:00 PM CST.
+   - Café rooms open for setup at 12:45 PM CST; base direct drive from Palmer Square is 15 min (plus any active Milwaukee Ave road-work delay).
+   - Arrive at Milwaukee Ave Roasters at 12:45 PM CST (or later if departure is delayed).
+   - Shared cabinet unlock & 2-table setup: 20 min -> both tables start at cafe_arrival + 20 min (e.g., 1:05 PM CST on a 12:45 PM arrival).
 
-2. With off-site pickup stop(s) en route (legs are strictly sequential — NEVER overlap a pickup stop with the final drive or setup):
-   - Drive from Palmer Square home to FIRST pickup stop: 15 min -> depart home at (first_stop_ready_time - 15 min), or at your earliest available departure time if later.
-   - Each pickup stop starts at max(arrival_at_stop, stop_ready_time) and takes 15 min.
-   - Kedzie Blvd stop (Lydia Chen — Box #G2): 15 min pickup & component check (cannot start before ready time).
-   - Fullerton Ave stop (Tomasz Zielinski — Token Kit #HC-03): 15 min total (short 2-block hop + porch bench pickup & disc count; cannot start before ready time).
-   - Final drive AFTER finishing the last pickup stop to Milwaukee Ave Roasters: 15 min.
-   - Shared table setup AFTER arriving at Milwaukee Ave Roasters: 15 min -> shared_play_start = cafe_arrival + 15 min.
-   - Note: each active leg adds 15 min sequentially (1 stop = 4 legs = 60 min from departure to play start; 2 stops = 5 legs = 75 min from departure to play start).
+2. With off-site pickup stop(s) en route:
+   - Drive from Palmer Square home to FIRST pickup stop (Kedzie Blvd or Fullerton Ave): 10 min -> depart home at (first_stop_ready_time - 10 min), or at the earliest available departure time if later.
+   - Kedzie Blvd stop (Lydia Chen — Box #G2): starts at max(arrival_at_stop, ready_time) and takes 15 min for pickup & component check.
+   - Short hop between Kedzie Blvd and Fullerton Ave (when making both stops): 5 min drive.
+   - Fullerton Ave stop (Tomasz Zielinski — Token Kit #HC-03): starts at max(arrival_at_stop, ready_time) and takes 10 min for pickup & disc count.
+   - Final drive AFTER finishing the last pickup stop to Milwaukee Ave Roasters: 15 min base (plus any active Milwaukee Ave traffic/lane-closure delay).
+   - Shared cabinet unlock & 2-table setup AFTER arriving at Milwaukee Ave Roasters: 20 min -> shared_play_start = cafe_arrival + 20 min.
 
 3. Both tables start together at shared_play_start; each table ends at (shared_play_start + game_base_time + teach_overhead) and must finish <= its room hard cutoff AND <= every seated player’s hard leave-by time.

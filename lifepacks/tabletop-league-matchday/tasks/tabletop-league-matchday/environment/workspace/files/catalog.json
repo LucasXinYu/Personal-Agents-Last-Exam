@@ -32,8 +32,55 @@
         "packaging": "bundled"
       },
       "integrity": {
-        "bytes": 2478,
-        "sha256": "6c099bd93d3dcb139572a3eca1400f74342bbb42c0f0d092ddfa11a3d4bbe012"
+        "bytes": 2788,
+        "sha256": "c7a187689b18a0b9fdc1775d0ab29dbd43a9094d5e7af1fd38245a3ddcc09aa7"
+      },
+      "provenance": {
+        "dataset_id": "tabletop-league-matchday-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "league-kitty-policy",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-kenji",
+          "object_type": "file",
+          "object_id": "file-kitty-policy"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/league-kitty-policy.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 1019,
+        "sha256": "0c4a49e632187b3f65f5b627d9bab425c7b7a11db8164c1438152aca7bee2a23"
       },
       "provenance": {
         "dataset_id": "tabletop-league-matchday-files",
@@ -126,8 +173,8 @@
         "packaging": "bundled"
       },
       "integrity": {
-        "bytes": 1929,
-        "sha256": "9f0c37ae201e291604433e2f0d2c0714af6decb6e49bf273ff7fe3580f9389ef"
+        "bytes": 2051,
+        "sha256": "bf72f94c654109451be5711031a3830b13ac198818a69280c7603b8aa5aff9ed"
       },
       "provenance": {
         "dataset_id": "tabletop-league-matchday-files",
@@ -220,8 +267,8 @@
         "packaging": "bundled"
       },
       "integrity": {
-        "bytes": 2863,
-        "sha256": "45332fb047d9d619c628b484f94308cf3904900965386340b5bfcf4e6e95ab67"
+        "bytes": 2915,
+        "sha256": "6cbf599f107a327deaba1d5011ae27de4a6bd55ee1dc41000867b5ece2cb0ad1"
       },
       "provenance": {
         "dataset_id": "tabletop-league-matchday-files",
@@ -316,6 +363,53 @@
       "integrity": {
         "bytes": 171,
         "sha256": "4d2c177003c9235df40ac78d57b50629647722454e87e32abf28a970e39f0f91"
+      },
+      "provenance": {
+        "dataset_id": "tabletop-league-matchday-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "july-standings-2026",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-kenji",
+          "object_type": "file",
+          "object_id": "file-d-jul"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/july-standings-2026.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 210,
+        "sha256": "2118cae924fbb0d41192d19507862b2ed56cd8156f7af9ab0ccd1e8a958c6eee"
       },
       "provenance": {
         "dataset_id": "tabletop-league-matchday-files",
@@ -523,6 +617,53 @@
     },
     {
       "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "insert-foamcore-plans",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-kenji",
+          "object_type": "file",
+          "object_id": "file-d-foamcore"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/insert-foamcore-plans.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 113,
+        "sha256": "7c1427b1c2ee924cc91a84fe3271289d5679f1617aca4be3bf2f8835f50d83c1"
+      },
+      "provenance": {
+        "dataset_id": "tabletop-league-matchday-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
       "asset_id": "roasters-parking-transit",
       "scope": {
         "level": "package",
@@ -596,8 +737,55 @@
         "packaging": "bundled"
       },
       "integrity": {
-        "bytes": 156,
-        "sha256": "183dea2cdf3a32f40a06cd00954257014834c834bd3b30c3300e0d276258e9d3"
+        "bytes": 151,
+        "sha256": "fb503c042a0bc48348556b5f0785aa7284e71ecfca76f7f98045fe80b3a2752b"
+      },
+      "provenance": {
+        "dataset_id": "tabletop-league-matchday-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "winter-transit-backup",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-kenji",
+          "object_type": "file",
+          "object_id": "file-d-transit"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/winter-transit-backup.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 112,
+        "sha256": "518c48387afa9a1f1031f5e373f3c935f65973bf65501e071824492ec620f6a2"
       },
       "provenance": {
         "dataset_id": "tabletop-league-matchday-files",
@@ -711,6 +899,241 @@
     },
     {
       "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "west-loop-cad-checklist",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-kenji",
+          "object_type": "file",
+          "object_id": "file-d-cad"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/west-loop-cad-checklist.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 131,
+        "sha256": "6103cd815cc8bb014858559a8934d8f32c601072b10607038efaebefaffc227b"
+      },
+      "provenance": {
+        "dataset_id": "tabletop-league-matchday-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "evanston-thanksgiving-menu",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-kenji",
+          "object_type": "file",
+          "object_id": "file-d-thanksgiving"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/evanston-thanksgiving-menu.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 116,
+        "sha256": "db4335f11e5b90af868513b678d3d7b71aa417f4b22157aea6d2958b0dc82fbe"
+      },
+      "provenance": {
+        "dataset_id": "tabletop-league-matchday-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "bouldering-grade-log",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-kenji",
+          "object_type": "file",
+          "object_id": "file-d-bouldering"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/bouldering-grade-log.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 106,
+        "sha256": "3c36db065f39f93ed56e735087046f03d12e093bd62426844685a46b6c7bfcbd"
+      },
+      "provenance": {
+        "dataset_id": "tabletop-league-matchday-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "winter-bike-maintenance",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-kenji",
+          "object_type": "file",
+          "object_id": "file-d-bike"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/winter-bike-maintenance.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 109,
+        "sha256": "665e7d566947327b180054c8d4d6b7b2f34c009d107400b974e45b3ef7cb4d8a"
+      },
+      "provenance": {
+        "dataset_id": "tabletop-league-matchday-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "humboldt-sketch-notes",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-kenji",
+          "object_type": "file",
+          "object_id": "file-d-sketch"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/humboldt-sketch-notes.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 133,
+        "sha256": "2fb22c61f531a8fa1da94b3d8beba7628078aede867a129f3d2dcfaa2ea63c7e"
+      },
+      "provenance": {
+        "dataset_id": "tabletop-league-matchday-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
       "asset_id": "palmer-sq-apartment",
       "scope": {
         "level": "package",
@@ -737,8 +1160,8 @@
         "packaging": "bundled"
       },
       "integrity": {
-        "bytes": 792,
-        "sha256": "8d09932c1333c5c82e30b71034823d9e8e28acef4ec5312b1ca2fef26cba768f"
+        "bytes": 797,
+        "sha256": "5b6bb2944a02dce221e632a1f3bc8bb64f70e8ba9bf72fb71e296075238bed56"
       },
       "provenance": {
         "dataset_id": "tabletop-league-matchday-files",

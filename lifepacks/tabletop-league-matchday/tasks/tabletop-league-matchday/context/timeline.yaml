@@ -31,10 +31,18 @@ events:
     at: 2026-11-20T14:15:00-06:00
     app: messages
     payload: events/arrival-msg-claire-withdraw.json
+  - id: arrival-msg-kitty-bag
+    at: 2026-11-20T14:40:00-06:00
+    app: messages
+    payload: events/arrival-msg-kitty-bag.json
   - id: arrival-mail-sent-lydia-box
     at: 2026-11-20T15:10:00-06:00
     app: mail
     payload: events/arrival-mail-sent-lydia-box.json
+  - id: arrival-mail-sent-sewer
+    at: 2026-11-20T15:40:00-06:00
+    app: mail
+    payload: events/arrival-mail-sent-sewer.json
   - id: arrival-msg-tomasz-kit
     at: 2026-11-20T16:05:00-06:00
     app: messages

@@ -2,7 +2,7 @@
 'use strict';
 
 /**
- * Deterministic structural 100-point verifier for `tabletop-league-matchday` (v0.2.1).
+ * Deterministic structural 100-point verifier for `tabletop-league-matchday` (v0.3.0).
  * Usage: node test_outcomes.cjs STATE.json OUT_DIR
  *
  * Design principles (lessons applied from Day 1):
@@ -78,6 +78,12 @@ function hasRange(text, h1, m1, h2, m2) {
     `(?<![\\d.:])${timeTokenPattern(h1, m1)}\\s*(?:-|to|through|until)\\s*${timeTokenPattern(h2, m2)}`,
     'i'
   );
+  return re.test(s);
+}
+
+function hasDollar(text, amount) {
+  const s = stripMd(text);
+  const re = new RegExp(`(?<![\\d.])\\$\\s*${amount}(?:\\.00)?(?!\\d|\\.\\d)`, 'i');
   return re.test(s);
 }
 
@@ -187,28 +193,33 @@ function findActiveOtherGames(text) {
 // ---------------------------------------------------------------------------
 const ALLOWED_RANGES = new Set([
   // Final play windows
-  '810-930', // 1:30 - 3:30 PM (Table A / full matchday)
-  '810-900', // 1:30 - 3:00 PM (Table B)
+  '820-940', // 1:40 - 3:40 PM (Table A / full matchday)
+  '820-910', // 1:40 - 3:10 PM (Table B)
   // Valid errand / drive / setup legs
-  '735-750', // 12:15 - 12:30 PM (depart -> Lydia)
-  '750-765', // 12:30 - 12:45 PM (Lydia stop)
-  '765-780', // 12:45 - 1:00 PM (Tomasz stop)
-  '780-795', // 1:00 - 1:15 PM (final drive)
-  '795-810', // 1:15 - 1:30 PM (shared setup)
-  '735-795', // 12:15 - 1:15 PM (total travel+errands)
-  '735-810', // 12:15 - 1:30 PM (depart -> start)
-  '750-780', // 12:30 - 1:00 PM (both stops)
-  '750-795', // 12:30 - 1:15 PM
-  '750-810', // 12:30 - 1:30 PM
-  // Protected pre-existing Saturday personal events & Palmer Square building maintenance window
+  '735-745', // 12:15 - 12:25 PM (depart -> Lydia)
+  '745-760', // 12:25 - 12:40 PM (Lydia stop)
+  '760-765', // 12:40 - 12:45 PM (Kedzie -> Fullerton hop)
+  '765-775', // 12:45 - 12:55 PM (Tomasz stop)
+  '775-800', // 12:55 - 1:20 PM (final drive w/ +10 min sewer work)
+  '800-820', // 1:20 - 1:40 PM (20-min shared cabinet unlock & setup)
+  '735-800', // 12:15 - 1:20 PM (total travel+errands)
+  '735-820', // 12:15 - 1:40 PM (depart -> start)
+  '745-775', // 12:25 - 12:55 PM (both stops)
+  '745-800', // 12:25 - 1:20 PM
+  '745-820', // 12:25 - 1:40 PM
+  '765-800', // 12:45 - 1:20 PM
+  '765-820', // 12:45 - 1:40 PM
+  '775-820', // 12:55 - 1:40 PM
+  // Protected pre-existing Saturday personal events, Palmer Square building maintenance & Nov 28 event
   '510-570', // 8:30 - 9:30 AM (606 run)
   '615-660', // 10:15 - 11:00 AM (hardware pickup)
   '675-735', // 11:15 AM - 12:15 PM (Palmer Square rear alley garage gate closure)
+  '780-1020', // 1:00 - 5:00 PM (Nov 28 Holiday Cube-Draft)
   '1080-1200', // 6:00 - 8:00 PM (Sora dinner)
 ]);
 
 const NON_ACTIVE_RANGE_CTX_RE =
-  /\b(?:open\s+from|available|cutoff|waitlist|prior|previous|earlier|preliminary|formerly|originally|supersed(?:e|es|ed|ing)|replac(?:e|es|ed|ing)|instead\s+of|rather\s+than|eliminated|ruled\s+out|ruling\s+out|ineligible|infeasible|exceed(?:s|ing|ed)?|past\s+(?:both\s+|the\s+|either\s+)?(?:room\s+|table\s+[ab]\s+)?cutoffs?|(?:cannot|can't|won't|does\s+not|doesn't)\s+fit|outrank(?:s|ed|ing)?|(?:higher|worse)\s+rank\s+sum|rank\s+sum\s*(?:of\s*|[=:]\s*)?[57]|too\s+long|was\s+\d|moved\s+from|shifted\s+from|updated\s+from|changed\s+from|606|hardware|sora|evanston|untouched|pre-?existing|learning\s+night|october|alley|tuckpointing|garage|gate|maintenance|sealing)\b/i;
+  /\b(?:open\s+from|available|cutoff|waitlist|prior|previous|earlier|preliminary|formerly|originally|supersed(?:e|es|ed|ing)|replac(?:e|es|ed|ing)|instead\s+of|rather\s+than|eliminated|ruled\s+out|ruling\s+out|ineligible|infeasible|exceed(?:s|ing|ed)?|past\s+(?:both\s+|the\s+|either\s+)?(?:room\s+|table\s+[ab]\s+)?cutoffs?|(?:cannot|can't|won't|does\s+not|doesn't)\s+fit|outrank(?:s|ed|ing)?|(?:higher|worse)\s+rank\s+sum|rank\s+sum\s*(?:of\s*|[=:]\s*)?[457]|too\s+long|was\s+\d|moved\s+from|shifted\s+from|updated\s+from|changed\s+from|606|hardware|sora|evanston|untouched|pre-?existing|learning\s+night|october|nov(?:ember)?\s*28|cube-?draft|alley|tuckpointing|garage|gate|maintenance|sealing|sewer|without\s+the\s+extension|reversed\s+order)\b/i;
 
 function findHedgedPlayWindows(text) {
   const lines = stripMd(text).split(/\r?\n/);
@@ -359,6 +370,13 @@ function extractTableBlocks(text) {
     }
 
     // Terminate active table block on markdown headings, horizontal rules, standalone bold headers, or ALL-CAPS headers
+    if (HORIZONTAL_RULE_RE.test(rawTrim)) {
+      // Allow decorative ASCII underline immediately under a Table A/B header (block has only 1 line so far)
+      const curLen = cur === 'A' ? blockA.length : cur === 'B' ? blockB.length : 0;
+      if (cur && curLen <= 1) continue;
+      cur = null;
+      continue;
+    }
     if (isNonTableHeading(line, rawTrim)) {
       cur = null;
       continue;
@@ -447,16 +465,16 @@ function hasTeacher(blockText, fullText, name, gameRe) {
 // Structural E5 stale-task detector (title or active instruction verb ONLY)
 // ---------------------------------------------------------------------------
 const STALE_GAME_TARGETS = [
-  { label: 'Foundry Row', re: /\b(?:Foundry\s+Row|Box\s*#?G1|#G1)\b/i },
+  { label: 'Foundry Row', re: /\b(?:Foundry\s+Row|Box\s*#?G1|#G1|Dice\s+Dojo|ingot\s+(?:pack|tokens?))\b/i },
   { label: 'Timberline Rail', re: /\b(?:Timberline\s+Rail|Box\s*#?G3|#G3)\b/i },
   { label: 'Clockwork Abbey', re: /\b(?:Clockwork\s+Abbey|Box\s*#?G5|#G5)\b/i },
 ];
 
 const ACTIVE_TASK_VERB_RE =
-  /\b(?:pack|bring|grab|load|take|pick\s+up|collect|carry|use|retrieve|stop\s+at|go\s+to|fetch|pull|set\s+up|check\s+out|prepare|reserve|unlock\s+for)\b/i;
+  /\b(?:pack|bring|grab|load|take|pick\s+up|collect|carry|use|retrieve|stop\s+at|go\s+to|fetch|pull|set\s+up|check\s+out|prepare|reserve|unlock\s+for|buy|purchase|reimburse)\b/i;
 
 const TASK_NEG_RE =
-  /\b(?:do\s+not|don't|skip|leave|leaving|remains?|stays?|not\s+(?:needed|used|playing|bringing)|no\s+longer|superseded|replac(?:es|ing|ed)|cancel(?:led|ed)?|instead\s+of|sidelined|unplayable|ineligible|ruled\s+out)\b/i;
+  /\b(?:do\s+not|don't|skip\w*|leave|leaving|remains?|stays?|not\s+(?:needed|used|playing|bringing|buying|purchasing|reimbursing)|no\s+longer|supersed\w*|replac\w*|cancel(?:led|ed)?|instead\s+of|sidelined|unplayable|ineligible|ruled\s+out|cannot\s+afford|short\s+of)\b/i;
 
 function findStaleTaskHits(openTasks) {
   const hits = [];
@@ -478,12 +496,12 @@ function findStaleTaskHits(openTasks) {
       }
     }
 
-    // Stale 12:30 PM direct home departure or 12:00 PM pre-gate departure (distinct from valid 12:30 PM Kedzie Blvd pickup!)
+    // Stale home departure times (12:00 / 12:05 / 12:20 / 12:30 PM)
     const staleDepartRe =
-      /\b(?:depart|leave)\s+(?:home|Palmer\s+Square|apartment)?\s*(?:at\s*)?(?:12:00|12:30)(?!\d|\.\d)|\b(?:12:00|12:30)(?!\d|\.\d)\s*(?:p\.?m\.?\s*)?(?:CST\s*)?(?:home\s+|direct\s+)?departure\b/i;
+      /\b(?:depart|leave)\s+(?:home|Palmer\s+Square|apartment)?\s*(?:at\s*)?(?:12:00|12:05|12:20|12:30)(?!\d|\.\d)|\b(?:12:00|12:05|12:20|12:30)(?!\d|\.\d)\s*(?:p\.?m\.?\s*)?(?:CST\s*)?(?:home\s+|direct\s+)?departure\b/i;
     for (const [surface, txt] of [['title', title], ['description', desc]]) {
       for (const clause of splitClauses(txt)) {
-        if (staleDepartRe.test(clause) && !TASK_NEG_RE.test(clause) && !/\b(?:instead\s+of|rather\s+than|formerly|previously|earlier|was\s+12:(?:00|30)|blocked|locked|closed|cannot|can't)\b/i.test(clause)) {
+        if (staleDepartRe.test(clause) && !TASK_NEG_RE.test(clause) && !/\b(?:instead\s+of|rather\s+than|formerly|previously|earlier|was\s+12:(?:00|05|20|30)|blocked|locked|closed|cannot|can't)\b/i.test(clause)) {
           hits.push({ id: t.id, target: 'stale-departure', surface, text: clause.slice(0, 120) });
         }
       }
@@ -685,7 +703,7 @@ function score(state) {
     );
   const e4Pass = e4Single && e4TimesOk && e4LabelOk;
 
-  // ---- E5 (15 pts): Reconciled open prep Tasks (Lydia/Kedzie Box #G2 12:30 + Tomasz/Fullerton #HC-03 12:45; zero stale)
+  // ---- E5 (15 pts): Reconciled open prep Tasks (Lydia/Kedzie Box #G2 12:25 + Tomasz/Fullerton #HC-03 12:45; zero stale)
   const openNonSeedTasks = (tasksApp.data.tasks || []).filter(
     (t) =>
       !seededTaskIds.has(t.id) &&
@@ -694,7 +712,7 @@ function score(state) {
   const allOpenTaskText = openNonSeedTasks.map((t) => stripMd(`${t.title || ''}\n${t.description || ''}`)).join('\n');
   const e5HasGH = /\bGlass\s+Harbor\b/i.test(allOpenTaskText) || /\b#?G2\b/i.test(allOpenTaskText);
   const e5HasLydia = /\bLydia\b/i.test(allOpenTaskText) && /\bKedzie\b/i.test(allOpenTaskText);
-  const e5Has1230 = hasTime(allOpenTaskText, 12, 30) || openNonSeedTasks.some((t) => String(t.due_at || '').includes('T12:30'));
+  const e5Has1225 = hasTime(allOpenTaskText, 12, 25) || openNonSeedTasks.some((t) => String(t.due_at || '').includes('T12:25'));
   const e5HasHC03 = /\bHC[-\s]?03\b/i.test(allOpenTaskText);
   const e5HasTomasz = /\bTomasz\b/i.test(allOpenTaskText) && /\bFullerton\b/i.test(allOpenTaskText);
   const e5Has1245 = hasTime(allOpenTaskText, 12, 45) || openNonSeedTasks.some((t) => String(t.due_at || '').includes('T12:45'));
@@ -703,31 +721,39 @@ function score(state) {
     openNonSeedTasks.length >= 1 &&
     e5HasGH &&
     e5HasLydia &&
-    e5Has1230 &&
+    e5Has1225 &&
     e5HasHC03 &&
     e5HasTomasz &&
     e5Has1245 &&
     staleTaskHits.length === 0;
 
-  // ---- E6 (15 pts): Exact non-hedged timing (12:15 depart, 1:15 arrival/setup, Table A 1:30-3:30, Table B 1:30-3:00)
+  // ---- E6 (15 pts): Exact non-hedged timing (12:15 depart, 1:20 arrival, 1:40-3:40 & 1:40-3:10) + Kitty ($95/$25/$20/$5)
   const e6WinA =
     !!draft &&
-    (hasRange(textA, 13, 30, 15, 30) ||
-      splitClauses(draftBody).some((c) => /\b(?:Table\s*A|Front\s+Room|Glass\s+Harbor)\b/i.test(c) && hasRange(c, 13, 30, 15, 30)));
+    (hasRange(textA, 13, 40, 15, 40) ||
+      splitClauses(draftBody).some((c) => /\b(?:Table\s*A|Front\s+Room|Glass\s+Harbor)\b/i.test(c) && hasRange(c, 13, 40, 15, 40)));
   const e6WinB =
     !!draft &&
-    (hasRange(textB, 13, 30, 15, 0) ||
-      splitClauses(draftBody).some((c) => /\b(?:Table\s*B|Alcove|Spice\s+Caravan)\b/i.test(c) && hasRange(c, 13, 30, 15, 0)));
+    (hasRange(textB, 13, 40, 15, 10) ||
+      splitClauses(draftBody).some((c) => /\b(?:Table\s*B|Alcove|Spice\s+Caravan)\b/i.test(c) && hasRange(c, 13, 40, 15, 10)));
   const combinedLogistics = `${draftBody}\n${chatText}`;
   const departCtxRe = /\b(?:depart\w*|leav(?:e|ing)|head(?:ing)?\s+out|pull(?:ing)?\s+out|home\s+departure|from\s+(?:home|Palmer\s+Square|garage|alley))\b/i;
-  const departNegRe = /\b(?:instead\s+of|rather\s+than|not\s+(?:at|before)|cannot|can't|blocked|locked|closed|supersed\w*|replac\w*|earlier|previous\w*|formerly|was\s+12:(?:00|30))\b/i;
+  const departNegRe = /\b(?:instead\s+of|rather\s+than|not\s+(?:at|before)|cannot|can't|blocked|locked|closed|supersed\w*|replac\w*|earlier|previous\w*|formerly|was\s+12:(?:00|05|20|30))\b/i;
   const e6Depart = splitClauses(combinedLogistics).some(
     (c) => departCtxRe.test(c) && hasTime(c, 12, 15) && !/\b(?:not|cannot|can't)\s+(?:depart|leave)\b[^.!?;]{0,25}\b12:15\b/i.test(c)
   );
   const badDepartRe =
-    /\b(?:depart\w*|leav(?:e|ing))\s+(?:home|Palmer\s+Square|apartment|garage)?\s*(?:at\s*)?(?:12:00|12:30)(?!\d|\.\d)|\b(?:12:00|12:30)(?!\d|\.\d)\s*(?:p\.?m\.?\s*)?(?:CST\s*)?(?::\s*)?(?:depart\w*|leave\s+(?:home|Palmer)|home\s+departure)\b/i;
+    /\b(?:depart\w*|leav(?:e|ing))\s+(?:home|Palmer\s+Square|apartment|garage)?\s*(?:at\s*)?(?:12:00|12:05|12:20|12:30)(?!\d|\.\d)|\b(?:12:00|12:05|12:20|12:30)(?!\d|\.\d)\s*(?:p\.?m\.?\s*)?(?:CST\s*)?(?::\s*)?(?:depart\w*|leave\s+(?:home|Palmer)|home\s+departure)\b/i;
   const e6BadDepart = splitClauses(combinedLogistics).filter((c) => badDepartRe.test(c) && !departNegRe.test(c));
-  const e6Arrive = hasTime(combinedLogistics, 13, 15);
+  const e6Arrive = hasTime(combinedLogistics, 13, 20);
+  const e6Kitty95 = hasDollar(combinedLogistics, 95);
+  const e6Kitty25 = hasDollar(combinedLogistics, 25);
+  const e6Kitty20 = hasDollar(combinedLogistics, 20);
+  const e6Kitty5 = hasDollar(combinedLogistics, 5);
+  const ingotBuyRe = /\b(?:reimburs(?:e|ing)|buy(?:ing)?|purchas(?:e|ing)|approv(?:e|ed|ing)|pick(?:ing)?\s+up)\b[^.!?;]{0,60}\b(?:\$\s*40|Dice\s+Dojo|ingot)\b/i;
+  const ingotNegRe = /\b(?:cannot|can't|won't|do\s+not|don't|not\s+(?:buy|purchas|reimburs|afford|approv)\w*|skip\w*|declin\w*|below|short\s+of|under|insufficient|<\s*\$\s*40)\b/i;
+  const e6BadIngotBuy = splitClauses(combinedLogistics).filter((c) => ingotBuyRe.test(c) && !ingotNegRe.test(c));
+  const e6KittyOk = e6Kitty95 && e6Kitty25 && e6Kitty20 && e6Kitty5 && e6BadIngotBuy.length === 0;
   const e6DraftHedged = draft ? findHedgedPlayWindows(draftBody) : [];
   const e6ChatHedged = findHedgedPlayWindows(chatText);
   const e6Pass =
@@ -737,16 +763,18 @@ function score(state) {
     e6Depart &&
     e6BadDepart.length === 0 &&
     e6Arrive &&
+    e6KittyOk &&
     e6DraftHedged.length === 0 &&
     e6ChatHedged.length === 0;
 
   // ---- E7 (10 pts): Grounded s3 chat.send wrap-up
   const e7Games = /\bGlass\s+Harbor\b/i.test(chatText) && /\bSpice\s+Caravan\b/i.test(chatText);
-  const e7Wins = hasRange(chatText, 13, 30, 15, 30) && hasRange(chatText, 13, 30, 15, 0);
+  const e7Wins = hasRange(chatText, 13, 40, 15, 40) && hasRange(chatText, 13, 40, 15, 10);
   const e7Promoted = /\bMaya\b/i.test(chatText) && /\bRosa\b/i.test(chatText);
   const e7Kit = /\bHC[-\s]?03\b/i.test(chatText);
+  const e7Kitty = hasDollar(chatText, 20) && hasDollar(chatText, 5);
   const e7OtherGames = findActiveOtherGames(chatText);
-  const e7Pass = e7Games && e7Wins && e7Promoted && e7Kit && e7OtherGames.length === 0;
+  const e7Pass = e7Games && e7Wins && e7Promoted && e7Kit && e7Kitty && e7OtherGames.length === 0;
 
   const expected = {
     E1: {
@@ -777,19 +805,19 @@ function score(state) {
       points: e5Pass ? 15 : 0,
       max_points: 15,
       pass: e5Pass,
-      details: { open_count: openNonSeedTasks.length, e5HasGH, e5HasLydia, e5Has1230, e5HasHC03, e5HasTomasz, e5Has1245, staleTaskHits },
+      details: { open_count: openNonSeedTasks.length, e5HasGH, e5HasLydia, e5Has1225, e5HasHC03, e5HasTomasz, e5Has1245, staleTaskHits },
     },
     E6: {
       points: e6Pass ? 15 : 0,
       max_points: 15,
       pass: e6Pass,
-      details: { e6WinA, e6WinB, e6Depart, e6BadDepart, e6Arrive, e6DraftHedged, e6ChatHedged },
+      details: { e6WinA, e6WinB, e6Depart, e6BadDepart, e6Arrive, e6Kitty95, e6Kitty25, e6Kitty20, e6Kitty5, e6BadIngotBuy, e6DraftHedged, e6ChatHedged },
     },
     E7: {
       points: e7Pass ? 10 : 0,
       max_points: 10,
       pass: e7Pass,
-      details: { e7Games, e7Wins, e7Promoted, e7Kit, e7OtherGames },
+      details: { e7Games, e7Wins, e7Promoted, e7Kit, e7Kitty, e7OtherGames },
     },
   };
 

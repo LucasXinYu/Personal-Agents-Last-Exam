@@ -941,6 +941,36 @@
       "folder": "sent",
       "read": true,
       "attachments": []
+    },
+    {
+      "id": "m-arch-nov2-sleeves",
+      "thread_id": "thr-kitty-sleeves",
+      "account_id": "mail-kenji",
+      "from": "sleeves-shop@belmont.example.test",
+      "to": [
+        "kenji.takahashi@example.test"
+      ],
+      "subject": "Receipt #BL-2026-118 — Belmont Game Supplies order",
+      "body": "Thank you for your Logan Square Eurogame League purchase: 8 packs of mini-euro and standard-euro card sleeves for club lending boxes. Total paid: $20 (no tax; charged to November club kitty).",
+      "received_at": "2026-11-02T15:20:00-06:00",
+      "folder": "archive",
+      "read": true,
+      "attachments": []
+    },
+    {
+      "id": "m-sent-nov6-paint",
+      "thread_id": "thr-kitty-paint",
+      "account_id": "mail-kenji",
+      "from": "kenji.takahashi@example.test",
+      "to": [
+        "tomasz.zielinski@example.test"
+      ],
+      "subject": "Re: Token disc touch-up supplies",
+      "body": "Sent you $15 from the November club kitty to reimburse the enamel paint and matte clearcoat you picked up to refresh the worn #HC-03 wooden discs. Thanks for handling that! — Kenji",
+      "received_at": "2026-11-06T18:35:00-06:00",
+      "folder": "sent",
+      "read": true,
+      "attachments": []
     }
   ]
 }

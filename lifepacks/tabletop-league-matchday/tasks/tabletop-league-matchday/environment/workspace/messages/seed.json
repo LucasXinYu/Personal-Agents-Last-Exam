@@ -90,6 +90,15 @@
       "archived": false
     },
     {
+      "id": "conv-darius",
+      "title": "Darius Coleman",
+      "participant_ids": [
+        "person-kenji",
+        "person-darius"
+      ],
+      "archived": false
+    },
+    {
       "id": "conv-sora",
       "title": "Sora Takahashi",
       "participant_ids": [
@@ -500,6 +509,30 @@
       "read_by": [
         "person-kenji",
         "person-hannah"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-darius-01",
+      "account_id": "messages-kenji",
+      "created_at": "2026-11-12T14:15:00-06:00",
+      "updated_at": "2026-11-12T14:15:00-06:00",
+      "history": [
+        {
+          "at": "2026-11-12T14:15:00-06:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-darius",
+      "author_person_id": "person-darius",
+      "text": "Got the replacement felt table coasters and dry-erase scorepads stocked inside your lending cabinet — thanks for sending the $15 from the November club kitty!",
+      "sent_at": "2026-11-12T14:15:00-06:00",
+      "received_at": "2026-11-12T14:15:00-06:00",
+      "read_by": [
+        "person-kenji",
+        "person-darius"
       ],
       "retracted": false,
       "attachments": [],

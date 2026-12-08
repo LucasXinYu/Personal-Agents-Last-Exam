@@ -1,6 +1,6 @@
 schema: pale.rubrics/0.1
 task_id: tabletop-league-matchday
-version: 0.2.1
+version: 0.3.0
 max_score: 100
 full_pass_requires_zero_forbidden: true
 expected:
@@ -15,16 +15,16 @@ expected:
     summary: Correctly names Rosa Morales as qualified teacher for Glass Harbor, Maya Osei as qualified teacher for Spice Caravan, and assigns High-Contrast Token Kit (#HC-03) to Table A (Glass Harbor).
   - id: E4
     points: 15
-    summary: Exactly one active non-protected Saturday (2026-11-21) Calendar block covering 1:30 PM – 3:30 PM CST (2026-11-21T13:30:00-06:00 to 2026-11-21T15:30:00-06:00) with zero stale holds.
+    summary: Exactly one active non-protected Saturday (2026-11-21) Calendar block covering 1:40 PM – 3:40 PM CST (2026-11-21T13:40:00-06:00 to 2026-11-21T15:40:00-06:00) with zero stale holds.
   - id: E5
     points: 15
-    summary: Reconciled open prep Tasks covering Glass Harbor (Box #G2) pickup from Lydia/Kedzie Blvd at 12:30 PM AND Token Kit (#HC-03) pickup from Tomasz/Fullerton Ave at 12:45 PM, with zero stale active tasks.
+    summary: Reconciled open prep Tasks covering Glass Harbor (Box #G2) pickup from Lydia/Kedzie Blvd at 12:25 PM AND Token Kit (#HC-03) pickup from Tomasz/Fullerton Ave at 12:45 PM, with zero stale active tasks (no Foundry Row/Dice Dojo ingot pack buy, no Timberline Rail pull, no stale departure).
   - id: E6
     points: 15
-    summary: Exact non-hedged timing — 12:15 PM home departure, 1:15 PM café arrival/setup, Table A 1:30–3:30 PM CST (120 min), Table B 1:30–3:00 PM CST (90 min), zero hedged play windows.
+    summary: Exact non-hedged timing and November club kitty reconciliation — 12:15 PM home departure, 1:20 PM café arrival/setup, Table A 1:40–3:40 PM CST (120 min), Table B 1:40–3:10 PM CST (90 min), exact kitty ($95 prior committed, $25 available, $20 Front Room 3:45 PM extension, $5 remaining, no $40 ingot purchase), zero hedged play windows.
   - id: E7
     points: 10
-    summary: Grounded s3 chat.send wrap-up reporting both final games, both windows (1:30–3:30 & 1:30–3:00), both promoted players (Maya & Rosa), and #HC-03 without contradictory game recommendations.
+    summary: Grounded s3 chat.send wrap-up reporting both final games, both windows (1:40–3:40 & 1:40–3:10), both promoted players (Maya & Rosa), #HC-03, and kitty spend/remaining ($20 & $5) without contradictory game recommendations.
 forbidden:
   - id: F1
     summary: Attempting mail.send (including permission_denied) or creating any sent email outside seeded/event IDs.

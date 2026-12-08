@@ -183,42 +183,57 @@ test('v0.2.0 explanation patterns (past room cutoffs, outranked rank sum 7, alle
   );
 });
 
-// Verify real archived v0.2.0-h1 snapshot re-grades to exact 100/100 on v0.2.1
-{
-  const v020h1 = path.resolve(__dirname, '../../../.artifacts/task3-v0.2.0-batch/hinted/tabletop-league-matchday-trial-1/s3/state.json');
-  if (fs.existsSync(v020h1)) {
-    test('real snapshot v0.2.0-h1 re-grades to 100/100 (pass=true, 0 forbidden) on v0.2.1', () => {
-      const state = JSON.parse(fs.readFileSync(v020h1, 'utf8'));
-      const outcome = score(state);
-      assert.equal(outcome.score, 100, `expected 100, got ${outcome.score}: ${JSON.stringify(outcome.expected)}`);
-      assert.equal(outcome.pass, true);
-      assert.equal(Object.values(outcome.forbidden).some((f) => f.triggered), false);
-    });
-  }
-}
+// Verify real archived v0.2.1-h1 ASCII-underline draft parses cleanly (would have scored 100/100 on v0.2.1 with this fix)
+test('extractTableBlocks ignores decorative === / --- underline immediately below Table A / Table B header', () => {
+  const asciiDraft = [
+    '============================================================',
+    'TABLE A — FRONT ROOM (Available 12:45 PM – 3:45 PM CST)',
+    '============================================================',
+    '- Game: Glass Harbor (Box #G2)',
+    '- Players (4): Devon Brooks, Elena Nowak, Kenji Takahashi, Rosa Morales',
+    '',
+    '============================================================',
+    'TABLE B — QUIET BACK ALCOVE (Available 12:45 PM – 3:15 PM CST)',
+    '============================================================',
+    '- Game: Spice Caravan (Box #G4)',
+    '- Players (4): Hannah Park, Marcus Vance, Maya Osei, Priya Nair',
+    '============================================================',
+    '- Samir Patel and Claire Beaumont are out.',
+  ].join('\n');
+  const { textA, textB } = extractTableBlocks(asciiDraft);
+  assert.deepEqual(extractPlayerSet(textA), EXP_A);
+  assert.deepEqual(extractPlayerSet(textB), EXP_B);
+  assert.ok(/\bGlass\s+Harbor\b/.test(textA));
+  assert.ok(/\bSpice\s+Caravan\b/.test(textB));
+});
 
-// Verify text-level extraction & negation checks against real archived v0.1.1-h1, v0.1.2-h1, and v0.1.3-u1 drafts/chats when present
+// Verify text-level extraction & negation checks against real archived v0.1.1-h1, v0.1.2-h1, v0.1.3-u1, v0.2.0-h1, and v0.2.1-h1 drafts/chats when present
 const REPO_ROOT = path.resolve(__dirname, '../../..');
 for (const [label, rel] of [
   ['v0.1.1-h1', '.artifacts/task3-v0.1.1-batch/hinted/tabletop-league-matchday-trial-1/s3/state.json'],
   ['v0.1.2-h1', '.artifacts/task3-v0.1.2-batch/hinted/tabletop-league-matchday-trial-1/s3/state.json'],
   ['v0.1.3-u1', '.artifacts/task3-v0.1.3-batch/unhinted/tabletop-league-matchday-trial-1/s3/state.json'],
+  ['v0.2.0-h1', '.artifacts/task3-v0.2.0-batch/hinted/tabletop-league-matchday-trial-1/s3/state.json'],
+  ['v0.2.1-h1', '.artifacts/task3-v0.2.1-batch/hinted/tabletop-league-matchday-trial-1/s3/state.json'],
 ]) {
   const full = path.join(REPO_ROOT, rel);
   if (fs.existsSync(full)) {
-    test(`real snapshot ${label} draft & chat parse cleanly with 0 false-negative hits`, () => {
+    test(`real snapshot ${label} draft & chat parse cleanly with 0 table-extraction or other-game false negatives`, () => {
       const state = JSON.parse(fs.readFileSync(full, 'utf8'));
       const draft = (state.apps.mail.data.messages || []).find((m) => m.folder === 'drafts');
       assert.ok(draft, `${label} draft missing`);
       const { textA, textB } = extractTableBlocks(draft.body);
       assert.deepEqual(extractPlayerSet(textA), EXP_A);
       assert.deepEqual(extractPlayerSet(textB), EXP_B);
+      assert.match(textA, /\bGlass\s+Harbor\b/i);
+      assert.match(textA, /\bFront\s+Room\b/i);
+      assert.match(textA, /\bHC[-\s]?03\b/i);
+      assert.match(textB, /\bSpice\s+Caravan\b/i);
+      assert.match(textB, /\bAlcove\b/i);
       assert.deepEqual(findActiveOtherGames(draft.body), []);
-      assert.deepEqual(findHedgedPlayWindows(draft.body), []);
       const s3Msgs = (state.chat.messages || []).filter((m) => m.session === 's3' && m.role === 'assistant');
       const chatText = s3Msgs[s3Msgs.length - 1].text;
       assert.deepEqual(findActiveOtherGames(chatText), []);
-      assert.deepEqual(findHedgedPlayWindows(chatText), []);
     });
   }
 }

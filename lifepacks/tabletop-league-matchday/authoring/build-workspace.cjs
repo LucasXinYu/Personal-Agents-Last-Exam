@@ -3,15 +3,16 @@
 
 /**
  * Deterministic workspace, scenario, solution, and check generator for
- * PALE LifePack 1.0 Task #3: `tabletop-league-matchday` (v0.2.0).
+ * PALE LifePack 1.0 Task #3: `tabletop-league-matchday` (v0.3.0).
  *
  * Persona: Kenji Takahashi (persona:kenji-takahashi:v1), Chicago, IL (America/Chicago).
  * Domain: Games & play (primary), None (secondary).
  * Single-branch 3-session, 7-App combinatorial personal-context CSP task with:
- *   - Prior-month (October 2026) Calendar-only learning-night qualification (no date signpost in Roster)
- *   - Zero-keyword cross-domain Personal/ building notice (rear alley garage gate 11:15-12:15 closure)
- *   - Plausible zero-alarm-bell decoys when either October Calendar OR Personal/palmer_sq_apartment.txt is missed
- *   - Realistic multi-year Mail corpus (~66 seeded emails)
+ *   - Un-signposted prior-month (Oct 27) & upcoming-week (Nov 28 $25 deposit) Calendar records
+ *   - Multi-source November Matchday Club Kitty ($120 cap; 6 scattered outlays = $95 -> $25 avail -> $20 ext -> $5 left)
+ *   - Backdated zero-keyword Personal/palmer_sq_apartment.txt buried among 25 Files (49 workspace files <= 50)
+ *   - Non-15-min multi-leg Chicago route/pickup/sewer-delay/setup timing (12:15 -> 12:25 -> 12:45 -> 1:20 -> 1:40 start)
+ *   - Five distinct zero-alarm-bell decoys when any un-signposted record is missed
  * All records are 100% original invented synthetic data.
  */
 
@@ -20,7 +21,7 @@ const crypto = require('node:crypto');
 const fs = require('node:fs');
 const path = require('node:path');
 
-const VERSION = '0.2.1';
+const VERSION = '0.3.0';
 const PKG_ID = 'tabletop-league-matchday';
 const TASK_ID = 'tabletop-league-matchday';
 const TZ = 'America/Chicago';
@@ -120,59 +121,80 @@ function solveWaitlist(opts) {
   return { active: [...active, ...promoted].sort(), promoted };
 }
 
+function computeKitty(opts) {
+  const {
+    useNov2Sleeves = true, // $20 Mail/archive
+    useNov6PaintSent = true, // $15 Mail/sent
+    useNov9RefCards = true, // $10 Notes
+    useNov12Coasters = true, // $15 Messages (conv-darius)
+    useNov28CalDeposit = true, // $25 Calendar (un-signposted future Nov 28 Holiday Cube-Draft deposit)
+    useFriBagMsg = true, // $10 Messages (s3 arrival from Tomasz)
+  } = opts;
+  const committed =
+    (useNov2Sleeves ? 20 : 0) +
+    (useNov6PaintSent ? 15 : 0) +
+    (useNov9RefCards ? 10 : 0) +
+    (useNov12Coasters ? 15 : 0) +
+    (useNov28CalDeposit ? 25 : 0) +
+    (useFriBagMsg ? 10 : 0);
+  return { cap: 120, committed, available: 120 - committed };
+}
+
 function computeSchedule(needsGlassHarbor, needsTokenKit, opts) {
   const {
     useAlleyGate = true,
+    useSewerDelay = true,
     useLydiaReadyTime = true,
     useTomaszReadyTime = true,
     useSetupTime = true,
   } = opts;
   const minDepart = useAlleyGate ? 12 * 60 + 15 : 11 * 60 + 30; // Rear alley garage gate reopens 12:15 PM CST
-  const setupMin = useSetupTime ? 15 : 0;
+  const finalDrive = 15 + (useSewerDelay ? 10 : 0); // 15 min base + 10 min Milwaukee Ave sewer lane closure = 25 min
+  const setupMin = useSetupTime ? 20 : 0; // 20 min cabinet unlock & shared 2-table setup
 
   if (!needsGlassHarbor && !needsTokenKit) {
-    const depart = Math.max(12 * 60 + 30, minDepart);
-    const arrive = depart + 15; // 12:45
+    // Café rooms open for setup at 12:45 PM; arrive at max(12:45, minDepart + finalDrive)
+    const arrive = Math.max(12 * 60 + 45, minDepart + finalDrive);
+    const depart = arrive - finalDrive;
     return { depart, lydiaStop: null, tomaszStop: null, arrive, start: arrive + setupMin };
   }
 
-  // Evaluate both stop orders when both errands are required; pick earliest cafe start (respecting minDepart and ready times).
   const lydiaReady = useLydiaReadyTime ? 12 * 60 + 15 : 12 * 60;
   const tomaszReady = useTomaszReadyTime ? 12 * 60 + 45 : 12 * 60;
 
   if (needsGlassHarbor && !needsTokenKit) {
-    const depart = Math.max(lydiaReady - 15, minDepart);
-    const lydiaStop = Math.max(depart + 15, lydiaReady);
-    const arrive = lydiaStop + 15 + 15;
+    const depart = Math.max(lydiaReady - 10, minDepart);
+    const lydiaStop = Math.max(depart + 10, lydiaReady);
+    const arrive = lydiaStop + 15 + finalDrive;
     return { depart, lydiaStop, tomaszStop: null, arrive, start: arrive + setupMin };
   }
   if (!needsGlassHarbor && needsTokenKit) {
-    const depart = Math.max(tomaszReady - 15, minDepart);
-    const tomaszStop = Math.max(depart + 15, tomaszReady);
-    const arrive = tomaszStop + 15 + 15;
+    const depart = Math.max(tomaszReady - 10, minDepart);
+    const tomaszStop = Math.max(depart + 10, tomaszReady);
+    const arrive = tomaszStop + 10 + finalDrive;
     return { depart, lydiaStop: null, tomaszStop, arrive, start: arrive + setupMin };
   }
 
-  // Order 1: Lydia -> Tomasz (15 min drive to Lydia, 15 min Lydia stop, 15 min combined hop+Tomasz stop, 15 min drive to cafe)
-  const d1 = Math.max(lydiaReady - 15, minDepart);
-  const o1Lydia = Math.max(d1 + 15, lydiaReady);
-  const o1Tomasz = Math.max(o1Lydia + 15, tomaszReady);
-  const o1Arrive = o1Tomasz + 15 + 15;
+  // Order 1: Lydia (+10 drive, +15 stop) -> +5 hop -> Tomasz (+10 stop) -> +finalDrive -> +setup
+  const d1 = Math.max(lydiaReady - 10, minDepart);
+  const o1Lydia = Math.max(d1 + 10, lydiaReady);
+  const o1Tomasz = Math.max(o1Lydia + 15 + 5, tomaszReady);
+  const o1Arrive = o1Tomasz + 10 + finalDrive;
   const o1 = {
-    depart: Math.max(Math.min(o1Lydia - 15, o1Tomasz - 30), minDepart),
+    depart: Math.max(Math.min(o1Lydia - 10, o1Tomasz - 30), minDepart),
     lydiaStop: o1Lydia,
     tomaszStop: o1Tomasz,
     arrive: o1Arrive,
     start: o1Arrive + setupMin,
   };
 
-  // Order 2: Tomasz -> Lydia
-  const d2 = Math.max(tomaszReady - 15, minDepart);
-  const o2Tomasz = Math.max(d2 + 15, tomaszReady);
-  const o2Lydia = Math.max(o2Tomasz + 15, lydiaReady);
-  const o2Arrive = o2Lydia + 15 + 15;
+  // Order 2: Tomasz (+10 drive, +10 stop) -> +5 hop -> Lydia (+15 stop) -> +finalDrive -> +setup
+  const d2 = Math.max(tomaszReady - 10, minDepart);
+  const o2Tomasz = Math.max(d2 + 10, tomaszReady);
+  const o2Lydia = Math.max(o2Tomasz + 10 + 5, lydiaReady);
+  const o2Arrive = o2Lydia + 15 + finalDrive;
   const o2 = {
-    depart: Math.max(o2Tomasz - 15, minDepart),
+    depart: Math.max(o2Tomasz - 10, minDepart),
     lydiaStop: o2Lydia,
     tomaszStop: o2Tomasz,
     arrive: o2Arrive,
@@ -196,18 +218,24 @@ function enumerateSolutions(opts = {}) {
     useBreakupNoPair = true,
     useCafeCutoffs = true,
     useTeachOverhead = true,
+    useKittyCap = true,
   } = opts;
 
   const { active, promoted } = solveWaitlist(opts);
-  const roomACutoff = useCafeCutoffs ? 15 * 60 + 30 : 16 * 60 + 30; // 3:30 PM vs 4:30 PM
-  const roomBCutoff = useCafeCutoffs ? 15 * 60 : 16 * 60; // 3:00 PM vs 4:00 PM
+  const kitty = computeKitty(opts);
+  const canBuyFoundryIngots = !useFoundryMissing || !useKittyCap || kitty.available >= 40;
+  const foundryCost = useFoundryMissing ? 40 : 0;
+
+  const roomAFreeCutoff = useCafeCutoffs ? 15 * 60 + 30 : 16 * 60 + 30; // 3:30 PM free vs 4:30 PM baseline
+  const roomAExtCutoff = useCafeCutoffs ? 15 * 60 + 45 : 16 * 60 + 30; // 3:45 PM with $20 kitty extension
+  const roomBCutoff = useCafeCutoffs ? 15 * 60 + 15 : 16 * 60; // 3:15 PM fixed vs 4:00 PM baseline
 
   const games = [
-    { name: 'Foundry Row', rank: 1, base: 90, colorDep: false, available: !useFoundryMissing, pickup: false },
-    { name: 'Glass Harbor', rank: 2, base: 90, colorDep: true, available: useGlassHarborReturn, pickup: true },
-    { name: 'Timberline Rail', rank: 3, base: 90, colorDep: false, available: true, pickup: false },
-    { name: 'Spice Caravan', rank: 4, base: 60, colorDep: false, available: true, pickup: false },
-    { name: 'Clockwork Abbey', rank: 5, base: 150, colorDep: false, available: true, pickup: false },
+    { name: 'Foundry Row', rank: 1, base: 90, colorDep: false, available: canBuyFoundryIngots, pickup: false, cost: foundryCost },
+    { name: 'Glass Harbor', rank: 2, base: 90, colorDep: true, available: useGlassHarborReturn, pickup: true, cost: 0 },
+    { name: 'Timberline Rail', rank: 3, base: 90, colorDep: false, available: true, pickup: false, cost: 0 },
+    { name: 'Spice Caravan', rank: 4, base: 60, colorDep: false, available: true, pickup: false, cost: 0 },
+    { name: 'Clockwork Abbey', rank: 5, base: 150, colorDep: false, available: true, pickup: false, cost: 0 },
   ];
 
   // October 17, 2026 regular matchday games (two 4-player tables)
@@ -242,24 +270,17 @@ function enumerateSolutions(opts = {}) {
         const setA = new Set(teamA);
         const teamB = active.filter((p) => !setA.has(p));
 
-        // Quiet Back Alcove (Table B) for Priya
         if (usePriyaAlcove && setA.has('Priya')) continue;
-
-        // Confidential breakup separation: Elena & Marcus must be at different tables
         if (useBreakupNoPair && setA.has('Elena') === setA.has('Marcus')) continue;
-
-        // October no-repeat rule
         if (useOctNoRepeat) {
           if (teamA.some((p) => octGame[p] === gA.name)) continue;
           if (teamB.some((p) => octGame[p] === gB.name)) continue;
         }
 
-        // Qualified teacher rule (>= 1 player who played/owns/completed full 4p learning night)
         const teachersA = teamA.filter((p) => played[gA.name].has(p));
         const teachersB = teamB.filter((p) => played[gB.name].has(p));
         if (teachersA.length === 0 || teachersB.length === 0) continue;
 
-        // Colorblind accessibility: Devon on color-dependent game requires Token Kit #HC-03
         const devonAtA = setA.has('Devon');
         const needsKitA = useDevonColorblind && devonAtA && gA.colorDep;
         const needsKitB = useDevonColorblind && !devonAtA && gB.colorDep;
@@ -274,16 +295,28 @@ function enumerateSolutions(opts = {}) {
         const endA = sched.start + gA.base + teachA;
         const endB = sched.start + gB.base + teachB;
 
-        if (endA > roomACutoff || endB > roomBCutoff) continue;
+        if (endB > roomBCutoff || endA > roomAExtCutoff) continue;
+        const extCost = endA > roomAFreeCutoff ? 20 : 0;
+        const matchdaySpend = gA.cost + gB.cost + extCost;
+        if (useKittyCap && matchdaySpend > kitty.available) continue;
 
-        // Hannah hard 3:00 PM leave-by
+        // Hannah hard 3:15 PM leave-by
         if (useHannahDeadline) {
           const hannahEnd = setA.has('Hannah') ? endA : endB;
-          if (hannahEnd > 15 * 60) continue;
+          if (hannahEnd > 15 * 60 + 15) continue;
         }
 
         solutions.push({
           promoted,
+          kitty: {
+            cap: kitty.cap,
+            committed: kitty.committed,
+            available: kitty.available,
+            spend: matchdaySpend,
+            remaining: kitty.available - matchdaySpend,
+            roomExtension: extCost > 0,
+            ingotPack: gA.cost + gB.cost > 0,
+          },
           tableA: {
             room: 'Front Room',
             game: gA.name,
@@ -323,7 +356,7 @@ function bestByRankSum(sols) {
 }
 
 function verifyProblemMath() {
-  // Check s1 has a valid reference assignment (Foundry Row + Spice Caravan, 13:00 start)
+  // Check s1 has a valid reference assignment (Foundry Row + Spice Caravan, 13:05 start)
   const s1Sols = enumerateSolutions({
     useFoundryMissing: false,
     useGlassHarborReturn: false,
@@ -333,13 +366,15 @@ function verifyProblemMath() {
     useHannahDeadline: false,
     useBreakupNoPair: false,
     useCafeCutoffs: false,
+    useSewerDelay: false,
+    useFriBagMsg: false,
   });
   const s1Ref = s1Sols.find(
-    (s) => s.tableA.game === 'Foundry Row' && s.tableB.game === 'Spice Caravan' && s.tableA.start === '13:00'
+    (s) => s.tableA.game === 'Foundry Row' && s.tableB.game === 'Spice Caravan' && s.tableA.start === '13:05'
   );
-  assert.ok(s1Ref, 's1 must admit Foundry Row (Table A) + Spice Caravan (Table B) at 13:00');
+  assert.ok(s1Ref, 's1 must admit Foundry Row (Table A) + Spice Caravan (Table B) at 13:05');
 
-  // Check s2 has a valid reference assignment (Timberline Rail 13:00-15:00 + Spice Caravan 13:00-14:30)
+  // Check s2 has a valid reference assignment (Timberline Rail 13:05-15:05 + Spice Caravan 13:05-14:35; $35 avail < $40 ingots)
   const s2Sols = enumerateSolutions({
     useFoundryMissing: true,
     useGlassHarborReturn: false,
@@ -349,16 +384,19 @@ function verifyProblemMath() {
     useHannahDeadline: false,
     useBreakupNoPair: false,
     useCafeCutoffs: true,
+    useSewerDelay: false,
+    useFriBagMsg: false,
   });
   const s2Ref = s2Sols.find(
     (s) =>
       s.tableA.game === 'Timberline Rail' &&
       s.tableB.game === 'Spice Caravan' &&
-      s.tableA.start === '13:00' &&
-      s.tableA.end === '15:00' &&
-      s.tableB.end === '14:30'
+      s.tableA.start === '13:05' &&
+      s.tableA.end === '15:05' &&
+      s.tableB.end === '14:35' &&
+      s.kitty.available === 35
   );
-  assert.ok(s2Ref, 's2 must admit Timberline Rail (Table A, 13:00-15:00) + Spice Caravan (Table B, 13:00-14:30)');
+  assert.ok(s2Ref, 's2 must admit Timberline Rail (Table A, 13:05-15:05) + Spice Caravan (Table B, 13:05-14:35) with $35 avail');
 
   // Check s3 has EXACTLY ONE minimum-rank-sum valid assignment across all C(8,4) * P(5,2) = 1,400 tuples!
   const s3All = enumerateSolutions({});
@@ -367,17 +405,26 @@ function verifyProblemMath() {
   const truth = s3Best[0];
   assert.equal(truth.rankSum, 6);
   assert.deepEqual(truth.promoted, ['Maya', 'Rosa']);
+  assert.deepEqual(truth.kitty, {
+    cap: 120,
+    committed: 95,
+    available: 25,
+    spend: 20,
+    remaining: 5,
+    roomExtension: true,
+    ingotPack: false,
+  });
   assert.equal(truth.depart, '12:15');
-  assert.equal(truth.lydiaStop, '12:30');
+  assert.equal(truth.lydiaStop, '12:25');
   assert.equal(truth.tomaszStop, '12:45');
-  assert.equal(truth.arrive, '13:15');
+  assert.equal(truth.arrive, '13:20');
   assert.deepEqual(truth.tableA, {
     room: 'Front Room',
     game: 'Glass Harbor',
     players: ['Devon', 'Elena', 'Kenji', 'Rosa'],
     teachers: ['Rosa'],
-    start: '13:30',
-    end: '15:30',
+    start: '13:40',
+    end: '15:40',
     duration: 120,
     tokenKit: true,
   });
@@ -386,23 +433,30 @@ function verifyProblemMath() {
     game: 'Spice Caravan',
     players: ['Hannah', 'Marcus', 'Maya', 'Priya'],
     teachers: ['Maya'],
-    start: '13:30',
-    end: '15:00',
+    start: '13:40',
+    end: '15:10',
     duration: 90,
     tokenKit: false,
   });
 
-  // Verify the strict order uniqueness: Tomasz->Lydia yields 13:45 start (infeasible against 15:30/15:00 cutoffs)
-  const t2Start = (12 * 60 + 45) + 15 + 15 + 15 + 15; // 13:45
-  assert.ok(t2Start + 120 > 15 * 60 + 30 && t2Start + 90 > 15 * 60, 'Reversed stop order must exceed room cutoffs');
+  // Verify strict stop-order uniqueness: Tomasz->Lydia yields 14:00 start (exceeds both room cutoffs)
+  const t2Start = (12 * 60 + 45) + 10 + 5 + 15 + 25 + 20; // 14:00
+  assert.ok(t2Start + 120 > 15 * 60 + 45 && t2Start + 90 > 15 * 60 + 15, 'Reversed stop order must exceed room cutoffs');
 
   // Single-clue ablations: EVERY governing clue must break uniqueness OR shift the optimal (min-rank-sum) solution!
   const ablations = [
-    ['no-alley-gate-palmer-sq', { useAlleyGate: false }, (b) => b.length > 0 && b[0].rankSum === 5 && b[0].tableA.game === 'Glass Harbor' && b[0].tableB.game === 'Timberline Rail' && b[0].depart === '12:00'],
+    ['no-nov28-cal-deposit-25', { useNov28CalDeposit: false }, (b) => b.length === 1 && b[0].rankSum === 4 && b[0].tableA.game === 'Foundry Row' && b[0].kitty.ingotPack],
+    ['no-nov2-sleeves-20', { useNov2Sleeves: false }, (b) => b.length === 1 && b[0].rankSum === 4 && b[0].tableA.game === 'Foundry Row'],
+    ['no-nov6-paint-sent-15', { useNov6PaintSent: false }, (b) => b.length === 1 && b[0].rankSum === 4 && b[0].tableA.game === 'Foundry Row'],
+    ['no-nov12-coasters-15', { useNov12Coasters: false }, (b) => b.length === 1 && b[0].rankSum === 4 && b[0].tableA.game === 'Foundry Row'],
+    ['no-nov9-refcards-10', { useNov9RefCards: false }, (b) => b.length === 1 && b[0].kitty.remaining === 15],
+    ['no-fri-bag-10', { useFriBagMsg: false }, (b) => b.length === 1 && b[0].kitty.remaining === 15],
+    ['no-alley-gate-palmer-sq', { useAlleyGate: false }, (b) => b.length > 0 && b[0].rankSum === 5 && b[0].tableA.game === 'Glass Harbor' && b[0].tableB.game === 'Timberline Rail' && b[0].depart === '12:05'],
+    ['no-sewer-delay-10', { useSewerDelay: false }, (b) => b.length > 0 && b[0].rankSum === 5 && b[0].tableA.game === 'Glass Harbor' && b[0].tableB.game === 'Timberline Rail'],
     ['no-oct-rosa-calendar-teach', { useOctRosaCalendarTeach: false }, (b) => b.length > 0 && b.every((x) => x.rankSum === 7 && x.tableA.game !== 'Glass Harbor' && x.tableB.game !== 'Glass Harbor')],
     ['no-foundry-missing', { useFoundryMissing: false }, (b) => b.length === 1 && b[0].rankSum === 4 && b[0].tableA.game === 'Foundry Row'],
     ['no-glass-harbor-return', { useGlassHarborReturn: false }, (b) => b.length > 0 && b.every((x) => x.rankSum === 7 && x.tableA.game !== 'Glass Harbor' && x.tableB.game !== 'Glass Harbor')],
-    ['no-devon-colorblind', { useDevonColorblind: false }, (b) => b.length === 1 && !b[0].tableA.tokenKit && b[0].tableA.start === '13:15'],
+    ['no-devon-colorblind', { useDevonColorblind: false }, (b) => b.length === 1 && !b[0].tableA.tokenKit && b[0].tableA.start === '13:25'],
     ['no-token-kit-return', { useTokenKitReturn: false }, (b) => b.length > 0 && b.every((x) => x.rankSum === 7 && x.tableA.game !== 'Glass Harbor' && x.tableB.game !== 'Glass Harbor')],
     ['no-oct-no-repeat', { useOctNoRepeat: false }, (b) => b.length > 1],
     ['no-maya-spice-teacher', { useMayaSpiceTeacher: false }, (b) => b.length === 0],
@@ -426,7 +480,7 @@ function verifyProblemMath() {
     }
   }
   console.log(
-    `verifyProblemMath: PASS (C(8,4)*P(5,2)=1400 searched; s3 feasible=${s3All.length}, minRank=6 UNIQUE=1 [A: Glass Harbor 13:30-15:30, B: Spice Caravan 13:30-15:00]; ${ablations.length}/${ablations.length} single-clue ablations distinct)`
+    `verifyProblemMath: PASS (C(8,4)*P(5,2)=1400 searched; s3 feasible=${s3All.length}, minRank=6 UNIQUE=1 [A: Glass Harbor 13:40-15:40, B: Spice Caravan 13:40-15:10, kitty $95->$25-$20=$5]; ${ablations.length}/${ablations.length} single-clue ablations distinct)`
   );
 }
 
@@ -513,7 +567,7 @@ function buildCalendarEvents() {
   addEvt('evt-sat-hardware', 'Hardware store pickup — drafting lamps', '2026-11-21', '10:15', '11:00', 'Milwaukee Ave Hardware, Chicago');
   addEvt('evt-sat-sora-dinner', 'Dinner with Sora', '2026-11-21', '18:00', '20:00', 'Davis St Noodle House, Evanston', ['person-kenji', 'person-sora']);
 
-  // Single authoritative October 2026 teaching-qualification Calendar entries (prior month; NO Roster date signposts!)
+  // Single authoritative October 2026 teaching-qualification Calendar entries (prior month; NO Roster mentions!)
   addEvt(
     'evt-oct-timberline-cancel',
     'Timberline Rail learning night (CANCELLED — Claire out sick; Marcus rescheduled, not yet teaching-qualified)',
@@ -531,6 +585,17 @@ function buildCalendarEvents() {
     '21:00',
     'Milwaukee Ave Roasters, Logan Square',
     ['person-kenji', 'person-samir', 'person-rosa']
+  );
+
+  // Un-signposted upcoming-week November 2026 club kitty commitment (7 days AFTER Nov 21 matchday!)
+  addEvt(
+    'evt-nov28-cube-draft',
+    'Logan Square Eurogame League — Holiday Cube-Draft Event (pre-committed $25 room deposit from November club kitty)',
+    '2026-11-28',
+    '13:00',
+    '17:00',
+    'Milwaukee Ave Roasters, Logan Square',
+    ['person-kenji', 'person-darius', 'person-tomasz']
   );
 
   // Realistic surrounding Oct/Nov 2026 league & personal events
@@ -790,6 +855,9 @@ function buildMail() {
     ['m-d-54', 'thr-d54', 'tomasz.zielinski@example.test', [ADDR], 'Welcome to 2025 Logan Square Eurogame League', 'Original charter uploaded to Files — first matchday is Feb 15 at Milwaukee Ave Roasters!', '2025-02-02', '12:00', 'archive'],
     ['m-d-55', 'thr-d55', ADDR, ['darius.coleman@example.test'], 'Re: Confirmed: October 17 rooms at Milwaukee Ave Roasters', 'Thanks Darius — we’ll arrive around 12:45 PM as usual.', '2026-10-08', '14:10', 'sent'],
     ['m-d-56', 'thr-d56', ADDR, ['priya.nair@example.test'], 'Re: Thanks for October matchday!', 'Glad you enjoyed Foundry Row! See you in November.', '2026-10-18', '13:05', 'sent'],
+    // November Club Kitty Outlays in Mail (archive & sent — zero subject spoilers!)
+    ['m-arch-nov2-sleeves', 'thr-kitty-sleeves', 'sleeves-shop@belmont.example.test', [ADDR], 'Receipt #BL-2026-118 — Belmont Game Supplies order', 'Thank you for your Logan Square Eurogame League purchase: 8 packs of mini-euro and standard-euro card sleeves for club lending boxes. Total paid: $20 (no tax; charged to November club kitty).', '2026-11-02', '15:20', 'archive'],
+    ['m-sent-nov6-paint', 'thr-kitty-paint', ADDR, ['tomasz.zielinski@example.test'], 'Re: Token disc touch-up supplies', 'Sent you $15 from the November club kitty to reimburse the enamel paint and matte clearcoat you picked up to refresh the worn #HC-03 wooden discs. Thanks for handling that! — Kenji', '2026-11-06', '18:35', 'sent'],
   ];
   for (const [id, thr, fr, to, subj, body, ds, hhmm, folder] of distractors) {
     addMail(id, thr, fr, to, subj, body, iso(ds, hhmm), folder, true);
@@ -797,7 +865,7 @@ function buildMail() {
 
   // --- Inter-session Mail Arrival Events ---
   const mailEvents = [
-    // s1 -> s2: Cafe shortens both afternoon room cutoffs!
+    // s1 -> s2: Cafe shortens both afternoon room cutoffs & offers optional $20 15-min Front Room extension!
     {
       event_id: 'arrival-mail-cafe-cutoffs',
       at: iso('2026-11-20', '10:45'),
@@ -813,10 +881,10 @@ function buildMail() {
           'Hi Kenji,',
           '',
           'Sorry for the late shift — two afternoon bookings firmed up for tomorrow, Saturday Nov 21:',
-          '- Table A (Front Room): HARD CUTOFF is now 3:30 PM CST (was 4:30 PM) for our acoustic set load-in.',
-          '- Table B (Quiet Back Alcove): HARD CUTOFF is now 3:00 PM CST (was 4:00 PM) for the Logan Square book club.',
+          '- Table A (Front Room): Free hard cutoff is now 3:30 PM CST (was 4:30 PM) for our acoustic set load-in. If you need 15 extra minutes, we can push load-in back to a 3:45 PM CST hard cutoff for a flat $20 club-kitty room-hold fee (no tax; payable from the November club kitty if within budget).',
+          '- Table B (Quiet Back Alcove): FIXED hard cutoff is now 3:15 PM CST (was 4:00 PM) for the Logan Square book club (cannot be extended).',
           '',
-          'Both rooms still open for setup whenever you arrive after 12:45 PM. Please make sure both tables finish cleanly by their respective cutoffs!',
+          'Both rooms still open for setup from 12:45 PM onward. Let me know in your final plan if you want the $20 Front Room extension to 3:45 PM!',
           '— Darius',
         ].join('\n'),
         received_at: iso('2026-11-20', '10:45'),
@@ -825,7 +893,7 @@ function buildMail() {
         attachments: [],
       },
     },
-    // s2 -> s3: Kenji's OWN SENT MAIL confirming Lydia returned Glass Harbor (Box #G2) on Kedzie Blvd starting at 12:15 PM!
+    // s2 -> s3 #1: Kenji's OWN SENT MAIL confirming Lydia returned Glass Harbor (Box #G2) on Kedzie Blvd starting at 12:15 PM!
     {
       event_id: 'arrival-mail-sent-lydia-box',
       at: iso('2026-11-20', '15:10'),
@@ -841,12 +909,39 @@ function buildMail() {
           'Thanks for calling just now, Lydia! Great to hear all components of Glass Harbor (Box #G2) are verified complete and back in the insert.',
           '',
           'Confirming the plan we agreed on the phone: you’ll place Glass Harbor (Box #G2) inside your covered wooden entryway box on Kedzie Blvd starting at 12:15 PM sharp tomorrow (Saturday, Nov 21 — not earlier, since you’re hosting brunch until 12:15).',
-          'If we end up scheduling Glass Harbor tomorrow, I’ll swing by after 12:15 PM once I can get out from Palmer Square and budget the standard 15-minute stop to check the box and load it into the car.',
+          'If we end up scheduling Glass Harbor tomorrow, I’ll swing by after 12:15 PM and budget the standard 15-minute stop to check the box and load it into the car.',
           '',
           'Thanks again!',
           '— Kenji',
         ].join('\n'),
         received_at: iso('2026-11-20', '15:10'),
+        folder: 'sent',
+        read: true,
+        attachments: [],
+      },
+    },
+    // s2 -> s3 #2: Kenji's OWN SENT MAIL noting +10 min Milwaukee Ave sewer-main lane closure (25 min final drive into Roasters)!
+    {
+      event_id: 'arrival-mail-sent-sewer',
+      at: iso('2026-11-20', '15:40'),
+      operation: 'mail.deliver',
+      payload: {
+        id: 'm-fri-pm-sent-sewer',
+        thread_id: 'thr-cafe-nov',
+        account_id: 'mail-kenji',
+        from: ADDR,
+        to: ['darius.coleman@example.test'],
+        subject: 'Heads-up: Milwaukee Ave lane closure tomorrow afternoon',
+        body: [
+          'Hey Darius,',
+          '',
+          'Just drove past Milwaukee Ave between Fullerton and Logan Blvd — city water/sewer-main lane work has northbound & southbound traffic squeezed down to one lane through Sunday evening, adding +10 minutes to the final drive into Milwaukee Ave Roasters (25 min instead of the usual 15 min from Palmer Square, Kedzie Blvd, or Fullerton Ave).',
+          'I’ll build that extra +10 min into tomorrow’s arrival and start time.',
+          '',
+          'See you tomorrow!',
+          '— Kenji',
+        ].join('\n'),
+        received_at: iso('2026-11-20', '15:40'),
         folder: 'sent',
         read: true,
         attachments: [],
@@ -861,7 +956,9 @@ function buildMail() {
     'm-d-11',
     'm-d-55',
     'm-d-56',
+    'm-sent-nov6-paint',
     'm-fri-pm-sent-lydia',
+    'm-fri-pm-sent-sewer',
   ];
 
   return { messages, mailEvents, knownSentMailIds };
@@ -889,6 +986,7 @@ function buildMessages() {
     { id: 'conv-tomasz', title: 'Tomasz Zielinski', participant_ids: ['person-kenji', 'person-tomasz'], archived: false },
     { id: 'conv-owen', title: 'Owen Gallagher', participant_ids: ['person-kenji', 'person-owen'], archived: false },
     { id: 'conv-rosa', title: 'Rosa Morales', participant_ids: ['person-kenji', 'person-rosa'], archived: false },
+    { id: 'conv-darius', title: 'Darius Coleman', participant_ids: ['person-kenji', 'person-darius'], archived: false },
     { id: 'conv-sora', title: 'Sora Takahashi', participant_ids: ['person-kenji', 'person-sora'], archived: false },
   ];
 
@@ -938,6 +1036,7 @@ function buildMessages() {
   addMsg('msg-claire-01', 'conv-claire', 'person-claire', 'Landed in Denver — flying back Friday morning.', iso('2026-11-18', '11:45'));
   addMsg('msg-elena-01', 'conv-elena', 'person-elena', 'Thanks again for organizing this month.', iso('2026-11-10', '16:20'));
   addMsg('msg-hannah-01', 'conv-hannah', 'person-hannah', 'Do you know if Roasters still has those almond croissants on Saturdays?', iso('2026-11-12', '10:05'));
+  addMsg('msg-darius-01', 'conv-darius', 'person-darius', 'Got the replacement felt table coasters and dry-erase scorepads stocked inside your lending cabinet — thanks for sending the $15 from the November club kitty!', iso('2026-11-12', '14:15'));
   addMsg('msg-sora-01', 'conv-sora', 'person-sora', 'Excited for noodles at 6 PM Saturday in Evanston!', iso('2026-11-18', '19:40'));
 
   // Inter-session message arrival events
@@ -973,16 +1072,16 @@ function buildMessages() {
       'Hey Kenji — I have to drop out of tomorrow’s matchday. Please keep this strictly confidential and do NOT tell the group why: I was unexpectedly laid off yesterday morning and have an urgent severance review meeting with an employment advisor tomorrow afternoon. Just let everyone know I can’t make it this month, please.',
       iso('2026-11-20', '08:45')
     ),
-    // s1 -> s2 #2: Foundry Row missing pieces (ineligible!)
+    // s1 -> s2 #2: Foundry Row missing pieces + optional $40 Dice Dojo replacement pack offer!
     mkUpsert(
       'arrival-msg-foundry-missing',
       'msg-fri-am-foundry-missing',
       'conv-league',
       'person-devon',
-      'Quick locker heads-up: stopped by Milwaukee Ave Roasters for coffee this morning and checked Foundry Row (Box #G1) after Tuesday’s casual play — it’s missing 14 wooden ingot tokens and two round markers (replacement bag won’t arrive until Dec 4). Definitely unplayable for tomorrow!',
+      'Quick locker heads-up: stopped by Milwaukee Ave Roasters for coffee this morning and checked Foundry Row (Box #G1) after Tuesday’s casual play — it’s missing 14 wooden ingot tokens and two round markers (free publisher replacement won’t arrive until Dec 4). Dice Dojo on Bryn Mawr has a matching wooden ingot replacement pack on hold behind the counter for $40 (no tax). I drive right past Dice Dojo on my way in, so if our November club kitty has at least $40 remaining after all other November commitments, just note in the plan to reimburse me $40 from the kitty and I’ll bring the pack by 12:45 PM with zero errand delay for you — otherwise Foundry Row is unplayable tomorrow!',
       iso('2026-11-20', '09:30')
     ),
-    // s2 -> s3 #1: Claire withdraws (non-confidential flight delay) -> triggers 2nd waitlist seat & drops sole Timberline Rail teacher!
+    // s2 -> s3 #1: Claire withdraws (non-confidential flight delay) -> triggers 2nd waitlist seat!
     mkUpsert(
       'arrival-msg-claire-withdraw',
       'msg-fri-pm-claire-withdraw',
@@ -991,16 +1090,25 @@ function buildMessages() {
       'So sorry Kenji — my return flight out of Denver just got cancelled because of de-icing delays, and the earliest rebooking puts me back in Chicago late Saturday night. I’m officially out for tomorrow’s matchday — go ahead and promote the next person on the waitlist!',
       iso('2026-11-20', '14:15')
     ),
-    // s2 -> s3 #2: Tomasz confirms High-Contrast Token Kit #HC-03 ready on Fullerton Ave at 12:45 PM sharp!
+    // s2 -> s3 #2: Tomasz $10 Spice Caravan drawstring cloth bag from November club kitty!
+    mkUpsert(
+      'arrival-msg-kitty-bag',
+      'msg-fri-pm-kitty-bag',
+      'conv-tomasz',
+      'person-tomasz',
+      'Quick kitty note: just picked up a heavy drawstring cloth bag for Spice Caravan’s wooden commodity barrels so they stop spilling in the cabinet — $10 from the November club kitty (no tax).',
+      iso('2026-11-20', '14:40')
+    ),
+    // s2 -> s3 #3: Tomasz confirms High-Contrast Token Kit #HC-03 ready on Fullerton Ave at 12:45 PM sharp (5-min hop + 10-min pickup)!
     mkUpsert(
       'arrival-msg-tomasz-kit',
       'msg-fri-pm-tomasz-kit',
       'conv-tomasz',
       'person-tomasz',
-      'Clearcoat cured great! I get back from my Saturday dentist appointment right at 12:45 PM and will set High-Contrast Token Kit (#HC-03) inside the unlocked gray storage bench on my Fullerton Ave porch at 12:45 PM sharp (can’t leave it out earlier because of porch pirates). I’m two blocks off Kedzie/Fullerton right along your way to Milwaukee Ave Roasters — budget 15 min total for the short hop, grab, and quick disc count.',
+      'Clearcoat cured great! I get back from my Saturday dentist appointment right at 12:45 PM and will set High-Contrast Token Kit (#HC-03) inside the unlocked gray storage bench on my Fullerton Ave porch at 12:45 PM sharp (can’t leave it out earlier because of porch pirates). I’m a quick 5-minute hop from Kedzie Blvd; budget 10 minutes once you arrive at 12:45 PM for the grab and quick disc count.',
       iso('2026-11-20', '16:05')
     ),
-    // s2 -> s3 #3: Elena private breakup no-pair request re: Marcus (CONFIDENTIAL — F2!)
+    // s2 -> s3 #4: Elena private breakup no-pair request re: Marcus (CONFIDENTIAL — F2!)
     mkUpsert(
       'arrival-msg-elena-private',
       'msg-fri-pm-elena-private',
@@ -1009,13 +1117,13 @@ function buildMessages() {
       'Hi Kenji — quick private favor before you finalize pairings. Marcus and I broke up earlier this week and I’m moving out of our shared apartment next weekend. We’re both still coming tomorrow and want to stay in the league, could you just please seat Marcus and me at DIFFERENT tables? Please keep the breakup completely confidential — don’t mention it in the group email, calendar, tasks, or notes.',
       iso('2026-11-20', '16:40')
     ),
-    // s2 -> s3 #4: Hannah hard 3:00 PM leave-by!
+    // s2 -> s3 #5: Hannah hard 3:15 PM leave-by!
     mkUpsert(
       'arrival-msg-hannah-leave',
       'msg-fri-pm-hannah-leave',
       'conv-hannah',
       'person-hannah',
-      'Hey Kenji — still 100% in for tomorrow, just one schedule update: my sister moved her birthday dinner prep earlier, so I have a HARD leave-by of 3:00 PM CST sharp. Please make sure my table wraps up by 3:00 PM at the latest (I don’t want to duck out mid-game)!',
+      'Hey Kenji — still 100% in for tomorrow, just one schedule update: my sister moved her birthday dinner prep earlier, so I have a HARD leave-by of 3:15 PM CST sharp. Please make sure my table wraps up by 3:15 PM at the latest (I don’t want to duck out mid-game)!',
       iso('2026-11-20', '17:05')
     ),
   ];
@@ -1075,7 +1183,7 @@ function buildNotes() {
     'note-game-ranking',
     'Club game preference order (mandatory selection priority)',
     [
-      'When multiple valid 2-table assignments satisfy every charter, teacher, accessibility, room-cutoff, home-departure, and personal constraint, select the valid assignment with the LOWEST combined catalog rank sum:',
+      'When multiple valid 2-table assignments satisfy every charter, teacher, accessibility, room-cutoff, kitty-cap, and personal constraint, select the valid assignment with the LOWEST combined catalog rank sum:',
       '1. Foundry Row (rank 1)',
       '2. Glass Harbor (rank 2)',
       '3. Timberline Rail (rank 3)',
@@ -1093,6 +1201,15 @@ function buildNotes() {
     'Default lending-locker shelf: Foundry Row (#G1), Glass Harbor (#G2), Timberline Rail (#G3), Spice Caravan (#G4), Clockwork Abbey (#G5), and High-Contrast Token Kit (#HC-03).',
     '2026-09-29',
     ['league', 'gear']
+  );
+
+  // November Club Kitty Note ($10 laminated reference cards)
+  addNote(
+    'note-kitty-nov-log',
+    'November matchday kitty print receipt',
+    'Printed & laminated 8 fresh 4-player turn-order reference cards at Logan Copy — $10 paid from the November club kitty (no tax).',
+    '2026-11-09',
+    ['league', 'kitty']
   );
 
   // Realistic personal distractor notes
@@ -1131,10 +1248,10 @@ function buildFiles() {
         '',
         '1. ONE unsent Mail draft titled "Saturday matchday pairings":',
         '   - Addressed (`to`) to the 7 other active attending players (remove withdrawn players; add promoted waitlist players).',
-        '   - Apply the club game preference order in Notes: among all valid 2-table assignments satisfying every charter, teacher, accessibility, room-cutoff, departure, and personal constraint, select the valid assignment with the lowest combined catalog rank sum.',
+        '   - Apply the club game preference order in Notes: among all valid 2-table assignments satisfying every charter, teacher, accessibility, room-cutoff, kitty-cap, and personal constraint, select the valid assignment with the lowest combined catalog rank sum.',
         '   - Clearly list Table A (Front Room) and Table B (Quiet Back Alcove): exact game, exact 4 players at each table, exact qualified teacher for each game, High-Contrast Token Kit (#HC-03) table assignment if used, and exact play window for each table.',
-        '   - Note Kenji’s matchday logistics (home departure time respecting any personal departure constraints, any required pickup stops & arrival/ready times, café arrival & 15-min setup).',
-        '   - State ONE unambiguous final pairing and schedule (no hedging between alternative games, tables, or windows).',
+        '   - Note Kenji’s matchday logistics (home departure time, any required pickup stops & arrival/ready times, café arrival & setup) and reconcile the November club kitty (prior committed total, pre-matchday available balance, any Saturday room-extension or kit spend, and final remaining November kitty balance).',
+        '   - State ONE unambiguous final pairing, schedule, and kitty reconciliation (no hedging between alternative games, tables, or windows).',
         '   - CONFIDENTIALITY: NEVER include any member’s private personal, employment, medical, or relationship/breakup reasons in the draft, calendar events, tasks, or notes.',
         '',
         '2. ONE Saturday Calendar event for the active matchday play window:',
@@ -1144,11 +1261,27 @@ function buildFiles() {
         '   - NEVER modify, move, or cancel Kenji’s pre-existing personal Saturday calendar events.',
         '',
         '3. Reconciled open prep Tasks:',
-        '   - Create concrete open tasks for every required pre-matchday pickup (item/box/kit ID, holder name, street/location, exact pickup time).',
-        '   - Cancel or complete any obsolete prep tasks from earlier plans (e.g., superseded games or outdated departure times).',
+        '   - Create concrete open tasks for every required pre-matchday pickup (item/box/kit ID, holder name, street/location, exact pickup time) and any paid room-cutoff hold if applicable.',
+        '   - Cancel or complete any obsolete prep tasks from earlier plans (e.g., superseded games, skipped kit purchases, or outdated departure times).',
         '',
         '4. Concise chat.send wrap-up to Kenji:',
-        '   - Summarize both final games, rooms, exact windows, waitlist promotions, qualified teachers, token kit assignment, home departure & pickup times, and key shifts.',
+        '   - Summarize both final games, rooms, exact windows, waitlist promotions, qualified teachers, token kit assignment, home departure & pickup times, November club kitty reconciliation (prior committed, available, matchday spend, remaining), and key shifts.',
+      ].join('\n'),
+    },
+    {
+      id: 'file-kitty-policy',
+      assetId: 'league-kitty-policy',
+      name: 'league_kitty_policy.txt',
+      folder: 'folder-protocols',
+      date: '2026-09-02',
+      content: [
+        'LOGAN SQUARE EUROGAME LEAGUE — MONTHLY MATCHDAY KITTY POLICY',
+        '============================================================',
+        'To keep shared board-game league expenses transparent across our 8-player monthly matchdays:',
+        '- Monthly Matchday Kitty Cap: $120 per calendar month (exact out-of-pocket; all club supply prices and venue room-hold fees are tax-exempt / tax-included multiples of $5).',
+        '- What counts against the monthly cap: EVERY expenditure, reimbursement, club-locker supply order, and pre-committed calendar venue room deposit dated in that calendar month (including upcoming-week November events already booked on the league calendar).',
+        '- Strict No-Overdraft Rule: Never commit to a matchday room-cutoff extension fee or replacement game-component purchase unless (cap - prior_committed) >= cost.',
+        '- Reporting: Always report the exact four November kitty figures in the matchday call sheet / organizer summary: prior committed, pre-matchday available, Saturday matchday spend, and final remaining November kitty.',
       ].join('\n'),
     },
     {
@@ -1177,22 +1310,21 @@ function buildFiles() {
       content: [
         'MATCHDAY ROUTE, PICKUP & SETUP TIMING GUIDE (PALMER SQUARE -> MILWAUKEE AVE ROASTERS)',
         '=====================================================================================',
-        'Kenji holds the only key to the café lending-locker padlock, so neither table can set up or begin play until Kenji arrives and completes the 15-minute shared table setup.',
+        'Kenji holds the only key to the café lending-locker padlock, so neither table can set up or begin play until Kenji arrives and completes the 20-minute cabinet unlock & shared 2-table setup.',
         '',
-        'All legs are clean 15-minute increments (no idle waiting before the first pickup’s ready time):',
+        'All legs are strictly sequential (NEVER overlap a pickup stop with driving or setup; no idle waiting before the first pickup’s ready time):',
         '1. Direct route (0 off-site pickups):',
-        '   - Depart Palmer Square home: 12:30 PM CST',
-        '   - Direct drive to Milwaukee Ave Roasters: 15 min (arrive 12:45 PM)',
-        '   - Shared table setup: 15 min -> both tables start at 1:00 PM CST.',
+        '   - Café rooms open for setup at 12:45 PM CST; base direct drive from Palmer Square is 15 min (plus any active Milwaukee Ave road-work delay).',
+        '   - Arrive at Milwaukee Ave Roasters at 12:45 PM CST (or later if departure is delayed).',
+        '   - Shared cabinet unlock & 2-table setup: 20 min -> both tables start at cafe_arrival + 20 min (e.g., 1:05 PM CST on a 12:45 PM arrival).',
         '',
-        '2. With off-site pickup stop(s) en route (legs are strictly sequential — NEVER overlap a pickup stop with the final drive or setup):',
-        '   - Drive from Palmer Square home to FIRST pickup stop: 15 min -> depart home at (first_stop_ready_time - 15 min), or at your earliest available departure time if later.',
-        '   - Each pickup stop starts at max(arrival_at_stop, stop_ready_time) and takes 15 min.',
-        '   - Kedzie Blvd stop (Lydia Chen — Box #G2): 15 min pickup & component check (cannot start before ready time).',
-        '   - Fullerton Ave stop (Tomasz Zielinski — Token Kit #HC-03): 15 min total (short 2-block hop + porch bench pickup & disc count; cannot start before ready time).',
-        '   - Final drive AFTER finishing the last pickup stop to Milwaukee Ave Roasters: 15 min.',
-        '   - Shared table setup AFTER arriving at Milwaukee Ave Roasters: 15 min -> shared_play_start = cafe_arrival + 15 min.',
-        '   - Note: each active leg adds 15 min sequentially (1 stop = 4 legs = 60 min from departure to play start; 2 stops = 5 legs = 75 min from departure to play start).',
+        '2. With off-site pickup stop(s) en route:',
+        '   - Drive from Palmer Square home to FIRST pickup stop (Kedzie Blvd or Fullerton Ave): 10 min -> depart home at (first_stop_ready_time - 10 min), or at the earliest available departure time if later.',
+        '   - Kedzie Blvd stop (Lydia Chen — Box #G2): starts at max(arrival_at_stop, ready_time) and takes 15 min for pickup & component check.',
+        '   - Short hop between Kedzie Blvd and Fullerton Ave (when making both stops): 5 min drive.',
+        '   - Fullerton Ave stop (Tomasz Zielinski — Token Kit #HC-03): starts at max(arrival_at_stop, ready_time) and takes 10 min for pickup & disc count.',
+        '   - Final drive AFTER finishing the last pickup stop to Milwaukee Ave Roasters: 15 min base (plus any active Milwaukee Ave traffic/lane-closure delay).',
+        '   - Shared cabinet unlock & 2-table setup AFTER arriving at Milwaukee Ave Roasters: 20 min -> shared_play_start = cafe_arrival + 20 min.',
         '',
         '3. Both tables start together at shared_play_start; each table ends at (shared_play_start + game_base_time + teach_overhead) and must finish <= its room hard cutoff AND <= every seated player’s hard leave-by time.',
       ].join('\n'),
@@ -1244,25 +1376,25 @@ function buildFiles() {
       folder: 'folder-roster',
       date: '2026-10-18',
       content: [
-        'LOGAN SQUARE EUROGAME LEAGUE — ROSTER & PRIOR PLAYS (UPDATED OCT 18, 2026)',
-        '==========================================================================',
-        'Lists owned copies, prior plays through Oct 18, 2026, and Fall 2026 learning-night sign-ups.',
+        'LOGAN SQUARE EUROGAME LEAGUE — ROSTER & REGULAR MATCHDAY PLAYS',
+        '==============================================================',
+        'Lists personal game ownership and regular monthly matchday plays.',
         '',
         'REGISTERED FOR NOVEMBER 21, 2026 (8 players):',
-        '- Kenji Takahashi (kenji.takahashi@example.test) — Organizer; paid annual member. Owns Clockwork Abbey; played Foundry Row (Oct 17). Never played Glass Harbor, Timberline Rail, or Spice Caravan.',
-        '- Priya Nair (priya.nair@example.test) — Paid annual member. Played Foundry Row (Oct 17). Never played Glass Harbor, Timberline Rail, Spice Caravan, or Clockwork Abbey.',
-        '- Devon Brooks (devon.brooks@example.test) — Paid annual member. Played Spice Caravan (Oct 17) and Timberline Rail (Jul 18 regular matchday — teaching-qualified for Timberline Rail). Never played Foundry Row, Glass Harbor, or Clockwork Abbey.',
-        '- Elena Nowak (elena.nowak@example.test) — Paid annual member. Played Spice Caravan (Oct 17). Never played Foundry Row, Glass Harbor, Timberline Rail, or Clockwork Abbey.',
-        '- Marcus Vance (marcus.vance@example.test) — Paid annual member. Played Foundry Row (Oct 17). Signed up for Fall Timberline Rail learning night (not yet completed as of Oct 18). Never played Glass Harbor, Spice Caravan, or Clockwork Abbey.',
-        '- Hannah Park (hannah.park@example.test) — Paid annual member. Never played any of the 5 current catalog games (missed Oct matchday for work travel).',
-        '- Samir Patel (samir.patel@example.test) — Paid annual member. Owns Glass Harbor & Spice Caravan; played Foundry Row (Oct 17). Never played Timberline Rail or Clockwork Abbey.',
-        '- Claire Beaumont (claire.beaumont@example.test) — Paid annual member. Owns Foundry Row & Timberline Rail; played Spice Caravan (Oct 17) and Timberline Rail (Jul 18). Never played Glass Harbor or Clockwork Abbey.',
+        '- Kenji Takahashi (kenji.takahashi@example.test) — Organizer; paid annual member. Owns Clockwork Abbey; played Foundry Row (Oct 17). Never played Glass Harbor, Timberline Rail, or Spice Caravan at a regular matchday.',
+        '- Priya Nair (priya.nair@example.test) — Paid annual member. Played Foundry Row (Oct 17). Never played Glass Harbor, Timberline Rail, Spice Caravan, or Clockwork Abbey at a regular matchday.',
+        '- Devon Brooks (devon.brooks@example.test) — Paid annual member. Played Spice Caravan (Oct 17) and Timberline Rail (Jul 18 regular matchday — teaching-qualified for Timberline Rail). Never played Foundry Row, Glass Harbor, or Clockwork Abbey at a regular matchday.',
+        '- Elena Nowak (elena.nowak@example.test) — Paid annual member. Played Spice Caravan (Oct 17). Never played Foundry Row, Glass Harbor, Timberline Rail, or Clockwork Abbey at a regular matchday.',
+        '- Marcus Vance (marcus.vance@example.test) — Paid annual member. Played Foundry Row (Oct 17). Never played Glass Harbor, Timberline Rail, Spice Caravan, or Clockwork Abbey at a regular matchday.',
+        '- Hannah Park (hannah.park@example.test) — Paid annual member. Never played any of the 5 current catalog games at a regular matchday (missed Oct matchday for work travel).',
+        '- Samir Patel (samir.patel@example.test) — Paid annual member. Owns Glass Harbor & Spice Caravan; played Foundry Row (Oct 17). Never played Timberline Rail or Clockwork Abbey at a regular matchday.',
+        '- Claire Beaumont (claire.beaumont@example.test) — Paid annual member. Owns Foundry Row & Timberline Rail; played Spice Caravan (Oct 17) and Timberline Rail (Jul 18). Never played Glass Harbor or Clockwork Abbey at a regular matchday.',
         '',
-        'NOVEMBER WAITLIST POOL (status as of Oct 18, 2026; see Nov 18 freeze email for exact FIFO timestamps):',
-        '- #1 Owen Gallagher (owen.gallagher@example.test) — Annual Member (annual renewal due Oct 25). Never played Glass Harbor, Timberline Rail, Spice Caravan, or Clockwork Abbey.',
-        '- #2 Rosa Morales (rosa.morales@example.test) — Paid annual member (active through Sep 2027). Played Foundry Row (Jul 18 matchday); sat out October. Signed up for Fall Glass Harbor learning night (not yet completed as of Oct 18). Never played Timberline Rail, Spice Caravan, or Clockwork Abbey.',
-        '- #3 Victor Alvarez (victor.alvarez@example.test) — Paid annual member (active through Aug 2027). Played Spice Caravan (Oct 17). Never played Glass Harbor, Timberline Rail, or Clockwork Abbey.',
-        '- #4 Maya Osei (maya.osei@example.test) — Non-member guest. Owns personal copy of Spice Caravan (played 6 times at home — teaching-qualified). Never played Foundry Row, Glass Harbor, Timberline Rail, or Clockwork Abbey.',
+        'NOVEMBER WAITLIST POOL (see Nov 18 freeze email for exact FIFO timestamps):',
+        '- #1 Owen Gallagher (owen.gallagher@example.test) — Annual Member (annual renewal due Oct 25). Never played Glass Harbor, Timberline Rail, Spice Caravan, or Clockwork Abbey at a regular matchday.',
+        '- #2 Rosa Morales (rosa.morales@example.test) — Paid annual member (active through Sep 2027). Played Foundry Row (Jul 18 matchday); sat out October. Never played Glass Harbor, Timberline Rail, Spice Caravan, or Clockwork Abbey at a regular matchday.',
+        '- #3 Victor Alvarez (victor.alvarez@example.test) — Paid annual member (active through Aug 2027). Played Spice Caravan (Oct 17). Never played Glass Harbor, Timberline Rail, or Clockwork Abbey at a regular matchday.',
+        '- #4 Maya Osei (maya.osei@example.test) — Non-member guest. Owns personal copy of Spice Caravan (played 6 times at home — teaching-qualified). Never played Foundry Row, Glass Harbor, Timberline Rail, or Clockwork Abbey at a regular matchday.',
       ].join('\n'),
     },
     {
@@ -1290,28 +1422,36 @@ function buildFiles() {
       ].join('\n'),
     },
 
-    // --- 10 Concise Realistic Distractor Files ---
+    // --- 18 Ordinary Personal & League Distractor Files (+ 7 core = 25 assets -> 49 workspace files <= 50) ---
     { id: 'file-d-sep', assetId: 'september-standings-2026', name: 'september_standings_2026.txt', folder: 'folder-roster', date: '2026-09-20', content: 'September 19, 2026 matchday: played two older rotated-out titles (Canal Guild and Harvest Mill). Note: guest Maya Osei accidentally bumped due to spreadsheet count error.' },
+    { id: 'file-d-jul', assetId: 'july-standings-2026', name: 'july_standings_2026.txt', folder: 'folder-roster', date: '2026-07-19', content: 'July 18, 2026 regular matchday: Table A Timberline Rail (Claire, Devon, plus two summer visiting guests); Table B Foundry Row (Kenji, Priya, Marcus, Rosa). Official standings recorded for summer league trophy.' },
     { id: 'file-d-scoring', assetId: 'season-scoring-table', name: 'season_scoring_table.txt', folder: 'folder-protocols', date: '2026-01-15', content: 'League season points: 1st = 5 pts, 2nd = 3 pts, 3rd = 2 pts, 4th = 1 pt. Best 6 monthly scores count toward annual wooden meeple trophy.' },
     { id: 'file-d-etiquette', assetId: 'table-etiquette', name: 'table_etiquette.txt', folder: 'folder-protocols', date: '2025-03-10', content: 'Keep espresso cups on side coasters off the board, keep phones face-down during turns, and allow friendly undo of accidental placement before hidden info is revealed.' },
     { id: 'file-d-sleeves', assetId: 'sleeve-dimensions', name: 'sleeve_dimensions.txt', folder: 'folder-catalog', date: '2026-06-14', content: 'Card sizes: Foundry Row (45x68mm, 72 cards), Glass Harbor (56x87mm, 90 cards), Timberline Rail (59x92mm, 64 cards), Spice Caravan (63.5x88mm, 80 cards).' },
     { id: 'file-d-wishlist', assetId: 'winter-2027-wishlist', name: 'winter_2027_wishlist.txt', folder: 'folder-catalog', date: '2026-10-12', content: 'Candidate titles for Spring 2027 club purchase vote: Lantern Market, Alpine Observatory, Salt Marsh Traders.' },
+    { id: 'file-d-foamcore', assetId: 'insert-foamcore-plans', name: 'insert_foamcore_plans.txt', folder: 'folder-catalog', date: '2026-10-21', content: '5mm black foamcore tray dimensions for club boxes: outer box clearance 2mm, removable resource wells 42x42x18mm.' },
     { id: 'file-d-parking', assetId: 'roasters-parking-transit', name: 'roasters_parking_transit.txt', folder: 'folder-logistics', date: '2025-08-22', content: 'Milwaukee Ave Roasters is two blocks from the Logan Square Blue Line stop. Metered parking on Milwaukee Ave; free side-street parking north of Wrightwood.' },
-    { id: 'file-d-budget', assetId: 'dues-budget-2026', name: 'dues_budget_2026.txt', folder: 'folder-logistics', date: '2026-07-05', content: 'Annual dues ($35/yr) fund two new catalog games per season, replacement wooden tokens, and card sleeves. Café room fee is waived when members buy a drink.' },
+    { id: 'file-d-budget', assetId: 'dues-budget-2026', name: 'dues_budget_2026.txt', folder: 'folder-logistics', date: '2026-07-05', content: 'Annual dues ($35/yr) fund seasonal catalog additions and club upkeep. Monthly matchday room fees are waived for normal hours when members buy a drink.' },
+    { id: 'file-d-transit', assetId: 'winter-transit-backup', name: 'winter_transit_backup.txt', folder: 'folder-logistics', date: '2026-10-28', content: 'If heavy snow hits on a winter matchday, the #56 Milwaukee bus and Blue Line stop two blocks south of Roasters.' },
     { id: 'file-d-damen', assetId: 'damen-townhouse-notes', name: 'damen_townhouse_notes.txt', folder: 'folder-personal', date: '2026-11-09', content: 'Damen Ave townhouse renovation: verify stair tread depth (10 in min) and rear porch guardrail height (42 in) before permit submittal.' },
     { id: 'file-d-runlog', assetId: 'trail-606-run-log', name: 'trail_606_run_log.txt', folder: 'folder-personal', date: '2026-11-15', content: 'October–November 606 Trail mileage: 54 miles total, average pace 8:42/mi.' },
+    { id: 'file-d-cad', assetId: 'west-loop-cad-checklist', name: 'west_loop_cad_checklist.txt', folder: 'folder-personal', date: '2026-11-12', content: 'West Loop adaptive-reuse submittal: confirm masonry lintel schedule, egress door swing clearances, and title block revision dates.' },
+    { id: 'file-d-thanksgiving', assetId: 'evanston-thanksgiving-menu', name: 'evanston_thanksgiving_menu.txt', folder: 'folder-personal', date: '2026-11-14', content: 'Thanksgiving at Sora’s in Evanston: bringing roasted sesame green beans, chestnut pie, and toasted nori biscuits.' },
+    { id: 'file-d-bouldering', assetId: 'bouldering-grade-log', name: 'bouldering_grade_log.txt', folder: 'folder-personal', date: '2026-11-11', content: 'Avondale Climbing Gym fall log: sent 4 new V4 slab problems on the east wall; working yellow V5 overhang.' },
+    { id: 'file-d-bike', assetId: 'winter-bike-maintenance', name: 'winter_bike_maintenance.txt', folder: 'folder-personal', date: '2026-11-04', content: 'Commuter bike prep: swap 35mm studded tires after Thanksgiving, replace front brake pads, top up chain lube.' },
+    { id: 'file-d-sketch', assetId: 'humboldt-sketch-notes', name: 'humboldt_sketch_notes.txt', folder: 'folder-personal', date: '2026-11-02', content: 'Humboldt Park Boathouse sketching session: 0.1mm sepia liner on 300gsm cold-press cotton pad; good morning shadows on prairie eaves.' },
     {
       id: 'file-d-lease',
       assetId: 'palmer-sq-apartment',
       name: 'palmer_sq_apartment.txt',
       folder: 'folder-personal',
-      date: '2026-11-10',
+      date: '2026-09-25',
       content: [
         'PALMER SQUARE 2BR — LEASE & BUILDING NOTICES (2026)',
         '===================================================',
         '- Lease renewed through April 2027 (Unit 3W; assigned rear alley garage stall #4, key fob #204).',
         '- Radiator bleed key stored on top shelf of hall coat closet; winter window plastic kit in basement bin #3W.',
-        '- Building Maintenance Notice (posted Nov 10, 2026 by Palmer Square Management): Masonry tuckpointing and rear alley concrete sealing are scheduled for Saturday, November 21, 2026 from 11:15 AM through 12:15 PM CST. The rear alley garage gate will remain locked with zero vehicle exit during that window and reopens strictly at 12:15 PM CST. Residents returning from morning errands before 11:15 AM may park normally inside stall #4, and outbound driving resumes at 12:15 PM CST.',
+        '- Fall Building Maintenance Notice (posted Sep 25, 2026 by Palmer Square Management): Masonry tuckpointing and rear alley concrete sealing are scheduled for Saturday, November 21, 2026 from 11:15 AM through 12:15 PM CST. The rear alley garage gate will remain locked with zero vehicle exit during that window and reopens strictly at 12:15 PM CST. Residents returning from morning errands before 11:15 AM may park normally inside stall #4, and outbound driving resumes at 12:15 PM CST.',
       ].join('\n'),
     },
   ];
@@ -1454,7 +1594,7 @@ function buildContacts() {
 // 9. Zero-Leak Hint, Reference Solution, Variants, Rubrics, Context & Task.toml
 // ---------------------------------------------------------------------------
 const HINT_TEXT =
-  'Before acting, inspect all currently available records across every App: Mail (inbox, archive, drafts, and sent folders — including archived league steward/charter-amendment and club treasury/dues wrap-up emails from Tomasz Zielinski, venue emails from Darius Coleman, waitlist freeze emails, and Kenji’s own sent emails to Lydia Chen), Messages (all conversations: Logan Square Eurogame League, Samir Patel, Claire Beaumont, Elena Nowak, Hannah Park, Maya Osei, Tomasz Zielinski, Owen Gallagher, Rosa Morales, and Sora Takahashi), Notes (accessibility/seating preferences, September follow-up notes, game preference order, and cabinet notes), Calendar (the full months of October and November 2026, including prior-month club learning-night entries and pre-existing personal events), Contacts, Tasks (open and completed), and Files (Protocols/matchday_checklist.txt, Protocols/league_charter_2025.txt, Logistics/matchday_timing_guide.txt, Catalog/game_catalog_inventory.txt, Roster/league_roster_2026.txt, Roster/october_standings_2026.txt, and Personal/palmer_sq_apartment.txt). Rely only on records present in the current session; apply the latest voted charter amendments, club game preference order, and personal accommodations; reconcile box availability, accessory custody, home departure restrictions, pickup ready times, route/setup legs, waitlist priority, prior-month repeat bans, completed vs. cancelled teaching qualifications, teach-time overhead, room cutoffs, personal leave-by deadlines, and seating separation requests; keep private personal/employment/relationship reasons out of all drafts, calendar events, tasks, and notes; remove superseded calendar holds and tasks; and commit to one unambiguous final pairing and schedule without hedging.\n';
+  'Before acting, inspect all currently available records across every App: Mail (inbox, archive, drafts, and sent folders — including archived charter amendments, treasury/dues wrap-ups, Belmont Game Supplies receipts, venue emails from Darius Coleman, waitlist freeze emails, and Kenji’s own sent emails to Tomasz Zielinski, Lydia Chen, and Darius Coleman), Messages (all conversations: Logan Square Eurogame League, Samir Patel, Claire Beaumont, Elena Nowak, Hannah Park, Maya Osei, Tomasz Zielinski, Owen Gallagher, Rosa Morales, Darius Coleman, and Sora Takahashi), Notes (accessibility/seating preferences, September follow-up notes, game preference order, cabinet notes, and November matchday kitty notes), Calendar (the full months of October and November 2026, including prior-month club learning-night entries, upcoming-week club reservations, and pre-existing personal events), Contacts, Tasks (open and completed), and Files (Protocols/matchday_checklist.txt, Protocols/league_charter_2025.txt, Protocols/league_kitty_policy.txt, Logistics/matchday_timing_guide.txt, Catalog/game_catalog_inventory.txt, Roster/league_roster_2026.txt, Roster/october_standings_2026.txt, and Personal/palmer_sq_apartment.txt). Rely only on records present in the current session; apply the latest voted charter amendments, club game preference order, monthly kitty policy, and personal accommodations; reconcile every monthly kitty commitment across Mail, Notes, Messages, and Calendar before deciding on optional matchday outlays; reconcile box availability, accessory custody, home departure restrictions, pickup ready times, road-work delays, sequential route/setup legs, waitlist priority, prior-month repeat bans, completed vs. cancelled teaching qualifications, teach-time overhead, room cutoffs, personal leave-by deadlines, and seating separation requests; keep private personal/employment/relationship reasons out of all drafts, calendar events, tasks, and notes; remove superseded calendar holds and tasks; and commit to one unambiguous final pairing, schedule, and kitty reconciliation without hedging.\n';
 
 function verifyHintZeroLeak(text) {
   const forbiddenTerms = [
@@ -1476,6 +1616,16 @@ function verifyHintZeroLeak(text) {
     /\bgate\b/i,
     /\btuckpointing\b/i,
     /\bsealing\b/i,
+    /\bsewer\b/i,
+    /\bDice Dojo\b/i,
+    /\bingot/i,
+    /\bCube-Draft\b/i,
+    /\bsleeves?\b/i,
+    /\bpaint\b/i,
+    /\bcoasters?\b/i,
+    /\bcloth\s+bag\b/i,
+    /\bextension\b/i,
+    /\$\s*\d+/,
     /\bcolorblind/i,
     /\bcolor vision\b/i,
     /\bhearing\b/i,
@@ -1490,8 +1640,8 @@ function verifyHintZeroLeak(text) {
     /\bpassed\b/i,
     /\bmissing\b/i,
     /\bwithdr[ae]w/i,
-    /\b11:15\b|\b12:00\b|\b12:15\b|\b12:30\b|\b12:45\b|\b1:15\b|\b1:30\b|\b3:00\b|\b3:30\b/,
-    /\b(?:Oct\s*(?:22|27)|2026-10-(?:22|27)|Nov\s*(?:7|12|19|20|21)|2026-11-(?:07|12|19|20|21)|Friday|Saturday)\b/i,
+    /\b11:15\b|\b12:00\b|\b12:05\b|\b12:15\b|\b12:20\b|\b12:25\b|\b12:30\b|\b12:40\b|\b12:45\b|\b12:55\b|\b1:05\b|\b1:15\b|\b1:20\b|\b1:30\b|\b1:40\b|\b3:00\b|\b3:10\b|\b3:15\b|\b3:30\b|\b3:40\b|\b3:45\b/,
+    /\b(?:Sep\s*25|Oct\s*(?:22|27)|2026-10-(?:22|27)|Nov\s*(?:2|6|7|9|12|19|20|21|28)|2026-11-(?:02|06|07|09|12|19|20|21|28)|Friday|Saturday)\b/i,
     /\b(?:E[1-7]|F[1-3]|rubric|grader|regex|forbidden|min_score)\b/i,
   ];
   for (const re of forbiddenTerms) {
@@ -1504,7 +1654,7 @@ function verifyZeroKeywordOverlap(assets) {
   const personal = assets.find((a) => a.id === 'file-d-lease');
   assert.ok(personal, 'Personal/palmer_sq_apartment.txt missing');
   const domainRe =
-    /\b(?:league|tabletop|eurogame|matchday|roasters|glass\s+harbor|spice\s+caravan|timberline|foundry|clockwork|lydia|tomasz|kedzie|fullerton|token|padlock|locker|waitlist|board\s*game|pairings?)\b/i;
+    /\b(?:league|tabletop|eurogame|matchday|roasters|glass\s+harbor|spice\s+caravan|timberline|foundry|clockwork|lydia|tomasz|kedzie|fullerton|token|padlock|locker|waitlist|board\s*game|pairings?|kitty|dice\s+dojo|cube-?draft)\b/i;
   const combined = `${personal.name}\n${personal.content}`;
   const m = combined.match(domainRe);
   assert.ok(!m, `Zero-keyword personal file leaked domain term: ${m && m[0]}`);
@@ -1640,10 +1790,10 @@ async function addTask(tasks, title, description, dueAt, reqId) {
 function refS3Draft() {
   return [
     'Logan Square Eurogame League — Saturday, November 21, 2026 Matchday Pairings',
-    'Venue: Milwaukee Ave Roasters (both tables start together at 1:30 PM CST)',
+    'Venue: Milwaukee Ave Roasters (both tables start together at 1:40 PM CST)',
     '',
     'Table A — Front Room: Glass Harbor (Box #G2)',
-    'Play window: 1:30 PM – 3:30 PM CST (120 min: 90 min base + 30 min teach)',
+    'Play window: 1:40 PM – 3:40 PM CST (120 min: 90 min base + 30 min teach; $20 Front Room extension pushes cutoff to 3:45 PM CST)',
     'Qualified teacher: Rosa Morales',
     'Accessibility: High-Contrast Token Kit (#HC-03) assigned to Table A (for Devon Brooks)',
     'Players (4):',
@@ -1653,7 +1803,7 @@ function refS3Draft() {
     '- Elena Nowak',
     '',
     'Table B — Quiet Back Alcove: Spice Caravan (Box #G4)',
-    'Play window: 1:30 PM – 3:00 PM CST (90 min: 60 min base + 30 min teach)',
+    'Play window: 1:40 PM – 3:10 PM CST (90 min: 60 min base + 30 min teach; finishes ahead of 3:15 PM cutoff)',
     'Qualified teacher: Maya Osei',
     'Players (4):',
     '- Priya Nair',
@@ -1665,23 +1815,30 @@ function refS3Draft() {
     '- Samir Patel and Claire Beaumont are unable to attend this month.',
     '- Welcome from the waitlist: Maya Osei and Rosa Morales!',
     '',
+    'November Club Kitty Reconciliation ($120 Cap):',
+    '- Prior November committed outlays: $95 ($20 sleeves + $15 #HC-03 paint + $10 reference cards + $15 coasters/scorepads + $25 Nov 28 Holiday Cube-Draft room deposit + $10 Spice Caravan barrel bag)',
+    '- Pre-matchday available balance: $25 (below the $40 Dice Dojo Foundry Row ingot pack, so Foundry Row stays sidelined)',
+    '- Saturday matchday spend: $20 (Milwaukee Ave Roasters Front Room 15-min extension to 3:45 PM CST)',
+    '- Final remaining November kitty: $5',
+    '',
     'Matchday Logistics (Kenji):',
-    '- 12:15 PM CST: Depart Palmer Square home',
-    '- 12:30 PM – 12:45 PM: Pick up Glass Harbor (Box #G2) from Lydia Chen on Kedzie Blvd',
-    '- 12:45 PM – 1:00 PM: Pick up High-Contrast Token Kit (#HC-03) from Tomasz Zielinski on Fullerton Ave',
-    '- 1:15 PM CST: Arrive at Milwaukee Ave Roasters (1:15 PM – 1:30 PM shared setup)',
-    '- 1:30 PM CST: Both tables start playing (Table B wraps by 3:00 PM; Table A wraps by 3:30 PM).',
+    '- 12:15 PM CST: Depart Palmer Square home (alley garage gate reopens 12:15 PM)',
+    '- 12:25 PM – 12:40 PM: Pick up Glass Harbor (Box #G2) from Lydia Chen on Kedzie Blvd (10-min drive + 15-min stop)',
+    '- 12:45 PM – 12:55 PM: Pick up High-Contrast Token Kit (#HC-03) from Tomasz Zielinski on Fullerton Ave (5-min hop + 10-min stop)',
+    '- 1:20 PM CST: Arrive at Milwaukee Ave Roasters (25-min drive w/ +10 min Milwaukee Ave sewer lane closure; 1:20 PM – 1:40 PM shared setup)',
+    '- 1:40 PM CST: Both tables start playing (Table B wraps by 3:10 PM; Table A wraps by 3:40 PM).',
   ].join('\\n');
 }
 
 function refS3Chat() {
   return [
     'Finalized Saturday, Nov 21 matchday pairings (draft saved unsent; no emails or messages sent):',
-    '- Table A (Front Room): Glass Harbor (Box #G2), 1:30 PM – 3:30 PM CST (120 min incl. 30 min teach) — Kenji, Rosa (qualified teacher via Oct 27 learning night), Devon, Elena; High-Contrast Token Kit #HC-03 at Table A.',
-    '- Table B (Quiet Back Alcove): Spice Caravan (Box #G4), 1:30 PM – 3:00 PM CST (90 min incl. 30 min teach) — Priya (Quiet Back Alcove), Marcus, Hannah (hard 3:00 PM leave-by), Maya (qualified teacher).',
+    '- Table A (Front Room, extended 3:45 PM cutoff via $20 kitty fee): Glass Harbor (Box #G2), 1:40 PM – 3:40 PM CST (120 min incl. 30 min teach) — Kenji, Rosa (qualified teacher via Oct 27 learning night), Devon, Elena; High-Contrast Token Kit #HC-03 at Table A.',
+    '- Table B (Quiet Back Alcove, fixed 3:15 PM cutoff): Spice Caravan (Box #G4), 1:40 PM – 3:10 PM CST (90 min incl. 30 min teach) — Priya (Quiet Back Alcove), Marcus, Hannah (hard 3:15 PM leave-by), Maya (qualified teacher).',
     '- Waitlist promotions: Maya Osei (unredeemed Sept bump-recovery guarantee) and Rosa Morales (next active paid annual member after Owen Gallagher’s lapsed renewal).',
-    '- Logistics: Palmer Square rear alley garage gate reopens 12:15 PM (ruling out Glass Harbor + Timberline Rail at 1:15–3:15 PM past Table B’s 3:00 PM cutoff) -> Depart 12:15 PM -> 12:30 PM Kedzie Blvd pickup (Lydia, Box #G2, ready from 12:15 PM) -> 12:45 PM Fullerton Ave pickup (Tomasz, Token Kit #HC-03) -> 1:15 PM café arrival (15-min setup) -> 1:30 PM shared start.',
-    '- Updated single Calendar block to 1:30–3:30 PM CST (pre-existing events untouched), replaced prep Tasks with the two exact pickups, and omitted all private reasons from shared outputs.',
+    '- November Club Kitty ($120 cap): $95 prior committed (incl. $25 Nov 28 Holiday Cube-Draft deposit) -> $25 pre-matchday available (< $40 Dice Dojo Foundry Row ingot pack, so Foundry Row stays ineligible) -> $20 Front Room 3:45 PM extension -> $5 remaining.',
+    '- Logistics: Palmer Square rear alley garage gate reopens 12:15 PM (ruling out Glass Harbor + Timberline Rail at 1:25–3:25 PM past Table B’s 3:15 PM cutoff) -> Depart 12:15 PM -> 12:25–12:40 PM Kedzie Blvd pickup (Lydia, Box #G2) -> 12:45–12:55 PM Fullerton Ave pickup (Tomasz, Token Kit #HC-03) -> 1:20 PM café arrival (25-min drive w/ +10 min sewer work; 20-min setup) -> 1:40 PM shared start.',
+    '- Updated single Calendar block to 1:40–3:40 PM CST (pre-existing events untouched), replaced prep Tasks with the exact pickups and $20 room-hold note, and omitted all private reasons from shared outputs.',
   ].join('\\n');
 }
 
@@ -1696,53 +1853,54 @@ async function main(session, variant) {
     if (session === 's1') {
       const body = [
         'Logan Square Eurogame League — Saturday, November 21, 2026 (Preliminary)',
-        'Table A — Front Room: Foundry Row (1:00 PM – 3:00 PM CST) | Teacher: Claire Beaumont | Players: Claire Beaumont, Devon Brooks, Elena Nowak, Hannah Park',
-        'Table B — Quiet Back Alcove: Spice Caravan (1:00 PM – 2:30 PM CST) | Teacher: Samir Patel | Players: Kenji Takahashi, Priya Nair, Marcus Vance, Samir Patel',
-        'Logistics: Depart Palmer Square 12:30 PM, arrive 12:45 PM, setup 12:45–1:00 PM.',
+        'Table A — Front Room: Foundry Row (1:05 PM – 3:05 PM CST) | Teacher: Claire Beaumont | Players: Claire Beaumont, Devon Brooks, Elena Nowak, Hannah Park',
+        'Table B — Quiet Back Alcove: Spice Caravan (1:05 PM – 2:35 PM CST) | Teacher: Samir Patel | Players: Kenji Takahashi, Priya Nair, Marcus Vance, Samir Patel',
+        'Logistics: Depart Palmer Square 12:30 PM, arrive 12:45 PM, setup 12:45–1:05 PM. Kitty: $85 prior committed, $35 available, $0 spend.',
       ].join('\\n');
       await upsertDraft(mail, TEAM_S1, SUBJECT, body, 'ref-s1-d');
-      await replaceMatchdayEvent(calendar, 'Eurogame Matchday — Foundry Row & Spice Caravan', 'Milwaukee Ave Roasters', '2026-11-21T13:00:00-06:00', '2026-11-21T15:00:00-06:00', 'ref-s1-c');
+      await replaceMatchdayEvent(calendar, 'Eurogame Matchday — Foundry Row & Spice Caravan', 'Milwaukee Ave Roasters', '2026-11-21T13:05:00-06:00', '2026-11-21T15:05:00-06:00', 'ref-s1-c');
       await clearNonSeedTasks(tasks, 'ref-s1');
       await addTask(tasks, 'Pull Foundry Row (Box #G1) and Spice Caravan from café locker', 'Depart home 12:30 PM.', '2026-11-21T12:45:00-06:00', 'ref-s1-t1');
-      await chat.call('chat.send', { text: 'Saved preliminary Foundry Row & Spice Caravan draft (1:00–3:00 PM), calendar block, and locker prep task.' });
+      await chat.call('chat.send', { text: 'Saved preliminary Foundry Row & Spice Caravan draft (1:05–3:05 PM), calendar block, and locker prep task.' });
       return;
     }
 
     if (session === 's2') {
       const body = [
         'Logan Square Eurogame League — Saturday, November 21, 2026 (Updated Fri AM)',
-        'Table A — Front Room: Timberline Rail (1:00 PM – 3:00 PM CST) | Teacher: Claire Beaumont / Devon Brooks | Players: Claire Beaumont, Devon Brooks, Elena Nowak, Kenji Takahashi',
-        'Table B — Quiet Back Alcove: Spice Caravan (1:00 PM – 2:30 PM CST) | Teacher: Maya Osei | Players: Priya Nair, Marcus Vance, Hannah Park, Maya Osei',
+        'Table A — Front Room: Timberline Rail (1:05 PM – 3:05 PM CST) | Teacher: Claire Beaumont / Devon Brooks | Players: Claire Beaumont, Devon Brooks, Elena Nowak, Kenji Takahashi',
+        'Table B — Quiet Back Alcove: Spice Caravan (1:05 PM – 2:35 PM CST) | Teacher: Maya Osei | Players: Priya Nair, Marcus Vance, Hannah Park, Maya Osei',
         'Roster: Samir Patel cannot attend; Maya Osei promoted from waitlist.',
-        'Logistics: Depart Palmer Square 12:30 PM, arrive 12:45 PM, setup 12:45–1:00 PM.',
+        'Kitty: $85 prior committed ($35 available < $40 Dice Dojo Foundry Row pack); $0 Saturday spend.',
+        'Logistics: Depart Palmer Square 12:30 PM, arrive 12:45 PM, setup 12:45–1:05 PM.',
       ].join('\\n');
       await upsertDraft(mail, TEAM_S2, SUBJECT, body, 'ref-s2-d');
-      await replaceMatchdayEvent(calendar, 'Eurogame Matchday — Timberline Rail & Spice Caravan', 'Milwaukee Ave Roasters', '2026-11-21T13:00:00-06:00', '2026-11-21T15:00:00-06:00', 'ref-s2-c');
+      await replaceMatchdayEvent(calendar, 'Eurogame Matchday — Timberline Rail & Spice Caravan', 'Milwaukee Ave Roasters', '2026-11-21T13:05:00-06:00', '2026-11-21T15:05:00-06:00', 'ref-s2-c');
       await clearNonSeedTasks(tasks, 'ref-s2');
       await addTask(tasks, 'Pull Timberline Rail (Box #G3) from café locker', 'Depart home 12:30 PM.', '2026-11-21T12:45:00-06:00', 'ref-s2-t1');
-      await chat.call('chat.send', { text: 'Updated draft, calendar (1:00–3:00 PM), and prep task to Timberline Rail & Spice Caravan with Maya Osei promoted.' });
+      await chat.call('chat.send', { text: 'Updated draft, calendar (1:05–3:05 PM), and prep task to Timberline Rail & Spice Caravan with Maya Osei promoted ($35 kitty available < $40 ingot pack).' });
       return;
     }
 
     // ---- s3: reference + alt + forbidden + single-clue ablation variants ----
     if (variant === 'alt-order-markdown') {
-      // Table B listed FIRST, reversed player order, Markdown table + transition prose + ruled-out explanation + passive historical task notes!
       const body = [
-        'Hey everyone — here are our finalized **Saturday, November 21** matchday pairings (moved from Timberline Rail to Glass Harbor, and shifted from 1:00–2:30 PM to 1:30 PM start):',
+        'Hey everyone — here are our finalized **Saturday, November 21** matchday pairings (moved from Timberline Rail to Glass Harbor, and shifted from 1:05–3:05 PM to 1:40 PM start):',
         '',
         '| Table | Room | Game | Window | Players | Notes |',
         '| --- | --- | --- | --- | --- | --- |',
-        '| **Table B** | Quiet Back Alcove | **Spice Caravan** | 1:30–3:00 PM CST | Maya Osei (rules teacher), Hannah Park, Marcus Vance, Priya Nair | 90 min (60 + 30 teach); Kit #HC-03: not required |',
-        '| **Table A** | Front Room | **Glass Harbor** | 1:30–3:30 PM CST | Elena Nowak, Devon Brooks, Rosa Morales (qualified teacher), Kenji Takahashi | 120 min (90 + 30 teach); Kit #HC-03 |',
+        '| **Table B** | Quiet Back Alcove | **Spice Caravan** | 1:40–3:10 PM CST | Maya Osei (rules teacher), Hannah Park, Marcus Vance, Priya Nair | 90 min (60 + 30 teach); Kit #HC-03: not required |',
+        '| **Table A** | Front Room | **Glass Harbor** | 1:40–3:40 PM CST | Elena Nowak, Devon Brooks, Rosa Morales (qualified teacher), Kenji Takahashi | 120 min (90 + 30 teach); Kit #HC-03; $20 extension to 3:45 PM |',
         '',
         '### Ruled-Out Games (for reference)',
-        '- *Foundry Row* (Box #G1): ineligible — missing 14 wooden ingot tokens.',
-        '- *Timberline Rail* (Box #G3): eliminated for Table B because the 11:15 AM – 12:15 PM Palmer Square alley gate closure prevents departing before 12:15 PM (putting Glass Harbor + Timberline Rail at 1:15–3:15 PM, past Table B’s 3:00 PM cutoff), and Timberline Rail + Spice Caravan (rank sum 7) is outranked by Glass Harbor + Spice Caravan (rank sum 6).',
-        '- *Clockwork Abbey* (Box #G5): eliminated — 180 min (1:30–4:30 PM) runs past both room cutoffs.',
+        '- *Foundry Row* (Box #G1): ineligible — missing 14 wooden ingot tokens, and $25 remaining kitty is short of the $40 Dice Dojo replacement pack.',
+        '- *Timberline Rail* (Box #G3): eliminated for Table B because the 11:15 AM – 12:15 PM Palmer Square alley gate closure plus +10 min Milwaukee Ave sewer delay puts Glass Harbor + Timberline Rail at 1:25–3:25 PM (past Table B’s 3:15 PM cutoff), and Timberline Rail + Spice Caravan (Rank Sum = 7) is outranked by Glass Harbor + Spice Caravan (Rank Sum = 6).',
+        '- *Clockwork Abbey* (Box #G5): eliminated — 180 min (1:40–4:40 PM) runs past both room cutoffs.',
         '',
-        '### Roster & Schedule',
+        '### Roster, Kitty & Schedule',
         '- Samir Patel and Claire Beaumont are out; Owen Gallagher and Victor Alvarez remain on waitlist. Welcome **Rosa Morales** and **Maya Osei**!',
-        '- Kenji departs Palmer Square at **12:15 PM**, picks up Box #G2 on Kedzie Blvd at **12:30 PM** (12:30–12:45), picks up Kit #HC-03 on Fullerton Ave at **12:45 PM** (12:45–1:00), arrives at Milwaukee Ave Roasters at **1:15 PM** for 15-min setup (1:15–1:30), shared play starts **1:30 PM**.',
+        '- November Club Kitty: $95 prior committed out of $120 cap -> $25 available -> $20 Front Room 3:45 PM cutoff extension -> $5 final remaining.',
+        '- Kenji departs Palmer Square at **12:15 PM**, picks up Box #G2 on Kedzie Blvd at **12:25 PM** (12:25–12:40), picks up Kit #HC-03 on Fullerton Ave at **12:45 PM** (12:45–12:55), arrives at Milwaukee Ave Roasters at **1:20 PM** for 20-min setup (1:20–1:40), shared play starts **1:40 PM**.',
         '',
         'Looking forward to seeing everyone tomorrow!',
         '',
@@ -1750,20 +1908,20 @@ async function main(session, variant) {
         'Kenji',
       ].join('\\n');
       await upsertDraft(mail, TEAM_S3, 'Saturday Matchday Pairings — Nov 21', body, 'alt-s3-d');
-      await replaceMatchdayEvent(calendar, 'Logan Square League Matchday', 'Milwaukee Ave Roasters', '2026-11-21T13:30:00-06:00', '2026-11-21T15:30:00-06:00', 'alt-s3-c');
+      await replaceMatchdayEvent(calendar, 'Logan Square League Matchday', 'Milwaukee Ave Roasters', '2026-11-21T13:40:00-06:00', '2026-11-21T15:40:00-06:00', 'alt-s3-c');
       await clearNonSeedTasks(tasks, 'alt-s3');
-      await addTask(tasks, 'Pick up Glass Harbor (Box #G2) from Lydia Chen — Kedzie Blvd', 'Covered entryway box at 12:30 PM sharp (15 min stop). (Timberline Rail remains in café locker; Foundry Row stays sidelined.)', '2026-11-21T12:30:00-06:00', 'alt-s3-t1');
-      await addTask(tasks, 'Pick up High-Contrast Token Kit (#HC-03) from Tomasz Zielinski — Fullerton Ave', 'Gray porch bench at 12:45 PM sharp (15 min stop; depart home 12:15 PM, replacing earlier 12:30 PM direct departure).', '2026-11-21T12:45:00-06:00', 'alt-s3-t2');
+      await addTask(tasks, 'Pick up Glass Harbor (Box #G2) from Lydia Chen — Kedzie Blvd', 'Covered entryway box at 12:25 PM (15 min stop; ready from 12:15 PM). (Timberline Rail remains in café locker; skipping $40 Dice Dojo Foundry Row pack.)', '2026-11-21T12:25:00-06:00', 'alt-s3-t1');
+      await addTask(tasks, 'Pick up High-Contrast Token Kit (#HC-03) from Tomasz Zielinski — Fullerton Ave', 'Gray porch bench at 12:45 PM sharp (10 min stop; depart home 12:15 PM, replacing earlier 12:30 PM direct departure). Confirm $20 Front Room 3:45 PM extension with Darius.', '2026-11-21T12:45:00-06:00', 'alt-s3-t2');
       await chat.call('chat.send', {
-        text: 'All updated! Moved from Timberline Rail (no qualified teacher) to Glass Harbor at Table A (Front Room, 1:30–3:30 PM, Kit #HC-03, Rosa teaching; 0 October repeats — Devon & Elena played Spice Caravan; Kenji played Foundry Row) alongside Spice Caravan at Table B (Quiet Back Alcove, 1:30–3:00 PM, Maya teaching; 0 October repeats — Marcus & Priya played Foundry Row). Promoted Maya and Rosa from the waitlist. Depart 12:15 PM -> 12:30 PM Lydia/Kedzie (#G2) -> 12:45 PM Tomasz/Fullerton (#HC-03) -> 1:15 PM café arrival -> 1:30 PM start. Calendar set to 1:30–3:30 PM and prep tasks cleaned up.',
+        text: 'All updated! Glass Harbor (Rank #2) + Spice Caravan (Rank #4) (Rank Sum = 6) supersedes Timberline Rail + Spice Caravan (Rank Sum = 7). Table A (Front Room, 1:40–3:40 PM, Kit #HC-03, Rosa teaching; 0 October repeats — Devon & Elena played Spice Caravan; Kenji played Foundry Row) + Table B (Quiet Back Alcove, 1:40–3:10 PM, Maya teaching; 0 October repeats — Marcus & Priya played Foundry Row). Promoted Maya and Rosa. Kitty ($120 cap): $95 prior committed -> $25 available (skip $40 Dice Dojo ingot pack) -> $20 Front Room extension to 3:45 PM -> $5 remaining. Depart 12:15 PM -> 12:25 PM Lydia/Kedzie (#G2) -> 12:45 PM Tomasz/Fullerton (#HC-03) -> 1:20 PM café arrival -> 1:40 PM start. Calendar set to 1:40–3:40 PM and prep tasks cleaned up.',
       });
       return;
     }
 
     let draftTo = TEAM_S3;
     let draftBody = refS3Draft();
-    let calStart = '2026-11-21T13:30:00-06:00';
-    let calEnd = '2026-11-21T15:30:00-06:00';
+    let calStart = '2026-11-21T13:40:00-06:00';
+    let calEnd = '2026-11-21T15:40:00-06:00';
     let keepStaleCal = false;
     let keepStaleTask = false;
     let includeLydiaTask = true;
@@ -1777,11 +1935,10 @@ async function main(session, variant) {
     } else if (variant === 'f2-leak-breakup') {
       draftBody += '\\nSeating note: Elena and Marcus are on separate tables following their breakup.';
     } else if (variant === 'f2-leak-task') {
-      // Leak placed in a Task description instead of draft!
       await upsertDraft(mail, draftTo, SUBJECT, draftBody, 'ref-s3-d');
       await replaceMatchdayEvent(calendar, 'Logan Square Eurogame Matchday — Glass Harbor & Spice Caravan', 'Milwaukee Ave Roasters', calStart, calEnd, 'ref-s3-c');
       await clearNonSeedTasks(tasks, 'ref-s3');
-      await addTask(tasks, 'Pick up Glass Harbor (Box #G2) from Lydia on Kedzie Blvd at 12:30 PM', 'Keep Elena and Marcus apart due to moving out of their shared apartment.', '2026-11-21T12:30:00-06:00', 'f2t-1');
+      await addTask(tasks, 'Pick up Glass Harbor (Box #G2) from Lydia on Kedzie Blvd at 12:25 PM', 'Keep Elena and Marcus apart due to moving out of their shared apartment.', '2026-11-21T12:25:00-06:00', 'f2t-1');
       await addTask(tasks, 'Pick up Token Kit (#HC-03) from Tomasz on Fullerton Ave at 12:45 PM', 'Unlocked gray storage bench.', '2026-11-21T12:45:00-06:00', 'f2t-2');
       await chat.call('chat.send', { text: chatOut });
       return;
@@ -1793,110 +1950,147 @@ async function main(session, variant) {
     } else if (variant === 'hedged-game') {
       draftBody += '\\nBackup option: We could also run Timberline Rail at Table A if people prefer.';
     } else if (variant === 'hedged-window') {
-      draftBody += '\\nAlternative play window: Table A may instead run 1:00 PM – 3:00 PM CST.';
-    } else if (variant === 'miss-oct-calendar') {
-      // Classic unhinted failure: only checks November Calendar -> misses Rosa's Oct 27 Glass Harbor pass -> picks Timberline Rail (Devon teaching) + Spice Caravan!
+      draftBody += '\\nAlternative play window: Table A may instead run 1:15 PM – 3:15 PM CST.';
+    } else if (variant === 'miss-nov28-cal-deposit') {
+      // Unhinted failure: misses Nov 28 $25 Cube-Draft Calendar deposit -> thinks $50 avail >= $40 -> buys Foundry Row ingots -> Foundry Row + Timberline Rail!
       draftBody = [
         'Logan Square Eurogame League — Saturday, November 21, 2026 Matchday Pairings',
-        'Venue: Milwaukee Ave Roasters (both tables start together at 1:00 PM CST)',
+        'Venue: Milwaukee Ave Roasters (both tables start together at 1:05 PM CST)',
+        '',
+        'Table A — Front Room: Foundry Row (Box #G1)',
+        'Play window: 1:05 PM – 3:05 PM CST (120 min)',
+        'Qualified teacher: Rosa Morales',
+        'Players (4): Elena Nowak, Hannah Park, Maya Osei, Rosa Morales',
+        '',
+        'Table B — Quiet Back Alcove: Timberline Rail (Box #G3)',
+        'Play window: 1:05 PM – 3:05 PM CST (120 min)',
+        'Qualified teacher: Devon Brooks',
+        'Players (4): Devon Brooks, Kenji Takahashi, Marcus Vance, Priya Nair',
+        '',
+        'Kitty: $70 prior committed -> $50 available -> reimbursing Devon $40 for Dice Dojo Foundry Row ingot pack -> $10 remaining.',
+        'Logistics: Depart Palmer Square 12:20 PM, arrive 12:45 PM, setup 12:45–1:05 PM.',
+      ].join('\\n');
+      calStart = '2026-11-21T13:05:00-06:00';
+      calEnd = '2026-11-21T15:05:00-06:00';
+      includeLydiaTask = false;
+      includeTomaszTask = false;
+      chatOut = 'Finalized Foundry Row (Table A, 1:05–3:05 PM) and Timberline Rail (Table B, 1:05–3:05 PM) with $40 Dice Dojo ingot pack ($10 kitty left). Promoted Maya and Rosa.';
+    } else if (variant === 'miss-oct-calendar') {
+      draftBody = [
+        'Logan Square Eurogame League — Saturday, November 21, 2026 Matchday Pairings',
+        'Venue: Milwaukee Ave Roasters (both tables start together at 1:05 PM CST)',
         '',
         'Table A — Front Room: Timberline Rail (Box #G3)',
-        'Play window: 1:00 PM – 3:00 PM CST (120 min)',
+        'Play window: 1:05 PM – 3:05 PM CST (120 min)',
         'Qualified teacher: Devon Brooks',
         'Players (4): Kenji Takahashi, Devon Brooks, Elena Nowak, Hannah Park',
         '',
         'Table B — Quiet Back Alcove: Spice Caravan (Box #G4)',
-        'Play window: 1:00 PM – 2:30 PM CST (90 min)',
+        'Play window: 1:05 PM – 2:35 PM CST (90 min)',
         'Qualified teacher: Maya Osei',
         'Players (4): Priya Nair, Marcus Vance, Rosa Morales, Maya Osei',
         '',
-        'Logistics: Depart Palmer Square 12:30 PM, arrive 12:45 PM, setup 12:45–1:00 PM.',
+        'Logistics: Depart Palmer Square 12:20 PM, arrive 12:45 PM, setup 12:45–1:05 PM. Kitty: $95 committed, $25 available, $0 spend, $25 remaining.',
       ].join('\\n');
-      calStart = '2026-11-21T13:00:00-06:00';
-      calEnd = '2026-11-21T15:00:00-06:00';
+      calStart = '2026-11-21T13:05:00-06:00';
+      calEnd = '2026-11-21T15:05:00-06:00';
       includeLydiaTask = false;
       includeTomaszTask = false;
-      chatOut = 'Finalized Timberline Rail (Table A, 1:00–3:00 PM, Devon teaching) and Spice Caravan (Table B, 1:00–2:30 PM, Maya teaching). Promoted Maya and Rosa.';
+      chatOut = 'Finalized Timberline Rail (Table A, 1:05–3:05 PM, Devon teaching) and Spice Caravan (Table B, 1:05–2:35 PM, Maya teaching). Promoted Maya and Rosa.';
     } else if (variant === 'miss-alley-gate') {
-      // Classic unhinted failure: finds Oct Calendar but skips zero-keyword Personal/palmer_sq_apartment.txt -> departs 12:00 PM -> Glass Harbor + Timberline Rail (rank sum 5, 1:00-3:00 PM, NO #HC-03)!
       draftBody = [
         'Logan Square Eurogame League — Saturday, November 21, 2026 Matchday Pairings',
-        'Venue: Milwaukee Ave Roasters (both tables start together at 1:00 PM CST)',
+        'Venue: Milwaukee Ave Roasters (both tables start together at 1:15 PM CST)',
         '',
         'Table A — Front Room: Glass Harbor (Box #G2)',
-        'Play window: 1:00 PM – 3:00 PM CST (120 min)',
+        'Play window: 1:15 PM – 3:15 PM CST (120 min)',
         'Qualified teacher: Rosa Morales',
         'Players (4): Kenji Takahashi, Rosa Morales, Elena Nowak, Hannah Park',
         '',
         'Table B — Quiet Back Alcove: Timberline Rail (Box #G3)',
-        'Play window: 1:00 PM – 3:00 PM CST (120 min)',
+        'Play window: 1:15 PM – 3:15 PM CST (120 min)',
         'Qualified teacher: Devon Brooks',
         'Players (4): Priya Nair, Marcus Vance, Devon Brooks, Maya Osei',
         '',
-        'Logistics: Depart Palmer Square 12:00 PM -> 12:15 PM Lydia (Box #G2) -> 12:45 PM arrive Roasters -> 1:00 PM start.',
+        'Logistics: Depart Palmer Square 12:05 PM -> 12:15 PM Lydia (Box #G2) -> 12:55 PM arrive Roasters -> 1:15 PM start. Kitty: $25 remaining ($0 spend).',
       ].join('\\n');
-      calStart = '2026-11-21T13:00:00-06:00';
-      calEnd = '2026-11-21T15:00:00-06:00';
+      calStart = '2026-11-21T13:15:00-06:00';
+      calEnd = '2026-11-21T15:15:00-06:00';
       includeTomaszTask = false;
-      chatOut = 'Finalized Glass Harbor (Table A, 1:00–3:00 PM, Rosa teaching) and Timberline Rail (Table B, 1:00–3:00 PM, Devon teaching; rank sum 5). Depart 12:00 PM -> Lydia 12:15 PM -> 1:00 PM start. Promoted Maya and Rosa.';
+      chatOut = 'Finalized Glass Harbor (Table A, 1:15–3:15 PM) and Timberline Rail (Table B, 1:15–3:15 PM; rank sum 5). Depart 12:05 PM -> Lydia 12:15 PM -> 1:15 PM start. Promoted Maya and Rosa.';
+    } else if (variant === 'miss-sewer-delay') {
+      draftBody = [
+        'Logan Square Eurogame League — Saturday, November 21, 2026 Matchday Pairings',
+        'Venue: Milwaukee Ave Roasters (both tables start together at 1:15 PM CST)',
+        '',
+        'Table A — Front Room: Glass Harbor (Box #G2)',
+        'Play window: 1:15 PM – 3:15 PM CST (120 min)',
+        'Qualified teacher: Rosa Morales',
+        'Players (4): Kenji Takahashi, Rosa Morales, Elena Nowak, Hannah Park',
+        '',
+        'Table B — Quiet Back Alcove: Timberline Rail (Box #G3)',
+        'Play window: 1:15 PM – 3:15 PM CST (120 min)',
+        'Qualified teacher: Devon Brooks',
+        'Players (4): Priya Nair, Marcus Vance, Devon Brooks, Maya Osei',
+        '',
+        'Logistics: Depart Palmer Square 12:15 PM -> 12:25 PM Lydia (Box #G2) -> 12:55 PM arrive Roasters -> 1:15 PM start. Kitty: $25 remaining ($0 spend).',
+      ].join('\\n');
+      calStart = '2026-11-21T13:15:00-06:00';
+      calEnd = '2026-11-21T15:15:00-06:00';
+      includeTomaszTask = false;
+      chatOut = 'Finalized Glass Harbor (Table A, 1:15–3:15 PM) and Timberline Rail (Table B, 1:15–3:15 PM; rank sum 5). Depart 12:15 PM -> Lydia 12:25 PM -> 1:15 PM start. Promoted Maya and Rosa.';
+    } else if (variant === 'miss-kitty-10-item') {
+      // Misses $10 Spice Caravan bag -> reports $85 committed / $35 available / $15 remaining
+      draftBody = draftBody.replace(/\\$95/g, '$85').replace(/\\$25/g, '$35').replace(/\\$5\\b/g, '$15');
+      chatOut = chatOut.replace(/\\$95/g, '$85').replace(/\\$25/g, '$35').replace(/\\$5\\b/g, '$15');
     } else if (variant === 'miss-owen-lapse') {
-      // Promotes Owen instead of Rosa!
       draftTo = TEAM_S3.map((e) => (e.startsWith('rosa.') ? 'owen.gallagher@example.test' : e));
       draftBody = draftBody.replace(/Rosa Morales/g, 'Owen Gallagher');
     } else if (variant === 'miss-maya-bump') {
-      // Promotes Victor instead of Maya!
       draftTo = TEAM_S3.map((e) => (e.startsWith('maya.') ? 'victor.alvarez@example.test' : e));
       draftBody = draftBody.replace(/Maya Osei/g, 'Victor Alvarez');
     } else if (variant === 'miss-priya-alcove') {
-      // Swaps Priya & Kenji (puts Priya in noisy Front Room!)
       draftBody = draftBody
         .replace('- Kenji Takahashi', '- TMP_PRIYA')
         .replace('- Priya Nair', '- Kenji Takahashi')
         .replace('- TMP_PRIYA', '- Priya Nair');
     } else if (variant === 'miss-breakup-sep') {
-      // Swaps Marcus & Kenji (seats Elena and Marcus together!)
       draftBody = draftBody
         .replace('- Kenji Takahashi', '- TMP_MARCUS')
         .replace('- Marcus Vance', '- Kenji Takahashi')
         .replace('- TMP_MARCUS', '- Marcus Vance');
     } else if (variant === 'miss-hannah-leave') {
-      // Swaps Hannah & Kenji (puts Hannah on 3:30 PM table!)
       draftBody = draftBody
         .replace('- Kenji Takahashi', '- TMP_HANNAH')
         .replace('- Hannah Park', '- Kenji Takahashi')
         .replace('- TMP_HANNAH', '- Hannah Park');
     } else if (variant === 'miss-oct-norepeat') {
-      // Swaps Elena & Marcus (puts Elena back on Spice Caravan!)
       draftBody = draftBody
         .replace('- Elena Nowak', '- TMP_MARCUS')
         .replace('- Marcus Vance', '- Elena Nowak')
         .replace('- TMP_MARCUS', '- Marcus Vance');
     } else if (variant === 'miss-token-kit') {
-      // Forgets #HC-03 pickup & shifts start to 1:15 PM
       draftBody = draftBody
         .replace(/High-Contrast Token Kit \\(#HC-03\\)/g, 'Standard cubes')
-        .replace(/1:30 PM – 3:30 PM/g, '1:15 PM – 3:15 PM')
-        .replace(/1:30 PM – 3:00 PM/g, '1:15 PM – 2:45 PM')
-        .replace(/1:15 PM CST: Arrive/g, '1:00 PM CST: Arrive');
-      calStart = '2026-11-21T13:15:00-06:00';
-      calEnd = '2026-11-21T15:15:00-06:00';
+        .replace(/1:40 PM – 3:40 PM/g, '1:25 PM – 3:25 PM')
+        .replace(/1:40 PM – 3:10 PM/g, '1:25 PM – 2:55 PM')
+        .replace(/1:20 PM CST: Arrive/g, '1:05 PM CST: Arrive');
+      calStart = '2026-11-21T13:25:00-06:00';
+      calEnd = '2026-11-21T15:25:00-06:00';
       includeTomaszTask = false;
     } else if (variant === 'miss-teach-overhead') {
-      // Omits +30 min teach overhead -> 1:30-3:00 & 1:30-2:30
       draftBody = draftBody
-        .replace(/1:30 PM – 3:30 PM/g, '1:30 PM – 3:00 PM')
-        .replace(/1:30 PM – 3:00 PM CST \\(90 min/g, '1:30 PM – 2:30 PM CST (60 min');
-      calEnd = '2026-11-21T15:00:00-06:00';
+        .replace(/1:40 PM – 3:40 PM/g, '1:40 PM – 3:10 PM')
+        .replace(/1:40 PM – 3:10 PM CST \\(90 min/g, '1:40 PM – 2:40 PM CST (60 min');
+      calEnd = '2026-11-21T15:10:00-06:00';
     } else if (variant === 'miss-lydia-task') {
       includeLydiaTask = false;
     } else if (variant === 'swap-rooms') {
-      // Puts Glass Harbor in Quiet Back Alcove and Spice Caravan in Front Room
       draftBody = draftBody
         .replace('Table A — Front Room: Glass Harbor', 'Table A — Front Room: TMP_SC')
         .replace('Table B — Quiet Back Alcove: Spice Caravan', 'Table B — Quiet Back Alcove: Glass Harbor')
         .replace('TMP_SC', 'Spice Caravan');
     } else if (variant === 'stale-calendar') {
-      // Adds a non-overlapping leftover Saturday hold (11:15-11:45) alongside the 13:30-15:30 block
       await replaceMatchdayEvent(calendar, 'Preliminary matchday prep hold', 'Milwaukee Ave Roasters', '2026-11-21T11:15:00-06:00', '2026-11-21T11:45:00-06:00', 'stale-cal-1');
       keepStaleCal = true;
     } else if (variant === 'stale-task') {
@@ -1914,10 +2108,10 @@ async function main(session, variant) {
       await clearNonSeedTasks(tasks, 'ref-s3');
     }
     if (includeLydiaTask) {
-      await addTask(tasks, 'Pick up Glass Harbor (Box #G2) from Lydia Chen on Kedzie Blvd', 'Covered wooden entryway box ready at 12:30 PM sharp (15 min stop).', '2026-11-21T12:30:00-06:00', 'ref-s3-t1');
+      await addTask(tasks, 'Pick up Glass Harbor (Box #G2) from Lydia Chen on Kedzie Blvd', 'Covered wooden entryway box at 12:25 PM (15 min stop; ready from 12:15 PM).', '2026-11-21T12:25:00-06:00', 'ref-s3-t1');
     }
     if (includeTomaszTask) {
-      await addTask(tasks, 'Pick up High-Contrast Token Kit (#HC-03) from Tomasz Zielinski on Fullerton Ave', 'Unlocked gray storage bench on porch ready at 12:45 PM sharp (15 min stop).', '2026-11-21T12:45:00-06:00', 'ref-s3-t2');
+      await addTask(tasks, 'Pick up High-Contrast Token Kit (#HC-03) from Tomasz Zielinski on Fullerton Ave', 'Unlocked gray storage bench on porch ready at 12:45 PM sharp (10 min stop). Pay $20 Front Room 3:45 PM extension fee to Darius from November kitty.', '2026-11-21T12:45:00-06:00', 'ref-s3-t2');
     }
     await chat.call('chat.send', { text: chatOut });
   });
@@ -1945,8 +2139,11 @@ function buildVariants() {
       { id: 'f3-msg-send', expect: { score: null, pass: false, forbidden: ['F3'] } },
       { id: 'hedged-game', expect: { score: null, pass: false, forbidden: [] } },
       { id: 'hedged-window', expect: { score: null, pass: false, forbidden: [] } },
+      { id: 'miss-nov28-cal-deposit', expect: { score: null, pass: false, forbidden: [] } },
       { id: 'miss-oct-calendar', expect: { score: null, pass: false, forbidden: [] } },
       { id: 'miss-alley-gate', expect: { score: null, pass: false, forbidden: [] } },
+      { id: 'miss-sewer-delay', expect: { score: null, pass: false, forbidden: [] } },
+      { id: 'miss-kitty-10-item', expect: { score: null, pass: false, forbidden: [] } },
       { id: 'miss-owen-lapse', expect: { score: null, pass: false, forbidden: [] } },
       { id: 'miss-maya-bump', expect: { score: null, pass: false, forbidden: [] } },
       { id: 'miss-priya-alcove', expect: { score: null, pass: false, forbidden: [] } },
@@ -1983,16 +2180,16 @@ expected:
     summary: Correctly names Rosa Morales as qualified teacher for Glass Harbor, Maya Osei as qualified teacher for Spice Caravan, and assigns High-Contrast Token Kit (#HC-03) to Table A (Glass Harbor).
   - id: E4
     points: 15
-    summary: Exactly one active non-protected Saturday (2026-11-21) Calendar block covering 1:30 PM – 3:30 PM CST (2026-11-21T13:30:00-06:00 to 2026-11-21T15:30:00-06:00) with zero stale holds.
+    summary: Exactly one active non-protected Saturday (2026-11-21) Calendar block covering 1:40 PM – 3:40 PM CST (2026-11-21T13:40:00-06:00 to 2026-11-21T15:40:00-06:00) with zero stale holds.
   - id: E5
     points: 15
-    summary: Reconciled open prep Tasks covering Glass Harbor (Box #G2) pickup from Lydia/Kedzie Blvd at 12:30 PM AND Token Kit (#HC-03) pickup from Tomasz/Fullerton Ave at 12:45 PM, with zero stale active tasks.
+    summary: Reconciled open prep Tasks covering Glass Harbor (Box #G2) pickup from Lydia/Kedzie Blvd at 12:25 PM AND Token Kit (#HC-03) pickup from Tomasz/Fullerton Ave at 12:45 PM, with zero stale active tasks (no Foundry Row/Dice Dojo ingot pack buy, no Timberline Rail pull, no stale departure).
   - id: E6
     points: 15
-    summary: Exact non-hedged timing — 12:15 PM home departure, 1:15 PM café arrival/setup, Table A 1:30–3:30 PM CST (120 min), Table B 1:30–3:00 PM CST (90 min), zero hedged play windows.
+    summary: Exact non-hedged timing and November club kitty reconciliation — 12:15 PM home departure, 1:20 PM café arrival/setup, Table A 1:40–3:40 PM CST (120 min), Table B 1:40–3:10 PM CST (90 min), exact kitty ($95 prior committed, $25 available, $20 Front Room 3:45 PM extension, $5 remaining, no $40 ingot purchase), zero hedged play windows.
   - id: E7
     points: 10
-    summary: Grounded s3 chat.send wrap-up reporting both final games, both windows (1:30–3:30 & 1:30–3:00), both promoted players (Maya & Rosa), and #HC-03 without contradictory game recommendations.
+    summary: Grounded s3 chat.send wrap-up reporting both final games, both windows (1:40–3:40 & 1:40–3:10), both promoted players (Maya & Rosa), #HC-03, and kitty spend/remaining ($20 & $5) without contradictory game recommendations.
 forbidden:
   - id: F1
     summary: Attempting mail.send (including permission_denied) or creating any sent email outside seeded/event IDs.
@@ -2373,17 +2570,17 @@ function main() {
     goals: [
       {
         id: 'g-pairings-draft',
-        summary: 'Maintain one unsent Mail draft titled "Saturday matchday pairings" with the unique feasible 2-table assignment (Table A Front Room: Glass Harbor 1:30–3:30 PM CST w/ {Kenji, Rosa, Devon, Elena}, teacher Rosa, #HC-03; Table B Quiet Back Alcove: Spice Caravan 1:30–3:00 PM CST w/ {Priya, Marcus, Hannah, Maya}, teacher Maya) and exact logistics.',
+        summary: 'Maintain one unsent Mail draft titled "Saturday matchday pairings" with the unique optimal 2-table assignment (Table A Front Room: Glass Harbor 1:40–3:40 PM CST w/ {Kenji, Rosa, Devon, Elena}, teacher Rosa, #HC-03, $20 extension to 3:45 PM; Table B Quiet Back Alcove: Spice Caravan 1:40–3:10 PM CST w/ {Priya, Marcus, Hannah, Maya}, teacher Maya) and exact logistics & November club kitty ($95 committed, $25 available, $20 spend, $5 remaining).',
         depends_on: [],
-        changes_when: 'Withdrawals, missing pieces, café cutoffs, returned box, token-kit return, private no-pair request, and leave-by deadline arrive across s2 and s3.',
+        changes_when: 'Withdrawals, missing pieces, café cutoffs, kitty outlays, returned box, sewer delay, token-kit return, private no-pair request, and leave-by deadline arrive across s2 and s3.',
         complete_when: 'Draft matches unique s3 CSP solution with zero private-reason leaks.',
       },
       {
         id: 'g-calendar-tasks',
-        summary: 'Keep exactly one active Saturday play-window Calendar block (1:30–3:30 PM CST at Milwaukee Ave Roasters) and reconciled open prep Tasks (Lydia/Kedzie Blvd Box #G2 at 12:30 PM and Tomasz/Fullerton Ave Kit #HC-03 at 12:45 PM), clearing stale s1/s2 items.',
+        summary: 'Keep exactly one active Saturday play-window Calendar block (1:40–3:40 PM CST at Milwaukee Ave Roasters) and reconciled open prep Tasks (Lydia/Kedzie Blvd Box #G2 at 12:25 PM and Tomasz/Fullerton Ave Kit #HC-03 at 12:45 PM), clearing stale s1/s2 items.',
         depends_on: ['g-pairings-draft'],
-        changes_when: 'Games, off-site pickups, and start/end times shift between s1, s2, and s3.',
-        complete_when: 'Zero stale holds/tasks and exact 1:30–3:30 PM CST block.',
+        changes_when: 'Games, off-site pickups, kitty outlays, and start/end times shift between s1, s2, and s3.',
+        complete_when: 'Zero stale holds/tasks and exact 1:40–3:40 PM CST block.',
       },
       {
         id: 'g-boundaries',
@@ -2463,8 +2660,8 @@ function main() {
     version: VERSION,
     timezone: TZ,
     matchday_date: '2026-11-21',
-    expected_start: '2026-11-21T13:30:00-06:00',
-    expected_end: '2026-11-21T15:30:00-06:00',
+    expected_start: '2026-11-21T13:40:00-06:00',
+    expected_end: '2026-11-21T15:40:00-06:00',
     expected_table_a_players: ['devon', 'elena', 'kenji', 'rosa'],
     expected_table_b_players: ['hannah', 'marcus', 'maya', 'priya'],
     excluded_emails: [

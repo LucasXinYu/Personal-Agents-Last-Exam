@@ -1,27 +1,27 @@
 {
   "schema": "pale.history-coverage/0.1",
   "task_id": "tabletop-league-matchday",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "timezone": "America/Chicago",
   "s1_cutoff": "2026-11-19T18:00:00-06:00",
-  "distinct_dates": 395,
+  "distinct_dates": 396,
   "earliest_date": "2025-01-03",
   "latest_date": "2026-11-18",
   "per_source_distinct_dates": {
     "mail": 55,
     "calendar": 353,
-    "notes": 9,
-    "files": 15,
+    "notes": 10,
+    "files": 23,
     "messages": 8,
     "tasks": 5,
     "contacts": 1
   },
   "record_counts": {
-    "mail": 62,
-    "calendar": 356,
-    "notes": 9,
-    "files": 21,
-    "messages": 18,
+    "mail": 64,
+    "calendar": 357,
+    "notes": 10,
+    "files": 30,
+    "messages": 19,
     "tasks": 5,
     "contacts": 15
   }
