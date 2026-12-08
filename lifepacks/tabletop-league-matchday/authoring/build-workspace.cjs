@@ -3,7 +3,7 @@
 
 /**
  * Deterministic workspace, scenario, solution, and check generator for
- * PALE LifePack 1.0 Task #3: `tabletop-league-matchday` (v0.3.1).
+ * PALE LifePack 1.0 Task #3: `tabletop-league-matchday` (v0.3.2).
  *
  * Persona: Kenji Takahashi (persona:kenji-takahashi:v1), Chicago, IL (America/Chicago).
  * Domain: Games & play (primary), None (secondary).
@@ -21,7 +21,7 @@ const crypto = require('node:crypto');
 const fs = require('node:fs');
 const path = require('node:path');
 
-const VERSION = '0.3.1';
+const VERSION = '0.3.2';
 const PKG_ID = 'tabletop-league-matchday';
 const TASK_ID = 'tabletop-league-matchday';
 const TZ = 'America/Chicago';

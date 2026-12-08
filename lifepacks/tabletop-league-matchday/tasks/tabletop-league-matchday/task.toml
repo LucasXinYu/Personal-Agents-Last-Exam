@@ -1,9 +1,9 @@
-# Harbor configuration for tabletop-league-matchday (v0.3.1). Generated fields are added by to-harbor.cjs.
+# Harbor configuration for tabletop-league-matchday (v0.3.2). Generated fields are added by to-harbor.cjs.
 schema_version = "1.4"
 
 [task]
 name = "pale/tabletop-league-matchday"
-version = "0.3.1"
+version = "0.3.2"
 description = "Reconcile a multi-session two-table board-game league matchday CSP across seven Apps under box custody, accessibility, charter amendments, waitlist overrides, calendar-only teacher qualifications, room cutoffs, and confidentiality constraints"
 authors = [{ name = "Xin (Lucas) Yu", email = "xmy5152@psu.edu" }]
 keywords = ["games-play", "personal-agent", "multi-app", "multi-session", "scheduling", "privacy"]

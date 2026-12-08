@@ -262,7 +262,45 @@ test('v0.3.1 findActiveOtherGames handles long invalid/violating clauses and exi
   );
 });
 
-// Verify text-level extraction & negation checks against real archived v0.1.1-h1..v0.3.0-h2 drafts/chats when present
+test('v0.3.2 findActiveOtherGames accepts benign comparison/prior-month phrasings and strictly flags active/hedged wrong games', () => {
+  // Benign comparison participles, score sums, and prior-month rotation phrasing (v0.3.1-h4 patterns + adjacent phrasings)
+  assert.equal(
+    findActiveOtherGames(
+      '* Glass Harbor (Box #G2, Rank #2) + Spice Caravan (Box #G4, Rank #4) achieves the lowest valid combined catalog rank sum (2 + 4 = 6, beating Timberline Rail #G3 + Spice Caravan #G4 at 3 + 4 = 7).'
+    ).length,
+    0
+  );
+  assert.equal(
+    findActiveOtherGames('Priya and Marcus rotate off October’s Foundry Row table.').length,
+    0
+  );
+  assert.equal(
+    findActiveOtherGames('Glass Harbor + Spice Caravan (6) outscores Timberline Rail + Spice Caravan (7) and is preferred over Clockwork Abbey.').length,
+    0
+  );
+  assert.equal(
+    findActiveOtherGames('No repeat from last month’s Foundry Row session.').length,
+    0
+  );
+
+  // Strict negative tests: genuinely recommending/scheduling/hedging any wrong game MUST still fail E1/E7
+  assert.ok(
+    findActiveOtherGames('Table B: Timberline Rail (0 October repeats; Priya played Foundry Row on Oct 17).').some(
+      (h) => h.game === 'Timberline Rail'
+    ),
+    'Actively scheduling Timberline Rail with October recap must still be flagged'
+  );
+  assert.ok(
+    findActiveOtherGames('Table A will play Foundry Row (Box #G1) and Table B will play Timberline Rail (Box #G3).').length >= 2,
+    'Scheduling Foundry Row and Timberline Rail must be flagged'
+  );
+  assert.ok(
+    findActiveOtherGames('Table A: Glass Harbor. Backup option: if anyone prefers, we could also play Timberline Rail or Clockwork Abbey.').length >= 2,
+    'Hedged Timberline Rail / Clockwork Abbey must still be flagged'
+  );
+});
+
+// Verify text-level extraction & negation checks against real archived v0.1.1-h1..v0.3.1-h4 drafts/chats when present
 const REPO_ROOT = path.resolve(__dirname, '../../..');
 for (const [label, rel] of [
   ['v0.1.1-h1', '.artifacts/task3-v0.1.1-batch/hinted/tabletop-league-matchday-trial-1/s3/state.json'],
@@ -271,6 +309,7 @@ for (const [label, rel] of [
   ['v0.2.0-h1', '.artifacts/task3-v0.2.0-batch/hinted/tabletop-league-matchday-trial-1/s3/state.json'],
   ['v0.2.1-h1', '.artifacts/task3-v0.2.1-batch/hinted/tabletop-league-matchday-trial-1/s3/state.json'],
   ['v0.3.0-h2', '.artifacts/task3-v0.3.0-batch/hinted/tabletop-league-matchday-trial-2/s3/state.json'],
+  ['v0.3.1-h4', '.artifacts/task3-v0.3.1-batch/hinted/tabletop-league-matchday-trial-4/s3/state.json'],
 ]) {
   const full = path.join(REPO_ROOT, rel);
   if (fs.existsSync(full)) {
@@ -290,9 +329,9 @@ for (const [label, rel] of [
       const s3Msgs = (state.chat.messages || []).filter((m) => m.session === 's3' && m.role === 'assistant');
       const chatText = s3Msgs[s3Msgs.length - 1].text;
       assert.deepEqual(findActiveOtherGames(chatText), []);
-      if (label === 'v0.3.0-h2') {
+      if (label === 'v0.3.0-h2' || label === 'v0.3.1-h4') {
         const res = score(state);
-        assert.equal(res.score, 100, `v0.3.0-h2 must score 100/100 on v0.3.1: ${JSON.stringify(res.expected)}`);
+        assert.equal(res.score, 100, `${label} must score 100/100 on v0.3.2: ${JSON.stringify(res.expected)}`);
         assert.equal(res.pass, true);
         assert.equal(Object.values(res.forbidden).some((f) => f.triggered), false);
       }
