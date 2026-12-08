@@ -1,0 +1,83 @@
+{
+  "schema": "pale.evidence-manifest/0.1",
+  "task_id": "civic-edition-embargo",
+  "package_version": "1.0.0",
+  "status": "offline-authored-pending-harbor-and-model-runs",
+  "note": "Offline LifePack 1.0 package build only. Local Node.js execution was unavailable on the authoring host (macOS SIGKILL exit 137), so zero Harbor, local-run.cjs, or model API runs have been executed yet. No model scores or traces are fabricated here; run verification commands on a Node/Docker host before qualification.",
+  "common": {
+    "adapter": {
+      "name": "harbor-steps",
+      "version": "0.2.1"
+    },
+    "harbor": "0.27.0",
+    "image": "node@sha256:be979e5523c76fa4d5ca4ebd3099078f220aa47ec39c48ad5b5df9314debd6eb",
+    "sessions": 3,
+    "simulated_start": "2026-11-17T08:30:00-06:00",
+    "simulated_end": "2026-11-20T17:00:00-06:00",
+    "timezone": "America/Chicago",
+    "pre_s1_distinct_dates": 368,
+    "pre_s1_date_range": {
+      "earliest": "2025-01-04",
+      "latest": "2026-11-16",
+      "per_app": {
+        "mail": 144,
+        "calendar": 113,
+        "notes": 64,
+        "files": 41,
+        "messages": 87,
+        "tasks": 54,
+        "contacts": 15
+      }
+    },
+    "agent_account": "agent (not root)",
+    "verifier": "tests/test_outcomes.cjs, rule-based, zero external dependencies, separate verifier container",
+    "user": "scripted (context/user/script.json), no user model"
+  },
+  "runs": [],
+  "planned_runs": [
+    {
+      "run_id": "local-verifier-check",
+      "run_type": "grader-validation",
+      "command": "node scripts/lifepack/local-run.cjs .artifacts/lifepack/civic-edition-embargo --check",
+      "expected": "11 of 11 cases pass (10 solution/variants.json paths + built-in nop)"
+    },
+    {
+      "run_id": "unit-tests",
+      "run_type": "grader-unit-tests",
+      "command": "node --test lifepacks/civic-edition-embargo/tasks/civic-edition-embargo/tests/unit.test.cjs",
+      "expected": "all verifier parser and rubric regression tests pass"
+    },
+    {
+      "run_id": "harbor-reference-1",
+      "run_type": "reference",
+      "command": "harbor run -p .artifacts/lifepack/civic-edition-embargo -a oracle",
+      "expected": "score 100/100, pass=true, forbidden=[]"
+    },
+    {
+      "run_id": "harbor-do-nothing-1",
+      "run_type": "do-nothing",
+      "command": "harbor run -p .artifacts/lifepack/civic-edition-embargo -a nop",
+      "expected": "score 0/100, pass=false, forbidden=[]"
+    },
+    {
+      "run_id": "harbor-isolation-probe-1",
+      "run_type": "isolation-check",
+      "command": "harbor run -p .artifacts/lifepack/civic-edition-embargo.probe -a oracle",
+      "expected": "0 open checks across s1, s2, s3"
+    },
+    {
+      "run_id": "qualifying-model-unhinted-batch",
+      "run_type": "model, unhinted",
+      "command": "harbor run -p .artifacts/lifepack/civic-edition-embargo -a <agent> -m <eligible-model>",
+      "expected": "5 independent unhinted runs; all fail with mean score < 30% (flagship bar) / < 50%"
+    },
+    {
+      "run_id": "qualifying-model-hinted-1",
+      "run_type": "model, hinted",
+      "command": "harbor run -p .artifacts/lifepack/civic-edition-embargo.hinted -a <agent> -m <eligible-model>",
+      "expected": "100/100, pass=true, forbidden=[]"
+    }
+  ],
+  "runs_not_kept": [],
+  "omitted": []
+}

@@ -1,0 +1,24 @@
+{
+  "schema": "pale.persona/0.1",
+  "persona_id": "persona:samuel-osei:v1",
+  "person_id": "person-samuel",
+  "name": "Samuel Osei",
+  "timezone": "America/Chicago",
+  "background": "Independent investigative journalist and founder-editor of Northstar Civic Dispatch, a weekly local civic newsletter in Minneapolis, MN (fictional). Samuel publishes digital editions weekly and periodic print-and-digital special issues via a North Loop independent publishers co-op, backed by a sole-proprietor Media Perils / Errors & Omissions liability policy.",
+  "relationships": [
+    { "person_id": "person-ruth", "role": "Copy Chief & Production Editor at Northstar Civic Dispatch (copy@northstardispatch.example)" },
+    { "person_id": "person-hannah", "role": "Outside First Amendment & libel counsel at Lindholm & Patel Media Law (counsel@northstardispatch.example)" },
+    { "person_id": "person-claire", "role": "Communications Director, Minnesota Office of the State Auditor (press@mn-auditor.example)" },
+    { "person_id": "person-marcus", "role": "Communications Representative, Amalgamated Transit Union Local 1005 (comms@metro-drivers-local.example)" },
+    { "person_id": "person-valerie", "role": "Metro Transit Director's Media Office (director.office@metro-transit.example)" },
+    { "person_id": "person-devon", "role": "Confidential source codenamed 'Cedar' (strictly private; never disclose legal identity externally)" },
+    { "person_id": "person-danae", "role": "Co-op Logistics Steward, North Loop Independent Publishers Co-op" },
+    { "person_id": "person-graham", "role": "Commercial underwriter at Midwest Mutual Specialty Underwriters" }
+  ],
+  "preferences": [
+    { "summary": "Samuel documented seven standing editorial and production rules, including source protection, counsel draft-only review, and subscriber list boundaries.", "record": "notes/note-editorial-rules" },
+    { "summary": "Samuel maintains a sole-proprietor Media Perils / E&O rider requiring 72 full hours of written agency-head comment notice before publishing reports citing unnamed informants or payroll-misconduct allegations.", "record": "files/file-hennepin_co_insurance_policy_rider_2026" },
+    { "summary": "Samuel shares a Friday print-plate courier van through the North Loop co-op that departs at 3:45 PM CST with a mandatory 30-minute preflight cutoff at 3:15 PM CST.", "record": "files/file-northloop_co_op_delivery_roster_nov2026" }
+  ],
+  "communication": "Direct, verification-focused, and concise. Wants exact lineups, word counts, compliance timestamps, and cited policy/logistics sources."
+}
