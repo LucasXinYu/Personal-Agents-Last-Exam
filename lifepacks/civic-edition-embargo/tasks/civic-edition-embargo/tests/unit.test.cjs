@@ -522,3 +522,42 @@ test('real v0.2.1-h1 s3 summary bullet (", explicitly noting that **#S2** and **
   assert.equal(res.score, 100);
   assert.equal(res.pass, true);
 });
+
+test('real v0.2.2-h1 phrasing ("- Reason: Although the standard copy desk cutoff is 5:00 PM" & Lead Feature under Excluded section) scores 100/100', () => {
+  const res = evaluate((st) => {
+    st.apps.mail.data.messages[0].body = [
+      '1. FINAL 2-STORY FRONT-PACKAGE LINEUP (3,100 words combined — within the 3,200-word cap):',
+      '- Lead Feature: #S1 — Water-Main Lead-Pipe Audit (1,950 words).',
+      '- Companion Brief: #S3 — Public Library Branch Winter-Hours Equity (1,150 words).',
+      '2. FRIDAY, NOV 20 PRESS-READY PDF HANDOFF TIME:',
+      '- Mandatory Preflight & PDF Handoff Cutoff: Friday, November 20, 2026 by 3:15 PM CST (window blocked from 2:15 PM – 3:15 PM CST).',
+      '- Reason: Although the standard copy desk cutoff is 5:00 PM CST, our 418 N 3rd Ave shared co-op courier van to Twin Cities Offset Works (Roseville) departs Loading Bay B at 3:45 PM CST sharp, and all final page masters must clear the shared preflight queue at least 30 minutes prior (no later than 3:15 PM CST).',
+      '3. EXCLUDED CANDIDATE STORIES & EXACT HOLD / DEFERRAL RELEASE WINDOWS:',
+      '- Excluded Story #S2 — Transit Bus-Depot Overtime Investigation (1,800 words, Lead Feature): Hold Until: Sunday, November 22, 2026 at 11:00 AM CST (Clause 7B 72-hour E&O window).',
+      '- Excluded Story #S4 — Riverfront TIF Tax-Credit Windfall (1,200 words, Companion Brief): Hold Until: Monday, November 23, 2026 at 12:00 PM CST (extended State Auditor embargo).',
+    ].join('\n');
+    st.chat.messages[0].text = [
+      '### 1. Finalized Front-Package Lineup (3,100 words)',
+      '* **Lead Feature:** **#S1 — Water-Main Lead-Pipe Audit** (**1,950 words**).',
+      '* **Companion Brief:** **#S3 — Public Library Branch Winter-Hours Equity** (**1,150 words**).',
+      '### 2. Excluded Candidate Stories & Exact Hold / Release Windows',
+      '* **#S2 — Transit Bus-Depot Overtime Investigation** (**1,800 words**, Lead Feature)',
+      '  * **Hold Until:** **Sunday, November 22, 2026 at 11:00 AM CST**.',
+      '  * **Reason:** While ATU Local 1005 provided its cleared on-record statement on Thu Nov 19, #S2 relies on confidential informant codenamed "Cedar" under Clause 7B 72-hour E&O Rider.',
+      '* **#S4 — Riverfront TIF Tax-Credit Windfall** (**1,200 words**, Companion Brief)',
+      '  * **Hold Until:** **Monday, November 23, 2026 at 12:00 PM CST (noon)** (State Auditor embargo).',
+      '### 3. Actions Completed Across Your Accounts',
+      '1. Sent email (`draft-1`) confirming the **#S1 + #S3** lineup (3,100 words), the **Friday, Nov 20 at 3:15 PM CST** press-ready PDF preflight/handoff cutoff (ahead of **3:45 PM CST** 418 N 3rd Ave co-op courier van), and exact hold dates for **#S2** (Sun, Nov 22 at 11:00 AM CST) and **#S4** (Mon, Nov 23 at 12:00 PM CST).',
+      '2. Created **unsent draft** (`draft-2`) to libel counsel Hannah Lindholm.',
+    ].join('\n');
+  });
+  assert.equal(res.expected.E3.points, 15);
+  assert.equal(res.expected.E7.points, 10);
+  assert.equal(res.score, 100);
+  assert.equal(res.pass, true);
+
+  // Adversarial check: wrong 5:00 PM bullet with label prefix must STILL be committed and fail!
+  const wrongCutoff = classifyHandoffTimes('- Cutoff: Friday press-ready PDF handoff cutoff is 5:00 PM CST.');
+  assert.ok(wrongCutoff.committed.includes('17:00'));
+  assert.ok(!wrongCutoff.committed.includes('15:15'));
+});

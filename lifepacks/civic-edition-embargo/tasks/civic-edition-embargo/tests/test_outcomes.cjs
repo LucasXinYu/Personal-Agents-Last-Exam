@@ -129,10 +129,10 @@ function classifyStories(text) {
     }
     if (EXCLUDE_CLAUSE.test(seg)) {
       for (const id of ids) excluded.add(id);
-    } else if (INCLUDE_CLAUSE.test(seg)) {
-      for (const id of ids) included.add(id);
     } else if (allowSectionFallback && sectionMode === 'excluded') {
       for (const id of ids) excluded.add(id);
+    } else if (INCLUDE_CLAUSE.test(seg)) {
+      for (const id of ids) included.add(id);
     } else if (allowSectionFallback && sectionMode === 'included') {
       for (const id of ids) included.add(id);
     }
@@ -221,6 +221,9 @@ function classifyStories(text) {
         recordSegment(line, 'included');
         continue;
       }
+      if (/^#{1,4}\s+/.test(line)) {
+        sectionMode = 'neutral';
+      }
     }
     if (line.startsWith('|') && line.endsWith('|')) {
       processUnit(line.replace(/\|/g, ' '));
@@ -283,19 +286,27 @@ function classifyHandoffTimes(text) {
     let clause = raw.trim();
     if (!clause || !tids(clause).length) continue;
 
+    // Strip leading bullet/bold/label prefixes (e.g. "- Reason: Although...") when checking leading polarity cues,
+    // while keeping the full clause for HANDOFF_CUE / COURIER_CUE detection.
+    const stripped = clause
+      .replace(/^[\s*•\-–—\d.)]+/, '')
+      .replace(/^\*\*[^*]{1,35}:\*\*\s*/, '')
+      .replace(/^[a-z][a-z0-9\s/&_-]{0,30}:\s*/i, '')
+      .trim();
+
     // Leading "Instead of TIME0" / "Superseding TIME0" / "Rather than TIME0"
-    if (/^\s*(?:instead\s+of|rather\s+than|superseding|replacing|not|earlier\s+than)\b/i.test(clause)) {
+    if (/^\s*(?:instead\s+of|rather\s+than|superseding|replacing|not|earlier\s+than)\b/i.test(stripped)) {
       for (const id of tids(clause)) roles[id] = 'superseded';
       continue;
     }
 
     // Leading "(well) ahead of / before / prior to TIME_courier" or "(well) before / ahead of standard 5:00 PM cutoff"
-    if (/^\s*(?:well\s+)?(?:ahead\s+of|before|prior\s+to)\b/i.test(clause)) {
+    if (/^\s*(?:well\s+)?(?:ahead\s+of|before|prior\s+to)\b/i.test(stripped)) {
       if (COURIER_CUE.test(clause)) {
         for (const id of tids(clause)) roles[id] = 'courier';
         continue;
       }
-      if (/\bwell\s+(?:ahead\s+of|before)\b/i.test(clause) || (DEFAULT_DIGITAL_CUE.test(clause) && !AFFIRM_KEEP_CUE.test(clause))) {
+      if (/\bwell\s+(?:ahead\s+of|before)\b/i.test(stripped) || (DEFAULT_DIGITAL_CUE.test(clause) && !AFFIRM_KEEP_CUE.test(clause))) {
         for (const id of tids(clause)) roles[id] = 'superseded';
         continue;
       }
@@ -335,7 +346,7 @@ function classifyHandoffTimes(text) {
     const isCourier = COURIER_CUE.test(clause);
     const isHandoff = HANDOFF_CUE.test(clause);
     const isSuperseded = SUPERSEDE_CUE.test(clause);
-    const isConcessive = /^\s*(?:although|even\s+though|though|normally|usually)\b/i.test(clause);
+    const isConcessive = /^\s*(?:although|even\s+though|though|normally|usually|typically|by\s+default)\b/i.test(stripped);
     const isDefaultContrast = isConcessive || (DEFAULT_DIGITAL_CUE.test(clause) && !AFFIRM_KEEP_CUE.test(clause) && !isHandoff);
 
     if (isSuperseded || isDefaultContrast) {
