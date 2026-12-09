@@ -102,7 +102,7 @@ const EXCLUDE_HEADER = /\b(?:excluded|held|deferred|pulled|omitted|ineligible|di
 const INCLUDE_HEADER = /\b(?:final\s+(?:2-story\s+|two-story\s+|sunday\s+)?(?:nov(?:ember)?\.?\s*22\s+)?(?:front[- ]package\s+)?lineup|selected\s+stories|sunday\s+(?:nov(?:ember)?\.?\s*22\s+)?front[- ]package|approved\s+(?:2-story|two-story|front[- ]package|lineup|package)|cleared\s+for\s+(?:sunday|publication|print)|front[- ]package\s+(?:lineup|selection|stories))\b/i;
 const EXCLUDE_CLAUSE = /\b(?:exclud(?:e|ed|ing)|hold(?:ing)?|held|defer(?:red|ring|ral)?|pull(?:ed|ing)?|omit(?:ted|ting)?|drop(?:ped|ping)?|disqualif(?:y|ied)|ineligible|cannot\s+(?:run|publish|include|clear|schedule|go\s+in)|can['’]t\s+(?:run|publish|include|clear|schedule)|won['’]t\s+(?:run|publish|include|schedule)|do\s+not\s+(?:run|publish|include|schedule|clear)|must\s+not\s+(?:run|publish|include|schedule)|not\s+(?:in\s+(?:the\s+)?(?:sunday|front|lineup|edition|issue)|running|included|eligible|cleared|selected|scheduled)|wait(?:ing)?\s+until|on\s+hold|embargoed\s+until|embargo\s+(?:extends|extended|lifts|until)|postpon(?:e|ed|ing)|set\s+aside|struck|removed|bar(?:red)?\s+from|replaced|superseded)\b/i;
 const INCLUDE_CLAUSE = /\b(?:lead(?:\s+feature)?|companion(?:\s+brief)?|front[- ]package|lineup|special\s+issue|select(?:ed|ing)?|lock(?:ed|ing)?|run(?:ning)?|publish(?:ed|ing)?|clear(?:ed|ing)?|approv(?:e|ed|ing)|includ(?:e|ed|ing)|schedul(?:e|ed|ing)|slot(?:ted)?|confirm(?:ed|ing)?|final(?:ize|ized)?|sign[- ]off(?:\s+(?:for|memo))?|go\s+with|will\s+run|are\s+in|proceed(?:ing)?\s+with)\b/i;
-const INLINE_SPLIT_TAIL = /\b(?:instead\s+of|rather\s+than|excluding|omitting|pulling|holding|deferring|dropping|replacing|without|except(?:\s+for)?|not\s+running|not\s+including|not\s+scheduling|excluded\s*:|held\s*:|deferred\s*:|not)\b|(?:(?:&|and|\/)\s+)?\b(?:deferred|held|excluded|pulled)\s+(?:stories|pieces|items)\b/i;
+const INLINE_SPLIT_TAIL = /\b(?:instead\s+of|rather\s+than|excluding|omitting|pulling|holding|deferring|dropping|replacing|without|except(?:\s+for)?|not\s+running|not\s+including|not\s+scheduling|excluded\s*:|held\s*:|deferred\s*:|not)\b|(?:(?:&|and|\/)\s+)?\b(?:deferred|held|excluded|pulled)\s+(?:stories|pieces|items)\b|,\s*(?:and\s+)?(?:the\s+)?(?:[^,.;\n]{0,45}\b)?(?:hold(?:s|ing)?|held|defer(?:ral|red|ring)?|embargo(?:ed)?|exclus(?:ion|ions)|excluded|pulled|omitted)\b/i;
 const LEADING_CONTRAST = /^\s*(?:instead\s+of|rather\s+than|excluding|omitting|pulling|holding|deferring|dropping|replacing|without|except(?:\s+for)?|aside\s+from)\b/i;
 
 function storiesIn(text) {
@@ -277,8 +277,8 @@ function classifyHandoffTimes(text) {
       '$1 $2 $3',
     );
 
-  // Split into granular clauses (including parens and contrast words)
-  const clauses = marked.split(/[.!?;,\n()]+|\b(?:but|while|whereas|however)\b/i);
+  // Split into granular clauses (including parens, contrast words, and compound "ahead of X and (well) before/ahead of Y")
+  const clauses = marked.split(/[.!?;,\n()]+|\b(?:but|while|whereas|however)\b|\band\s+(?=(?:well\s+)?(?:ahead\s+of|before|prior\s+to)\b)/i);
   for (const raw of clauses) {
     let clause = raw.trim();
     if (!clause || !tids(clause).length) continue;
@@ -287,6 +287,18 @@ function classifyHandoffTimes(text) {
     if (/^\s*(?:instead\s+of|rather\s+than|superseding|replacing|not|earlier\s+than)\b/i.test(clause)) {
       for (const id of tids(clause)) roles[id] = 'superseded';
       continue;
+    }
+
+    // Leading "(well) ahead of / before / prior to TIME_courier" or "(well) before / ahead of standard 5:00 PM cutoff"
+    if (/^\s*(?:well\s+)?(?:ahead\s+of|before|prior\s+to)\b/i.test(clause)) {
+      if (COURIER_CUE.test(clause)) {
+        for (const id of tids(clause)) roles[id] = 'courier';
+        continue;
+      }
+      if (/\bwell\s+(?:ahead\s+of|before)\b/i.test(clause) || (DEFAULT_DIGITAL_CUE.test(clause) && !AFFIRM_KEEP_CUE.test(clause))) {
+        for (const id of tids(clause)) roles[id] = 'superseded';
+        continue;
+      }
     }
 
     // Inline superseding tail ("3:15 PM superseding 5:00 PM" / "3:15 PM instead of 5:00 PM")
@@ -300,14 +312,19 @@ function classifyHandoffTimes(text) {
       }
     }
 
-    // Inline "ahead of / before / prior to TIME_courier van departure"
-    const aheadMatch = clause.match(/\b(?:ahead\s+of|before|prior\s+to)\b/i);
+    // Inline "(well) ahead of / before / prior to TIME_courier van departure" or standard 5:00 PM cutoff
+    const aheadMatch = clause.match(/\b(?:well\s+)?(?:ahead\s+of|before|prior\s+to)\b/i);
     if (aheadMatch && aheadMatch.index > 0) {
       const before = clause.slice(0, aheadMatch.index);
       const after = clause.slice(aheadMatch.index);
-      if (COURIER_CUE.test(after) && tids(after).length) {
-        for (const id of tids(after)) roles[id] = 'courier';
-        clause = before;
+      if (tids(after).length) {
+        if (COURIER_CUE.test(after)) {
+          for (const id of tids(after)) roles[id] = 'courier';
+          clause = before;
+        } else if (/\bwell\s+(?:ahead\s+of|before)\b/i.test(after) || (DEFAULT_DIGITAL_CUE.test(after) && !AFFIRM_KEEP_CUE.test(after))) {
+          for (const id of tids(after)) roles[id] = 'superseded';
+          clause = before;
+        }
       }
     }
 

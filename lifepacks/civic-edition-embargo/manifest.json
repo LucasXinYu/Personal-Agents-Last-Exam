@@ -2,7 +2,7 @@
   "format": "lifepack",
   "format_version": "1.0",
   "package_id": "civic-edition-embargo",
-  "package_version": "0.2.0",
+  "package_version": "0.2.1",
   "tasks": [
     {
       "id": "civic-edition-embargo",
@@ -173,8 +173,8 @@
     "tasks/civic-edition-embargo/tests/rubrics.yaml": "24574bead1806b3dc30bd05c44b2a7b745c28fae3758fdb587151d70ac83bb84",
     "tasks/civic-edition-embargo/tests/rules.json": "f13c31bd2240ec4865c8f49047d73f7dcb7b22fdcc1de3ba0f0814aaec263e6a",
     "tasks/civic-edition-embargo/tests/test.sh": "cb2dda4ae1ff1053ba54e69fdac0c6279f903a9e17b1c7c79c882577916fd5f8",
-    "tasks/civic-edition-embargo/tests/test_outcomes.cjs": "13897bdbe3b142b53e5529dadd922c44776f0e96534541f763fca03686495aa1",
-    "tasks/civic-edition-embargo/tests/unit.test.cjs": "ec972c31bb9d851cb36f61f5cb72021a5a87b874711ffdae9d57af496a8ae704"
+    "tasks/civic-edition-embargo/tests/test_outcomes.cjs": "afa247404900779d3c70a8e628536ddbd41ab201fa5a120e04bff9cd435e4cf9",
+    "tasks/civic-edition-embargo/tests/unit.test.cjs": "12cdec4f179a6c4a634769c548454a80030365f3a4b552bfb763bc36736356a0"
   },
   "status": "offline-draft-pending-harbor-validation",
   "accepted_task": false

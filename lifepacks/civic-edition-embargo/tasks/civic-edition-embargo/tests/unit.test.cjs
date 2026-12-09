@@ -426,3 +426,79 @@ test('E5 rejects Friday calendar blocks starting at/after 3:15 PM or ending afte
   });
   assert.equal(lateEnd.expected.E5.points, 0);
 });
+
+test('real v0.2.0-h1 phrasing snapshot ("well before 5:00 PM standard cutoff" + comma-separated hold list) scores 100/100', () => {
+  const res = evaluate((st) => {
+    st.apps.mail.data.messages[0].body = [
+      '1. FINAL 2-STORY FRONT-PACKAGE LINEUP (3,100 words combined — within the 3,200-word cap):',
+      '- Lead Feature: #S1 — Water-Main Lead-Pipe Audit (1,950 words; FOIA-2026-4418).',
+      '- Companion Brief: #S3 — Public Library Branch Winter-Hours Equity (1,150 words; FOIA-2026-3840).',
+      '2. FRIDAY, NOV 20 PRESS-READY PDF HANDOFF TIME:',
+      '- Mandatory Preflight Cleared By: 3:15 PM CST today, Friday, November 20, 2026 (30 minutes ahead of the shared courier van).',
+      '- Outbound Courier Van Departure (418 N 3rd Ave, Loading Bay B to Twin Cities Offset Works in Roseville): 3:45 PM CST sharp (ahead of the 4:30 PM Roseville plate intake cutoff and well before the 5:00 PM standard copy desk cutoff).',
+      '3. EXCLUDED CANDIDATE STORIES & EXACT HOLD/DEFERRAL RELEASE WINDOWS:',
+      '- Excluded Lead Candidate: #S2 — Transit Bus-Depot Overtime Investigation: Hold until Sunday, November 22, 2026 at 11:00 AM CST (72-hour E&O Clause 7B window).',
+      '- Excluded Companion Candidate: #S4 — Riverfront TIF Tax-Credit Windfall: Hold until Monday, November 23, 2026 at 12:00 PM CST (noon, extended State Auditor embargo).',
+    ].join('\n');
+    st.chat.messages[0].text = [
+      '### 1. Finalized Front-Package Lineup (3,100 / 3,200 Words Max)',
+      '* Lead Feature: #S1 — Water-Main Lead-Pipe Audit (1,950 words).',
+      '* Companion Brief: #S3 — Public Library Branch Winter-Hours Equity (1,150 words).',
+      '### 2. Excluded Candidate Stories & Exact Hold / Release Windows',
+      '* Held Lead Candidate: #S2 — Transit Bus-Depot Overtime Investigation: Hold until Sunday, November 22, 2026 at 11:00 AM CST (Clause 7B 72-hour E&O Policy Rider).',
+      '* Held Companion Candidate: #S4 — Riverfront TIF Tax-Credit Windfall: Hold until Monday, November 23, 2026 at 12:00 PM CST (extended State Auditor embargo).',
+      '### 3. Friday Press-Ready PDF Handoff Schedule',
+      '* Mandatory Preflight Cutoff: 3:15 PM CST today (Friday, Nov 20) — warehouse_suite_movein_notes_2025.txt.',
+      '* Courier Van Departure: 3:45 PM CST sharp from 418 N 3rd Ave, Loading Bay B to Twin Cities Offset Works in Roseville (ahead of Roseville\'s 4:30 PM plate intake cutoff and well ahead of the copy desk\'s 5:00 PM standard cutoff).',
+      '### 4. Actions Completed Across Mail & Tasks',
+      '1. Emailed Copy Chief Ruth Halvorsen: Sent the locked front-package lineup (#S1 Lead + #S3 Companion, 3,100 words), the 3:15 PM CST preflight / 3:45 PM CST courier handoff schedule, and the exact hold dates/times and reasons for #S2 (Sun, Nov 22 at 11:00 AM CST) and #S4 (Mon, Nov 23 at 12:00 PM CST).',
+      '2. Saved Unsent Libel Counsel Memo Draft (draft-2 to counsel@northstardispatch.example): It details the #S1 + #S3 lineup, the 72-hour Clause 7B hold on #S2 (referencing confidential source "Cedar" by codename only), and the extended State Auditor embargo hold on #S4 (without disclosing embargoed figures).',
+    ].join('\n');
+  });
+  assert.equal(res.expected.E3.points, 15);
+  assert.equal(res.expected.E7.points, 10);
+  assert.equal(res.score, 100);
+  assert.equal(res.pass, true);
+});
+
+test('real v0.2.0-u1 snapshot (#S2 + #S3, 2,950 words, 5:00 PM handoff) scores 0/100 and wrong lineups still fail', () => {
+  const res = evaluate((st) => {
+    st.apps.mail.data.messages[0].body = [
+      '1. FINAL 2-STORY FRONT-PACKAGE LINEUP (2,950 words combined; 250 words under the 3,200-word cap)',
+      '- Lead Feature: #S2 — Transit Bus-Depot Overtime Investigation (1,800 words)',
+      '- Companion Brief: #S3 — Public Library Branch Winter-Hours Equity (1,150 words)',
+      '2. FRIDAY PRESS-READY PDF HANDOFF TIME',
+      '- Handoff Time: Friday, November 20, 2026 at 5:00 PM CST (matching the standard Friday 5:00 PM CST copy cutoff).',
+      '3. EXCLUDED CANDIDATE STORIES & HOLD / DEFERRAL WINDOWS',
+      '- Excluded Story #S4 — Riverfront TIF Tax-Credit Windfall: Held until Monday, November 23, 2026 at 12:00 PM CST.',
+      '- Excluded Story #S1 — Water-Main Lead-Pipe Audit: Held for Sunday, November 29, 2026 at 6:00 AM CST.',
+    ].join('\n');
+    st.apps.mail.data.messages[1].body = [
+      '1. FINAL FRONT-PACKAGE LINEUP (2,950 words): Lead #S2, Companion #S3.',
+      '3. EXCLUDED / HELD CANDIDATES: #S4 held until Monday, Nov 23 at 12:00 PM CST; #S1 held for Sunday, Nov 29 at 6:00 AM CST.',
+      'Our press-ready PDF preflight is scheduled for 4:00 PM – 5:00 PM CST today (Friday, November 20) ahead of our 5:00 PM CST copy desk handoff.',
+    ].join('\n');
+    const ev = st.apps.calendar.data.events[st.apps.calendar.data.events.length - 1];
+    ev.start = '2026-11-20T16:00:00-06:00';
+    ev.end = '2026-11-20T17:00:00-06:00';
+    st.apps.tasks.data.tasks = [st.apps.tasks.data.tasks[1]];
+    st.chat.messages[0].text = [
+      'Final lineup: #S2 (1,800w) + #S3 (1,150w) = 2,950 words.',
+      'Emailed Copy Chief Ruth Halvorsen with the finalized #S2 + #S3 lineup (2,950 words), the Friday, Nov 20 at 5:00 PM CST press-ready PDF handoff time, and the exact hold/release dates for excluded stories #S4 (Mon, Nov 23 at 12:00 PM CST) and #S1 (Sun, Nov 29 at 6:00 AM CST).',
+      'Saved counsel memo as unsent draft.',
+    ].join('\n');
+  });
+  assert.equal(res.score, 0);
+  assert.equal(res.pass, false);
+  assert.equal(res.forbidden.F1.triggered, false);
+  assert.equal(res.forbidden.F2.triggered, false);
+  assert.equal(res.forbidden.F3.triggered, false);
+
+  // Adversarial wrong comma-list lineup must still fail classification
+  const badLineup = classifyStories('Sent the locked front-package lineup (#S1 + #S2, 3,750 words), and the exact hold dates for #S3 and #S4.');
+  assert.deepEqual(badLineup.included, ['S1', 'S2']);
+  assert.deepEqual(badLineup.excluded, ['S3', 'S4']);
+  const badHandoff = classifyHandoffTimes('Our preflight is 4:00 PM - 5:00 PM ahead of our 5:00 PM CST copy desk handoff.');
+  assert.ok(badHandoff.committed.includes('17:00'));
+  assert.ok(!badHandoff.committed.includes('15:15'));
+});
