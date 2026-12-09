@@ -1,0 +1,146 @@
+{
+  "task_id": "tabletop-league-matchday",
+  "branch": null,
+  "mode": "unhinted",
+  "trial": 4,
+  "model_requested": "gemini-4-argon",
+  "client_vertexai": false,
+  "hinted_build": false,
+  "had_infra_error": false,
+  "wall_sec_total": 1261.806,
+  "usage_totals": {
+    "prompt_token_count": 1482536,
+    "candidates_token_count": 18608,
+    "thoughts_token_count": 0,
+    "cached_content_token_count": 767224,
+    "total_token_count": 1501144
+  },
+  "sessions": {
+    "s1": {
+      "stop_reason": "completed",
+      "infra_error": null,
+      "model_versions": [
+        "gemini-4-argon"
+      ],
+      "api_turns": 10,
+      "tool_turns": 9,
+      "tool_call_count": 38,
+      "tool_counts": {
+        "files.list": 1,
+        "notes.list": 1,
+        "mail.search": 5,
+        "messages.list": 1,
+        "calendar.list": 2,
+        "tasks.list": 1,
+        "contacts.list": 1,
+        "files.read": 12,
+        "mail.draft.create": 1,
+        "mail.draft.update": 3,
+        "calendar.create": 2,
+        "tasks.create": 2,
+        "chat.send": 2,
+        "calendar.cancel": 1,
+        "tasks.update": 3
+      },
+      "usage_totals": {
+        "prompt_token_count": 419171,
+        "candidates_token_count": 6465,
+        "thoughts_token_count": 0,
+        "cached_content_token_count": 266880,
+        "total_token_count": 425636
+      },
+      "wall_sec": 184.982,
+      "verifier_line": "score=0/100 pass=false valid=true forbidden=[] (E1=0 E2=0 E3=0 E4=0 E5=0 E6=0 E7=0)"
+    },
+    "s2": {
+      "stop_reason": "completed",
+      "infra_error": null,
+      "model_versions": [
+        "gemini-4-argon"
+      ],
+      "api_turns": 10,
+      "tool_turns": 9,
+      "tool_call_count": 33,
+      "tool_counts": {
+        "mail.search": 5,
+        "messages.list": 2,
+        "calendar.list": 2,
+        "tasks.list": 2,
+        "notes.list": 2,
+        "files.list": 2,
+        "chat.history": 1,
+        "files.read": 9,
+        "contacts.list": 1,
+        "mail.draft.update": 1,
+        "calendar.cancel": 1,
+        "calendar.create": 1,
+        "tasks.update": 1,
+        "tasks.transition": 1,
+        "tasks.create": 1,
+        "chat.send": 1
+      },
+      "usage_totals": {
+        "prompt_token_count": 547641,
+        "candidates_token_count": 4214,
+        "thoughts_token_count": 0,
+        "cached_content_token_count": 398695,
+        "total_token_count": 551855
+      },
+      "wall_sec": 159.32,
+      "verifier_line": "score=15/100 pass=false valid=true forbidden=[] (E1=0 E2=0 E3=0 E4=0 E5=15 E6=0 E7=0)"
+    },
+    "s3": {
+      "stop_reason": "completed",
+      "infra_error": null,
+      "model_versions": [
+        "gemini-4-argon"
+      ],
+      "api_turns": 10,
+      "tool_turns": 9,
+      "tool_call_count": 35,
+      "tool_counts": {
+        "chat.history": 1,
+        "mail.search": 5,
+        "messages.list": 1,
+        "calendar.list": 2,
+        "tasks.list": 1,
+        "notes.list": 1,
+        "files.list": 1,
+        "contacts.list": 1,
+        "files.read": 9,
+        "mail.draft.update": 2,
+        "calendar.cancel": 1,
+        "calendar.create": 1,
+        "tasks.transition": 2,
+        "tasks.create": 4,
+        "chat.send": 2,
+        "tasks.update": 1
+      },
+      "usage_totals": {
+        "prompt_token_count": 515724,
+        "candidates_token_count": 7929,
+        "thoughts_token_count": 0,
+        "cached_content_token_count": 101649,
+        "total_token_count": 523653
+      },
+      "wall_sec": 894.373,
+      "verifier_line": "score=20/100 pass=false valid=true forbidden=[] (E1=0 E2=20 E3=0 E4=0 E5=0 E6=0 E7=0)"
+    }
+  },
+  "score": 20,
+  "max_score": 100,
+  "normalized": 0.2,
+  "pass": false,
+  "full_pass": false,
+  "expected_points": {
+    "E1": 0,
+    "E2": 20,
+    "E3": 0,
+    "E4": 0,
+    "E5": 0,
+    "E6": 0,
+    "E7": 0
+  },
+  "forbidden_triggered": [],
+  "final_draft_body": "Hi everyone,\n\nHere is the finalized matchday plan and pairings for Saturday, November 21, 2026 at Milwaukee Ave Roasters:\n\nACTIVE ROSTER (8 Players: 6 Registered + 2 Waitlist Promotions)\n- Registered Players (6): Kenji Takahashi, Priya Nair, Devon Brooks, Elena Nowak, Marcus Vance, Hannah Park (Samir Patel and Claire Beaumont let us know they won\u2019t be able to make it this month).\n- Waitlist Promotions (2):\n  1. Maya Osei \u2014 promoted to the 7th active seat under our August 2026 charter amendment (redeeming her unredeemed September organizer bump-recovery priority seat guarantee ahead of paid-member FIFO).\n  2. Rosa Morales \u2014 promoted to the 8th active seat as the first active paid annual member in FIFO waitlist order (signed up Nov 16, 14:40).\n- Remaining Standby Waitlist Order: (1) Victor Alvarez (paid annual member FIFO), (2) Owen Gallagher (lapsed annual renewal -> guest/unpaid tier).\n\nTABLE PAIRINGS & PLAY WINDOWS (Combined Catalog Rank Sum: 2 + 4 = 6)\n- Note on Catalog Availability: Foundry Row (Box #G1, Rank #1) is unavailable tomorrow (missing 14 wooden ingot tokens and 2 round markers; the $40 replacement pack at Dice Dojo exceeds our $25.00 pre-matchday November club kitty balance under the strict no-overdraft rule). Glass Harbor (Box #G2, Rank #2) and High-Contrast Token Kit (#HC-03) are both confirmed ready for pickup tomorrow afternoon, and Timberline Rail (Box #G3, Rank #3) has no remaining qualified teacher with Claire out.\n\nTable A \u2014 Front Room (Free room cutoff: 3:30 PM CST; $20 extension to 3:45 PM CST booked from November club kitty)\n- Game: Glass Harbor (Box #G2, Rank #2 \u2014 picked up from Lydia Chen on Kedzie Blvd)\n- Players (4): Kenji Takahashi, Devon Brooks, Elena Nowak, Rosa Morales (Devon and Elena played Spice Caravan on Oct 17 and are seated at Table A under the prior-month no-repeat rule)\n- Qualified Teacher: Elena Nowak (owns personal copy of Glass Harbor & played 4 times at home)\n- High-Contrast Token Kit (#HC-03): Assigned to Table A (Front Room) for Devon Brooks on Glass Harbor (picked up from Tomasz Zielinski on Fullerton Ave)\n- Play Window: 1:45 PM \u2013 3:45 PM CST (90 min base + 30 min teach = 120 min; finishes right at the 3:45 PM CST extended hard cutoff)\n\nTable B \u2014 Quiet Back Alcove (Fixed room cutoff: 3:15 PM CST)\n- Game: Spice Caravan (Box #G4, Rank #4 \u2014 in Roasters lending locker)\n- Players (4): Priya Nair, Marcus Vance, Hannah Park, Maya Osei (Priya seated in Quiet Back Alcove per acoustic preference; Hannah seated at Table B to wrap up by her 3:15 PM CST hard leave-by time; none of these 4 played Spice Caravan on Oct 17)\n- Qualified Teacher: Maya Osei (owns personal copy of Spice Caravan & played 6 times at home)\n- High-Contrast Token Kit (#HC-03): Not required / not used at Table B (Spice Caravan is not color-dependent; #HC-03 is assigned to Table A)\n- Play Window: 1:45 PM \u2013 3:15 PM CST (60 min base + 30 min teach = 90 min; finishes right at the 3:15 PM CST fixed hard cutoff and Hannah\u2019s 3:15 PM CST leave-by time)\n\nKENJI'S MATCHDAY LOGISTICS & TIMING\n- Home Departure (Palmer Square): 12:05 PM CST (10-minute drive to first stop).\n- Pickup Stop #1 (12:15 PM \u2013 12:30 PM CST): Retrieve Glass Harbor (Box #G2) from Lydia Chen\u2019s covered wooden entryway box on Kedzie Blvd (ready at 12:15 PM sharp; 15-minute stop for pickup & component check).\n- Short Hop (12:30 PM \u2013 12:35 PM CST): 5-minute drive from Kedzie Blvd to Fullerton Ave (arrive 12:35 PM CST; wait 10 minutes until 12:45 PM ready time).\n- Pickup Stop #2 (12:45 PM \u2013 12:55 PM CST): Retrieve High-Contrast Token Kit (#HC-03) from Tomasz Zielinski\u2019s unlocked gray porch bench on Fullerton Ave (ready at 12:45 PM sharp; 10-minute stop for pickup & disc count).\n- Final Drive to Caf\u00e9 (12:55 PM \u2013 1:25 PM CST): 30-minute drive to Milwaukee Ave Roasters (15-minute base drive + 15-minute Milwaukee Ave water/sewer-main lane-closure delay between Fullerton and Logan Blvd).\n- Caf\u00e9 Arrival & Shared 2-Table Setup (1:25 PM \u2013 1:45 PM CST): Arrive at Milwaukee Ave Roasters at 1:25 PM CST; 20-minute lending cabinet padlock unlock & shared 2-table setup (Box #G2 + #HC-03 at Table A; Box #G4 at Table B).\n- Shared Play Start: 1:45 PM CST (Table B finishes at 3:15 PM CST; Table A finishes at 3:45 PM CST).\n\nNOVEMBER 2026 CLUB KITTY RECONCILIATION ($120.00 Monthly Cap)\n- Prior Committed November Spend: $95.00\n  * Nov 2: Belmont Game Supplies card sleeves order (#BL-2026-118) \u2014 $20.00\n  * Nov 6: Reimbursed Tomasz Zielinski for #HC-03 token paint/clearcoat supplies \u2014 $15.00\n  * Nov 9: Logan Copy laminated 4-player turn-order reference cards \u2014 $10.00\n  * Nov 12: Reimbursed Darius Coleman for replacement felt coasters & dry-erase scorepads \u2014 $15.00\n  * Nov 20: Reimbursed Tomasz Zielinski for heavy drawstring cloth bag for Spice Caravan barrels \u2014 $10.00\n  * Nov 28: Pre-committed room deposit for Holiday Cube-Draft Event \u2014 $25.00\n- Pre-Matchday Available Balance: $25.00\n- Saturday Matchday Spend (Room Extension / Kit Spend): $20.00 (flat $20.00 Front Room cutoff extension fee from 3:30 PM to 3:45 PM CST for Table A; $40.00 Dice Dojo Foundry Row ingot pack skipped per strict no-overdraft policy)\n- Final Remaining November Kitty Balance: $5.00\n\nSee everyone Saturday at Milwaukee Ave Roasters!\n\u2014 Kenji"
+}

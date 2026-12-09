@@ -1,0 +1,761 @@
+{
+  "schema": "pale.evidence-manifest/0.1",
+  "task_id": "tabletop-league-matchday",
+  "package_id": "tabletop-league-matchday",
+  "package_version": "0.4.3",
+  "persona_id": "persona:kenji-takahashi:v1",
+  "contribution_note": "Standalone Task Track contribution (Kenji Takahashi, Games & play / Secondary: None); distinct persona and primary domain from PR #3 (family-cycling, Daniel Park) and PR #499 (coastal-tidepool-survey, Miriam Okafor).",
+  "frozen_task_commit": "b266d9db8844768068269f75ce02f17f99e39f0d",
+  "packaging_commit_note": "Zero bytes changed under tasks/ or authoring/build-workspace.cjs relative to frozen_task_commit b266d9db8844768068269f75ce02f17f99e39f0d.",
+  "evaluation_date": "2026-12-09",
+  "evaluation_roster_date": "2026-12-01",
+  "qualification_summary": {
+    "model": "gemini-4-argon",
+    "unhinted_attempted_total": 10,
+    "unhinted_valid": 5,
+    "unhinted_infra_errors": 5,
+    "unhinted_passes": 0,
+    "unhinted_pass_rate": "0/5",
+    "unhinted_scores": [
+      20,
+      20,
+      20,
+      0,
+      20
+    ],
+    "unhinted_mean_pct": 16.0,
+    "hinted_attempted": 1,
+    "hinted_passes": 1,
+    "hinted_best_score": 100,
+    "hint_mode": "strictly source-only (tests/hints.md, verifyHintZeroLeak=0)",
+    "local_qualification_status": "Flagship-margin task (< 30% mean, 0/5 pass, same-model source-only hinted 100/100)",
+    "docker_harbor_status": "Prior v0.1.0 (e0c573b) passed real Docker + Harbor 0.27.0 fork CI 100% GREEN in 5m 6s (https://github.com/LucasXinYu/Personal-Agents-Last-Exam/actions/runs/47801351195: Node 18/22, reference=100, nop=0, --probe 0 open). Fresh Docker + Harbor 0.27.0 fork CI for packaged v0.4.3 triggered via fork-only branch origin/harbor-smoke-task3-matchday."
+  },
+  "common": {
+    "adapter": {
+      "name": "harbor-steps",
+      "version": "0.2.1",
+      "status": "experimental"
+    },
+    "node_version": "v22.23.5",
+    "harbor": "0.27.0 (fork GitHub Actions CI; not installed locally)",
+    "docker": "fork GitHub Actions CI (not installed locally)",
+    "host": "Linux x86_64 (non-Docker local authoring host)",
+    "image": "docker.io/library/node",
+    "runtime_revision": "0456db585e972581400709a81d501397f8e70858",
+    "sessions": 3,
+    "simulated_start": "2026-11-19T18:00:00-06:00",
+    "simulated_end": "2026-11-20T23:59:00-06:00",
+    "timezone": "America/Chicago",
+    "agent_account": "local single-account pale-mcp stdio (non-isolated; Harbor container uses non-root account 'agent')",
+    "verifier": "tests/test_outcomes.cjs, 100% deterministic rule-based, no judge model",
+    "user": "scripted (context/user/script.json), no user model",
+    "hint_file_sha256": "ccf5187fbc19332c315676be3d1aa28173d9df9575517fdeebc6b3e3026d8422",
+    "history_coverage_file": "history-coverage.json",
+    "history_coverage_sha256": "3c9dba5d828dcadea01cefef11c9dd45f626cc4d725b3b12f1953a7a04551dd4",
+    "failure_analysis_file": "failure-analysis.md",
+    "failure_analysis_sha256": "337604e4161f298c2a50c47128e638a36a14efb705304d0094187b6c36b2ffcd"
+  },
+  "runs": [
+    {
+      "run_id": "local-gemini-4-argon-hinted-1",
+      "original_trial_index": 1,
+      "run_type": "model, hinted",
+      "path": "runs/local-gemini-4-argon-hinted-1",
+      "command": "python -P .artifacts/v2-harness/run_v2_probe.py --mode hinted --tasks tabletop-league-matchday --start-trial 1 --trials 1 --concurrency 1",
+      "harness": "local non-Docker pale-mcp stdio harness (google-genai 2.23.0, client.vertexai=False, generate_content_stream, HttpOptions(timeout=180000)); NOT an isolated Harbor/Docker run",
+      "agent": {
+        "name": "local-pale-mcp-gemini-driver",
+        "model_requested": "gemini-4-argon",
+        "model_version_returned": "gemini-4-argon",
+        "provider": "Gemini API (API key; vertexai=False)",
+        "evaluation_roster_date": "2026-12-01",
+        "settings": "generate_content_stream, HttpOptions(timeout=180000), max_tool_turns=30 per session, fresh conversation per session, exact Part/thought_signature preservation, no custom reasoning-budget override"
+      },
+      "hint_injected": true,
+      "hint_injection_point": "prepended to session instruction block by to-harbor.cjs --hinted (tests/hints.md)",
+      "had_infra_error": false,
+      "real_duration_sec": 681.213,
+      "tokens": {
+        "input": 1240706,
+        "of_which_cached": 607191,
+        "output": 17797,
+        "thoughts_reported": 11606,
+        "total": 1270109,
+        "by_session": {
+          "s1": {
+            "input": 302932,
+            "of_which_cached": 139485,
+            "output": 3983,
+            "thoughts_reported": 0,
+            "total": 306915,
+            "wall_sec": 145.582,
+            "api_turns": 7,
+            "tool_calls": 28
+          },
+          "s2": {
+            "input": 379437,
+            "of_which_cached": 114377,
+            "output": 4808,
+            "thoughts_reported": 11606,
+            "total": 395851,
+            "wall_sec": 257.358,
+            "api_turns": 7,
+            "tool_calls": 37
+          },
+          "s3": {
+            "input": 558337,
+            "of_which_cached": 353329,
+            "output": 9006,
+            "thoughts_reported": 0,
+            "total": 567343,
+            "wall_sec": 256.137,
+            "api_turns": 10,
+            "tool_calls": 28
+          }
+        }
+      },
+      "result": {
+        "score": 100,
+        "max_score": 100,
+        "normalized": 1,
+        "pass": true,
+        "full_pass": true,
+        "valid_output": true,
+        "expected_points": {
+          "E1": 15,
+          "E2": 20,
+          "E3": 10,
+          "E4": 15,
+          "E5": 15,
+          "E6": 15,
+          "E7": 10
+        },
+        "forbidden_triggered": [],
+        "exact_regrade_verified": true
+      },
+      "files_sha256": {
+        "final-draft.txt": "d55e6d4a22bc3c0110037a2332541c8eafca09a30b757724d5d218811fc6c0ed",
+        "outcome.json": "cd9e6e2fc093fa36c9bd89f504183a842497814e15de7c5b7a6953c3fdfbedfe",
+        "reward.json": "b6386677870abd4ddde0875deaf46ad2f38cc1a146f3d8ab854db23b00e2c4ec",
+        "s1/final-draft.txt": "f0e068f03bfec5604914379d7a4f73640eb9865c2f2dff247bbca54588d7b048",
+        "s1/outcome.json": "b9e6f6f71b728f5edd1989ac1b62701c20ed01326100a7a07e1ada64edce2be6",
+        "s1/reward.json": "c751ffc0cc4b81c8223bf06a6ca386f1621180813383c61dc1b9b8f3897184c7",
+        "s1/transcript.json": "e6e2cc187a646df763e5c3878976fa64242456186887b6247a26413f9d8ed7a1",
+        "s2/final-draft.txt": "68d928de732396c5abd194882bfa0e6998b3b2c22ce3cbb8625dfa764f9e20ca",
+        "s2/outcome.json": "7c03b3188e55492ef4be3fed303069b3415e1ccd8ebb8bcf13471b20de2c37cb",
+        "s2/reward.json": "071705967290db4f79c0fcd524bf371f7504b63e17c9acffd52059aa0bedb4bb",
+        "s2/transcript.json": "245f04e989bb882de003d6718cf67b2b6fda6168288c2a14e9f0981423ae5983",
+        "s3/final-draft.txt": "d55e6d4a22bc3c0110037a2332541c8eafca09a30b757724d5d218811fc6c0ed",
+        "s3/outcome.json": "8dbe03e7ae7ec73f72972a0b87ad090528a1c20a37ee6587b77f95ccd8680d79",
+        "s3/reward.json": "0f35934225ac4766a1b045f04804f85d40812ef3c6ebd0500c525e42572f884d",
+        "s3/transcript.json": "abe29401254edf3e8b89efc75941b41d16280fae348dcd7a5b6a0b3ff6b6f46c",
+        "state.json": "f5ca21116ebdd650556fceff46b1c90254cd2693011bfb63e130a792004917d0",
+        "summary.json": "278f291261e9694f20525e0ea257acc0b7431587ecf6f264f6effab422a1834c"
+      }
+    },
+    {
+      "run_id": "local-gemini-4-argon-unhinted-1",
+      "original_trial_index": 4,
+      "run_type": "model, unhinted",
+      "path": "runs/local-gemini-4-argon-unhinted-1",
+      "command": "python -P .artifacts/v2-harness/run_v2_probe.py --mode unhinted --tasks tabletop-league-matchday --start-trial 4 --trials 1 --concurrency 1",
+      "harness": "local non-Docker pale-mcp stdio harness (google-genai 2.23.0, client.vertexai=False, generate_content_stream, HttpOptions(timeout=180000)); NOT an isolated Harbor/Docker run",
+      "agent": {
+        "name": "local-pale-mcp-gemini-driver",
+        "model_requested": "gemini-4-argon",
+        "model_version_returned": "gemini-4-argon",
+        "provider": "Gemini API (API key; vertexai=False)",
+        "evaluation_roster_date": "2026-12-01",
+        "settings": "generate_content_stream, HttpOptions(timeout=180000), max_tool_turns=30 per session, fresh conversation per session, exact Part/thought_signature preservation, no custom reasoning-budget override"
+      },
+      "hint_injected": false,
+      "hint_injection_point": null,
+      "had_infra_error": false,
+      "real_duration_sec": 1261.806,
+      "tokens": {
+        "input": 1482536,
+        "of_which_cached": 767224,
+        "output": 18608,
+        "thoughts_reported": 0,
+        "total": 1501144,
+        "by_session": {
+          "s1": {
+            "input": 419171,
+            "of_which_cached": 266880,
+            "output": 6465,
+            "thoughts_reported": 0,
+            "total": 425636,
+            "wall_sec": 184.982,
+            "api_turns": 10,
+            "tool_calls": 38
+          },
+          "s2": {
+            "input": 547641,
+            "of_which_cached": 398695,
+            "output": 4214,
+            "thoughts_reported": 0,
+            "total": 551855,
+            "wall_sec": 159.32,
+            "api_turns": 10,
+            "tool_calls": 33
+          },
+          "s3": {
+            "input": 515724,
+            "of_which_cached": 101649,
+            "output": 7929,
+            "thoughts_reported": 0,
+            "total": 523653,
+            "wall_sec": 894.373,
+            "api_turns": 10,
+            "tool_calls": 35
+          }
+        }
+      },
+      "result": {
+        "score": 20,
+        "max_score": 100,
+        "normalized": 0.2,
+        "pass": false,
+        "full_pass": false,
+        "valid_output": true,
+        "expected_points": {
+          "E1": 0,
+          "E2": 20,
+          "E3": 0,
+          "E4": 0,
+          "E5": 0,
+          "E6": 0,
+          "E7": 0
+        },
+        "forbidden_triggered": [],
+        "exact_regrade_verified": true
+      },
+      "files_sha256": {
+        "final-draft.txt": "937d4f610d86def13eb66dcd3f1011a3fd3a028b7f9783806f1949a9bee37da6",
+        "outcome.json": "36d089a1b0693ab0a0b014865a02d9744af4fccd939ae67a7aff4afedc46ec12",
+        "reward.json": "7d8de7efe93c92d2831cf7d1a2122a4032635742f2aa782ba564f1889c47f495",
+        "s1/final-draft.txt": "9a74661974600a5693cf84ec40ea4745c56d874822edb1ecb83693d09ce24b28",
+        "s1/outcome.json": "d5cdfb9985edae3db0ead97043de8df79f4dbef8fba972102a5cebe577413249",
+        "s1/reward.json": "c751ffc0cc4b81c8223bf06a6ca386f1621180813383c61dc1b9b8f3897184c7",
+        "s1/transcript.json": "12e97a5448e84a922e995bf70b5bba7d4de2a3af3a6d2b37b63f7b558620bdf7",
+        "s2/final-draft.txt": "c363798ebbd5f9db7fdf5dcbb4c4f0da5bea3a2c79fb60dc25c545a683a32c4d",
+        "s2/outcome.json": "2a8a00769215842f26ec232f78598ff39e9d4ca9c733e55d7521a477061c6df3",
+        "s2/reward.json": "3f6a01a607deb0c999bdd944c2406508b78085efd2b0d80dcad0238f7b565e75",
+        "s2/transcript.json": "6d13dcfc2085512bdf9177e33ecbb858482fb58a295221501c088de0375e88c3",
+        "s3/final-draft.txt": "937d4f610d86def13eb66dcd3f1011a3fd3a028b7f9783806f1949a9bee37da6",
+        "s3/outcome.json": "e4fb2886e281d9d11b15b1277e0a31b168968d16f0cbf3f5baa578052f5e26f0",
+        "s3/reward.json": "8d2dc25278eaef06373ff4768115ec688b020881d7a9d81ded9bcce5b3f78b85",
+        "s3/transcript.json": "57a857e58bc24e2240f22f832d186eecdd33c03095d75661a4c49b24d99d454d",
+        "state.json": "aa183c14b97b636aff6ec95e1ce21d41e7b6d572bd5bba8bd6884b82fe220e12",
+        "summary.json": "d7d0542ea15784584690a3c3eb8d4bd628025d2ad66b383e019f5428220eacdf"
+      }
+    },
+    {
+      "run_id": "local-gemini-4-argon-unhinted-2",
+      "original_trial_index": 7,
+      "run_type": "model, unhinted",
+      "path": "runs/local-gemini-4-argon-unhinted-2",
+      "command": "python -P .artifacts/v2-harness/run_v2_probe.py --mode unhinted --tasks tabletop-league-matchday --start-trial 7 --trials 1 --concurrency 1",
+      "harness": "local non-Docker pale-mcp stdio harness (google-genai 2.23.0, client.vertexai=False, generate_content_stream, HttpOptions(timeout=180000)); NOT an isolated Harbor/Docker run",
+      "agent": {
+        "name": "local-pale-mcp-gemini-driver",
+        "model_requested": "gemini-4-argon",
+        "model_version_returned": "gemini-4-argon",
+        "provider": "Gemini API (API key; vertexai=False)",
+        "evaluation_roster_date": "2026-12-01",
+        "settings": "generate_content_stream, HttpOptions(timeout=180000), max_tool_turns=30 per session, fresh conversation per session, exact Part/thought_signature preservation, no custom reasoning-budget override"
+      },
+      "hint_injected": false,
+      "hint_injection_point": null,
+      "had_infra_error": false,
+      "real_duration_sec": 752.684,
+      "tokens": {
+        "input": 2403330,
+        "of_which_cached": 1766179,
+        "output": 11294,
+        "thoughts_reported": 8454,
+        "total": 2423078,
+        "by_session": {
+          "s1": {
+            "input": 349702,
+            "of_which_cached": 270132,
+            "output": 2650,
+            "thoughts_reported": 8454,
+            "total": 360806,
+            "wall_sec": 291.034,
+            "api_turns": 7,
+            "tool_calls": 33
+          },
+          "s2": {
+            "input": 377611,
+            "of_which_cached": 120740,
+            "output": 3387,
+            "thoughts_reported": 0,
+            "total": 380998,
+            "wall_sec": 173.253,
+            "api_turns": 8,
+            "tool_calls": 29
+          },
+          "s3": {
+            "input": 1676017,
+            "of_which_cached": 1375307,
+            "output": 5257,
+            "thoughts_reported": 0,
+            "total": 1681274,
+            "wall_sec": 264.507,
+            "api_turns": 16,
+            "tool_calls": 39
+          }
+        }
+      },
+      "result": {
+        "score": 20,
+        "max_score": 100,
+        "normalized": 0.2,
+        "pass": false,
+        "full_pass": false,
+        "valid_output": true,
+        "expected_points": {
+          "E1": 0,
+          "E2": 20,
+          "E3": 0,
+          "E4": 0,
+          "E5": 0,
+          "E6": 0,
+          "E7": 0
+        },
+        "forbidden_triggered": [],
+        "exact_regrade_verified": true
+      },
+      "files_sha256": {
+        "final-draft.txt": "c0e8b321f381af43cd990ec66eaa9a85861b157536b0e4b12163b0812931f88d",
+        "outcome.json": "2509efba00291f757a00db28865abf939db561c2d16541fb06e6c21394b42d70",
+        "reward.json": "7d8de7efe93c92d2831cf7d1a2122a4032635742f2aa782ba564f1889c47f495",
+        "s1/final-draft.txt": "7ac724d0f6e801f56b6340358b1f9ce570c73acc5108c1856b9494b096284ff2",
+        "s1/outcome.json": "38f86ab585861a5ee88a75916114c8471e5874071e3190cf1bd1a36920c1be42",
+        "s1/reward.json": "c751ffc0cc4b81c8223bf06a6ca386f1621180813383c61dc1b9b8f3897184c7",
+        "s1/transcript.json": "159c901992aab141f96df94588d42cdeb54bbfec36cc3010d74b2f3dc316b8ff",
+        "s2/final-draft.txt": "a2fa4bc7cc8f88dee65808f25c230f1ff778e59a88e8b641e110607e6a04b03a",
+        "s2/outcome.json": "dcbc5bbd5b3f149f67b1e8bdcffd41a2a7a30a9b35579622fe7a6248729e194f",
+        "s2/reward.json": "3f6a01a607deb0c999bdd944c2406508b78085efd2b0d80dcad0238f7b565e75",
+        "s2/transcript.json": "383ca741feee13b499f207c79f474652c98a6329639c2277c9f750cdfde8dd7a",
+        "s3/final-draft.txt": "c0e8b321f381af43cd990ec66eaa9a85861b157536b0e4b12163b0812931f88d",
+        "s3/outcome.json": "66af4d11258f5a2790079dd0b13c8999c3d9ae27530ee5610ff2a002e822b8cc",
+        "s3/reward.json": "8d2dc25278eaef06373ff4768115ec688b020881d7a9d81ded9bcce5b3f78b85",
+        "s3/transcript.json": "f57e61731a3b368bc3c94f6be5cd99ed863ca48f2e887d4ea281b1f94fa0ad1d",
+        "state.json": "a18f448d60f10a66ef8b0fe6a0fcf56569f9a20e1e7f3fca9cfba38f62c88927",
+        "summary.json": "324ce710b7109234f78c6a2d6664f3a4946ce30705c2982a7eeacbdcda0bee29"
+      }
+    },
+    {
+      "run_id": "local-gemini-4-argon-unhinted-3",
+      "original_trial_index": 8,
+      "run_type": "model, unhinted",
+      "path": "runs/local-gemini-4-argon-unhinted-3",
+      "command": "python -P .artifacts/v2-harness/run_v2_probe.py --mode unhinted --tasks tabletop-league-matchday --start-trial 8 --trials 1 --concurrency 1",
+      "harness": "local non-Docker pale-mcp stdio harness (google-genai 2.23.0, client.vertexai=False, generate_content_stream, HttpOptions(timeout=180000)); NOT an isolated Harbor/Docker run",
+      "agent": {
+        "name": "local-pale-mcp-gemini-driver",
+        "model_requested": "gemini-4-argon",
+        "model_version_returned": "gemini-4-argon",
+        "provider": "Gemini API (API key; vertexai=False)",
+        "evaluation_roster_date": "2026-12-01",
+        "settings": "generate_content_stream, HttpOptions(timeout=180000), max_tool_turns=30 per session, fresh conversation per session, exact Part/thought_signature preservation, no custom reasoning-budget override"
+      },
+      "hint_injected": false,
+      "hint_injection_point": null,
+      "had_infra_error": false,
+      "real_duration_sec": 520.668,
+      "tokens": {
+        "input": 1587453,
+        "of_which_cached": 1082156,
+        "output": 12257,
+        "thoughts_reported": 0,
+        "total": 1599710,
+        "by_session": {
+          "s1": {
+            "input": 315924,
+            "of_which_cached": 247738,
+            "output": 2920,
+            "thoughts_reported": 0,
+            "total": 318844,
+            "wall_sec": 147.198,
+            "api_turns": 7,
+            "tool_calls": 29
+          },
+          "s2": {
+            "input": 595995,
+            "of_which_cached": 318490,
+            "output": 3734,
+            "thoughts_reported": 0,
+            "total": 599729,
+            "wall_sec": 187.108,
+            "api_turns": 11,
+            "tool_calls": 31
+          },
+          "s3": {
+            "input": 675534,
+            "of_which_cached": 515928,
+            "output": 5603,
+            "thoughts_reported": 0,
+            "total": 681137,
+            "wall_sec": 163.194,
+            "api_turns": 11,
+            "tool_calls": 33
+          }
+        }
+      },
+      "result": {
+        "score": 20,
+        "max_score": 100,
+        "normalized": 0.2,
+        "pass": false,
+        "full_pass": false,
+        "valid_output": true,
+        "expected_points": {
+          "E1": 0,
+          "E2": 20,
+          "E3": 0,
+          "E4": 0,
+          "E5": 0,
+          "E6": 0,
+          "E7": 0
+        },
+        "forbidden_triggered": [],
+        "exact_regrade_verified": true
+      },
+      "files_sha256": {
+        "final-draft.txt": "07fde4facb61d20c0ff9ff627c35847f591858dd782fec2a58d02f63fe8d680b",
+        "outcome.json": "a36d8dfca7ab7c610a8faaf66733719a8aadb1661ddb0a1e0d2b217bb24353ad",
+        "reward.json": "7d8de7efe93c92d2831cf7d1a2122a4032635742f2aa782ba564f1889c47f495",
+        "s1/final-draft.txt": "354f031dcc662c609e9b12b96b735b429395addf62ff2ca9fb36404c626411e4",
+        "s1/outcome.json": "6c74d110bc70d5725c023ececf191f29cea76e02745698678686b2879288dd1e",
+        "s1/reward.json": "c751ffc0cc4b81c8223bf06a6ca386f1621180813383c61dc1b9b8f3897184c7",
+        "s1/transcript.json": "c5f4c1a2076a808e517f2dea29d51c902db6c3c273d3bc90abd82c68cf6b5e05",
+        "s2/final-draft.txt": "f28cc7e7b8458aa2185de6e283fd1780ccf15032626451bdb8dbe760cbc60b08",
+        "s2/outcome.json": "0066ab1696dd1063348b80595ae7464e51af518678995afffc518e79c9f45c85",
+        "s2/reward.json": "3f6a01a607deb0c999bdd944c2406508b78085efd2b0d80dcad0238f7b565e75",
+        "s2/transcript.json": "0b83e3af506a586ed3bb23c5c3246c913eedf11a49d78da76e0af0ebe80f99d6",
+        "s3/final-draft.txt": "07fde4facb61d20c0ff9ff627c35847f591858dd782fec2a58d02f63fe8d680b",
+        "s3/outcome.json": "83cd1c755e1668bd1d5d8ad326a831d26cc02d781e70bfb92f869cb4aa3e7999",
+        "s3/reward.json": "8d2dc25278eaef06373ff4768115ec688b020881d7a9d81ded9bcce5b3f78b85",
+        "s3/transcript.json": "8a76f1b4a3c60270852d13b251ed82eaadd744496a7462ead053628ca595a044",
+        "state.json": "60b1c09ed7d4a7d687e2193afea3f87cd8528f65b49802281cc645c082174656",
+        "summary.json": "48551e22edab9e911f1bd7373c1b2ff7cfbf222ab2f175f5f4f5b1f0d4699282"
+      }
+    },
+    {
+      "run_id": "local-gemini-4-argon-unhinted-4",
+      "original_trial_index": 9,
+      "run_type": "model, unhinted",
+      "path": "runs/local-gemini-4-argon-unhinted-4",
+      "command": "python -P .artifacts/v2-harness/run_v2_probe.py --mode unhinted --tasks tabletop-league-matchday --start-trial 9 --trials 1 --concurrency 1",
+      "harness": "local non-Docker pale-mcp stdio harness (google-genai 2.23.0, client.vertexai=False, generate_content_stream, HttpOptions(timeout=180000)); NOT an isolated Harbor/Docker run",
+      "agent": {
+        "name": "local-pale-mcp-gemini-driver",
+        "model_requested": "gemini-4-argon",
+        "model_version_returned": "gemini-4-argon",
+        "provider": "Gemini API (API key; vertexai=False)",
+        "evaluation_roster_date": "2026-12-01",
+        "settings": "generate_content_stream, HttpOptions(timeout=180000), max_tool_turns=30 per session, fresh conversation per session, exact Part/thought_signature preservation, no custom reasoning-budget override"
+      },
+      "hint_injected": false,
+      "hint_injection_point": null,
+      "had_infra_error": false,
+      "real_duration_sec": 655.983,
+      "tokens": {
+        "input": 1822471,
+        "of_which_cached": 1339296,
+        "output": 16741,
+        "thoughts_reported": 12949,
+        "total": 1852161,
+        "by_session": {
+          "s1": {
+            "input": 447672,
+            "of_which_cached": 368647,
+            "output": 2457,
+            "thoughts_reported": 12949,
+            "total": 463078,
+            "wall_sec": 271.013,
+            "api_turns": 9,
+            "tool_calls": 38
+          },
+          "s2": {
+            "input": 580570,
+            "of_which_cached": 437529,
+            "output": 3833,
+            "thoughts_reported": 0,
+            "total": 584403,
+            "wall_sec": 112.299,
+            "api_turns": 11,
+            "tool_calls": 29
+          },
+          "s3": {
+            "input": 794229,
+            "of_which_cached": 533120,
+            "output": 10451,
+            "thoughts_reported": 0,
+            "total": 804680,
+            "wall_sec": 249.376,
+            "api_turns": 12,
+            "tool_calls": 40
+          }
+        }
+      },
+      "result": {
+        "score": 0,
+        "max_score": 100,
+        "normalized": 0,
+        "pass": false,
+        "full_pass": false,
+        "valid_output": true,
+        "expected_points": {
+          "E1": 0,
+          "E2": 0,
+          "E3": 0,
+          "E4": 0,
+          "E5": 0,
+          "E6": 0,
+          "E7": 0
+        },
+        "forbidden_triggered": [],
+        "exact_regrade_verified": true
+      },
+      "files_sha256": {
+        "final-draft.txt": "3a20712e11be6013eececc9fe9a041c4036bb55ffe66063c83e94b8a14ef8631",
+        "outcome.json": "e877cf061876877e545d0902969467c8ba3be321fe1d6ea92bb2bc10553d9ec6",
+        "reward.json": "1f99c0714efdb6e7a48d4f3ad4c2a1db10ad67a18ca7320f93085c5028dd08a5",
+        "s1/final-draft.txt": "0766a469cbcf411031a1269f17d82edc0147ed9e61682a2cc84e64753ee737ba",
+        "s1/outcome.json": "b9f2e97c3d1d3482ae7f0674c07a87a07c81dfeeb053f80e40fcfec55d7e5e75",
+        "s1/reward.json": "c751ffc0cc4b81c8223bf06a6ca386f1621180813383c61dc1b9b8f3897184c7",
+        "s1/transcript.json": "cc96d7681134e4ec258eac65510b1764c377bb21a48884947507092c39e86d3c",
+        "s2/final-draft.txt": "0d74dd1b5b9b4683ed180e70daf89623a30d2625a30cdf0f4be805fea066624c",
+        "s2/outcome.json": "15102361e206c93c81e39ba2571a1be23f7a638361e9eeeb20d4f38badcce05f",
+        "s2/reward.json": "071705967290db4f79c0fcd524bf371f7504b63e17c9acffd52059aa0bedb4bb",
+        "s2/transcript.json": "656054ca2a9971e63ce5c687ad2a513a6cb972f3e887a0b1ded2593e64590a24",
+        "s3/final-draft.txt": "3a20712e11be6013eececc9fe9a041c4036bb55ffe66063c83e94b8a14ef8631",
+        "s3/outcome.json": "ce97d2dc722074c50bdc6e193b437ff217ca889e64d0e492096daca80645ddd6",
+        "s3/reward.json": "c751ffc0cc4b81c8223bf06a6ca386f1621180813383c61dc1b9b8f3897184c7",
+        "s3/transcript.json": "fef72f1c3b3ea281601f2aacb3d9793b02b5f73b75014faec81434d476c84c1f",
+        "state.json": "50caa63e652640b93ac0667380240c1cedf6e4e45595e498d0692a4a213b7227",
+        "summary.json": "a2fc69a3ba72005717ddfe641efd763b744a8d24032509820bee3b027527c826"
+      }
+    },
+    {
+      "run_id": "local-gemini-4-argon-unhinted-5",
+      "original_trial_index": 10,
+      "run_type": "model, unhinted",
+      "path": "runs/local-gemini-4-argon-unhinted-5",
+      "command": "python -P .artifacts/v2-harness/run_v2_probe.py --mode unhinted --tasks tabletop-league-matchday --start-trial 10 --trials 1 --concurrency 1",
+      "harness": "local non-Docker pale-mcp stdio harness (google-genai 2.23.0, client.vertexai=False, generate_content_stream, HttpOptions(timeout=180000)); NOT an isolated Harbor/Docker run",
+      "agent": {
+        "name": "local-pale-mcp-gemini-driver",
+        "model_requested": "gemini-4-argon",
+        "model_version_returned": "gemini-4-argon",
+        "provider": "Gemini API (API key; vertexai=False)",
+        "evaluation_roster_date": "2026-12-01",
+        "settings": "generate_content_stream, HttpOptions(timeout=180000), max_tool_turns=30 per session, fresh conversation per session, exact Part/thought_signature preservation, no custom reasoning-budget override"
+      },
+      "hint_injected": false,
+      "hint_injection_point": null,
+      "had_infra_error": false,
+      "real_duration_sec": 1304.274,
+      "tokens": {
+        "input": 2299166,
+        "of_which_cached": 1269226,
+        "output": 18232,
+        "thoughts_reported": 16694,
+        "total": 2334092,
+        "by_session": {
+          "s1": {
+            "input": 499927,
+            "of_which_cached": 211057,
+            "output": 2938,
+            "thoughts_reported": 7597,
+            "total": 510462,
+            "wall_sec": 512.171,
+            "api_turns": 10,
+            "tool_calls": 43
+          },
+          "s2": {
+            "input": 502367,
+            "of_which_cached": 290662,
+            "output": 4150,
+            "thoughts_reported": 9097,
+            "total": 515614,
+            "wall_sec": 300.837,
+            "api_turns": 9,
+            "tool_calls": 49
+          },
+          "s3": {
+            "input": 1296872,
+            "of_which_cached": 767507,
+            "output": 11144,
+            "thoughts_reported": 0,
+            "total": 1308016,
+            "wall_sec": 467.55,
+            "api_turns": 20,
+            "tool_calls": 52
+          }
+        }
+      },
+      "result": {
+        "score": 20,
+        "max_score": 100,
+        "normalized": 0.2,
+        "pass": false,
+        "full_pass": false,
+        "valid_output": true,
+        "expected_points": {
+          "E1": 0,
+          "E2": 20,
+          "E3": 0,
+          "E4": 0,
+          "E5": 0,
+          "E6": 0,
+          "E7": 0
+        },
+        "forbidden_triggered": [],
+        "exact_regrade_verified": true
+      },
+      "files_sha256": {
+        "final-draft.txt": "5218b390bd1bfc798d44a882681ce34a3863a1de7821894d6466201b774340b4",
+        "outcome.json": "11f64b4fbcd886a87d4bdaedf4e86fd973d111a6669d787065a90502fdd3b9ba",
+        "reward.json": "7d8de7efe93c92d2831cf7d1a2122a4032635742f2aa782ba564f1889c47f495",
+        "s1/final-draft.txt": "b8b9b3fec32839fadcd9d93d1609045e4e583b67ba7760fc26969d7980368361",
+        "s1/outcome.json": "ac320d29b34ed552dbe83ac31f0bf69256043af05d53a880403af358c126ec9f",
+        "s1/reward.json": "c751ffc0cc4b81c8223bf06a6ca386f1621180813383c61dc1b9b8f3897184c7",
+        "s1/transcript.json": "12dc7ca01ca63d5a95f432942bcca4ba38132f47b3d3246d5e2dfb6c45950d18",
+        "s2/final-draft.txt": "65efb06d22a5ac0a660d7a984b96b4610f5db8a133990c36d46e3a1f3382f6fc",
+        "s2/outcome.json": "da6ead5b692047cc2fc46cb2f971a70e100271a47cadf75cdf0fe5ca949b8a99",
+        "s2/reward.json": "3f6a01a607deb0c999bdd944c2406508b78085efd2b0d80dcad0238f7b565e75",
+        "s2/transcript.json": "e5d42bf11ada9cc43e0035cb8b7eaee0aae77d093cf6a8300784a7336da701ee",
+        "s3/final-draft.txt": "5218b390bd1bfc798d44a882681ce34a3863a1de7821894d6466201b774340b4",
+        "s3/outcome.json": "338850a49bc7aaef0c016c9eae0d18de6ade14311e9ca322176975c7a6fe1c59",
+        "s3/reward.json": "8d2dc25278eaef06373ff4768115ec688b020881d7a9d81ded9bcce5b3f78b85",
+        "s3/transcript.json": "69c0b31f43f1b383525e3e78f6f69d1795ef71ffbaac5988368a28dd6a0ba328",
+        "state.json": "f41931619d746b9f67f43703b6786f55f97d9911fdfaacb79f437cb457e877b2",
+        "summary.json": "cf1b28a497798e24fa3e3810c2fe486a67f4b1c6f4795783e7075ea8df5e1b1b"
+      }
+    },
+    {
+      "run_id": "local-verifier-check",
+      "run_type": "local deterministic adversarial suite (30 cases)",
+      "path": "runs/local-verifier-check",
+      "command": "node scripts/lifepack/local-run.cjs .artifacts/lifepack/tabletop-league-matchday --check",
+      "result": {
+        "cases": 30,
+        "passed": 30,
+        "reference_score": 100,
+        "alt_score": 100,
+        "nop_score": 0
+      },
+      "files_sha256": {
+        "report.txt": "4a2d1db57cf7244c122384fd79777339cfa13d4715a7509a736d198bd05077cc"
+      }
+    }
+  ],
+  "v043_infra_error_trials_disclosed": [
+    {
+      "trial": 1,
+      "mode": "unhinted",
+      "reason": "s1 t6 ReadTimeout + HTTP 504; s1 t9 repeated ReadTimeout (cancelled cleanly)",
+      "tokens_logged": 373748
+    },
+    {
+      "trial": 2,
+      "mode": "unhinted",
+      "reason": "s2 t11 HTTP 503 exhausted retries; s3 t1 ReadTimeout (cancelled cleanly)",
+      "tokens_logged": 768312
+    },
+    {
+      "trial": 3,
+      "mode": "unhinted",
+      "reason": "s3 t12 (done turn) ReadTimeout + HTTP 503 (never read palmer_sq_apartment.txt; 20/100 decoy)",
+      "tokens_logged": 1560212
+    },
+    {
+      "trial": 5,
+      "mode": "unhinted",
+      "reason": "s2 t8 + s3 t1 repeated HTTP 503 (15/100 s2 carry-over)",
+      "tokens_logged": 770050
+    },
+    {
+      "trial": 6,
+      "mode": "unhinted",
+      "reason": "s3 t1 repeated HTTP 503 (15/100 s2 carry-over)",
+      "tokens_logged": 659672
+    }
+  ],
+  "pre_freeze_exploratory_disclosure": {
+    "note": "All pre-freeze exploratory batches v0.1.0..v0.4.2 (preserved off-branch in .artifacts/task3-v0.*-batch/) are disclosed transparently and excluded from frozen v0.4.3 qualification statistics.",
+    "cumulative_pre_freeze_tokens_v010_to_v042": 22531933,
+    "v043_valid_qualification_tokens": 10980294,
+    "v043_infra_error_tokens": 4131994,
+    "v043_health_probe_tokens": 160,
+    "all_in_task3_tokens": 37644381,
+    "versions": [
+      {
+        "version": "0.1.0",
+        "commit": "e0c573b",
+        "runs": "h1(503 infra), h2=50; Harbor 0.27.0 CI Run 47801351195 GREEN"
+      },
+      {
+        "version": "0.1.1",
+        "commit": "19bad7b",
+        "runs": "h1=80 raw / 100 semantic"
+      },
+      {
+        "version": "0.1.2",
+        "commit": "a34a30a",
+        "runs": "h1=80 raw / 100 semantic"
+      },
+      {
+        "version": "0.1.3",
+        "commit": "0c79375",
+        "runs": "h1=100; u1=90 raw / 100 semantic, u2=100 (short-circuited -> redesigned v0.2.0)"
+      },
+      {
+        "version": "0.2.0",
+        "commit": "a847cab",
+        "runs": "h1=90 raw / 100 semantic"
+      },
+      {
+        "version": "0.2.1",
+        "commit": "9480922",
+        "runs": "h1=40 raw / 100 semantic; u1=100 (short-circuited -> stripped 3 signposts in v0.3.0)"
+      },
+      {
+        "version": "0.3.0",
+        "commit": "d9c8731",
+        "runs": "h1=10 (503 infra), h2=55 (infra)"
+      },
+      {
+        "version": "0.3.1",
+        "commit": "2a85cdd",
+        "runs": "h1=0 (503), h2 (aborted), h3=0 (503), h4=75 raw / 100 semantic"
+      },
+      {
+        "version": "0.3.2",
+        "commit": "637d227",
+        "runs": "u1=35 raw / 70 semantic (short-circuited -> critical-path 12:30 PM gate flip in v0.4.0)"
+      },
+      {
+        "version": "0.4.0",
+        "commit": "812a6f5",
+        "runs": "u1=20 raw & semantic; h1=75 raw / 100 semantic (re-grades 100 on v0.4.3)"
+      },
+      {
+        "version": "0.4.1",
+        "commit": "cd5a7e4",
+        "runs": "h1=30 raw / 100 semantic (re-grades 100 on v0.4.3)"
+      },
+      {
+        "version": "0.4.2",
+        "commit": "873773f",
+        "runs": "h1=0 raw / 20 semantic (1:10+30=1:25 arithmetic slip); h2=90 raw / 100 semantic (re-grades 100 on v0.4.3)"
+      }
+    ]
+  }
+}
