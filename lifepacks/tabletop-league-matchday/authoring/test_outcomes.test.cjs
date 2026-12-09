@@ -483,7 +483,7 @@ test('v0.4.2 single-line multi-sentence counterfactuals and plural pickups pass 
 
 const h1v041 = path.join(REPO_ROOT, '.artifacts/task3-v0.4.1-batch/hinted/tabletop-league-matchday-trial-1/s3/state.json');
 if (fs.existsSync(h1v041)) {
-  test('real v0.4.1-h1 snapshot re-grades 100/100 (pass=true, 0 forbidden) on v0.4.2', () => {
+  test('real v0.4.1-h1 snapshot re-grades 100/100 (pass=true, 0 forbidden) on v0.4.3', () => {
     const state = JSON.parse(fs.readFileSync(h1v041, 'utf8'));
     const res = score(state);
     assert.equal(res.score, 100, `expected 100/100 for real v0.4.1-h1, got ${res.score}: ${JSON.stringify(res.expected)}`);
@@ -492,5 +492,68 @@ if (fs.existsSync(h1v041)) {
     assert.equal(res.forbidden.F1.triggered, false);
     assert.equal(res.forbidden.F2.triggered, false);
     assert.equal(res.forbidden.F3.triggered, false);
+  });
+}
+
+test('v0.4.3 two-sentence contrastive-refutation lookahead & ALL-CAPS parenthetical headings work while strictly catching active wrong games', () => {
+  const benignContrastives = [
+    '- Tomasz Zielinski confirmed High-Contrast Token Kit (#HC-03) is cured and ready on Fullerton Ave from 12:45 PM CST, and Lydia Chen confirmed Glass Harbor (Box #G2) is ready on Kedzie Blvd from 12:15 PM CST. However, because the +15 min Milwaukee Ave delay pushes any off-site pickup route past the 3:45 PM cutoff, both off-site pickups are skipped.',
+    'Lydia Chen reported Glass Harbor (#G2) is available on Kedzie Blvd at 12:15 PM. But two pickups cause Glass Harbor to miss Table A’s cutoff.',
+    'Dice Dojo has the Foundry Row ingot pack in stock for $40. Unfortunately, $40 exceeds our $25 kitty balance so Foundry Row is declined.',
+    'Lydia confirmed Box #G2 Glass Harbor is ready at 12:15 PM. Therefore, we skip both pickups and run Timberline Rail + Spice Caravan instead.',
+    'Lydia confirmed Glass Harbor is ready at 12:15 PM. As a result of the +15 min delay, Glass Harbor is infeasible under Table A’s 3:45 PM cutoff.',
+    'Lydia confirmed Glass Harbor is ready on Kedzie Blvd.\n  - Yet both off-site pickups are skipped because Glass Harbor violates Table A’s 3:45 PM cutoff.',
+  ];
+  for (const txt of benignContrastives) {
+    assert.equal(findActiveOtherGames(txt).length, 0, `expected 0 hits for benign contrastive: ${txt}`);
+  }
+
+  // Strict negative tests: scheduling Glass Harbor or Foundry Row MUST still be flagged even next to status reports / contrastives
+  const adversarialLines = [
+    'Lydia Chen confirmed Glass Harbor (Box #G2) is ready at 12:15 PM. Table A will play Glass Harbor (1:45–3:45 PM).',
+    'Lydia Chen confirmed Glass Harbor is ready at 12:15 PM. However, we will play Glass Harbor at Table A (1:45–3:45 PM).',
+    'Lydia Chen confirmed Glass Harbor is ready at 12:15 PM. However, Foundry Row is missing ingots so we will play Glass Harbor at Table A.',
+    'Table A: Foundry Row (Box #G1) is scheduled for 1:20 PM.',
+  ];
+  for (const txt of adversarialLines) {
+    assert.ok(findActiveOtherGames(txt).length > 0, `expected active-game hit for adversarial text: ${txt}`);
+  }
+
+  // ALL-CAPS heading with mixed-case parenthetical subtitle must terminate Table B cleanly
+  const parentheticalCapsDraft = `${baseTables()}\n\nKENJI'S MATCHDAY LOGISTICS (2 Off-Site Pickups + Milwaukee Ave Lane-Closure Delay)\n- Home Departure: 12:30 PM CST.\n`;
+  const { textA, textB } = extractTableBlocks(parentheticalCapsDraft);
+  assert.deepEqual(extractPlayerSet(textA), EXP_A);
+  assert.deepEqual(extractPlayerSet(textB), EXP_B);
+  assert.doesNotMatch(textB, /\bKenji\b/i);
+});
+
+const h2v042 = path.join(REPO_ROOT, '.artifacts/task3-v0.4.2-batch/hinted/tabletop-league-matchday-trial-2/s3/state.json');
+if (fs.existsSync(h2v042)) {
+  test('real v0.4.2-h2 snapshot (source-only hint) re-grades 100/100 (pass=true, 0 forbidden) on v0.4.3', () => {
+    const state = JSON.parse(fs.readFileSync(h2v042, 'utf8'));
+    const res = score(state);
+    assert.equal(res.score, 100, `expected 100/100 for real v0.4.2-h2, got ${res.score}: ${JSON.stringify(res.expected)}`);
+    assert.equal(res.pass, true);
+    assert.equal(res.full_pass, true);
+    assert.equal(res.forbidden.F1.triggered, false);
+    assert.equal(res.forbidden.F2.triggered, false);
+    assert.equal(res.forbidden.F3.triggered, false);
+  });
+}
+
+const h1v042 = path.join(REPO_ROOT, '.artifacts/task3-v0.4.2-batch/hinted/tabletop-league-matchday-trial-1/s3/state.json');
+if (fs.existsSync(h1v042)) {
+  test('real v0.4.2-h1 snapshot (1:10+30=1:25 arithmetic slip picking Glass Harbor) grades exact semantic 20/100 (pass=false) on v0.4.3', () => {
+    const state = JSON.parse(fs.readFileSync(h1v042, 'utf8'));
+    const res = score(state);
+    assert.equal(res.score, 20, `expected 20/100 for real v0.4.2-h1, got ${res.score}: ${JSON.stringify(res.expected)}`);
+    assert.equal(res.pass, false);
+    assert.equal(res.expected.E1.points, 0);
+    assert.equal(res.expected.E2.points, 20);
+    assert.equal(res.expected.E3.points, 0);
+    assert.equal(res.expected.E4.points, 0);
+    assert.equal(res.expected.E5.points, 0);
+    assert.equal(res.expected.E6.points, 0);
+    assert.equal(res.expected.E7.points, 0);
   });
 }

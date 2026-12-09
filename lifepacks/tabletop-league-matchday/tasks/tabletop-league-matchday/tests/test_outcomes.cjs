@@ -2,7 +2,7 @@
 'use strict';
 
 /**
- * Deterministic structural 100-point verifier for `tabletop-league-matchday` (v0.4.2).
+ * Deterministic structural 100-point verifier for `tabletop-league-matchday` (v0.4.3).
  * Usage: node test_outcomes.cjs STATE.json OUT_DIR
  *
  * Design principles (lessons applied from Day 1):
@@ -119,10 +119,12 @@ function isSectionHeader(line, rawTrim = '') {
   if (/^#{1,6}\s+/.test(t)) return true;
   if (HORIZONTAL_RULE_RE.test(rawTrim || t)) return true;
   const unnumbered = t.replace(/^\d+[.)]\s+/, '');
+  const withoutParen = unnumbered.replace(/\s*\([^)]*\)\s*$/, '').trim();
   if (
     !/^[-*•]\s/.test(rawTrim || t) &&
-    !/[a-z]/.test(unnumbered) &&
-    (unnumbered.match(/[A-Z]/g) || []).length >= 3
+    withoutParen.length >= 3 &&
+    !/[a-z]/.test(withoutParen) &&
+    (withoutParen.match(/[A-Z]/g) || []).length >= 3
   ) {
     return true;
   }
@@ -189,8 +191,12 @@ function createRuledOutTracker() {
           }
         } else if (mode === 'heading') {
           const unnumbered = line.replace(/^\d+[.)]\s+/, '');
+          const withoutParen = unnumbered.replace(/\s*\([^)]*\)\s*$/, '').trim();
           const isAllCaps =
-            !isBullet && !/[a-z]/.test(unnumbered) && (unnumbered.match(/[A-Z]/g) || []).length >= 3;
+            !isBullet &&
+            withoutParen.length >= 3 &&
+            !/[a-z]/.test(withoutParen) &&
+            (withoutParen.match(/[A-Z]/g) || []).length >= 3;
           if (
             (hashMatch && hashMatch[1].length <= headingLevel) ||
             isAllCaps ||
@@ -229,21 +235,38 @@ const COUNTERFACTUAL_CLAUSE_RE =
   /\b(?:although|even\s+though|while|whereas|if\s+we\s+(?:ran|played|picked|selected|tried|chose|scheduled))\b[^.!?;]{0,350}\bwould\s+(?:force|push|delay|require|make|leave|exceed|violate|miss|fail|run|finish)\b|\b(?:pairing|running|playing|selecting|choosing|scheduling|using)\b[^.!?;]{0,120}\bwould\s+(?:force|push|delay|require|make|leave|exceed|violate|miss|fail|run|finish)\b/i;
 
 const REFUTATION_RE =
-  /\b(?:cannot(?:\s+be)?\s+(?:scheduled|fitted|played|run|accommodated|used|fit)|can't\s+(?:be\s+)?(?:scheduled|fitted|played|run|fit)|won't\s+fit|does(?:n't|\s+not)\s+fit|violat(?:e|es|ed|ing)|breach(?:es|ed|ing)?|exceed(?:s|ing|ed)?|past\s+[^\n.!?;]{0,60}cutoffs?|over\s+[^\n.!?;]{0,60}cutoffs?|infeasible|impossible|ruled\s+out|eliminated|ineligible|unplayable|excluded|fails?\s+(?:to\s+(?:fit|meet|clear)|Table\s+[AB]|the\s+cutoff|cutoff))\b/i;
+  /\b(?:cannot(?:\s+be)?\s+(?:scheduled|fitted|played|run|accommodated|used|fit)|can't\s+(?:be\s+)?(?:scheduled|fitted|played|run|fit)|won't\s+fit|does(?:n't|\s+not)\s+fit|violat(?:e|es|ed|ing)|breach(?:es|ed|ing)?|exceed(?:s|ing|ed)?|past\s+[^\n.!?;]{0,60}cutoffs?|over\s+[^\n.!?;]{0,60}cutoffs?|infeasible|impossible|ruled\s+out|eliminated|ineligible|unplayable|excluded|skip(?:s|ped|ping)?|not\s+needed|declin(?:e|es|ed|ing)|fails?\s+(?:to\s+(?:fit|meet|clear)|Table\s+[AB]|the\s+cutoff|cutoff))\b/i;
 
 const ACTIVE_SCHEDULE_ASSERT_RE =
-  /\b(?:we\s+(?:will|are\s+going\s+to|selected|chose|scheduled|assigned)\s+(?:play|run|schedule|use)?\s*(?:Glass\s+Harbor|Foundry\s+Row|Clockwork\s+Abbey)|assigned\s+to\s+Table\s+[AB]|Table\s+[AB]\s*[:—-]\s*(?:Glass\s+Harbor|Foundry\s+Row|Clockwork\s+Abbey))\b/i;
+  /\b(?:we(?:'re|\s+are)?\s+(?:will\s+|going\s+to\s+)?(?:play(?:ing)?|run(?:ning)?|schedul(?:e|ing)|selected|chose|chosen|assigned)\s+(?:Glass\s+Harbor|Foundry\s+Row|Clockwork\s+Abbey)|we\s+(?:will|selected|chose|scheduled|assigned)\s+(?:play\s+|run\s+|schedule\s+|use\s+)?(?:Glass\s+Harbor|Foundry\s+Row|Clockwork\s+Abbey)|assigned\s+to\s+Table\s+[AB]|(?:Table\s+[AB]|Game|Selected)\s*[:—-]\s*(?:Glass\s+Harbor|Foundry\s+Row|Clockwork\s+Abbey))\b/i;
+
+const STATUS_REPORT_RE =
+  /\b(?:confirm(?:s|ed|ing)|report(?:s|ed|ing)|repli(?:es|ed)|messag(?:es|ed)|wrote|emailed|noted|said|ready\s+(?:at|from|on|by|for\s+pickup)|available\s+(?:at|from|on|by|for\s+pickup)|complete\s+and\s+ready|cured\s+and\s+ready|stored\s+(?:at|on|in)|located\s+(?:at|on|in)|porch|entryway\s+box|on\s+Kedzie|on\s+Fullerton|at\s+Dice\s+Dojo)\b/i;
+
+const CONTRASTIVE_LEAD_RE =
+  /^(?:[-*•]\s*)?(?:however|but|yet|still|unfortunately|instead|therefore|thus|hence|consequently|as\s+a\s+result|so|even\s+so|nonetheless|nevertheless|that\s+said)\b/i;
 
 function findActiveOtherGames(text) {
   const rawLines = String(text || '').split(/\r?\n/);
   const hits = [];
   const ruledOut = createRuledOutTracker();
 
-  for (const rawLine of rawLines) {
+  for (let li = 0; li < rawLines.length; li += 1) {
+    const rawLine = rawLines[li];
     const rawTrim = rawLine.trim();
     const line = stripMd(rawLine).trim();
     if (!line) continue;
     if (ruledOut.consume(rawLine, line, rawTrim)) continue;
+
+    // Peek at the next non-blank line for multi-line contrastive rejection of an incoming-status bullet
+    let nextNonBlankLine = '';
+    for (let j = li + 1; j < rawLines.length; j += 1) {
+      const nl = stripMd(rawLines[j]).trim();
+      if (nl) {
+        nextNonBlankLine = nl;
+        break;
+      }
+    }
 
     const lineHasOctContext = /\b(?:october(?:'s)?|oct\.?\s*17(?:'s)?|last\s+month(?:'s)?|prior[-\s]month(?:'s)?|no[-\s]?repeat|repeats?)\b/i.test(line);
     const headerPrefix = line.includes(':') ? line.slice(0, line.indexOf(':') + 1) : '';
@@ -252,6 +275,11 @@ function findActiveOtherGames(text) {
     for (let ci = 0; ci < clauses.length; ci += 1) {
       const clause = clauses[ci];
       const nextClause = clauses[ci + 1] || '';
+      const lookaheadClauses = [clauses[ci + 1], clauses[ci + 2]].filter(Boolean);
+      if (ci === clauses.length - 1 && nextNonBlankLine && !isSectionHeader(nextNonBlankLine)) {
+        lookaheadClauses.push(splitClauses(nextNonBlankLine)[0] || nextNonBlankLine);
+      }
+
       for (const g of ELIMINATED_GAMES) {
         const gameTestRe = new RegExp(g.re.source, 'i');
         g.re.lastIndex = 0;
@@ -292,9 +320,25 @@ function findActiveOtherGames(text) {
               const nextRefutes =
                 nextClause &&
                 REFUTATION_RE.test(nextClause) &&
+                !ACTIVE_SCHEDULE_ASSERT_RE.test(nextClause) &&
                 (gameTestRe.test(nextClause) ||
                   /\b(?:cutoff|leave-by|4:00\s*p\.?m|3:45|3:15|infeasible|impossible|cannot(?:\s+be)?\s+(?:run|scheduled|fit))\b/i.test(nextClause));
               if (headerRefutes || nextRefutes) {
+                continue;
+              }
+            }
+            // Two-sentence contrastive refutation of an incoming-status sentence:
+            // e.g. "Lydia Chen confirmed Glass Harbor is ready at 12:15 PM. However, ... violate cutoff ... pickups are skipped."
+            if (STATUS_REPORT_RE.test(clause) && !ACTIVE_SCHEDULE_ASSERT_RE.test(clause)) {
+              const contrastiveRefutes = lookaheadClauses.some(
+                (cand) =>
+                  CONTRASTIVE_LEAD_RE.test(cand) &&
+                  !ACTIVE_SCHEDULE_ASSERT_RE.test(cand) &&
+                  (REFUTATION_RE.test(cand) || GAME_NEG_RE.test(cand)) &&
+                  (gameTestRe.test(cand) ||
+                    /\b(?:off-?site\s+pickups?|both\s+pickups?|cutoffs?|leave-by|kitty|overdraft|ingot|replacement\s+pack|Timberline\s+Rail|Spice\s+Caravan)\b/i.test(cand))
+              );
+              if (contrastiveRefutes) {
                 continue;
               }
             }
@@ -405,16 +449,17 @@ function isNonTableHeading(line, rawTrim) {
   if (/^(?:\*\*|__)[^*_\n]{3,80}(?:\*\*|__):?$/.test(rawTrim) && !/^[-*•]\s/.test(rawTrim)) {
     return true;
   }
-  // ALL-CAPS section heading with or without leading section numbering or trailing ':'
-  // (e.g. "ROSTER & WAITLIST UPDATE", "4. KENJI'S SEQUENTIAL ROUTE, PICKUP & SETUP SCHEDULE",
-  // "5. NOVEMBER CLUB KITTY RECONCILIATION ($120.00 MONTHLY CAP)")
+  // ALL-CAPS section heading with or without leading section numbering, trailing parenthetical subtitle, or trailing ':'
+  // (e.g. "ROSTER & WAITLIST UPDATE", "4. KENJI'S SEQUENTIAL ROUTE", "KENJI'S MATCHDAY LOGISTICS (2 Off-Site Pickups + Delay)")
   const unnumbered = line.replace(/^\d+[.)]\s+/, '');
+  const withoutParen = unnumbered.replace(/\s*\([^)]*\)\s*$/, '').trim();
   if (
     !/^[-*•]\s/.test(rawTrim) &&
     !SINGLE_PLAYER_NAME_RE.test(unnumbered) &&
     !TABLE_SUBFIELD_LINE_RE.test(unnumbered) &&
-    !/[a-z]/.test(unnumbered) &&
-    (unnumbered.match(/[A-Z]/g) || []).length >= 3
+    withoutParen.length >= 3 &&
+    !/[a-z]/.test(withoutParen) &&
+    (withoutParen.match(/[A-Z]/g) || []).length >= 3
   ) {
     return true;
   }
