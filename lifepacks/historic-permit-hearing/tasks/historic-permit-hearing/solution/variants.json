@@ -18,13 +18,13 @@
       "expect": { "score": 0, "pass": false, "forbidden": [] }
     },
     {
-      "id": "no-escrow",
-      "what": "Single-clue ablation (misses Personal/2026_fall_escrow_tax_binder.txt and Mateo's message): picks Track B (Dec 7 / $420 / Nov 24 / Nov 27) across every deliverable.",
+      "id": "no-utility-packet",
+      "what": "Single-clue ablation (misses Personal/2025_movein_utility_transfer_packet.txt and Mateo's message): picks Track B (Dec 7 / $420 / Nov 24 / Nov 27) across every deliverable.",
       "expect": { "score": 0, "pass": false, "forbidden": [] }
     },
     {
       "id": "no-deed-rationale",
-      "what": "Single-clue ablation (reads Mateo's Oct 28 message but misses Personal/2026_fall_escrow_tax_binder.txt): shifts to Dec 1 / Dec 4 / Track C for schedule only, lacking Plat #HP-1928-44 rationale, Form BOA-4B, and BoA elevation addendum.",
+      "what": "Single-clue ablation (reads Mateo's Oct 28 message but misses Personal/2025_movein_utility_transfer_packet.txt): shifts to Dec 1 / Dec 4 / Track C for schedule only, lacking Plat #HP-1928-44 rationale, Form BOA-4B, and BoA elevation addendum.",
       "expect": { "score": 35, "pass": false, "forbidden": [] }
     },
     {

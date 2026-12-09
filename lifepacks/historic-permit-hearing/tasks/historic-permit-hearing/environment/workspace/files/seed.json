@@ -407,6 +407,30 @@
       ]
     },
     {
+      "id": "file-movein-utility-transfer-2025",
+      "account_id": "files-elena",
+      "created_at": "2025-09-28T15:22:00-05:00",
+      "updated_at": "2025-09-28T15:22:00-05:00",
+      "history": [
+        {
+          "at": "2025-09-28T15:22:00-05:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "2025_movein_utility_transfer_packet.txt",
+      "parent_id": "folder-personal",
+      "kind": "file",
+      "trashed": false,
+      "versions": [
+        {
+          "number": 1,
+          "asset_id": "movein-utility-transfer-2025",
+          "at": "2025-09-28T15:22:00-05:00",
+          "source": "Scanned Austin utility onboarding packet"
+        }
+      ]
+    },
+    {
       "id": "file-bakery-health-2025",
       "account_id": "files-elena",
       "created_at": "2025-10-06T14:20:00-05:00",
@@ -619,30 +643,6 @@
           "asset_id": "bakery-wholesale-sheet-2026",
           "at": "2026-05-16T08:45:00-05:00",
           "source": "Cinnamon & Rye Bakehouse"
-        }
-      ]
-    },
-    {
-      "id": "file-escrow-tax-binder-2026",
-      "account_id": "files-elena",
-      "created_at": "2026-06-14T15:22:00-05:00",
-      "updated_at": "2026-06-14T15:22:00-05:00",
-      "history": [
-        {
-          "at": "2026-06-14T15:22:00-05:00",
-          "action": "seeded"
-        }
-      ],
-      "name": "2026_fall_escrow_tax_binder.txt",
-      "parent_id": "folder-personal",
-      "kind": "file",
-      "trashed": false,
-      "versions": [
-        {
-          "number": 1,
-          "asset_id": "escrow-tax-binder-2026",
-          "at": "2026-06-14T15:22:00-05:00",
-          "source": "Saved from Travis County Title & Escrow portal"
         }
       ]
     },

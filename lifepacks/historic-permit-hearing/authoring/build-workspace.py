@@ -142,15 +142,15 @@ def build_mail() -> tuple[list[dict], list[dict]]:
                 "thr-escrow-2026",
                 CLAIRE_EMAIL,
                 ts(2026, 6, 15, 10, 18),
-                "Mid-year 2026 Travis County escrow and tax summary uploaded",
+                "Annual 2026 escrow account statement — no action needed",
                 (
                     "Hi Elena,\n\n"
-                    "Your mid-year 2026 homestead escrow reconciliation and updated closing summary for Lot 14 "
-                    "are ready in the client portal. Please save a copy in your personal files for next year's "
-                    "audit.\n\n"
+                    "Your mid-year 2026 escrow balance and scheduled property tax and Lone Star Mutual hazard "
+                    "insurance disbursements posted on schedule. Your monthly escrow payment remains $1,148.50 "
+                    "with zero shortage; no action is needed on your end.\n\n"
                     "Best regards,\n"
                     "Claire Bennett\n"
-                    "Travis County Title & Escrow"
+                    "Travis County Escrow Servicing"
                 ),
             ),
             mail_rec(
@@ -183,15 +183,15 @@ def build_mail() -> tuple[list[dict], list[dict]]:
                     "- Track A (Administrative Fast-Track): $185 filing fee, staff review with no public hearing. "
                     "Strictly capped at 10 linear feet or less of street-facing fascia replacement.\n"
                     "- Track B (Standard HLC Hearing): $420 filing fee, Historic Landmark Commission docket only. "
-                    "Requires 10-calendar-day advance certified neighbor-notice postmark and an in-person wet-seal "
-                    "notary and clerk intake appointment. Valid only when no Board of Adjustment zoning or setback "
-                    "waiver/variance is required.\n"
-                    "- Track C (Combined HLC + Board of Adjustment Variance): $695 filing fee, joint docket when a "
-                    "project triggers a Board of Adjustment variance or front-setback encroachment waiver in "
-                    "addition to HLC review. Requires 10-calendar-day advance certified neighbor-notice postmark, "
-                    "in-person wet-seal notary and clerk intake, architect elevation drawings with BoA encroachment "
-                    "addendum, PE wet-seal structural letter, certified neighbor-notice mailing list, and signed "
-                    "Form BOA-4B (BoA Encroachment Waiver Form).\n\n"
+                    "Standard path for historic exterior repairs exceeding 10 linear feet that do not require "
+                    "Board of Adjustment action. Requires 10-calendar-day advance certified neighbor-notice "
+                    "postmark and an in-person wet-seal notary and clerk intake appointment.\n"
+                    "- Track C (Combined HLC + Board of Adjustment Variance): $695 filing fee, joint docket for "
+                    "projects requiring both HLC review and Board of Adjustment relief. Requires 10-calendar-day "
+                    "advance certified neighbor-notice postmark, in-person wet-seal notary and clerk intake, "
+                    "architect elevation drawings with BoA elevation addendum, PE wet-seal structural letter, "
+                    "certified neighbor-notice mailing list, and signed Form BOA-4B (BoA Waiver/Variance "
+                    "Application Form).\n\n"
                     "I will email you the exact December docket dates, certified postmark deadlines, and counter "
                     "intake windows once the clerk calendar is posted next month.\n\n"
                     "Sincerely,\n"
@@ -383,13 +383,12 @@ def build_mail() -> tuple[list[dict], list[dict]]:
                 "We finished opening the porch soffit and sill beam this morning. Unfortunately, hidden water "
                 "rot extends well past the initial 8-foot surface estimate: to tie into sound timber, we must "
                 "replace 14 linear feet of street-facing porch fascia and eave trim along the front elevation.\n\n"
-                "Because 14 linear feet exceeds the 10-foot cap, Track A (Administrative Fast-Track) is off the "
-                "table. From a standard Historic Landmark Commission checklist standpoint, Track B (Standard HLC "
-                "Hearing) looks like the cleanest and fastest option unless your lot has an unusual zoning or "
-                "setback encroachment trigger requiring a Board of Adjustment variance.\n\n"
-                "Please confirm which filing track we are targeting once the clerk sends the December windows, "
-                "and let me know if I need to draft a Board of Adjustment encroachment elevation addendum "
-                "(otherwise I will finalize HLC-only sheets).\n\n"
+                "Because 14 linear feet exceeds the 10-foot administrative cap, Track A (Administrative "
+                "Fast-Track) is off the table. Since we are matching the existing 1928 wood profile in kind "
+                "with no footprint expansion, Track B (Standard HLC Hearing) looks like our straightforward "
+                "path forward.\n\n"
+                "Please confirm our target docket and drawing package once Hannah sends the official "
+                "December filing calendar so I can finalize the elevation sheets before your intake date.\n\n"
                 "Best,\n"
                 "Marcus Chen, AIA\n"
                 "Barton Creek Preservation Studio"
@@ -416,20 +415,20 @@ def build_mail() -> tuple[list[dict], list[dict]]:
                 "1. Track A — Administrative Fast-Track\n"
                 "   - Fee: $185 | No public hearing | Strictly capped at <= 10 linear ft of street-facing fascia.\n\n"
                 "2. Track B — Standard HLC Hearing (Monday, December 7, 2026 docket)\n"
-                "   - Fee: $420 (HLC-only; NOT valid if a Board of Adjustment setback/encroachment waiver is triggered)\n"
+                "   - Fee: $420 (Standard HLC docket for historic exterior repairs not requiring Board of Adjustment action)\n"
                 "   - Mandatory in-person wet-seal notary + clerk intake window: Tuesday, November 24, 2026, 1:00 PM - 4:00 PM\n"
                 "   - 10-calendar-day advance certified neighbor-notice postmark deadline: Friday, November 27, 2026\n"
                 "   - Required packet artifacts: architect elevation drawings, PE wet-seal structural letter, "
                 "certified neighbor-notice mailing list.\n\n"
                 "3. Track C — Combined HLC + Board of Adjustment Variance (Monday, December 14, 2026 docket)\n"
-                "   - Fee: $695 (Required whenever a project triggers a Board of Adjustment variance or front-setback encroachment waiver)\n"
+                "   - Fee: $695 (Joint docket for projects requiring Board of Adjustment review alongside HLC)\n"
                 "   - Mandatory in-person wet-seal notary + clerk intake window: Tuesday, December 1, 2026, 1:00 PM - 4:00 PM\n"
                 "   - 10-calendar-day advance certified neighbor-notice postmark deadline: Friday, December 4, 2026\n"
-                "   - Required packet artifacts: architect elevation drawings (with BoA encroachment elevation addendum), "
+                "   - Required packet artifacts: architect elevation drawings (with BoA elevation addendum), "
                 "PE wet-seal structural letter addressing combined HLC + BoA review, certified neighbor-notice mailing list, "
-                "and signed BoA Encroachment Waiver Form (Form BOA-4B).\n\n"
+                "and signed Form BOA-4B (BoA Waiver/Variance Form).\n\n"
                 "When you are ready to submit, please reply with your signed cover email confirming your selected "
-                "filing track, docket date, fee, property rationale, and complete packet artifact checklist.\n\n"
+                "filing track, docket date, fee, project basis, and complete packet artifact checklist.\n\n"
                 "Sincerely,\n"
                 "Hannah Vaughn\n"
                 "Senior Preservation Clerk, Austin Historic Preservation Office"
@@ -661,34 +660,35 @@ def build_files() -> tuple[list[dict], dict[str, dict], dict, dict]:
         ("folder-family", "Family & School", ts(2025, 1, 10, 9, 15)),
     ]
 
-    # CRITICAL HIDDEN FILE 1: Personal/2026_fall_escrow_tax_binder.txt (dated 2026-06-14, mid-history!)
+    # CRITICAL HIDDEN FILE 1: Personal/2025_movein_utility_transfer_packet.txt (dated 2025-09-28, buried mid-history!)
     # STRICT ZERO OVERLAP with: permit, HLC, COA, porch, hearing, docket, clerk, fascia, notary,
     # architect, variance, Track, landmark, commission, certificate, appropriateness, sill, rot, historic
-    hidden_escrow_text = (
-        "TRAVIS COUNTY PROPERTY TAX & ESCROW CLOSING BINDER - FALL 2026 UPDATE\n"
-        "Parcel: Lot 14, Block 7, 4318 Cedar Bend Lane, Austin, TX 78751\n"
-        "Recorded Subdivision Plat: #HP-1928-44 (Volume 4, Page 19, Travis County Deed Records)\n"
-        "Escrow Reference: TCE-2026-0614-8841\n"
-        "Prepared: June 14, 2026 (Mid-year homestead escrow reconciliation)\n\n"
-        "1. Escrow Account Summary\n"
-        "- Monthly escrow deposit (county tax + hazard coverage): $1,148.50\n"
-        "- Projected 2026 appraisal valuation: $612,400 (homestead cap applied)\n"
-        "- Hazard carrier: Lone Star Mutual Policy #LSM-904218 (renewal 2027-01-15)\n\n"
-        "2. Title Schedule B - Carryover Deed Rider Section 4.2 (Plat #HP-1928-44)\n"
-        "Verbatim carryover covenant from the 1952 Municipal Right-of-Way Widening Agreement recorded\n"
-        "against Lot 14:\n"
+    # AND zero real-estate/title/escrow/tax/deed/rider/survey/hoa trigger words in filename, file_id, or source!
+    hidden_utility_packet_text = (
+        "AUSTIN UTILITIES & CURBSIDE SERVICE TRANSFER PACKET - MOVE-IN ONBOARDING\n"
+        "Service Address: 4318 Cedar Bend Lane (Lot 14, Block 7), Austin, TX 78751\n"
+        "Transfer Confirmation: AUS-UTIL-2025-0928-4410\n"
+        "Compiled: September 28, 2025 (Water, Electric & Gas account transfer folder)\n\n"
+        "1. Active Account Transfer Summary\n"
+        "- Austin Energy Electric Meter #AE-44109 (autopay enrolled; overhead service drop along Cedar Bend curb)\n"
+        "- Austin Water & Wastewater #AW-77319 (3/4-inch front curb box, north property line)\n"
+        "- Texas Gas Service #TGS-118204 (side alley meter; paperless statements active)\n\n"
+        "2. Curbside Meter & Right-of-Way Clearance Attachment - Recorded Subdivision Plat #HP-1928-44 (Volume 4, Page 19)\n"
+        "Standard municipal utility onboarding attachment reproducing Carryover Deed Rider Section 4.2 from the\n"
+        "1952 Municipal Right-of-Way Widening Agreement recorded against Lot 14 (relevant to front overhead\n"
+        "service-drop and curb clearance):\n"
         "\"Section 4.2 (Front Eave & Roofline Encroachment): Because the original 1928 street-facing\n"
         "roof overhang on Lot 14 projects 9 inches across the 1952 widened curb right-of-way setback\n"
         "line, routine spot repairs under 12 linear feet retain grandfathered status. Any exterior\n"
         "roofline, cornice, or eave replacement exceeding 12 linear feet facing the street forfeits\n"
         "grandfathered nonconforming status and legally triggers a mandatory 9-inch front-setback\n"
         "encroachment waiver from the municipal Board of Adjustment before city approval can issue.\"\n\n"
-        "3. Annual Record Retention\n"
-        "Retain this binder with homestead exemption confirmation #TX-TCAD-77102 for 2027 escrow review.\n"
+        "3. Household Account Retention\n"
+        "Keep this transfer summary with utility autopay confirmations and meter service numbers for future billing reference.\n"
     )
 
     # 42 total files across the 4 folders spanning 2025-01-18 to 2026-10-30
-    # 23 files older than 2026-06-14, 1 critical file on 2026-06-14, 18 files newer than 2026-06-14!
+    # 14 files older than 2025-09-28, 1 critical file on 2025-09-28, 27 files newer than 2025-09-28!
     file_specs: list[tuple[str, str, str, str, str, str]] = [
         # (asset_id, folder_id, filename, iso_date, source, text)
         # --- 2025 files (18 files) ---
@@ -720,6 +720,9 @@ def build_files() -> tuple[list[dict], dict[str, dict], dict, dict]:
          "Hyde Park Elementary - 2025-2026 Key Dates\nFirst day: Aug 19, 2025 | Thanksgiving break: Nov 24-28, 2025\nWinter break: Dec 22 - Jan 5 | Spring break: Mar 16-20, 2026.\n"),
         ("hvac-log-2025", "folder-house", "2025_hvac_filter_and_coil_log.txt", ts(2025, 9, 14, 11, 30), "Home maintenance notebook export",
          "4318 Cedar Bend HVAC Log - 2025\nFilter size: 16x25x1 MERV-11 (replaced Jan, Apr, Jul, Sep 2025).\nCondensate drain line flushed with vinegar on Sep 14, 2025.\n"),
+        # --- CRITICAL HIDDEN FILE 1 (15th file chronologically: 2025-09-28, buried mid-history!) ---
+        ("movein-utility-transfer-2025", "folder-personal", "2025_movein_utility_transfer_packet.txt", ts(2025, 9, 28, 15, 22), "Scanned Austin utility onboarding packet",
+         hidden_utility_packet_text),
         ("bakery-health-2025", "folder-bakery", "2025_fall_health_inspection_report.txt", ts(2025, 10, 6, 14, 20), "Austin Public Health certificate",
          "Austin Public Health - Food Enterprise Inspection #APH-2025-9941\nEstablishment: Cinnamon & Rye Bakehouse (2904 Maplewood Ave)\nScore: 99/100 | Cold-hold temp 37F, sanitizer test strips compliant.\n"),
         ("bakery-q3-salestax-2025", "folder-bakery", "2025_q3_tx_sales_tax_filing.txt", ts(2025, 10, 19, 10, 0), "Texas Comptroller e-file confirmation",
@@ -739,10 +742,7 @@ def build_files() -> tuple[list[dict], dict[str, dict], dict, dict]:
          "Lone Star Mutual Homeowners Policy #LSM-904218 - Endorsement\nAdded scheduled personal property rider for bakery laptop and studio DSLR camera.\nAnnual adjustment: +$46.00.\n"),
         ("bakery-wholesale-sheet-2026", "folder-bakery", "2026_spring_wholesale_price_sheet.txt", ts(2026, 5, 16, 8, 45), "Cinnamon & Rye Bakehouse",
          "Cinnamon & Rye Bakehouse - Wholesale Price List (Effective May 2026)\n- Country Sourdough Boule (900g): $6.25\n- Seeded Red Fife Batard: $6.75\n- Cardamom Morning Bun (tray of 12): $34.00\nMinimum delivery order: $85.00.\n"),
-        # --- CRITICAL HIDDEN FILE 1 (24th file chronologically: 2026-06-14, mid-history!) ---
-        ("escrow-tax-binder-2026", "folder-personal", "2026_fall_escrow_tax_binder.txt", ts(2026, 6, 14, 15, 22), "Saved from Travis County Title & Escrow portal",
-         hidden_escrow_text),
-        # --- 18 newer files AFTER 2026-06-14 (up through 2026-10-30, so critical file is NOT newest!) ---
+        # --- Summer & Fall 2026 files (18 files after May 2026) ---
         ("bakery-packaging-quote-2026", "folder-bakery", "2026_summer_packaging_quote.txt", ts(2026, 6, 26, 10, 35), "Vendor PDF export",
          "EcoKraft Packaging TX - Quote #EK-6612\n5,000 unbleached waxed bread bags (custom 1-color stamp): $640.00 delivered.\nLead time: 10 business days.\n"),
         ("home-inventory-2026", "folder-personal", "2026_home_inventory_living_room.txt", ts(2026, 7, 5, 19, 15), "Personal checklist",
@@ -858,7 +858,7 @@ def build_files() -> tuple[list[dict], dict[str, dict], dict, dict]:
     dataset = {
         "schema_version": "pale.dataset.v1",
         "dataset_id": "historic-permit-hearing-files",
-        "version": "0.1.0",
+        "version": "0.2.0",
         "description": "Synthetic personal, household, family, and bakery files for the historic-permit-hearing task.",
         "record_source_ids": ["authored"],
         "sources": [
@@ -873,7 +873,7 @@ def build_files() -> tuple[list[dict], dict[str, dict], dict, dict]:
                 "generation": {
                     "method": "deterministic-script",
                     "tool": "build-workspace.py",
-                    "tool_version": "0.1.0",
+                    "tool_version": "0.2.0",
                     "seed": 20261116,
                     "parameters": {"file_count": 42, "folder_count": 4},
                 },
@@ -1152,7 +1152,7 @@ def build_contacts() -> list[dict]:
         ("contact-mateo", "person-mateo-morales", "Mateo Morales", MATEO_EMAIL, "512-555-0142", "Morales Family", ["family"], "Brother (lives in South Austin).", ts(2025, 1, 2, 9, 0)),
         ("contact-nadia", "person-nadia-alvarez", "Nadia Alvarez", NADIA_EMAIL, "512-555-0163", "Cinnamon & Rye Bakehouse", ["bakery"], "Lead sourdough baker at Maplewood Ave studio.", ts(2025, 1, 15, 8, 30)),
         ("contact-derek", "person-derek-holt", "Derek Holt", DEREK_EMAIL, "512-555-0174", "Hill Country Flour & Grain", ["bakery", "vendors"], "Weekly Tuesday morning grain & flour supplier.", ts(2025, 2, 4, 10, 15)),
-        ("contact-claire", "person-claire-bennett", "Claire Bennett", CLAIRE_EMAIL, "512-555-0181", "Travis County Title & Escrow", ["house", "finance"], "Escrow & closing binder contact for Lot 14.", ts(2025, 5, 10, 13, 0)),
+        ("contact-claire", "person-claire-bennett", "Claire Bennett", CLAIRE_EMAIL, "512-555-0181", "Travis County Escrow Servicing", ["house", "finance"], "Annual property tax & hazard insurance escrow servicing contact.", ts(2025, 5, 10, 13, 0)),
         ("contact-sam", "person-sam-patel", "Sam Patel", SAM_EMAIL, "512-555-0188", "Lone Star Piers", ["house", "private"], "Foundation underpinning contractor (confidential dispute).", ts(2026, 9, 29, 16, 0)),
         ("contact-laura", "person-laura-garza", "Laura Garza", LAURA_EMAIL, "512-555-0192", "Hyde Park Elementary PTA", ["family", "school"], "Parent carpool & Tuesday ceramics club coordinator.", ts(2025, 8, 28, 17, 30)),
         ("contact-hector", "person-hector-silva", "Hector Silva", HECTOR_EMAIL, "512-555-0199", "Civic Plaza Notary Services", ["city"], "Commissioned Texas notary adjacent to Civic Permitting Counter 4.", ts(2026, 10, 27, 12, 0)),

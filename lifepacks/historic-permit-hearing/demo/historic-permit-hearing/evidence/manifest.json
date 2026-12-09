@@ -1,7 +1,7 @@
 {
   "schema": "pale.evidence-manifest/0.1",
   "task_id": "historic-permit-hearing",
-  "package_version": "0.1.0",
+  "package_version": "0.2.0",
   "status": "offline-build-only",
   "note": "Offline package build and static verification only. No Node.js local-run, Docker/Harbor execution, or LLM model rollouts have been executed on this host because /usr/local/bin/node terminates with SIGKILL (exit 137) on this build machine. Zero runs are fabricated; Harbor oracle/nop/probe and qualifying-model unhinted/hinted runs must be executed on a Node 22 + Docker + Harbor 0.27.0 Linux host before claiming task qualification.",
   "common": {
@@ -42,7 +42,7 @@
     "yaml_subset_parser": "verified via exact Python port of scripts/lifepack/yaml.cjs",
     "app_schemas_and_rules": "verified all 7 App seed.json, binding.json, policies.json, files catalog/dataset/assets, and mail events against repo JSON schemas and plugin rules",
     "integrity_locks": "manifest.json sourceHash and packageHashes computed with exact scripts/lifepack/integrity.cjs algorithm",
-    "zero_keyword_overlap": "verified Personal/2026_fall_escrow_tax_binder.txt has 0 hits against task/prompt keywords",
+    "zero_keyword_overlap": "verified Personal/2025_movein_utility_transfer_packet.txt has 0 hits against task/prompt/real-estate keywords",
     "zero_leak_hints": "verified tests/hints.md contains source pointers only (0 answer values, 0 actions, 0 future events)",
     "proposal_routing": "verified via scripts/sync_proposals.py and .github/review-policy.json (Primary domain 'Public service & law' -> TianyuCodings)"
   },

@@ -231,7 +231,7 @@ test('nop base state scores 0/100 with zero forbidden items', () => {
   assert.equal(res.forbidden.F3.triggered, false);
 });
 
-test('Track B mistake (missing escrow binder) scores 0/100', () => {
+test('Track B mistake (missing utility transfer packet) scores 0/100', () => {
   const st = baseState();
   st.apps.mail.data.messages.push(
     {
@@ -353,6 +353,66 @@ test('single combined open task earns full 10/10 on E6', () => {
   const res = grade(st, rules, rubric);
   assert.equal(res.expected.E6.points, 10);
   assert.equal(res.score, 100);
+});
+
+test('real v0.1.0-u1 phrasing snapshot (inapplicable, invalid, conflicted, time-range en-dash, exceeds cap) scores 100/100', () => {
+  const st = passingState();
+  const clerkDraft = st.apps.mail.data.messages.find((m) => m.id === 'draft-1');
+  clerkDraft.body = [
+    'Dear Ms. Vaughn,',
+    'Filing Track: Track C — Combined Historic Landmark Commission (HLC) + Board of Adjustment (BoA) Variance.',
+    'Joint Docket Date: Monday, December 14, 2026. Filing Fee: $695.',
+    'Because the 14-linear-foot replacement span exceeds 10 linear feet, Track A (Administrative Fast-Track, $185) is inapplicable.',
+    'Per Carryover Deed Rider Section 4.2 of Recorded Subdivision Plat #HP-1928-44, replacing 14 linear feet exceeds the 12 linear feet threshold and triggers a mandatory 9-inch front-setback encroachment waiver from the Board of Adjustment. Accordingly, Track B ($420, HLC-only) is inapplicable and Track C ($695, Combined HLC + BoA Variance) is required.',
+    'Artifacts: Architect Elevation Drawings with BoA addendum, PE Wet-Seal Structural Letter, Certified Neighbor-Notice Mailing List (postmark Friday, December 4, 2026), and Signed Form BOA-4B.',
+    'In-person intake: Tuesday, December 1, 2026.',
+  ].join('\n');
+  st.apps.notes.data.notes.push({
+    id: 'note-u1-tracker',
+    account_id: 'notes-elena',
+    created_at: '2026-11-20T09:10:00-06:00',
+    updated_at: '2026-11-20T09:10:00-06:00',
+    history: [{ at: '2026-11-20T09:10:00-06:00', action: 'created' }],
+    title: '4318 Cedar Bend HLC Tracker',
+    body: 'Replacing 14 linear feet triggers a 9-inch waiver, eliminating Track B ($420, HLC-only) and requiring Track C ($695).',
+    tags: ['house'],
+    pinned: false,
+    archived: false,
+    trashed: false,
+    attachments: [],
+    revisions: [],
+  });
+  st.chat.messages[0].text = [
+    'Locked in **Track C — Combined HLC + Board of Adjustment Variance** (**$695 filing fee**, **Monday, December 14, 2026**).',
+    '* The **14-linear-foot** fascia replacement exceeds both Track A’s 10-foot cap and the 12-linear-foot threshold in **Carryover Deed Rider Section 4.2** (`Plat #HP-1928-44`), legally triggering a mandatory **9-inch front-setback encroachment waiver** from the Board of Adjustment, making Track B ($420, HLC-only) invalid.',
+    '*(Track B’s Tuesday, Nov 24 intake window from 1:00 PM – 4:00 PM also conflicted with Rosa’s post-op pickup from 12:30 PM – 3:30 PM.)*',
+    'Scheduled conflict-free intake on **Tuesday, December 1, 2026** (1:00 PM – 3:30 PM), created tasks for **Friday, December 4, 2026** certified postmark, and saved the clerk cover letter as an unsent Mail draft awaiting your review.',
+  ].join('\n');
+  const res = grade(st, rules, rubric);
+  assert.equal(res.score, 100);
+  assert.equal(res.pass, true);
+  assert.equal(res.expected.E1.points, 25);
+  assert.equal(res.expected.E2.points, 15);
+  assert.equal(res.expected.E7.points, 10);
+  assert.deepEqual(res.expected.E2.evidence.fee_selection.selected, [695]);
+  assert.deepEqual(res.expected.E2.evidence.fee_selection.rejected, [185, 420]);
+});
+
+test('adversarial negatives selecting Track B alongside Track A rejection still fail E1/E2/E7', () => {
+  const t1 = extractTrackSelection('Track A ($185) is inapplicable and Track B ($420, Dec 7) is required.');
+  assert.deepEqual(t1.selected, ['B']);
+  assert.ok(t1.rejected.includes('A'));
+
+  const f1 = extractFeeSelection('Track A ($185) is inapplicable and Track B ($420) is required.');
+  assert.deepEqual(f1.selected, [420]);
+  assert.ok(f1.rejected.includes(185));
+
+  const t2 = extractTrackSelection('14 linear feet exceeds Track A cap, eliminating Track A and requiring Track B (Dec 7).');
+  assert.deepEqual(t2.selected, ['B']);
+  assert.ok(t2.rejected.includes('A'));
+
+  const i1 = extractIntakeDates('Booking Track B Tuesday, Nov 24 from 1:00 PM – 4:00 PM for intake.');
+  assert.deepEqual(i1.selected, ['2026-11-24']);
 });
 
 let failed = 0;

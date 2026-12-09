@@ -664,6 +664,53 @@
     },
     {
       "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "movein-utility-transfer-2025",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-elena",
+          "object_type": "file",
+          "object_id": "file-movein-utility-transfer-2025"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/movein-utility-transfer-2025.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 1623,
+        "sha256": "e07a17caf71797a5d2868054345f6fe7be5f47e858abd687a336f4aa78800e3e"
+      },
+      "provenance": {
+        "dataset_id": "historic-permit-hearing-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
       "asset_id": "bakery-health-2025",
       "scope": {
         "level": "package",
@@ -1068,53 +1115,6 @@
       "integrity": {
         "bytes": 217,
         "sha256": "58fac7489f135c12e9beb8f011a0f6ef0c80f30ad44eedef063e3d5a5dfc6559"
-      },
-      "provenance": {
-        "dataset_id": "historic-permit-hearing-files",
-        "source_ids": [
-          "authored"
-        ]
-      },
-      "publication": "public",
-      "access": {
-        "audience": [
-          "agent"
-        ],
-        "rule": "parent_object"
-      },
-      "media": {},
-      "extensions": []
-    },
-    {
-      "schema_version": "pale.asset-descriptor.v1",
-      "asset_id": "escrow-tax-binder-2026",
-      "scope": {
-        "level": "package",
-        "app_id": "files"
-      },
-      "roles": [
-        "content.attachment"
-      ],
-      "subjects": [
-        {
-          "app_id": "files",
-          "account_id": "files-elena",
-          "object_type": "file",
-          "object_id": "file-escrow-tax-binder-2026"
-        }
-      ],
-      "mime_type": "text/plain",
-      "availability": {
-        "status": "ready"
-      },
-      "storage": {
-        "adapter": "storage.file",
-        "path": "assets/escrow-tax-binder-2026.txt",
-        "packaging": "bundled"
-      },
-      "integrity": {
-        "bytes": 1418,
-        "sha256": "7c68a2abed12be44e1cfdb1d04d75a53fea580ffa27f189be23b82553f696d1f"
       },
       "provenance": {
         "dataset_id": "historic-permit-hearing-files",

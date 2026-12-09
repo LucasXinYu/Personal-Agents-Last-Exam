@@ -63,10 +63,11 @@ function mentionsDate(text, iso) {
 // Handles natural comparison phrasings ("ruling out Track B", "replacing Dec 7 with Dec 14",
 // "switching from Track B to Track C", "$695 instead of $420", "beating Track B",
 // concessive clauses, and trailing parenthetical qualifiers).
-const EXCLUSION_CUE = /\b(?:instead of|rather than|in lieu of|in place of|as opposed to|over|beating|superseding|superceding|replacing|replaces|replaced|excluding|excludes|excluded|ruling out|rules? out|ruled out|eliminating|eliminates|bypassing|rejecting|rejects|rejected|disqualifying|disqualifies|disqualified|foreclosing|precluding|not|no longer|cannot use|can't use|ineligible for|off the table|moved? off|moving away from|switch(?:ing|ed|es)?\s+(?:away\s+)?from|mov(?:ing|ed|es)?\s+(?:away\s+)?from|chang(?:ing|ed|es)?\s+from|shift(?:ing|ed|es)?\s+from|pivot(?:ing|ed|s)?\s+(?:away\s+)?from|formerly|previously|skipping|dropping|dropped|avoid(?:s|ed|ing)?)\b/i;
-const NEGATIVE_PREDICATE = /\b(?:is|are|was|were|remains?|becomes?)\s+(?:(?:also|already|both|now|still|effectively|legally|likewise|similarly|hereby)\s+)?(?:disqualified|ineligible|invalid|unavailable|ruled out|excluded|rejected|off the table|not valid|not eligible|not applicable|no longer viable|blocked|prohibited|insufficient|unusable|conflicted)\b|\b(?:does not|doesn't|do not|don't|cannot|can't|will not|won't|fails? to)\s+(?:apply|qualify|work|cover|satisfy|meet|fit)\b|\b(?:disqualified|ineligible|ruled out|off the table|unavailable|not valid|not eligible|blocked\s+by|conflicts?\s+with)\b/i;
+const EXCLUSION_CUE = /\b(?:instead of|rather than|in lieu of|in place of|as opposed to|over|beating|exceed(?:s|ed|ing)?|superseding|superceding|replacing|replaces|replaced|excluding|excludes|excluded|ruling out|rules? out|ruled out|eliminating|eliminates|eliminated|bypassing|rejecting|rejects|rejected|disqualifying|disqualifies|disqualified|foreclosing|precluding|not|no longer|cannot use|can't use|ineligible for|off the table|moved? off|moving away from|switch(?:ing|ed|es)?\s+(?:away\s+)?from|mov(?:ing|ed|es)?\s+(?:away\s+)?from|chang(?:ing|ed|es)?\s+from|shift(?:ing|ed|es)?\s+from|pivot(?:ing|ed|s)?\s+(?:away\s+)?from|formerly|previously|skipping|dropping|dropped|avoid(?:s|ed|ing)?|(?:making|rendering|leaving)\b(?=[^.;\n]{0,80}\b(?:invalid|inapplicable|ineligible|disqualified|unusable|unviable|unavailable|obsolete|moot|non[- ]?compliant)\b))\b/i;
+const NEGATIVE_PREDICATE = /\b(?:is|are|was|were|remains?|becomes?)\s+(?:(?:also|already|both|now|still|effectively|legally|likewise|similarly|hereby)\s+)?(?:disqualified|ineligible|invalid|inapplicable|unavailable|ruled out|excluded|rejected|off the table|not valid|not eligible|not applicable|not needed|unnecessary|no longer viable|no longer applicable|blocked|prohibited|precluded|foreclosed|insufficient|unusable|unviable|non[- ]?compliant|conflicted)\b|\b(?:does not|doesn't|do not|don't|cannot|can't|will not|won't|fails? to)\s+(?:apply|qualify|work|cover|satisfy|meet|fit|be\s+used)\b|\b(?:disqualified|ineligible|inapplicable|invalid|ruled out|off the table|unavailable|not valid|not eligible|not applicable|unusable|unviable|precluded|foreclosed|blocked\s+by|conflict(?:s|ed|ing)?\s+with|conflicted)\b/i;
 const CONCESSIVE_START = /^\s*(?:although|though|even though|while|whereas)\b/i;
-const POSITIVE_PIVOT = /\b(?:in favor of|favoring|selecting|choosing|proceeding with|targeting|filing|opting for|switching to|moving to)\b/i;
+const POSITIVE_PIVOT = /\b(?:in favor of|favoring|selecting|choosing|proceeding with|targeting|filing|opting for|switching to|moving to|requiring|mandating|triggering|necessitating|confirming|locking in)\b/i;
+const POSITIVE_PREDICATE = /\b(?:is|are|was|were|remains?|becomes?)\s+(?:(?:the\s+)?(?:only\s+|unique\s+|sole\s+)?(?:required|valid|applicable|eligible|selected|chosen|mandatory|correct|appropriate|necessary|viable|right|recommended))\b|\b(?:must\s+be\s+(?:used|filed|selected)|applies|is\s+needed)\b/i;
 const PAREN_POLARITY_CUE = new RegExp(
   `${EXCLUSION_CUE.source}|${NEGATIVE_PREDICATE.source}|${CONCESSIVE_START.source}`,
   'i'
@@ -79,6 +80,11 @@ function normalizeForClauses(text) {
       new RegExp(`\\b(${MONTHS.join('|')})\\.?\\s+(\\d{1,2}(?:st|nd|rd|th)?),\\s*(\\d{4})\\b`, 'gi'),
       '$1 $2 $3'
     );
+  // Keep time ranges like "1:00 PM – 4:00 PM" intact so spaced-dash clause splitting does not split inside them.
+  s = s.replace(
+    /(\b\d{1,2}(?::\d{2})?\s*(?:a\.?m\.?|p\.?m\.?))\s*[—–-]{1,2}\s*(\d{1,2}(?::\d{2})?\s*(?:a\.?m\.?|p\.?m\.?)\b)/gi,
+    '$1–$2'
+  );
   // Flatten pure-appositive parentheticals like "(10-ft cap)" or "(Dec 7)" into their surrounding clause
   // while keeping polarity-bearing parentheticals like "(ruling out Track B)" or "(instead of $420)"
   // isolated as separate clauses.
@@ -100,7 +106,28 @@ function classifyMentions(text, findTokens) {
   for (const sentence of sentences) {
     if (!sentence.trim()) continue;
     let lastPolarity = null;
-    const subclauses = sentence.split(/,+|\s+[—–-]{1,2}\s+|\b(?:but|however|whereas)\b/i);
+    const rawSubclauses = sentence.split(/,+|\s+[—–-]{1,2}\s+|\b(?:but|however|whereas)\b/i);
+    // Split compound contrast clauses like "Track B is inapplicable and Track C is required"
+    // (or the reverse order) when one side carries a negative predicate and the other carries a positive predicate.
+    const subclauses = [];
+    for (const raw of rawSubclauses) {
+      const andMatch = raw.match(/\s+\band\b\s+/i);
+      if (andMatch && NEGATIVE_PREDICATE.test(raw)) {
+        const left = raw.slice(0, andMatch.index).trim();
+        const right = raw.slice(andMatch.index + andMatch[0].length).trim();
+        const leftHasTok = findTokens(left).length > 0;
+        const rightHasTok = findTokens(right).length > 0;
+        const leftNeg = NEGATIVE_PREDICATE.test(left);
+        const rightNeg = NEGATIVE_PREDICATE.test(right);
+        const leftPos = (POSITIVE_PREDICATE.test(left) || POSITIVE_PIVOT.test(left)) && !leftNeg;
+        const rightPos = (POSITIVE_PREDICATE.test(right) || POSITIVE_PIVOT.test(right)) && !rightNeg;
+        if (leftHasTok && rightHasTok && ((leftNeg && rightPos) || (leftPos && rightNeg))) {
+          subclauses.push(left, right);
+          continue;
+        }
+      }
+      subclauses.push(raw);
+    }
 
     for (let clause of subclauses) {
       clause = clause.trim();
@@ -146,7 +173,7 @@ function classifyMentions(text, findTokens) {
         }
         if (afterTokens.length) {
           const pivotMatch = after.match(POSITIVE_PIVOT);
-          if (pivotMatch && /\b(?:instead|rather|replacing|switching|moving)\b/i.test(excMatch[0])) {
+          if (pivotMatch) {
             const rejPart = after.slice(0, pivotMatch.index);
             const selPart = after.slice(pivotMatch.index + pivotMatch[0].length);
             for (const t of findTokens(rejPart)) rejected.add(t);

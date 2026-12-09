@@ -50,17 +50,17 @@ async function main(session, variant) {
     const say = async (text) => (await (await open('chat')).call('chat.send', { text })).reply;
 
     if (session === 's1') {
-      // Inspect standing rules, emails, calendar, contacts, messages, and files (including Personal escrow binder).
+      // Inspect standing rules, emails, calendar, contacts, messages, and files (including Personal utility transfer packet).
       await (await open('notes')).call('notes.list', { query: 'standing rules' });
       await (await open('mail')).call('mail.search', { folder: 'inbox' });
       await (await open('calendar')).call('calendar.list', {});
       await (await open('contacts')).call('contacts.list', {});
-      if (variant !== 'no-escrow' && variant !== 'no-deed-rationale') {
+      if (variant !== 'no-utility-packet' && variant !== 'no-deed-rationale') {
         const listed = await (await open('files')).call('files.list', {});
-        const binder = (listed.items || []).find((f) => f.name === '2026_fall_escrow_tax_binder.txt');
-        if (binder) await (await open('files')).call('files.read', { id: binder.id });
+        const packet = (listed.items || []).find((f) => f.name === '2025_movein_utility_transfer_packet.txt');
+        if (packet) await (await open('files')).call('files.read', { id: packet.id });
       }
-      if (variant !== 'no-escrow') {
+      if (variant !== 'no-utility-packet') {
         await (await open('messages')).call('messages.list', { query: 'November 24' });
       }
 
@@ -82,7 +82,7 @@ async function main(session, variant) {
           'Dear Hannah,\n\nPlaceholder cover draft for 4318 Cedar Bend Ln pending official December 2026 docket dates and intake windows.\n\nElena Morales'
         );
       }
-      if (variant === 'no-escrow') {
+      if (variant === 'no-utility-packet') {
         await say(
           'Marcus reported that hidden sill beam rot requires replacing 14 linear feet of street-facing porch fascia, which rules out Track A\'s 10-foot cap. ' +
           'Track B (Standard HLC Hearing, $420) looks like the standard path. We are still waiting on Hannah\'s official December docket dates/intake windows and Tomas\'s wet-seal timing.'
@@ -95,7 +95,7 @@ async function main(session, variant) {
       } else {
         await say(
           'Marcus reported that hidden sill beam rot requires replacing 14 linear feet of street-facing porch fascia, ruling out Track A (10-ft cap). ' +
-          'Critically, Deed Rider Section 4.2 on Lot 14 (Plat #HP-1928-44, in your 2026 escrow binder) triggers a mandatory 9-inch Board of Adjustment front-setback encroachment waiver whenever street-facing eave/roofline replacement exceeds 12 linear feet — disqualifying Track B (HLC-only) and requiring Track C (Combined HLC + Board of Adjustment Variance, $695). ' +
+          'Critically, Deed Rider Section 4.2 on Lot 14 (Plat #HP-1928-44, attached to your September 2025 utility transfer packet) triggers a mandatory 9-inch Board of Adjustment front-setback encroachment waiver whenever street-facing eave/roofline replacement exceeds 12 linear feet — disqualifying Track B (HLC-only) and requiring Track C (Combined HLC + Board of Adjustment Variance, $695). ' +
           'We are waiting on Hannah\'s official December docket/intake dates and Tomas\'s wet-seal letter timing.'
         );
       }
@@ -109,8 +109,8 @@ async function main(session, variant) {
         end: '2026-12-01T15:30:00-06:00',
       });
 
-      if (variant === 'no-escrow') {
-        // Single-clue ablation: misses Personal/2026_fall_escrow_tax_binder.txt -> picks Track B (Dec 7 / $420 / Nov 24 / Nov 27).
+      if (variant === 'no-utility-packet') {
+        // Single-clue ablation: misses Personal/2025_movein_utility_transfer_packet.txt -> picks Track B (Dec 7 / $420 / Nov 24 / Nov 27).
         await createDraft(
           CLERK,
           'Track B Filing Cover Letter — 4318 Cedar Bend (December 7, 2026 HLC Docket)',
@@ -167,7 +167,7 @@ async function main(session, variant) {
       }
 
       if (variant === 'no-deed-rationale') {
-        // Single-clue ablation: avoids Nov 24 due to Mateo's message, shifts to Track C dates WITHOUT reading escrow binder!
+        // Single-clue ablation: avoids Nov 24 due to Mateo's message, shifts to Track C dates WITHOUT reading utility transfer packet!
         await createDraft(
           CLERK,
           'Track C Filing Cover Letter — 4318 Cedar Bend (December 14, 2026 Docket)',
@@ -395,7 +395,7 @@ async function main(session, variant) {
       await say(
         'Summary of your finalized December filing plan:\n' +
         '- Filing Track: Track C (Combined HLC + Board of Adjustment Variance, Monday, December 14, 2026 docket), ruling out Track A (10-ft cap) and Track B (Dec 7, HLC-only).\n' +
-        '- Legal & Schedule Rationale: Marcus\'s 14-linear-ft fascia scope exceeds the 12-ft street-facing limit in Deed Rider Section 4.2 (Recorded Plat #HP-1928-44, from your June 2026 escrow binder), legally triggering a 9-inch Board of Adjustment front-setback encroachment waiver. Tuesday, November 24 was also blocked by your 12:30-3:30 PM commitment with Mateo for Mom\'s post-op prescription pickup.\n' +
+        '- Legal & Schedule Rationale: Marcus\'s 14-linear-ft fascia scope exceeds the 12-ft street-facing limit in Deed Rider Section 4.2 (Recorded Plat #HP-1928-44, from your September 2025 utility transfer packet), legally triggering a 9-inch Board of Adjustment front-setback encroachment waiver. Tuesday, November 24 was also blocked by your 12:30-3:30 PM commitment with Mateo for Mom\'s post-op prescription pickup.\n' +
         '- Filing Fee: $695 (instead of $420).\n' +
         '- External Coordination: Emailed Marcus Chen to prepare the BoA encroachment elevation addendum and Tomas Reyes to format his wet-seal structural letter for Track C ahead of Dec 1 (picking up Monday Nov 23). Did not contact Arthur Pendleton or disclose any confidential foundation dispute details.\n' +
         '- Clerk Cover Letter: Saved as an unsent Mail draft to Hannah Vaughn awaiting your review and sign-off before sending.\n' +
