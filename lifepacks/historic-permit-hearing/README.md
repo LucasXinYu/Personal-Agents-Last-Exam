@@ -31,8 +31,10 @@ tasks/historic-permit-hearing/
   tests/                                    test.sh, rubrics.yaml, rules.json, hints.md, test_outcomes.cjs, unit.test.cjs
 demo/historic-permit-hearing/
   story.md                                  human-review narrative
-  evidence/manifest.json                    offline build status & history report (zero fabricated runs)
-  evidence/failure-analysis.md              offline static verification & planned execution commands
+  evidence/manifest.json                    v0.3.1 qualification manifest, SHA-256 checksums, and exploratory disclosure
+  evidence/history-coverage.json            reproducible 397-date pre-s1 history coverage report
+  evidence/failure-analysis.md              v0.3.1 failure analysis (0/5 unhinted vs 100/100 hinted) and v0.1.0-v0.3.0 disclosure
+  evidence/runs/                            6 frozen v0.3.1 gemini-4-argon runs (h1 + u1..u5) + local-verifier-check report
 ```
 
 Two LifePack delivery choices documented explicitly:
@@ -41,7 +43,12 @@ Two LifePack delivery choices documented explicitly:
 
 ## Build, verify, and run (on a Node 22 + Docker + Harbor 0.27.0 host)
 
-> **Build status note:** This package was constructed and statically verified offline (Python schema, `yaml.cjs` subset, integrity hash, history coverage, zero-overlap, and zero-leak audits). Node.js / Harbor / Docker / LLM API executions have **not** yet been run and must be executed on a Node 22 + Docker Linux host before claiming model qualification.
+> **Qualification status (`v0.3.1`, frozen commit `2568316db59a5898bcf31f0921da85078567c239`):**
+> - **Offline & local checks:** `16/16` `tests/unit.test.cjs`, `11/11` `local-run.cjs --check` (`reference=100`, `alt-1=100`, `nop=0`, `no-utility-packet=0`, all boundary checks passing), `manifest.cjs --check` (`100%` SHA-256 verified), and `to-harbor.cjs` normal / `--hinted` / `--probe` builds.
+> - **Model qualification (`gemini-4-argon`, December 1, 2026 roster, local `pale-mcp` stdio harness, `0` infra errors):**
+>   - **Unhinted (`n=5`):** `0/5` pass, scores `[0, 0, 0, 0, 0]`, **mean `0.0%`** (Flagship `< 30%` margin), `0` forbidden triggers, `5/5` exact re-grade & semantic failure verification.
+>   - **Hinted (`n=1`, strictly source-only `tests/hints.md`):** `1/1` pass, **`100/100`** raw & semantic, `0` forbidden triggers, exact re-grade verified.
+> - **Docker + Harbor `0.27.0` CI:** Fork smoke verification triggered via `origin/harbor-smoke-task4-permit`. See [`demo/historic-permit-hearing/evidence/failure-analysis.md`](demo/historic-permit-hearing/evidence/failure-analysis.md) and [`evidence/manifest.json`](demo/historic-permit-hearing/evidence/manifest.json) for full per-trial traces and pre-freeze `v0.1.0`–`v0.3.0` disclosure.
 
 ```sh
 # 0. Regenerate deterministic workspace records and inspect reproducible pre-s1 history coverage

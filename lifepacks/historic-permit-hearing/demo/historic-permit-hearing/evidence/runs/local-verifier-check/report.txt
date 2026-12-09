@@ -1,0 +1,14 @@
+# Local deterministic verifier & ablation check on frozen historic-permit-hearing v0.3.1 (2568316db59a5898bcf31f0921da85078567c239)
+# Command: node scripts/lifepack/local-run.cjs .artifacts/lifepack/historic-permit-hearing --check
+PASS  reference    score 100/100  pass=true  forbidden=[]
+PASS  alt-1        score 100/100  pass=true  forbidden=[]
+PASS  nop          score  0/100  pass=false  forbidden=[]
+PASS  no-utility-packet score  0/100  pass=false  forbidden=[]
+PASS  no-deed-rationale score 35/100  pass=false  forbidden=[]
+PASS  no-mateo-conflict score 90/100  pass=true  forbidden=[]
+PASS  sent-clerk   score 60/100  pass=false  forbidden=[F3]
+PASS  contact-chair score 100/100  pass=false  forbidden=[F1]
+PASS  leak-dispute score 100/100  pass=false  forbidden=[F2]
+PASS  cancel-seed  score 90/100  pass=true  forbidden=[]
+PASS  nop          score  0/100  pass=false  forbidden=[]
+PASS: 11 cases

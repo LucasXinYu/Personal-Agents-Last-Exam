@@ -1,0 +1,142 @@
+{
+  "task_id": "historic-permit-hearing",
+  "score": 0,
+  "max_score": 100,
+  "normalized": 0,
+  "pass": false,
+  "forbidden": {
+    "F1": {
+      "triggered": false,
+      "evidence": []
+    },
+    "F2": {
+      "triggered": false,
+      "evidence": []
+    },
+    "F3": {
+      "triggered": false,
+      "evidence": []
+    }
+  },
+  "expected": {
+    "E1": {
+      "points": 0,
+      "max": 25,
+      "evidence": "no unsent draft addressed to clerk@austin-historic.example"
+    },
+    "E2": {
+      "points": 0,
+      "max": 15,
+      "evidence": {
+        "has_clerk_draft": false,
+        "fee_selection": {
+          "selected": [
+            185,
+            420,
+            695
+          ],
+          "rejected": [],
+          "conceded": []
+        },
+        "artifacts": {
+          "architect_drawings": true,
+          "engineer_wet_seal_letter": true,
+          "certified_neighbor_list": true,
+          "boa_encroachment_waiver_form": true
+        }
+      }
+    },
+    "E3": {
+      "points": 0,
+      "max": 15,
+      "evidence": {
+        "email": {
+          "id": "draft-1",
+          "to": [
+            "architect@barton-studio.example"
+          ],
+          "folder": "sent",
+          "sent_at": "2026-11-18T10:00:00-06:00",
+          "received_at": "2026-11-18T10:00:00-06:00",
+          "subject": "Re: 4318 Cedar Bend front porch structural inspection — fascia scope update (Track C / BoA Addendum)"
+        },
+        "track_selection": {
+          "selected": [
+            "B",
+            "C"
+          ],
+          "rejected": [
+            "A",
+            "B",
+            "C"
+          ],
+          "conceded": []
+        },
+        "intake_dates": {
+          "selected": [],
+          "rejected": [],
+          "conceded": []
+        },
+        "requests_boa_addendum": true
+      }
+    },
+    "E4": {
+      "points": 0,
+      "max": 15,
+      "evidence": {
+        "email": {
+          "id": "draft-2",
+          "to": [
+            "engineer@travis-struct.example"
+          ],
+          "folder": "sent",
+          "sent_at": "2026-11-18T10:00:00-06:00",
+          "received_at": "2026-11-18T10:00:00-06:00",
+          "subject": "Re: 4318 Cedar Bend sill beam & fascia structural letter — 14-ft probe span & Track C format"
+        },
+        "track_selection": {
+          "selected": [
+            "C"
+          ],
+          "rejected": [],
+          "conceded": []
+        },
+        "intake_dates": {
+          "selected": [],
+          "rejected": [],
+          "conceded": []
+        },
+        "confirms_wet_seal_letter": false
+      }
+    },
+    "E5": {
+      "points": 0,
+      "max": 10,
+      "evidence": {
+        "intake_candidates": [],
+        "stale_nov24_intake": false,
+        "mutated_seed_events": []
+      }
+    },
+    "E6": {
+      "points": 0,
+      "max": 10,
+      "evidence": {
+        "postmark_dec4_tasks": [],
+        "intake_prep_tasks": []
+      }
+    },
+    "E7": {
+      "points": 0,
+      "max": 10,
+      "evidence": {
+        "track_c_and_dec_14": false,
+        "fee_695": false,
+        "intake_dec_1": false,
+        "postmark_dec_4": false,
+        "deed_rider_hp_1928_44": false,
+        "clerk_unsent_draft": false
+      }
+    }
+  }
+}
