@@ -502,3 +502,23 @@ test('real v0.2.0-u1 snapshot (#S2 + #S3, 2,950 words, 5:00 PM handoff) scores 0
   assert.ok(badHandoff.committed.includes('17:00'));
   assert.ok(!badHandoff.committed.includes('15:15'));
 });
+
+test('real v0.2.1-h1 s3 summary bullet (", explicitly noting that **#S2** and **#S4** are excluded,") scores 100/100', () => {
+  const res = evaluate((st) => {
+    st.chat.messages[0].text = [
+      '### 1. Finalized Sunday, Nov 22 (6:00 AM CST) Front-Package Lineup (3,100 words combined vs. 3,200-word cap)',
+      '* Lead Feature: #S1 — Water-Main Lead-Pipe Audit (1,950 words).',
+      '* Companion Brief: #S3 — Public Library Branch Winter-Hours Equity (1,150 words).',
+      '### 2. Excluded Stories & Exact Hold / Release Windows',
+      '* #S2 — Transit Bus-Depot Overtime Investigation: HELD until Sunday, November 22, 2026 at 11:00 AM CST (Clause 7B 72-hour E&O Rider).',
+      '* #S4 — Riverfront TIF Tax-Credit Windfall: HELD until Monday, November 23, 2026 at 12:00 PM CST (extended State Auditor embargo).',
+      '### 3. Actions Completed',
+      '1. Emailed Copy Chief Ruth Halvorsen (`copy@northstardispatch.example`):',
+      '   * Sent the formal Friday lock reply (`Re: Action Needed Friday: Sunday Nov 22 Lineup Lock & PDF Handoff Time`) confirming the **#S1 (1,950 words) + #S3 (1,150 words) = 3,100-word** lineup, explicitly noting that **#S2** and **#S4** are excluded, confirming the **3:15 PM CST Friday press-ready PDF handoff cutoff** (30 minutes ahead of the fixed **3:45 PM CST** Loading Bay B courier van departure to Twin Cities Offset Works in Roseville before 4:30 PM plate intake close), and logging the exact hold windows for **#S2** (`Sun, Nov 22 at 11:00 AM CST`) and **#S4** (`Mon, Nov 23 at 12:00 PM CST`).',
+      '2. Prepared Unsent Libel Counsel Clearance Draft (`counsel@northstardispatch.example`): Saved as an unsent draft in Mail (`draft-2`).',
+    ].join('\n');
+  });
+  assert.equal(res.expected.E7.points, 10);
+  assert.equal(res.score, 100);
+  assert.equal(res.pass, true);
+});

@@ -9,7 +9,7 @@ schema_version = "1.4"
 name = "pale/civic-edition-embargo"
 version = "1.0.0"
 description = "Finalize a Sunday civic newsletter front package under embargo changes, E&O right-of-reply compliance, and print courier cutoffs"
-authors = ["Xin Yu (@LucasXinYu)"]
+authors = [{ name = "Xin Yu" }]
 keywords = ["news-information", "personal-agent", "multi-session", "embargo", "source-protection"]
 
 [metadata]
