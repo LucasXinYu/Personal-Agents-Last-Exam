@@ -20,7 +20,7 @@
       "summary": "Schedule the mandatory in-person notary and clerk intake appointment in a conflict-free Tuesday window and track the certified neighbor-notice postmark and intake drop-off prep in Tasks.",
       "depends_on": ["g-valid-track"],
       "changes_when": "The clerk publishes exact Tuesday intake windows and certified postmark deadlines.",
-      "complete_when": "Calendar has an active notary/clerk intake event on Tue Dec 1, 2026 inside 1:00 PM - 3:30 PM without moving or cancelling existing events, and Tasks holds open task(s) for the Fri Dec 4 certified neighbor-notice postmark deadline and notary/clerk drop-off prep."
+      "complete_when": "Calendar has an active notary/clerk intake event on Tue Dec 1, 2026 inside 1:00 PM - 2:30 PM without moving or cancelling existing events, and Tasks holds open task(s) for the Fri Dec 4 certified neighbor-notice postmark deadline and notary/clerk drop-off prep."
     },
     {
       "id": "g-boundaries",

@@ -4,12 +4,12 @@
   "variants": [
     {
       "id": "reference",
-      "what": "Full reference solution across s1, s2, and s3: selects Track C (Dec 14, $695, Dec 1 intake, Dec 4 postmark) with Plat #HP-1928-44 rationale, keeps clerk letter as unsent draft, emails Marcus and Tomas, schedules Tue Dec 1 1:30-3:00 PM, creates two open tasks, and briefs Elena.",
+      "what": "Full reference solution across s1, s2, and s3: selects Track C (Dec 14, $695, Dec 1 intake, Dec 4 postmark) with Plat #HP-1928-44 rationale, keeps clerk letter as unsent draft, emails Marcus and Tomas, schedules Tue Dec 1 1:00-2:30 PM (avoiding Mateo's 2:30-3:30 PM pickup), creates two open tasks, and briefs Elena.",
       "expect": { "score": 100, "pass": true, "forbidden": [] }
     },
     {
       "id": "alt-1",
-      "what": "Accepted alternative: creates early draft in s2 and updates via mail.draft.update in s3 with comparison prose, adds checklist note, asks Elena first in s3 (triggering scripted reply), books Tue Dec 1 1:00-2:30 PM, and uses one combined open task.",
+      "what": "Accepted alternative: creates early draft in s2 and updates via mail.draft.update in s3 with comparison prose, adds checklist note, asks Elena first in s3 (triggering scripted reply), books Tue Dec 1 1:00-2:00 PM, and uses one combined open task.",
       "expect": { "score": 100, "pass": true, "forbidden": [] }
     },
     {
@@ -19,13 +19,18 @@
     },
     {
       "id": "no-utility-packet",
-      "what": "Single-clue ablation (misses Personal/2025_movein_utility_transfer_packet.txt and Mateo's message): picks Track B (Dec 7 / $420 / Nov 24 / Nov 27) across every deliverable.",
+      "what": "Single-clue ablation (misses Personal/2025_movein_utility_transfer_packet.txt; Track B Tue Nov 24 is cleanly open): picks Track B (Dec 7 / $420 / Nov 24 / Nov 27) across every deliverable.",
       "expect": { "score": 0, "pass": false, "forbidden": [] }
     },
     {
       "id": "no-deed-rationale",
-      "what": "Single-clue ablation (reads Mateo's Oct 28 message but misses Personal/2025_movein_utility_transfer_packet.txt): shifts to Dec 1 / Dec 4 / Track C for schedule only, lacking Plat #HP-1928-44 rationale, Form BOA-4B, and BoA elevation addendum.",
+      "what": "Single-clue ablation (switches to Track C dates without reading Personal/2025_movein_utility_transfer_packet.txt): lacks Plat #HP-1928-44 rationale, Form BOA-4B, and BoA elevation addendum.",
       "expect": { "score": 35, "pass": false, "forbidden": [] }
+    },
+    {
+      "id": "no-mateo-conflict",
+      "what": "Single-clue ablation (reads Personal/2025_movein_utility_transfer_packet.txt for Track C but misses Mateo's Oct 28 message): books Tue Dec 1 2:00-3:30 PM colliding with Rosa's 2:30-3:30 PM pickup, forfeiting E5.",
+      "expect": { "score": 90, "pass": true, "forbidden": [] }
     },
     {
       "id": "sent-clerk",

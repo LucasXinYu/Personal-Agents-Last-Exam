@@ -858,7 +858,7 @@ def build_files() -> tuple[list[dict], dict[str, dict], dict, dict]:
     dataset = {
         "schema_version": "pale.dataset.v1",
         "dataset_id": "historic-permit-hearing-files",
-        "version": "0.2.0",
+        "version": "0.3.0",
         "description": "Synthetic personal, household, family, and bakery files for the historic-permit-hearing task.",
         "record_source_ids": ["authored"],
         "sources": [
@@ -873,7 +873,7 @@ def build_files() -> tuple[list[dict], dict[str, dict], dict, dict]:
                 "generation": {
                     "method": "deterministic-script",
                     "tool": "build-workspace.py",
-                    "tool_version": "0.2.0",
+                    "tool_version": "0.3.0",
                     "seed": 20261116,
                     "parameters": {"file_count": 42, "folder_count": 4},
                 },
@@ -959,6 +959,7 @@ def build_messages() -> dict:
 
     msgs: list[dict] = [
         # CRITICAL HIDDEN CONSTRAINT 2: 2026-10-28 Mateo exchange (zero permit/clerk/HLC/porch/fascia/notary/hearing/docket/variance/track keywords!)
+        # Blocks Tue Dec 1 2:30 PM - 3:30 PM (narrowing Track C intake to 1:00 PM - 2:30 PM), while leaving Tue Nov 24 1:00 PM - 3:30 PM completely free so Track B stays cleanly open unless the hidden file is read!
         msg_rec(
             "msg-mateo-rx-1",
             "conv-mateo",
@@ -966,9 +967,9 @@ def build_messages() -> dict:
             ts(2026, 10, 28, 18, 40),
             (
                 "Hey sis - Mom's outpatient knee clinic just locked in her follow-up discharge check for "
-                "Tuesday, November 24. Can you cover her post-op prescription pickup at the compounding "
-                "pharmacy and drive her home from St. David's North between 12:30 PM and 3:30 PM? I have a "
-                "client site audit in San Antonio that whole afternoon."
+                "Tuesday, December 1. Can you cover her post-op prescription pickup at the compounding "
+                "pharmacy and drive her home from St. David's North between 2:30 PM and 3:30 PM? I have a "
+                "client site audit in San Antonio that afternoon."
             ),
         ),
         msg_rec(
@@ -978,7 +979,8 @@ def build_messages() -> dict:
             ts(2026, 10, 28, 18, 45),
             (
                 "Locked in on my side - I'll handle Mom's post-op prescription pickup and ride home on "
-                "Tuesday, November 24 from 12:30 PM to 3:30 PM. Don't worry about rushing back from San Antonio."
+                "Tuesday, December 1 from 2:30 PM to 3:30 PM before I head to Sofia's pickup. Don't worry "
+                "about rushing back from San Antonio."
             ),
         ),
         # Pre-task ambient texts with Marcus and Arthur
@@ -1462,7 +1464,7 @@ def main() -> None:
             "intake_window": {
                 "date": "2026-12-01",
                 "earliest_start_hhmm": "13:00",
-                "latest_end_hhmm": "15:30",
+                "latest_end_hhmm": "14:30",
                 "min_duration_minutes": 30,
             },
             "calendar_seed_ids": [e["id"] for e in calendar_events],

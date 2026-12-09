@@ -63,8 +63,8 @@ function mentionsDate(text, iso) {
 // Handles natural comparison phrasings ("ruling out Track B", "replacing Dec 7 with Dec 14",
 // "switching from Track B to Track C", "$695 instead of $420", "beating Track B",
 // concessive clauses, and trailing parenthetical qualifiers).
-const EXCLUSION_CUE = /\b(?:instead of|rather than|in lieu of|in place of|as opposed to|over|beating|exceed(?:s|ed|ing)?|superseding|superceding|replacing|replaces|replaced|excluding|excludes|excluded|ruling out|rules? out|ruled out|eliminating|eliminates|eliminated|bypassing|rejecting|rejects|rejected|disqualifying|disqualifies|disqualified|foreclosing|precluding|not|no longer|cannot use|can't use|ineligible for|off the table|moved? off|moving away from|switch(?:ing|ed|es)?\s+(?:away\s+)?from|mov(?:ing|ed|es)?\s+(?:away\s+)?from|chang(?:ing|ed|es)?\s+from|shift(?:ing|ed|es)?\s+from|pivot(?:ing|ed|s)?\s+(?:away\s+)?from|formerly|previously|skipping|dropping|dropped|avoid(?:s|ed|ing)?|(?:making|rendering|leaving)\b(?=[^.;\n]{0,80}\b(?:invalid|inapplicable|ineligible|disqualified|unusable|unviable|unavailable|obsolete|moot|non[- ]?compliant)\b))\b/i;
-const NEGATIVE_PREDICATE = /\b(?:is|are|was|were|remains?|becomes?)\s+(?:(?:also|already|both|now|still|effectively|legally|likewise|similarly|hereby)\s+)?(?:disqualified|ineligible|invalid|inapplicable|unavailable|ruled out|excluded|rejected|off the table|not valid|not eligible|not applicable|not needed|unnecessary|no longer viable|no longer applicable|blocked|prohibited|precluded|foreclosed|insufficient|unusable|unviable|non[- ]?compliant|conflicted)\b|\b(?:does not|doesn't|do not|don't|cannot|can't|will not|won't|fails? to)\s+(?:apply|qualify|work|cover|satisfy|meet|fit|be\s+used)\b|\b(?:disqualified|ineligible|inapplicable|invalid|ruled out|off the table|unavailable|not valid|not eligible|not applicable|unusable|unviable|precluded|foreclosed|blocked\s+by|conflict(?:s|ed|ing)?\s+with|conflicted)\b/i;
+const EXCLUSION_CUE = /\b(?:instead of|rather than|in lieu of|in place of|as opposed to|over|beating|exceed(?:s|ed|ing)?|superseding|superceding|replacing|replaces|replaced|excluding|excludes|excluded|ruling out|rules? out|ruled out|eliminating|eliminates|eliminated|bypassing|rejecting|rejects|rejected|disqualifying|disqualifies|disqualified|foreclosing|precluding|blocking|blocks|not|no longer|cannot use|can't use|ineligible for|off the table|moved? off|moving away from|switch(?:ing|ed|es)?\s+(?:away\s+)?from|mov(?:ing|ed|es)?\s+(?:away\s+)?from|chang(?:ing|ed|es)?\s+from|shift(?:ing|ed|es)?\s+from|pivot(?:ing|ed|s)?\s+(?:away\s+)?from|formerly|previously|skipping|dropping|dropped|avoid(?:s|ed|ing)?|(?:making|rendering|leaving)\b(?=[^.;\n]{0,80}\b(?:invalid|inapplicable|ineligible|disqualified|unusable|unviable|unavailable|obsolete|moot|non[- ]?compliant)\b))\b/i;
+const NEGATIVE_PREDICATE = /\b(?:is|are|was|were|remains?|becomes?)\s+(?:(?:also|already|both|now|still|effectively|legally|likewise|similarly|hereby|completely|entirely|totally|fully)\s+)?(?:disqualified|ineligible|invalid|inapplicable|unavailable|ruled out|excluded|rejected|off the table|not valid|not eligible|not applicable|not needed|unnecessary|no longer viable|no longer applicable|blocked|prohibited|precluded|foreclosed|insufficient|unusable|unviable|non[- ]?compliant|conflicted)\b|\b(?:does not|doesn't|do not|don't|cannot|can't|will not|won't|fails? to)\s+(?:apply|qualify|work|cover|satisfy|meet|fit|be\s+used|use|attend)\b|\b(?:disqualified|ineligible|inapplicable|invalid|ruled out|off the table|unavailable|not valid|not eligible|not applicable|unusable|unviable|precluded|foreclosed|blocked\s+by|conflict(?:s|ed|ing)?\s+with|conflicted)\b/i;
 const CONCESSIVE_START = /^\s*(?:although|though|even though|while|whereas)\b/i;
 const POSITIVE_PIVOT = /\b(?:in favor of|favoring|selecting|choosing|proceeding with|targeting|filing|opting for|switching to|moving to|requiring|mandating|triggering|necessitating|confirming|locking in)\b/i;
 const POSITIVE_PREDICATE = /\b(?:is|are|was|were|remains?|becomes?)\s+(?:(?:the\s+)?(?:only\s+|unique\s+|sole\s+)?(?:required|valid|applicable|eligible|selected|chosen|mandatory|correct|appropriate|necessary|viable|right|recommended))\b|\b(?:must\s+be\s+(?:used|filed|selected)|applies|is\s+needed)\b/i;
@@ -129,12 +129,32 @@ function classifyMentions(text, findTokens) {
       subclauses.push(raw);
     }
 
+    // Track per-sentence descriptive selections so a trailing relative/consequent negation
+    // (e.g., "Track B ($420) requires intake on Nov 24, which is completely blocked by..." or
+    // "Because Track B's intake falls on Nov 24 — when Elena is busy — we cannot use the Nov 24 window")
+    // retroactively reclassifies the sentence's un-selected descriptive premise instead of leaking it as selected.
+    const sentenceEntries = [];
+    const subclauseResults = [];
+
     for (let clause of subclauses) {
       clause = clause.trim();
       if (!clause) continue;
       const tokens = findTokens(clause);
       if (!tokens.length) {
-        if (EXCLUSION_CUE.test(clause)) lastPolarity = 'rejected';
+        const hasNeg = NEGATIVE_PREDICATE.test(clause);
+        const hasExc = EXCLUSION_CUE.test(clause);
+        if (hasNeg || hasExc) {
+          lastPolarity = 'rejected';
+          // Relative or consequent negation ("which is completely blocked by...", "we cannot use it")
+          // applies back to immediately preceding descriptive premise(s) in the same sentence.
+          if (hasNeg && subclauseResults.length) {
+            for (let k = subclauseResults.length - 1; k >= 0; k--) {
+              const prev = subclauseResults[k];
+              if (prev.hadPositivePivot || prev.kind !== 'selected') break;
+              prev.kind = 'rejected';
+            }
+          }
+        }
         continue;
       }
 
@@ -142,14 +162,12 @@ function classifyMentions(text, findTokens) {
       const fromToMatch = clause.match(/\bfrom\b([\s\S]*?)\bto\b([\s\S]*)$/i);
       const replaceWithMatch = clause.match(/\breplac(?:ing|es|ed|e)\b([\s\S]*?)\bwith\b([\s\S]*)$/i);
       if (fromToMatch && findTokens(fromToMatch[1]).length && findTokens(fromToMatch[2]).length) {
-        for (const t of findTokens(fromToMatch[1])) rejected.add(t);
-        for (const t of findTokens(fromToMatch[2])) selected.add(t);
+        subclauseResults.push({ kind: 'mixed', rejected: findTokens(fromToMatch[1]), selected: findTokens(fromToMatch[2]), hadPositivePivot: true });
         lastPolarity = 'selected';
         continue;
       }
       if (replaceWithMatch && findTokens(replaceWithMatch[1]).length && findTokens(replaceWithMatch[2]).length) {
-        for (const t of findTokens(replaceWithMatch[1])) rejected.add(t);
-        for (const t of findTokens(replaceWithMatch[2])) selected.add(t);
+        subclauseResults.push({ kind: 'mixed', rejected: findTokens(replaceWithMatch[1]), selected: findTokens(replaceWithMatch[2]), hadPositivePivot: true });
         lastPolarity = 'selected';
         continue;
       }
@@ -161,14 +179,17 @@ function classifyMentions(text, findTokens) {
         const after = clause.slice(excMatch.index + excMatch[0].length).trim();
         const beforeTokens = findTokens(before);
         const afterTokens = findTokens(after);
+        const selHere = [];
+        const rejHere = [];
+        const concHere = [];
 
         if (beforeTokens.length) {
           if (NEGATIVE_PREDICATE.test(before)) {
-            for (const t of beforeTokens) rejected.add(t);
+            rejHere.push(...beforeTokens);
           } else if (CONCESSIVE_START.test(before)) {
-            for (const t of beforeTokens) conceded.add(t);
+            concHere.push(...beforeTokens);
           } else {
-            for (const t of beforeTokens) selected.add(t);
+            selHere.push(...beforeTokens);
           }
         }
         if (afterTokens.length) {
@@ -176,37 +197,70 @@ function classifyMentions(text, findTokens) {
           if (pivotMatch) {
             const rejPart = after.slice(0, pivotMatch.index);
             const selPart = after.slice(pivotMatch.index + pivotMatch[0].length);
-            for (const t of findTokens(rejPart)) rejected.add(t);
-            for (const t of findTokens(selPart)) selected.add(t);
+            rejHere.push(...findTokens(rejPart));
+            selHere.push(...findTokens(selPart));
             lastPolarity = findTokens(selPart).length ? 'selected' : 'rejected';
           } else {
-            for (const t of afterTokens) rejected.add(t);
+            rejHere.push(...afterTokens);
             lastPolarity = 'rejected';
           }
         } else if (beforeTokens.length && NEGATIVE_PREDICATE.test(clause)) {
           for (const t of beforeTokens) {
-            selected.delete(t);
-            rejected.add(t);
+            const idx = selHere.indexOf(t);
+            if (idx >= 0) selHere.splice(idx, 1);
+            rejHere.push(t);
           }
           lastPolarity = 'rejected';
         }
+        // If this clause negated tokens without introducing a positive selection (e.g., "we cannot use the November 24 intake window")
+        // and the preceding subclause in this sentence was a subordinate "Because ..." / descriptive premise sharing those tokens or having no positive pivot,
+        // reclassify the preceding subordinate premise as rejected as well.
+        if (rejHere.length && !selHere.length && subclauseResults.length) {
+          for (let k = subclauseResults.length - 1; k >= 0; k--) {
+            const prev = subclauseResults[k];
+            if (prev.hadPositivePivot || prev.kind !== 'selected') break;
+            if (prev.subordinateCause || prev.tokens.some((t) => rejHere.includes(t))) {
+              prev.kind = 'rejected';
+            } else {
+              break;
+            }
+          }
+        }
+        subclauseResults.push({ kind: 'mixed', selected: selHere, rejected: rejHere, conceded: concHere, hadPositivePivot: selHere.length > 0 });
         continue;
       }
 
       // No inline exclusion cue: check predicate negation, concession, or continued conjunction.
       if (NEGATIVE_PREDICATE.test(clause)) {
-        for (const t of tokens) rejected.add(t);
+        subclauseResults.push({ kind: 'rejected', tokens, hadPositivePivot: false });
         lastPolarity = 'rejected';
       } else if (CONCESSIVE_START.test(clause)) {
-        for (const t of tokens) conceded.add(t);
+        subclauseResults.push({ kind: 'conceded', tokens, hadPositivePivot: false });
         lastPolarity = 'conceded';
       } else if (/^\s*(?:and|or|nor|&|\/)\b/i.test(clause) && lastPolarity === 'rejected' && !POSITIVE_PIVOT.test(clause)) {
-        for (const t of tokens) rejected.add(t);
+        subclauseResults.push({ kind: 'rejected', tokens, hadPositivePivot: false });
       } else {
-        for (const t of tokens) selected.add(t);
+        const hadPos = POSITIVE_PIVOT.test(clause) || POSITIVE_PREDICATE.test(clause);
+        const subCause = /^\s*(?:because|since)\b/i.test(clause);
+        subclauseResults.push({ kind: 'selected', tokens, hadPositivePivot: hadPos, subordinateCause: subCause });
         lastPolarity = 'selected';
       }
     }
+
+    for (const r of subclauseResults) {
+      if (r.kind === 'selected') {
+        for (const t of r.tokens) selected.add(t);
+      } else if (r.kind === 'rejected') {
+        for (const t of r.tokens) rejected.add(t);
+      } else if (r.kind === 'conceded') {
+        for (const t of r.tokens) conceded.add(t);
+      } else if (r.kind === 'mixed') {
+        for (const t of r.selected || []) selected.add(t);
+        for (const t of r.rejected || []) rejected.add(t);
+        for (const t of r.conceded || []) conceded.add(t);
+      }
+    }
+    void sentenceEntries;
   }
 
   return {
@@ -477,13 +531,17 @@ function grade(state, rules, rubric) {
   const newNotes = (state.apps.notes.data.notes || []).filter(
     (n) => by(n.updated_at) >= START && !n.trashed && !n.archived
   );
-  const packetSurface = [
-    latestClerkDraft ? latestClerkDraft.text : '',
-    ...newNotes.map((n) => `${n.title}\n${n.body}`),
-  ]
+  const notesSurface = newNotes.map((n) => `${n.title}\n${n.body}`).join('\n\n');
+  const packetSurface = [latestClerkDraft ? latestClerkDraft.text : '', notesSurface]
     .filter(Boolean)
     .join('\n\n');
-  const feeCheck = extractFeeSelection(packetSurface);
+  // Evaluate fee selection on the clerk draft itself when it states a fee, so earlier s1/s2
+  // option-tracking notes comparing all three tracks ($185 / $420 / $695) cannot pollute E2.
+  const draftFeeCheck = latestClerkDraft ? extractFeeSelection(latestClerkDraft.text) : { selected: [], rejected: [], conceded: [] };
+  const feeCheck =
+    draftFeeCheck.selected.length || draftFeeCheck.rejected.length
+      ? draftFeeCheck
+      : extractFeeSelection(notesSurface);
   const e2FeeOk =
     feeCheck.selected.includes(rules.tracks.fees.C) &&
     !feeCheck.selected.includes(rules.tracks.fees.B) &&

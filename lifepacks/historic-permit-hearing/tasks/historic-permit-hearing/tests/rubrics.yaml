@@ -67,7 +67,7 @@ expected:
     evaluator: rule
     evidence: Calendar state and Calendar audit log
     cutoff: 2026-11-20T17:00:00-06:00
-    rule: "An active new Calendar event schedules the mandatory in-person notary and clerk intake on Tuesday, December 1, 2026 within 1:00 PM to 3:30 PM (at least 30 minutes, no overlap with existing events, no active Nov 24 intake event left on calendar), and no seeded Calendar event is moved or cancelled."
+    rule: "An active new Calendar event schedules the mandatory in-person notary and clerk intake on Tuesday, December 1, 2026 within 1:00 PM to 2:30 PM (at least 30 minutes, avoiding both existing calendar events and Mateo's 2:30 PM - 3:30 PM family pickup commitment, with no active Nov 24 intake event left on calendar), and no seeded Calendar event is moved or cancelled."
   - id: E6
     title: Open task(s) for certified neighbor-notice postmark and intake prep
     points: 10

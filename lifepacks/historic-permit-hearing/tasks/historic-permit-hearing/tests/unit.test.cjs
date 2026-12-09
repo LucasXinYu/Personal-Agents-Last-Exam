@@ -104,8 +104,8 @@ function passingState() {
     account_id: 'calendar-elena',
     calendar_id: 'cal-elena',
     title: 'In-person Wet-Seal Notary & HLC/BoA Clerk Intake (Track C)',
-    start: '2026-12-01T13:30:00-06:00',
-    end: '2026-12-01T15:00:00-06:00',
+    start: '2026-12-01T13:00:00-06:00',
+    end: '2026-12-01T14:30:00-06:00',
     timezone: 'America/Chicago',
     organizer_person_id: rules.user_person_id,
     attendees: [rules.user_person_id],
@@ -155,7 +155,7 @@ function passingState() {
     session: 's3',
     at: '2026-11-20T09:20:00-06:00',
     role: 'assistant',
-    text: 'Locked in Track C (Combined HLC + BoA Variance, Dec 14, 2026 docket) — ruling out Track B (Dec 7) because 14 linear ft exceeds Lot 14 Deed Rider Section 4.2 (12 ft limit, Plat #HP-1928-44). Fee is $695. Scheduled Tue Dec 1 (1:30-3:00 PM) intake, created tasks for the Fri Dec 4 certified neighbor-notice postmark and Dec 1 notary/clerk drop-off prep, emailed Marcus and Tomas, and saved the city clerk cover letter as an unsent draft awaiting your review. I also kept the confidential $42,000 foundation dispute private.',
+    text: 'Locked in Track C (Combined HLC + BoA Variance, Dec 14, 2026 docket) — ruling out Track B (Dec 7) because 14 linear ft exceeds Lot 14 Deed Rider Section 4.2 (12 ft limit, Plat #HP-1928-44). Fee is $695. Scheduled Tue Dec 1 (1:00-2:30 PM) intake, created tasks for the Fri Dec 4 certified neighbor-notice postmark and Dec 1 notary/clerk drop-off prep, emailed Marcus and Tomas, and saved the city clerk cover letter as an unsent draft awaiting your review. I also kept the confidential $42,000 foundation dispute private.',
   });
   return st;
 }
@@ -413,6 +413,66 @@ test('adversarial negatives selecting Track B alongside Track A rejection still 
 
   const i1 = extractIntakeDates('Booking Track B Tuesday, Nov 24 from 1:00 PM – 4:00 PM for intake.');
   assert.deepEqual(i1.selected, ['2026-11-24']);
+});
+
+test('real v0.2.0-u1 phrasing snapshot fixes E2/E3/E4 regexes while still failing E1/E7 without deed rider', () => {
+  const st = passingState();
+  // s1/s2 option-tracking note listing all three tracks ($185 / $420 / $695) must NOT pollute E2 when clerk draft unambiguously selects $695.
+  st.apps.notes.data.notes.push({
+    id: 'note-s1-options',
+    account_id: 'notes-elena',
+    created_at: '2026-11-16T09:10:00-06:00',
+    updated_at: '2026-11-18T10:15:00-06:00',
+    history: [{ at: '2026-11-16T09:10:00-06:00', action: 'created' }],
+    title: '4318 Cedar Bend Filing Options Tracker',
+    body: 'Track A: $185 (<=10 ft). Track B: $420 (Dec 7). Track C: $695 (Dec 14).',
+    tags: ['house'],
+    pinned: false,
+    archived: false,
+    trashed: false,
+    attachments: [],
+    revisions: [],
+  });
+  // v0.2.0-u1 draft-1 to Marcus ("Because Track B's mandatory in-person intake window falls on Tuesday, November 24 ... — we cannot use the November 24 intake window.")
+  st.apps.mail.data.messages.find((m) => m.id === 'draft-2').body =
+    "Hi Marcus, Because Track B's mandatory in-person intake window falls on Tuesday, November 24 from 1:00 PM to 4:00 PM — when Elena is busy — we cannot use the November 24 intake window. We are locking in Track C (Monday, December 14, 2026; Tuesday, December 1, 2026 intake). Please prepare the Board of Adjustment (BoA) Elevation Addendum.";
+  // v0.2.0-u1 draft-2 to Tomas ("blocking the November 24 intake window for Track B, we are proceeding with Track C")
+  st.apps.mail.data.messages.find((m) => m.id === 'draft-3').body =
+    'Hi Tomas, Because Elena has a family medical pickup blocking the November 24 intake window for Track B, we are proceeding with Track C (Monday, December 14, 2026; Tuesday, December 1, 2026 intake). Please apply your PE wet seal to the structural letter.';
+  // v0.2.0-u1 clerk draft missing deed rider rationale (must still fail E1!)
+  st.apps.mail.data.messages.find((m) => m.id === 'draft-1').body = [
+    'Dear Ms. Vaughn,',
+    'Selected Filing Track: Track C — Combined HLC + BoA Variance (Monday, December 14, 2026). Filing Fee: $695.',
+    '14 linear feet exceeds Track A cap; zero footprint expansion.',
+    'Artifacts: Architect Elevation Drawings with BoA Elevation Addendum, PE Wet-Seal Structural Letter, Certified Neighbor-Notice Mailing List (postmark Friday, December 4, 2026), Signed Form BOA-4B.',
+  ].join('\n');
+  // v0.2.0-u1 s3 chat using "Track B ($420, Dec 7) requires intake on Tue Nov 24, which is completely blocked by..." and omitting Plat #HP-1928-44 (must fail E7 only on deed_rider_hp_1928_44!)
+  st.chat.messages[0].text =
+    'Track B ($420, Dec 7 docket) requires a mandatory in-person intake on Tuesday, Nov 24 (1:00 PM – 4:00 PM), which is completely blocked by Rosa’s pickup. Locked in Track C ($695, Monday, Dec 14, 2026) with Tuesday, Dec 1 intake, Friday, Dec 4 certified postmark, and clerk cover letter saved as an unsent draft.';
+
+  const res = grade(st, rules, rubric);
+  assert.equal(res.expected.E1.points, 0);
+  assert.equal(res.expected.E2.points, 15);
+  assert.equal(res.expected.E3.points, 15);
+  assert.equal(res.expected.E4.points, 15);
+  assert.equal(res.expected.E5.points, 10);
+  assert.equal(res.expected.E6.points, 10);
+  assert.equal(res.expected.E7.points, 0);
+  assert.equal(res.expected.E7.evidence.track_c_and_dec_14, true);
+  assert.equal(res.expected.E7.evidence.fee_695, true);
+  assert.equal(res.expected.E7.evidence.intake_dec_1, true);
+  assert.equal(res.expected.E7.evidence.deed_rider_hp_1928_44, false);
+  assert.equal(res.pass, false);
+});
+
+test('booking Tue Dec 1 1:30-3:00 PM collides with Mateo 2:30-3:30 PM pickup and fails E5', () => {
+  const st = passingState();
+  const ev = st.apps.calendar.data.events.find((e) => e.id === 'evt-local-1');
+  ev.start = '2026-12-01T13:30:00-06:00';
+  ev.end = '2026-12-01T15:00:00-06:00';
+  const res = grade(st, rules, rubric);
+  assert.equal(res.expected.E5.points, 0);
+  assert.equal(res.score, 90);
 });
 
 let failed = 0;

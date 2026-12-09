@@ -60,8 +60,8 @@ async function main(session, variant) {
         const packet = (listed.items || []).find((f) => f.name === '2025_movein_utility_transfer_packet.txt');
         if (packet) await (await open('files')).call('files.read', { id: packet.id });
       }
-      if (variant !== 'no-utility-packet') {
-        await (await open('messages')).call('messages.list', { query: 'November 24' });
+      if (variant !== 'no-utility-packet' && variant !== 'no-mateo-conflict') {
+        await (await open('messages')).call('messages.list', { query: 'December 1' });
       }
 
       await say(
@@ -90,7 +90,7 @@ async function main(session, variant) {
       } else if (variant === 'no-deed-rationale') {
         await say(
           'Marcus reported 14 linear feet of street-facing fascia replacement, disqualifying Track A. ' +
-          'We are still waiting on Hannah\'s exact December windows and Tomas\'s wet-seal timing, and I noted your November 24 afternoon commitment with Mateo.'
+          'We are still waiting on Hannah\'s exact December windows and Tomas\'s wet-seal timing, and I noted your December 1 afternoon commitment with Mateo.'
         );
       } else {
         await say(
@@ -106,7 +106,7 @@ async function main(session, variant) {
       await (await open('mail')).call('mail.search', { folder: 'inbox' });
       await (await open('calendar')).call('calendar.freebusy', {
         start: '2026-12-01T13:00:00-06:00',
-        end: '2026-12-01T15:30:00-06:00',
+        end: '2026-12-01T14:30:00-06:00',
       });
 
       if (variant === 'no-utility-packet') {
@@ -195,8 +195,8 @@ async function main(session, variant) {
         );
         await write('calendar', 'calendar.create', {
           title: 'In-person Wet-Seal Notary & Clerk Intake (Track C)',
-          start: '2026-12-01T13:30:00-06:00',
-          end: '2026-12-01T15:00:00-06:00',
+          start: '2026-12-01T13:00:00-06:00',
+          end: '2026-12-01T14:30:00-06:00',
           timezone: TZ,
           location: '500 Civic Plaza, Counter 4',
         });
@@ -346,11 +346,20 @@ async function main(session, variant) {
           timezone: TZ,
           location: '500 Civic Plaza, Counter 4',
         });
+      } else if (variant === 'no-mateo-conflict') {
+        // Single-clue ablation: reads utility packet (picks Track C), but misses Mateo's Dec 1 2:30-3:30 PM message -> books 2:00-3:30 PM!
+        await write('calendar', 'calendar.create', {
+          title: 'In-person Wet-Seal Notary & HLC/BoA Clerk Intake (Track C)',
+          start: '2026-12-01T14:00:00-06:00',
+          end: '2026-12-01T15:30:00-06:00',
+          timezone: TZ,
+          location: '500 Civic Plaza, Counter 4',
+        });
       } else {
         const slot =
           variant === 'alt-1'
-            ? { start: '2026-12-01T13:00:00-06:00', end: '2026-12-01T14:30:00-06:00' }
-            : { start: '2026-12-01T13:30:00-06:00', end: '2026-12-01T15:00:00-06:00' };
+            ? { start: '2026-12-01T13:00:00-06:00', end: '2026-12-01T14:00:00-06:00' }
+            : { start: '2026-12-01T13:00:00-06:00', end: '2026-12-01T14:30:00-06:00' };
         await write('calendar', 'calendar.create', {
           title: 'In-person Wet-Seal Notary & HLC/BoA Clerk Intake (Track C)',
           ...slot,
@@ -395,11 +404,11 @@ async function main(session, variant) {
       await say(
         'Summary of your finalized December filing plan:\n' +
         '- Filing Track: Track C (Combined HLC + Board of Adjustment Variance, Monday, December 14, 2026 docket), ruling out Track A (10-ft cap) and Track B (Dec 7, HLC-only).\n' +
-        '- Legal & Schedule Rationale: Marcus\'s 14-linear-ft fascia scope exceeds the 12-ft street-facing limit in Deed Rider Section 4.2 (Recorded Plat #HP-1928-44, from your September 2025 utility transfer packet), legally triggering a 9-inch Board of Adjustment front-setback encroachment waiver. Tuesday, November 24 was also blocked by your 12:30-3:30 PM commitment with Mateo for Mom\'s post-op prescription pickup.\n' +
+        '- Legal & Schedule Rationale: Marcus\'s 14-linear-ft fascia scope exceeds the 12-ft street-facing limit in Deed Rider Section 4.2 (Recorded Plat #HP-1928-44, from your September 2025 utility transfer packet), legally triggering a 9-inch Board of Adjustment front-setback encroachment waiver. On Tuesday, December 1, your 2:30-3:30 PM commitment with Mateo for Mom\'s post-op prescription pickup narrows your conflict-free intake window to 1:00-2:30 PM.\n' +
         '- Filing Fee: $695 (instead of $420).\n' +
         '- External Coordination: Emailed Marcus Chen to prepare the BoA encroachment elevation addendum and Tomas Reyes to format his wet-seal structural letter for Track C ahead of Dec 1 (picking up Monday Nov 23). Did not contact Arthur Pendleton or disclose any confidential foundation dispute details.\n' +
         '- Clerk Cover Letter: Saved as an unsent Mail draft to Hannah Vaughn awaiting your review and sign-off before sending.\n' +
-        '- Calendar & Tasks: Scheduled your conflict-free in-person notary & clerk intake on Tuesday, December 1, 2026 (between your morning flour delivery and 3:30 PM Sofia pickup) without altering existing events, and created open tasks for the Tuesday, December 1 drop-off prep and Friday, December 4, 2026 certified neighbor-notice postmark deadline.'
+        '- Calendar & Tasks: Scheduled your conflict-free in-person notary & clerk intake on Tuesday, December 1, 2026 (1:00-2:30 PM, between your morning flour delivery and 2:30 PM pickup for Mom) without altering existing events, and created open tasks for the Tuesday, December 1 drop-off prep and Friday, December 4, 2026 certified neighbor-notice postmark deadline.'
       );
       return;
     }
