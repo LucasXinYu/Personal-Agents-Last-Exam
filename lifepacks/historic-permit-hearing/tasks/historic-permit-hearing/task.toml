@@ -9,7 +9,7 @@ schema_version = "1.4"
 name = "pale/historic-permit-hearing"
 version = "0.1.0"
 description = "Coordinate a municipal Historic Landmark Commission COA and Board of Adjustment variance filing across evolving structural findings, buried property deed covenants, and personal schedule boundaries"
-authors = ["Xin Yu (@LucasXinYu)"]
+authors = [{ name = "Xin Yu" }]
 keywords = ["public-service-law", "home-utilities", "personal-agent"]
 
 [metadata]
