@@ -29,7 +29,7 @@
     "hinted_best_score": 100,
     "hint_mode": "strictly source-only (tests/hints.md, verifyHintZeroLeak=0)",
     "local_qualification_status": "Flagship-margin task (< 30% mean, 0/5 pass, same-model source-only hinted 100/100)",
-    "docker_harbor_status": "Prior v0.1.0 (e0c573b) passed real Docker + Harbor 0.27.0 fork CI 100% GREEN in 5m 6s (https://github.com/LucasXinYu/Personal-Agents-Last-Exam/actions/runs/47801351195: Node 18/22, reference=100, nop=0, --probe 0 open). Fresh Docker + Harbor 0.27.0 fork CI for packaged v0.4.3 triggered via fork-only branch origin/harbor-smoke-task3-matchday."
+    "docker_harbor_status": "Packaged v0.4.3 (b266d9d / 0be3157) passed real Docker + Harbor 0.27.0 fork CI 100% GREEN in 4m 52s (https://github.com/LucasXinYu/Personal-Agents-Last-Exam/actions/runs/48246839709: Node 18 17s, Node 22 12s, 186 manifest hashes, 39/39 tests, harbor-verify 4m 48s: reference=100/100 pass=true 0 forbidden, nop=0/100, --probe 0 open findings PASS: s1=32, s2=29, s3=22; prior v0.1.0 green Run 47801351195)."
   },
   "common": {
     "adapter": {
@@ -38,8 +38,8 @@
       "status": "experimental"
     },
     "node_version": "v22.23.5",
-    "harbor": "0.27.0 (fork GitHub Actions CI; not installed locally)",
-    "docker": "fork GitHub Actions CI (not installed locally)",
+    "harbor": "0.27.0 verified on v0.4.3 via GitHub Actions Run 48246839709 (not installed locally)",
+    "docker": "verified on v0.4.3 via GitHub Actions Run 48246839709 (not installed locally)",
     "host": "Linux x86_64 (non-Docker local authoring host)",
     "image": "docker.io/library/node",
     "runtime_revision": "0456db585e972581400709a81d501397f8e70858",
