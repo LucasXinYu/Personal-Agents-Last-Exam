@@ -7,7 +7,7 @@ const path = require('node:path');
 const test = require('node:test');
 
 const TASK_DIR = path.resolve(__dirname, '..');
-const REPO_ROOT = path.resolve(TASK_DIR, '../../..');
+const REPO_ROOT = path.resolve(TASK_DIR, '../../../..');
 const { grade, classifyStories, classifyHandoffTimes, mentionsDate, mentionsTime } = require('./test_outcomes.cjs');
 const yaml = require(path.join(REPO_ROOT, 'scripts/lifepack/yaml.cjs'));
 
