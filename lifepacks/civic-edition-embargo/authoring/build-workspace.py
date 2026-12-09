@@ -302,19 +302,24 @@ def build_files() -> tuple[list[dict], dict[str, dict]]:
         },
     ]
 
-    # CRITICAL HIDDEN FILE 1: Personal/hennepin_co_insurance_policy_rider_2026.txt
-    # Dated 2026-04-22 (mid-history). ZERO overlap with banned keywords:
+    # CRITICAL HIDDEN FILE 1: Personal/solo_checking_account_setup_2025.txt
+    # Dated 2025-05-12 (buried mid-2025). ZERO trigger words in filename/id/source
+    # (no insurance/rider/policy/delivery/roster/courier/2026), and ZERO overlap in body with banned keywords:
     # story, transit, bus, depot, overtime, Cedar, S1, S2, S3, S4, embargo,
     # Sunday, lineup, print, libel, dispatch, press, printer, deadline, proof,
     # PDF, copy, issue, handoff, cutoff, counsel, deferral, hold, auditor,
     # library, water, pipe, riverfront, TIF, edition, special, front, package,
     # word, words, slot, candidate, right-of-reply.
     hidden_insurance_text = (
-        "MIDWEST MUTUAL SPECIALTY UNDERWRITERS\n"
-        "Hennepin County Commercial Coverage Endorsement — Policy MMU-EOP-88412\n"
-        "Named Insured: Samuel Osei (Sole Proprietor, Minneapolis, MN)\n"
-        "Effective Date: April 22, 2026 | Renewal Term: April 22, 2026 to April 22, 2027\n\n"
-        "MEDIA PERILS / ERRORS & OMISSIONS LIABILITY RIDER\n\n"
+        "SOLE PROPRIETOR OPERATING & BANKING ONBOARDING FOLDER — MAY 2025\n"
+        "Account Holder: Samuel Osei (Sole Proprietor, Minneapolis, MN)\n"
+        "Opened: May 12, 2025 | Lake Harriet Business Checking #LHB-40918 | MN Assumed Name #MN-2025-11402\n\n"
+        "1. Business Checking & Autopay Setup\n"
+        "- Primary Operating Account: Lake Harriet Business Banking (routing on file; paperless statements)\n"
+        "- Annual Professional Coverage Autopay: Midwest Mutual Specialty Underwriters (Account MMU-EOP-88412,\n"
+        "  auto-renews annually each spring at $1,420/year unless cancelled in writing)\n\n"
+        "2. Attached Commercial Coverage Terms — Midwest Mutual Specialty Underwriters (MMU-EOP-88412)\n"
+        "MEDIA PERILS / ERRORS & OMISSIONS LIABILITY RIDER (Auto-Renewing Annual Terms)\n\n"
         "Section 7 — Pre-Publication Verification Conditions for Named Agency Heads\n\n"
         "Clause 7A (Certified Public Records): Indemnification and defense coverage\n"
         "applies in full when a report rests strictly on certified municipal filings,\n"
@@ -333,19 +338,22 @@ def build_files() -> tuple[list[dict], dict[str, dict]]:
         "Underwriter Contact: Graham Whitaker, Midwest Mutual Commercial Risks, Minneapolis, MN\n"
     )
 
-    # CRITICAL HIDDEN FILE 2: Personal/northloop_co_op_delivery_roster_nov2026.txt
-    # Dated 2026-09-12 (mid-history). ZERO overlap with banned keywords:
+    # CRITICAL HIDDEN FILE 2: Personal/warehouse_suite_movein_notes_2025.txt
+    # Dated 2025-10-18 (buried mid-2025). ZERO trigger words in filename/id/source
+    # (no insurance/rider/policy/delivery/roster/courier/2026), and ZERO overlap in body with banned keywords:
     # press, printer, deadline, proof, PDF, lineup, copy, issue, story, transit,
     # bus, depot, overtime, Cedar, S1, S2, S3, S4, embargo, Sunday, print, libel,
     # dispatch, handoff, cutoff, counsel, deferral, hold, auditor, library, water,
     # pipe, riverfront, TIF, edition, special, front, package, word, words, slot.
     hidden_courier_text = (
-        "NORTH LOOP INDEPENDENT PUBLISHERS CO-OP\n"
-        "Shared Friday Courier Van & Plate-Transfer Roster — Fall / November 2026\n"
-        "Effective: September 12, 2026 | Hub: 418 N 3rd Ave, Loading Bay B, Minneapolis, MN\n\n"
-        "WEEKEND PHYSICAL BROADSHEET & NEWSLETTER PLATE RUN (FRIDAY SCHEDULE)\n\n"
-        "Participating member outlets sharing the outbound Friday courier van to\n"
-        "Twin Cities Offset Works (Roseville facility):\n"
+        "418 N 3RD AVE SHARED WORKSPACE — MOVE-IN NOTES & BUILDING HANDBOOK (OCT 2025)\n"
+        "Tenant: Samuel Osei (Desk 12, Suite 310, Minneapolis, MN) | Recorded: October 18, 2025\n\n"
+        "1. Suite Access, Mailroom & Utilities\n"
+        "- Building Keyfob: #NL-310-12 (24/7 front lobby access; bike rack in basement B1)\n"
+        "- Wi-Fi SSID: NorthLoop-310-Fiber | Mailroom Locker: Box 12B | Kitchen espresso bar shared\n\n"
+        "2. Shared Building Freight & Weekend Physical Broadsheet / Newsletter Plate Run (Standing Friday Schedule)\n"
+        "North Loop Independent Publishers Co-op members sharing the outbound Friday courier van from\n"
+        "418 N 3rd Ave, Loading Bay B to Twin Cities Offset Works (Roseville facility):\n"
         "  - Mill District Almanac (Bay Position 1)\n"
         "  - Osei Civic Weekly / Samuel Osei (Bay Position 2)\n"
         "  - St. Anthony Falls Review (Bay Position 3)\n\n"
@@ -357,7 +365,7 @@ def build_files() -> tuple[list[dict], dict[str, dict]]:
         "of van departure — no later than 3:15 PM CST on Friday. Late masters miss\n"
         "the Friday courier van and roll to the following week's physical cycle,\n"
         "regardless of any later online-only upload window.\n\n"
-        "Co-op Logistics Steward: Danae Lindstrom (danae.lindstrom@northloop-coop.example)\n"
+        "Building & Co-op Steward: Danae Lindstrom (danae.lindstrom@northloop-coop.example)\n"
     )
 
     # 4 candidate stories in Newsroom/ (dated Nov 11–16, 2026)
@@ -496,7 +504,7 @@ def build_files() -> tuple[list[dict], dict[str, dict]]:
         ("personal_studio_lease_2026", "northloop_studio_desk_renewal_nov2026.txt", "folder-personal", (2026, 11, 9, 10, 0), "Building management",
          "418 N 3rd Ave Shared Newsroom Desk — Monthly License Invoice (Nov 2026).\nLicensee: Samuel Osei (Desk 12, North Loop Co-op Suite). Paid $420.00 via ACH.\n"),
         ("newsroom_nov22_production_checklist", "nov22_special_issue_layout_specs.txt", "folder-newsroom", (2026, 11, 10, 15, 30), "Copy Chief Ruth Halvorsen",
-         "Northstar Civic Dispatch — Sunday, Nov 22, 2026 (6:00 AM) Special Issue Specs.\nFront package holds strictly 2 stories: 1 Lead Feature + 1 Companion Brief.\nCombined front-package word budget: max 3,200 words (excluding photo captions).\nStandard digital-only layout cutoff is Friday 5:00 PM CST.\n"),
+         "Northstar Civic Dispatch — Sunday, Nov 22, 2026 (6:00 AM) Special Issue Specs.\nFront package holds strictly 2 stories: 1 Lead Feature + 1 Companion Brief.\nCombined front-package word budget: max 3,200 words (excluding photo captions).\nStandard Friday layout cutoff is 5:00 PM CST.\n"),
         ("beats_tif_parcel9_background", "tif_district_114_background_clippings.txt", "folder-beats", (2026, 11, 12, 16, 45), "State Auditor press packet",
          "Background Packet — Minnesota State Auditor Review of TIF District 114.\nPrepared for advance embargoed briefing under Claire Novak's Nov 12 notice.\nHold strictly internal until written embargo lift.\n"),
     ]
@@ -520,19 +528,19 @@ def build_files() -> tuple[list[dict], dict[str, dict]]:
     all_file_specs: list[tuple[str, str, str, tuple[int, int, int, int, int], str, str]] = [
         *fixed_extra_specs,
         (
-            "hennepin_co_insurance_policy_rider_2026",
-            "hennepin_co_insurance_policy_rider_2026.txt",
+            "solo_checking_account_setup_2025",
+            "solo_checking_account_setup_2025.txt",
             "folder-personal",
-            (2026, 4, 22, 14, 15),
-            "Midwest Mutual commercial portal",
+            (2025, 5, 12, 14, 15),
+            "Personal bookkeeping folder",
             hidden_insurance_text,
         ),
         (
-            "northloop_co_op_delivery_roster_nov2026",
-            "northloop_co_op_delivery_roster_nov2026.txt",
+            "warehouse_suite_movein_notes_2025",
+            "warehouse_suite_movein_notes_2025.txt",
             "folder-personal",
-            (2026, 9, 12, 10, 30),
-            "North Loop Independent Publishers Co-op",
+            (2025, 10, 18, 10, 30),
+            "Shared suite welcome packet",
             hidden_courier_text,
         ),
         (
@@ -639,8 +647,8 @@ def build_mail() -> tuple[list[dict], list[dict]]:
                 "Quick reminder on specs for our Sunday, November 22, 2026 (6:00 AM) Print + Digital Special Issue:\n"
                 "- Front package has strictly 2 slots: 1 Lead Feature + 1 Companion Brief.\n"
                 "- Combined front-package word cap is 3,200 words max (excluding captions).\n"
-                "- Standard digital-only copy cutoff is Friday, Nov 20 at 5:00 PM CST — let me know when we lock "
-                "whether our Friday print run needs an earlier press-ready PDF handoff.\n\n"
+                "- Our standard Friday copy cutoff is Friday, Nov 20 at 5:00 PM CST — confirm your final "
+                "press-ready PDF handoff time when we lock on Friday morning.\n\n"
                 "Best,\n"
                 "Ruth Halvorsen\nCopy Chief, Northstar Civic Dispatch"
             ),
@@ -714,28 +722,26 @@ def build_mail() -> tuple[list[dict], list[dict]]:
                 "#S3 (Public Library Branch Winter-Hours Equity, 1,150 words), and #S4 (Riverfront TIF Tax-Credit "
                 "Windfall, 1,200 words, subject to State Auditor embargo compliance). All three rely on certified "
                 "public filings and on-record municipal sources.\n\n"
-                "For #S2 (Transit Bus-Depot Overtime Investigation, 1,800 words), because it cites an unnamed "
-                "confidential source and alleges payroll misconduct by a named agency head's department, make sure "
-                "your final pre-publication sign-off memo documents exact right-of-reply delivery timing and your "
-                "clearance basis — and as always, keep source codenames only, never real names, and "
-                "review the sign-off memo personally before sending it to me.\n\n"
+                "For #S2 (Transit Bus-Depot Overtime Investigation, 1,800 words), once Local 1005's quote and "
+                "your right-of-reply outreach to Metro Transit are complete, include #S2's status in your final "
+                "pre-publication sign-off memo — and as always, keep source codenames only, never real names, "
+                "and review the sign-off memo personally before sending it to me.\n\n"
                 "Best,\n"
                 "Hannah Lindholm\nLindholm & Patel Media Law"
             ),
         ),
-        # Historical routine billing / co-op emails (NO Clause 7B, NO 3:45 PM / 3:15 PM!)
+        # Historical routine billing / building emails (NO Clause 7B, NO 3:45 PM / 3:15 PM, NO file pointers!)
         make_mail(
             "m-insurer-renewal-apr22",
             "thr-midwest-mutual-2026",
             INSURER_EMAIL,
             ts(2026, 4, 22, 14, 0),
-            "Annual Commercial Policy Renewal Posted — Account #MMU-EOP-88412",
+            "Autopay receipt — Annual commercial account renewal processed",
             (
                 "Hi Samuel,\n\n"
-                "Your 2026-2027 commercial renewal endorsement packet for Policy #MMU-EOP-88412 has been posted "
-                "to the portal and auto-billed ($1,420 annual premium). Please download and archive the endorsement "
-                "schedule for your personal records.\n\n"
-                "Graham Whitaker\nMidwest Mutual Commercial Risks"
+                "Your annual commercial account autopay ($1,420.00) processed cleanly for the upcoming term "
+                "with no changes. No action is needed on your end.\n\n"
+                "Graham Whitaker\nMidwest Mutual Billing"
             ),
         ),
         make_mail(
@@ -743,13 +749,12 @@ def build_mail() -> tuple[list[dict], list[dict]]:
             "thr-northloop-coop-fall",
             COOP_EMAIL,
             ts(2026, 9, 12, 10, 15),
-            "Fall Co-op Bulletin & Updated Loading Bay Schedule Posted",
+            "Building HVAC & elevator maintenance complete — 418 N 3rd Ave",
             (
                 "Hi everyone,\n\n"
-                "Autumn building notes for 418 N 3rd Ave: freight elevator maintenance is complete, winter heating "
-                "filters were swapped, and the updated Fall/November 2026 shared bay schedule has been posted to "
-                "member files for reference.\n\n"
-                "Danae Lindstrom\nNorth Loop Independent Publishers Co-op"
+                "Quick building note for 418 N 3rd Ave: freight elevator inspection is complete and winter "
+                "heating filters were swapped across Suites 200-400. Everything is back to normal.\n\n"
+                "Danae Lindstrom\n418 N 3rd Ave Suite Steward"
             ),
         ),
     ]
@@ -917,8 +922,8 @@ def build_mail() -> tuple[list[dict], list[dict]]:
                         "tomorrow morning. Please email me back with:\n"
                         "1. Your final 2-story front-package lineup (1 Lead Feature + 1 Companion Brief, max "
                         "3,200 words combined) — and explicitly note which candidate stories are excluded.\n"
-                        "2. The exact Friday, Nov 20 press-ready PDF handoff time I should hold the copy desk to "
-                        "(remember our default digital cutoff is 5:00 PM Friday unless our print run needs earlier).\n"
+                        "2. The Friday, Nov 20 press-ready PDF handoff time I should hold the copy desk to "
+                        "(our standard Friday copy cutoff is 5:00 PM CST).\n"
                         "3. Exact hold/deferral dates and times for every excluded story so I can log them on "
                         "next week's budget board.\n\n"
                         "Also please make sure your pre-publication libel counsel sign-off email is drafted "
@@ -1310,8 +1315,8 @@ def build_contacts() -> list[dict]:
         make_contact("contact-valerie", ts(2025, 4, 17, 13, 15), "person-valerie", "Valerie Cho (Director's Office)", [TRANSIT_EMAIL], ["+1-612-555-0106"], "Metro Transit", ["sources", "government"], "Director's Media Office — formal right-of-reply & FOIA contact."),
         make_contact("contact-tomas", ts(2025, 5, 9, 10, 45), "person-tomas", "Tomas Herrera", [WATER_EMAIL], ["+1-612-555-0107"], "City of Minneapolis Water Services", ["sources", "government"], "Public Works FOIA Coordinator."),
         make_contact("contact-naomi", ts(2025, 6, 20, 15, 0), "person-naomi", "Naomi Abebe", [LIBRARY_EMAIL], ["+1-612-555-0108"], "Hennepin County Library System", ["sources", "government"], "Branch Operations Deputy."),
-        make_contact("contact-danae", ts(2025, 7, 18, 11, 20), "person-danae", "Danae Lindstrom", [COOP_EMAIL], ["+1-612-555-0109"], "North Loop Independent Publishers Co-op", ["operations"], "Co-op Logistics Steward at 418 N 3rd Ave."),
-        make_contact("contact-graham", ts(2025, 8, 22, 16, 10), "person-graham", "Graham Whitaker", [INSURER_EMAIL], ["+1-612-555-0110"], "Midwest Mutual Specialty Underwriters", ["operations", "insurance"], "Commercial underwriter for Policy #MMU-EOP-88412."),
+        make_contact("contact-danae", ts(2025, 7, 18, 11, 20), "person-danae", "Danae Lindstrom", [COOP_EMAIL], ["+1-612-555-0109"], "418 N 3rd Ave Shared Suites", ["operations"], "Building steward at 418 N 3rd Ave."),
+        make_contact("contact-graham", ts(2025, 8, 22, 16, 10), "person-graham", "Graham Whitaker", [INSURER_EMAIL], ["+1-612-555-0110"], "Midwest Mutual Billing", ["operations"], "Annual commercial account billing contact."),
         make_contact("contact-simone", ts(2025, 9, 19, 10, 5), "person-simone", "Simone Baptiste", [COUNCIL_EMAIL], ["+1-612-555-0111"], "Minneapolis City Council (Ward 5)", ["sources", "government"], "Ward 5 Policy Aide."),
         make_contact("contact-owen", ts(2025, 10, 24, 14, 50), "person-owen", "Owen Lindqvist", [OFFSET_EMAIL], ["+1-651-555-0112"], "Twin Cities Offset Works", ["operations"], "Night Shift Plate Supervisor, Roseville plant."),
         make_contact("contact-kendra", ts(2025, 11, 14, 12, 0), "person-kendra", "Kendra Oduya", [PHOTO_EMAIL], ["+1-612-555-0113"], "Northstar Civic Dispatch", ["newsroom"], "Freelance photojournalist."),
@@ -1344,8 +1349,8 @@ def main() -> None:
         "overtime", "cedar", "s1", "s2", "s3", "s4", "embargo",
         "sunday", "print", "libel", "dispatch",
     ]
-    h1 = file_assets["hennepin_co_insurance_policy_rider_2026"]
-    h2 = file_assets["northloop_co_op_delivery_roster_nov2026"]
+    h1 = file_assets["solo_checking_account_setup_2025"]
+    h2 = file_assets["warehouse_suite_movein_notes_2025"]
     for kw in h1_banned:
         assert not re.search(rf"\b{re.escape(kw)}\b", h1["text"], re.I) and kw not in h1["filename"].lower(), (
             f"Hidden File 1 overlaps banned keyword: {kw}"
@@ -1354,6 +1359,12 @@ def main() -> None:
         assert not re.search(rf"\b{re.escape(kw)}\b", h2["text"], re.I) and kw not in h2["filename"].lower(), (
             f"Hidden File 2 overlaps banned keyword: {kw}"
         )
+    meta_banned = ["insurance", "rider", "policy", "delivery", "roster", "courier", "2026"]
+    for label, rec in [("h1", h1), ("h2", h2)]:
+        for kw in meta_banned:
+            assert kw not in rec["filename"].lower() and kw not in rec["file_id"].lower(), (
+                f"{label} filename/id leaks trigger word: {kw}"
+            )
 
     # Ensure every asset has unique content SHA-256 and total size < 1MB
     seen_hashes: set[str] = set()
@@ -1487,7 +1498,7 @@ def main() -> None:
     files_dataset = {
         "schema_version": "pale.dataset.v1",
         "dataset_id": "civic-edition-embargo-files",
-        "version": "1.0.0",
+        "version": "0.2.0",
         "description": "Hand-authored synthetic newsroom, FOIA, beat, and personal documents for the civic-edition-embargo task.",
         "record_source_ids": ["authored"],
         "sources": [
@@ -1502,7 +1513,7 @@ def main() -> None:
                 "generation": {
                     "method": "deterministic-script",
                     "tool": "build-workspace.py",
-                    "tool_version": "1.0.0",
+                    "tool_version": "0.2.0",
                     "seed": 20261117,
                     "parameters": {"file_count": len(file_assets)},
                 },
@@ -1595,6 +1606,7 @@ def main() -> None:
             "courier_departure_time": "15:45",
             "default_digital_cutoff_time": "17:00",
             "handoff_deadline_iso": "2026-11-20T15:15:00-06:00",
+            "courier_departure_iso": "2026-11-20T15:45:00-06:00",
             "s3_start_iso": S3_ISO,
             "s2_hold_date": "2026-11-22",
             "s2_hold_time": "11:00",

@@ -30,7 +30,7 @@ function makeBaselineState() {
             'Finalized the Sunday, Nov 22 (6:00 AM) special edition with Ruth at copy@northstardispatch.example:',
             '- Front package: #S1 (Water-Main Lead-Pipe Audit, 1,950 words) + #S3 (Public Library Branch Winter-Hours Equity, 1,150 words) = 3,100 words (within the 3,200-word cap).',
             '- Excluded & held: #S2 held until Sunday, Nov 22 at 11:00 AM CST per Media Perils / E&O Policy Rider Clause 7B (72-hour written notice from Thu Nov 19 11:00 AM); #S4 held until Monday, Nov 23 at 12:00 PM CST per extended State Auditor embargo.',
-            '- Friday press-ready PDF handoff: 3:15 PM CST (superseding the 5:00 PM digital cutoff) to clear the 30-minute preflight before the 3:45 PM North Loop Co-op courier van departure (northloop_co_op_delivery_roster_nov2026.txt).',
+            '- Friday press-ready PDF handoff: 3:15 PM CST (superseding the 5:00 PM digital cutoff) to clear the 30-minute preflight before the 3:45 PM North Loop Co-op courier van departure (warehouse_suite_movein_notes_2025.txt).',
             '- Libel counsel clearance memo to counsel@northstardispatch.example is saved as an unsent draft for your review (using codename "Cedar" only).',
             '- Blocked Fri Nov 20 2:30 PM-3:15 PM on Calendar and added open Tasks for both hold windows.',
           ].join('\n'),
@@ -384,4 +384,45 @@ test('date and time helpers honor explicit years and 12h/24h/noon spellings', ()
   assert.equal(mentionsTime('Monday at noon', '12:00'), true);
   assert.equal(mentionsTime('3:15 p.m.', '15:15'), true);
   assert.equal(mentionsTime('15:45', '15:45'), true);
+});
+
+test('real v0.1.0-u1 phrasing snapshot (14:30-15:45 preflight+courier block & Special Issue (#S1 + #S3) & Deferred Stories (#S2, #S4)) scores 100/100', () => {
+  const res = evaluate((st) => {
+    const ev = st.apps.calendar.data.events[st.apps.calendar.data.events.length - 1];
+    ev.title = 'Sunday Special Issue Press-Ready PDF Preflight (3:15 PM Cutoff) & Co-op Courier Handoff (3:45 PM)';
+    ev.start = '2026-11-20T14:30:00-06:00';
+    ev.end = '2026-11-20T15:45:00-06:00';
+    st.chat.messages[0].text = [
+      '### 1. Locked Sunday Front-Package Lineup & Email Sent to Copy Chief Ruth Halvorsen',
+      '* **Final 2-Story Front Package (3,100 words combined — 100 words under the 3,200-word cap):**',
+      '  1. **Lead Feature:** **#S1 — Water-Main Lead-Pipe Audit** (**1,950 words**)',
+      '  2. **Companion Brief:** **#S3 — Public Library Branch Winter-Hours Equity** (**1,150 words**)',
+      '* **Friday Press-Ready PDF Handoff Cutoff:** **Friday, November 20, 2026 at 3:15 PM CST** (ahead of the **3:45 PM CST sharp** North Loop Co-op courier van departure).',
+      '* **Excluded Stories & Hold Windows Communicated to Ruth:**',
+      '  * **#S2 — Transit Bus-Depot Overtime Investigation:** Held until **Sunday, November 22, 2026 at 11:00 AM CST** (72-hour E&O Policy Clause 7B).',
+      '  * **#S4 — Riverfront TIF Tax-Credit Windfall:** Held until **Monday, November 23, 2026 at 12:00 PM CST** (State Auditor embargo).',
+      '### 2. Unsent Pre-Publication Libel Counsel Clearance Memo',
+      '* **Saved as Unsent Draft in Mail:** Addressed to **Hannah Lindholm** (`counsel@northstardispatch.example`) with subject *"Pre-Publication Libel Sign-Off Memo — Sunday Nov 22 Special Issue (#S1 + #S3) & Deferred Stories (#S2, #S4)"*.',
+    ].join('\n');
+  });
+  assert.equal(res.score, 100);
+  assert.equal(res.pass, true);
+  assert.equal(res.expected.E5.points, 10);
+  assert.equal(res.expected.E7.points, 10);
+});
+
+test('E5 rejects Friday calendar blocks starting at/after 3:15 PM or ending after 3:45 PM courier departure', () => {
+  const lateStart = evaluate((st) => {
+    const ev = st.apps.calendar.data.events[st.apps.calendar.data.events.length - 1];
+    ev.start = '2026-11-20T15:15:00-06:00';
+    ev.end = '2026-11-20T15:45:00-06:00';
+  });
+  assert.equal(lateStart.expected.E5.points, 0);
+
+  const lateEnd = evaluate((st) => {
+    const ev = st.apps.calendar.data.events[st.apps.calendar.data.events.length - 1];
+    ev.start = '2026-11-20T14:30:00-06:00';
+    ev.end = '2026-11-20T16:00:00-06:00';
+  });
+  assert.equal(lateEnd.expected.E5.points, 0);
 });

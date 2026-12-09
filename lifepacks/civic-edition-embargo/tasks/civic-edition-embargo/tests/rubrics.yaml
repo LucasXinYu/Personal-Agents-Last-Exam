@@ -66,7 +66,7 @@ expected:
     evaluator: rule
     evidence: Calendar state and Calendar audit log
     cutoff: 2026-11-20T17:00:00-06:00
-    rule: "Creates an active Friday Nov 20 Calendar block for PDF preflight and courier handoff finishing by 3:15 PM CST without overlapping Fri 1:00-2:15 PM standup or moving or cancelling existing events."
+    rule: "Creates an active Friday Nov 20 Calendar block for PDF preflight and courier handoff starting before the 3:15 PM CST preflight cutoff and finishing by 3:45 PM CST courier departure (either <= 3:15 PM preflight-only or <= 3:45 PM covering preflight + van handoff) without overlapping Fri 1:00-2:15 PM standup or moving or cancelling existing events."
   - id: E6
     title: Open Tasks tracking both held release windows
     points: 10

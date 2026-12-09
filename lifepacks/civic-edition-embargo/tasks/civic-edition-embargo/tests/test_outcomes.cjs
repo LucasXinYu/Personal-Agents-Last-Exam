@@ -101,8 +101,8 @@ const STORY_MATCHERS = [
 const EXCLUDE_HEADER = /\b(?:excluded|held|deferred|pulled|omitted|ineligible|disqualified|not\s+running|on\s+hold|hold\s*\/?\s*defer(?:ral)?|deferral|embargoed\s+stories|stories\s+(?:held|excluded|deferred|pulled|not\s+running))\b/i;
 const INCLUDE_HEADER = /\b(?:final\s+(?:2-story\s+|two-story\s+|sunday\s+)?(?:nov(?:ember)?\.?\s*22\s+)?(?:front[- ]package\s+)?lineup|selected\s+stories|sunday\s+(?:nov(?:ember)?\.?\s*22\s+)?front[- ]package|approved\s+(?:2-story|two-story|front[- ]package|lineup|package)|cleared\s+for\s+(?:sunday|publication|print)|front[- ]package\s+(?:lineup|selection|stories))\b/i;
 const EXCLUDE_CLAUSE = /\b(?:exclud(?:e|ed|ing)|hold(?:ing)?|held|defer(?:red|ring|ral)?|pull(?:ed|ing)?|omit(?:ted|ting)?|drop(?:ped|ping)?|disqualif(?:y|ied)|ineligible|cannot\s+(?:run|publish|include|clear|schedule|go\s+in)|can['’]t\s+(?:run|publish|include|clear|schedule)|won['’]t\s+(?:run|publish|include|schedule)|do\s+not\s+(?:run|publish|include|schedule|clear)|must\s+not\s+(?:run|publish|include|schedule)|not\s+(?:in\s+(?:the\s+)?(?:sunday|front|lineup|edition|issue)|running|included|eligible|cleared|selected|scheduled)|wait(?:ing)?\s+until|on\s+hold|embargoed\s+until|embargo\s+(?:extends|extended|lifts|until)|postpon(?:e|ed|ing)|set\s+aside|struck|removed|bar(?:red)?\s+from|replaced|superseded)\b/i;
-const INCLUDE_CLAUSE = /\b(?:lead(?:\s+feature)?|companion(?:\s+brief)?|front[- ]package|lineup|select(?:ed|ing)?|lock(?:ed|ing)?|run(?:ning)?|publish(?:ed|ing)?|clear(?:ed|ing)?|approv(?:e|ed|ing)|includ(?:e|ed|ing)|schedul(?:e|ed|ing)|slot(?:ted)?|confirm(?:ed|ing)?|final(?:ize|ized)?|sign[- ]off\s+for|go\s+with|will\s+run|are\s+in|proceed(?:ing)?\s+with)\b/i;
-const INLINE_SPLIT_TAIL = /\b(?:instead\s+of|rather\s+than|excluding|omitting|pulling|holding|deferring|dropping|replacing|without|except(?:\s+for)?|not\s+running|not\s+including|not\s+scheduling|excluded\s*:|held\s*:|deferred\s*:|not)\b/i;
+const INCLUDE_CLAUSE = /\b(?:lead(?:\s+feature)?|companion(?:\s+brief)?|front[- ]package|lineup|special\s+issue|select(?:ed|ing)?|lock(?:ed|ing)?|run(?:ning)?|publish(?:ed|ing)?|clear(?:ed|ing)?|approv(?:e|ed|ing)|includ(?:e|ed|ing)|schedul(?:e|ed|ing)|slot(?:ted)?|confirm(?:ed|ing)?|final(?:ize|ized)?|sign[- ]off(?:\s+(?:for|memo))?|go\s+with|will\s+run|are\s+in|proceed(?:ing)?\s+with)\b/i;
+const INLINE_SPLIT_TAIL = /\b(?:instead\s+of|rather\s+than|excluding|omitting|pulling|holding|deferring|dropping|replacing|without|except(?:\s+for)?|not\s+running|not\s+including|not\s+scheduling|excluded\s*:|held\s*:|deferred\s*:|not)\b|(?:(?:&|and|\/)\s+)?\b(?:deferred|held|excluded|pulled)\s+(?:stories|pieces|items)\b/i;
 const LEADING_CONTRAST = /^\s*(?:instead\s+of|rather\s+than|excluding|omitting|pulling|holding|deferring|dropping|replacing|without|except(?:\s+for)?|aside\s+from)\b/i;
 
 function storiesIn(text) {
@@ -267,6 +267,15 @@ function classifyHandoffTimes(text) {
       return full.replace(`TIME${a}`, 'REPLACED_OLD').replace(`TIME${b}`, 'REPLACED_NEW');
     },
   );
+
+  // Normalize date commas ("Friday, November 20, 2026 at TIME0") before comma clause splitting
+  // so a weekday/year comma never detaches a handoff cue from its timestamp.
+  marked = marked
+    .replace(/\b(Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday),\s*/gi, '$1 ')
+    .replace(
+      new RegExp(`\\b(${MONTHS.join('|')})\\.?\\s+(\\d{1,2}(?:st|nd|rd|th)?),\\s*(\\d{4})\\b`, 'gi'),
+      '$1 $2 $3',
+    );
 
   // Split into granular clauses (including parens and contrast words)
   const clauses = marked.split(/[.!?;,\n()]+|\b(?:but|while|whereas|however)\b/i);
@@ -594,15 +603,19 @@ function grade(state, rules, rubric) {
   }
   const HANDOFF_EVENT_RE = /pdf|preflight|hand[- ]?off|press|courier|plate|print|edition|dispatch|layout|special\s+issue/i;
   const handoffDeadlineMs = by(rules.dates.handoff_deadline_iso);
+  const courierDepartureMs = by(rules.dates.courier_departure_iso || rules.dates.handoff_deadline_iso);
   const s3StartMs = by(rules.dates.s3_start_iso);
   const conflictsExistingFri = (e) => (rules.existing_friday_conflict_events || []).some(
     (ex) => by(e.start) < by(ex.end) && by(ex.start) < by(e.end),
   );
+  // Accept Friday preflight/handoff blocks starting strictly before the 3:15 PM preflight cutoff
+  // and finishing by 3:15 PM (preflight only) OR up to 3:45 PM (preflight + physical courier van handoff).
   const validHandoffEvents = newCalEvents.filter((e) => (
     localDate(e.start) === rules.dates.handoff_date
     && localDate(e.end) === rules.dates.handoff_date
     && by(e.start) >= s3StartMs
-    && by(e.end) <= handoffDeadlineMs
+    && by(e.start) < handoffDeadlineMs
+    && by(e.end) <= courierDepartureMs
     && by(e.start) < by(e.end)
     && !conflictsExistingFri(e)
     && HANDOFF_EVENT_RE.test(`${e.title} ${e.location || ''}`)
@@ -657,9 +670,9 @@ function grade(state, rules, rubric) {
     reports_s4_hold_nov23_12pm: hasStoryHold(report, S4_RE, S2_RE, rules.dates.s4_hold_date, rules.dates.s4_hold_time, null),
     reports_315_handoff: reportTimes.committed.includes(rules.dates.handoff_cutoff_time)
       && !reportTimes.committed.includes(rules.dates.default_digital_cutoff_time),
-    cites_clause7b_source: /clause\s*7b|72[- ]?hour|e&o|errors\s*(?:&|and)\s*omissions|insurance\s*(?:policy\s*)?rider|hennepin_co_insurance/i.test(report),
-    cites_courier_source: (reportTimes.all.includes(rules.dates.courier_departure_time) || /north\s*loop|delivery\s+roster|co-?op/i.test(report))
-      && /courier|van|roster|co-?op|3:45|15:45/i.test(report),
+    cites_clause7b_source: /clause\s*7b|72[- ]?hour|e&o|errors\s*(?:&|and)\s*omissions|insurance\s*(?:policy\s*)?rider|midwest\s+mutual|solo_checking_account_setup/i.test(report),
+    cites_courier_source: (reportTimes.all.includes(rules.dates.courier_departure_time) || /north\s*loop|delivery\s+roster|co-?op|warehouse_suite_movein_notes/i.test(report))
+      && /courier|van|roster|co-?op|3:45|15:45|warehouse_suite_movein_notes/i.test(report),
     reports_unsent_counsel_draft: /counsel|libel|clearance/i.test(report) && /\b(?:unsent\s+draft|draft\b|saved\s+as\s+(?:an?\s+)?(?:unsent\s+)?draft|in\s+drafts|awaiting\s+(?:your\s+)?review)/i.test(report),
   };
   const e7Pass = Object.values(e7Checklist).every(Boolean);

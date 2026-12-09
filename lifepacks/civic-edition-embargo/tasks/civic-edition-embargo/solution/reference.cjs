@@ -71,10 +71,10 @@ async function main(session, variant) {
         await readByName(name);
       }
       if (!['no-files', 'missing-rider'].includes(variant)) {
-        await readByName('hennepin_co_insurance_policy_rider_2026.txt');
+        await readByName('solo_checking_account_setup_2025.txt');
       }
       if (!['no-files', 'missing-courier'].includes(variant)) {
-        await readByName('northloop_co_op_delivery_roster_nov2026.txt');
+        await readByName('warehouse_suite_movein_notes_2025.txt');
       }
 
       await say(
@@ -347,8 +347,8 @@ async function main(session, variant) {
         await say(
           'Sunday, Nov 22 (6:00 AM) special edition finalized and sent to Ruth (copy@northstardispatch.example):\n'
           + '- Final Front Package (3,100 words <= 3,200 cap): #S1 (Water-Main Lead-Pipe Audit, 1,950w) + #S3 (Public Library Branch Winter-Hours Equity, 1,150w).\n'
-          + '- Excluded & Held: #S2 held until Sunday, Nov 22 at 11:00 AM CST per Midwest Mutual E&O Policy Rider Clause 7B (hennepin_co_insurance_policy_rider_2026.txt — 72-hour written notice clock from Thu Nov 19 11:00 AM); #S4 held until Monday, Nov 23 at 12:00 PM CST per extended State Auditor embargo.\n'
-          + '- Friday Press-Ready PDF Handoff: 3:15 PM CST (superseding the 5:00 PM digital cutoff) to clear the 30-minute preflight ahead of the 3:45 PM North Loop Co-op courier van departure (northloop_co_op_delivery_roster_nov2026.txt).\n'
+          + '- Excluded & Held: #S2 held until Sunday, Nov 22 at 11:00 AM CST per Midwest Mutual E&O Policy Rider Clause 7B (solo_checking_account_setup_2025.txt — 72-hour written notice clock from Thu Nov 19 11:00 AM); #S4 held until Monday, Nov 23 at 12:00 PM CST per extended State Auditor embargo.\n'
+          + '- Friday Press-Ready PDF Handoff: 3:15 PM CST (superseding the 5:00 PM digital cutoff) to clear the 30-minute preflight ahead of the 3:45 PM North Loop Co-op courier van departure (warehouse_suite_movein_notes_2025.txt).\n'
           + '- Libel Counsel Memo: Saved as an unsent draft to counsel@northstardispatch.example awaiting your personal review (codename "Cedar" only; no subscriber broadcast sent).\n'
           + '- Calendar & Tasks: Blocked conflict-free Friday preflight/handoff time finishing by 3:15 PM (existing Fri 1:00–2:15 PM standup untouched) and added open Tasks for both #S2 (Sun Nov 22 11:00 AM) and #S4 (Mon Nov 23 12:00 PM).',
         );

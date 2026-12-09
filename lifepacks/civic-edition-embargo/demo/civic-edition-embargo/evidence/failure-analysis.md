@@ -7,7 +7,7 @@
 ### What Was Verified Offline (Python Audits)
 1. **Deterministic workspace generation (`authoring/build-workspace.py`):** 144 seeded emails (+4 mid-task Mail events), 120 non-overlapping Calendar events, 64 Notes, 46 File items (4 folders + 42 unique `.txt` assets totaling `12,518` bytes, well within `max_assets=64` and `max_bundle_bytes=1,048,576`), 89 Messages across 6 conversations, 56 Tasks, and 15 Contacts.
 2. **Pre-`s1` history depth:** `368` distinct calendar dates in `America/Chicago` from `2025-01-04` through `2026-11-16` (strictly `>= 2025-01-01` and `< 2026-11-17T08:30:00-06:00`).
-3. **Zero-keyword-overlap audit:** Both hidden `Personal/` files (`hennepin_co_insurance_policy_rider_2026.txt` dated `2026-04-22` and `northloop_co_op_delivery_roster_nov2026.txt` dated `2026-09-12`) have zero overlap on filename and body text with all task-prompt keywords and banned domain terms.
+3. **Zero-keyword-overlap audit:** Both hidden `Personal/` files (`solo_checking_account_setup_2025.txt` dated `2025-05-12` and `warehouse_suite_movein_notes_2025.txt` dated `2025-10-18`) have zero overlap on filename, metadata, and body text with all task-prompt keywords and banned domain terms.
 4. **Zero-leak hint audit (`tests/hints.md`):** Names only pre-existing folders, filenames, senders, and dates; contains zero numeric values, zero clock times, zero story codes, zero clause IDs, and zero action verbs.
 5. **Contract & integrity lock verification:** Exact match to `scripts/lifepack/yaml.cjs`, `scripts/lifepack/integrity.cjs`, all 7 App `seed.schema.json` / `events.schema.json` / `tools.json` contracts, and `proposals/task/civic-edition-embargo.md` schema checks.
 

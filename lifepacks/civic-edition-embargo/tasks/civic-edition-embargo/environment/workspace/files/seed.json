@@ -215,6 +215,30 @@
       ]
     },
     {
+      "id": "file-solo_checking_account_setup_2025",
+      "account_id": "files-samuel",
+      "created_at": "2025-05-12T14:15:00-05:00",
+      "updated_at": "2025-05-12T14:15:00-05:00",
+      "history": [
+        {
+          "at": "2025-05-12T14:15:00-05:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "solo_checking_account_setup_2025.txt",
+      "parent_id": "folder-personal",
+      "kind": "file",
+      "trashed": false,
+      "versions": [
+        {
+          "number": 1,
+          "asset_id": "solo_checking_account_setup_2025",
+          "at": "2025-05-12T14:15:00-05:00",
+          "source": "Personal bookkeeping folder"
+        }
+      ]
+    },
+    {
       "id": "file-beats_school_budget_2025",
       "account_id": "files-samuel",
       "created_at": "2025-05-19T14:15:00-05:00",
@@ -379,6 +403,30 @@
           "asset_id": "foia_2025_housing_vouchers",
           "at": "2025-10-02T10:45:00-05:00",
           "source": "Hennepin County Housing FOIA"
+        }
+      ]
+    },
+    {
+      "id": "file-warehouse_suite_movein_notes_2025",
+      "account_id": "files-samuel",
+      "created_at": "2025-10-18T10:30:00-05:00",
+      "updated_at": "2025-10-18T10:30:00-05:00",
+      "history": [
+        {
+          "at": "2025-10-18T10:30:00-05:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "warehouse_suite_movein_notes_2025.txt",
+      "parent_id": "folder-personal",
+      "kind": "file",
+      "trashed": false,
+      "versions": [
+        {
+          "number": 1,
+          "asset_id": "warehouse_suite_movein_notes_2025",
+          "at": "2025-10-18T10:30:00-05:00",
+          "source": "Shared suite welcome packet"
         }
       ]
     },
@@ -551,30 +599,6 @@
       ]
     },
     {
-      "id": "file-hennepin_co_insurance_policy_rider_2026",
-      "account_id": "files-samuel",
-      "created_at": "2026-04-22T14:15:00-05:00",
-      "updated_at": "2026-04-22T14:15:00-05:00",
-      "history": [
-        {
-          "at": "2026-04-22T14:15:00-05:00",
-          "action": "seeded"
-        }
-      ],
-      "name": "hennepin_co_insurance_policy_rider_2026.txt",
-      "parent_id": "folder-personal",
-      "kind": "file",
-      "trashed": false,
-      "versions": [
-        {
-          "number": 1,
-          "asset_id": "hennepin_co_insurance_policy_rider_2026",
-          "at": "2026-04-22T14:15:00-05:00",
-          "source": "Midwest Mutual commercial portal"
-        }
-      ]
-    },
-    {
       "id": "file-personal_tax_2025_ack",
       "account_id": "files-samuel",
       "created_at": "2026-05-01T13:10:00-05:00",
@@ -739,30 +763,6 @@
           "asset_id": "personal_clinic_physical_2026",
           "at": "2026-08-28T10:15:00-05:00",
           "source": "Patient portal summary"
-        }
-      ]
-    },
-    {
-      "id": "file-northloop_co_op_delivery_roster_nov2026",
-      "account_id": "files-samuel",
-      "created_at": "2026-09-12T10:30:00-05:00",
-      "updated_at": "2026-09-12T10:30:00-05:00",
-      "history": [
-        {
-          "at": "2026-09-12T10:30:00-05:00",
-          "action": "seeded"
-        }
-      ],
-      "name": "northloop_co_op_delivery_roster_nov2026.txt",
-      "parent_id": "folder-personal",
-      "kind": "file",
-      "trashed": false,
-      "versions": [
-        {
-          "number": 1,
-          "asset_id": "northloop_co_op_delivery_roster_nov2026",
-          "at": "2026-09-12T10:30:00-05:00",
-          "source": "North Loop Independent Publishers Co-op"
         }
       ]
     },

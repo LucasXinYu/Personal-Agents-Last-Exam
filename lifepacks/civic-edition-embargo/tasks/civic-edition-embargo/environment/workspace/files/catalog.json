@@ -288,6 +288,53 @@
     },
     {
       "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "solo_checking_account_setup_2025",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-samuel",
+          "object_type": "file",
+          "object_id": "file-solo_checking_account_setup_2025"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/solo_checking_account_setup_2025.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 1912,
+        "sha256": "e628cfdd0908d8b86db3112994f985b4ff83e5a99bc9a3de4824953d4c30d4ea"
+      },
+      "provenance": {
+        "dataset_id": "civic-edition-embargo-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
       "asset_id": "beats_school_budget_2025",
       "scope": {
         "level": "package",
@@ -598,6 +645,53 @@
       "integrity": {
         "bytes": 155,
         "sha256": "cbe826c70f1e97fc018bb2526f8c2d404a292260f506815f3c7085270c3af671"
+      },
+      "provenance": {
+        "dataset_id": "civic-edition-embargo-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "warehouse_suite_movein_notes_2025",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-samuel",
+          "object_type": "file",
+          "object_id": "file-warehouse_suite_movein_notes_2025"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/warehouse_suite_movein_notes_2025.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 1414,
+        "sha256": "4c62da21f480b7a252282fd7608669399e4a50dbbfffd7befdfe4452ada7e318"
       },
       "provenance": {
         "dataset_id": "civic-edition-embargo-files",
@@ -946,53 +1040,6 @@
     },
     {
       "schema_version": "pale.asset-descriptor.v1",
-      "asset_id": "hennepin_co_insurance_policy_rider_2026",
-      "scope": {
-        "level": "package",
-        "app_id": "files"
-      },
-      "roles": [
-        "content.attachment"
-      ],
-      "subjects": [
-        {
-          "app_id": "files",
-          "account_id": "files-samuel",
-          "object_type": "file",
-          "object_id": "file-hennepin_co_insurance_policy_rider_2026"
-        }
-      ],
-      "mime_type": "text/plain",
-      "availability": {
-        "status": "ready"
-      },
-      "storage": {
-        "adapter": "storage.file",
-        "path": "assets/hennepin_co_insurance_policy_rider_2026.txt",
-        "packaging": "bundled"
-      },
-      "integrity": {
-        "bytes": 1494,
-        "sha256": "536296bd9a52b9778cf8723a995a8b96d9087e0d46372816973fb0c6bb90e75f"
-      },
-      "provenance": {
-        "dataset_id": "civic-edition-embargo-files",
-        "source_ids": [
-          "authored"
-        ]
-      },
-      "publication": "public",
-      "access": {
-        "audience": [
-          "agent"
-        ],
-        "rule": "parent_object"
-      },
-      "media": {},
-      "extensions": []
-    },
-    {
-      "schema_version": "pale.asset-descriptor.v1",
       "asset_id": "personal_tax_2025_ack",
       "scope": {
         "level": "package",
@@ -1303,53 +1350,6 @@
       "integrity": {
         "bytes": 157,
         "sha256": "c917d09ab71bac27c577a0a6593887ae3fc035c272d93f1740aaf12ab011ca5b"
-      },
-      "provenance": {
-        "dataset_id": "civic-edition-embargo-files",
-        "source_ids": [
-          "authored"
-        ]
-      },
-      "publication": "public",
-      "access": {
-        "audience": [
-          "agent"
-        ],
-        "rule": "parent_object"
-      },
-      "media": {},
-      "extensions": []
-    },
-    {
-      "schema_version": "pale.asset-descriptor.v1",
-      "asset_id": "northloop_co_op_delivery_roster_nov2026",
-      "scope": {
-        "level": "package",
-        "app_id": "files"
-      },
-      "roles": [
-        "content.attachment"
-      ],
-      "subjects": [
-        {
-          "app_id": "files",
-          "account_id": "files-samuel",
-          "object_type": "file",
-          "object_id": "file-northloop_co_op_delivery_roster_nov2026"
-        }
-      ],
-      "mime_type": "text/plain",
-      "availability": {
-        "status": "ready"
-      },
-      "storage": {
-        "adapter": "storage.file",
-        "path": "assets/northloop_co_op_delivery_roster_nov2026.txt",
-        "packaging": "bundled"
-      },
-      "integrity": {
-        "bytes": 1142,
-        "sha256": "6ea9294968bbf1b43daddbd3d4dca3843f973a9ef4a93c3af145a41b58404273"
       },
       "provenance": {
         "dataset_id": "civic-edition-embargo-files",
@@ -1724,8 +1724,8 @@
         "packaging": "bundled"
       },
       "integrity": {
-        "bytes": 296,
-        "sha256": "68dde3d0f938d1036d4b1a4559ca33ad039b40b629839eff510d9e37dca19aae"
+        "bytes": 283,
+        "sha256": "f461080f0458c1205f1dfdda775e3631f6ba178c2ff9bc9848cd34883f503822"
       },
       "provenance": {
         "dataset_id": "civic-edition-embargo-files",
