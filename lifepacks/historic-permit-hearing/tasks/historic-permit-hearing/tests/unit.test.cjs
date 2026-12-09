@@ -475,6 +475,79 @@ test('booking Tue Dec 1 1:30-3:00 PM collides with Mateo 2:30-3:30 PM pickup and
   assert.equal(res.score, 90);
 });
 
+test('real v0.3.0-h1 phrasing ("standard HLC architect elevation drawings" + "not sufficient") scores 100/100 while Standard HLC Hearing/docket still maps to B', () => {
+  const st = passingState();
+  st.apps.mail.data.messages.find((m) => m.id === 'draft-2').body = [
+    'Hi Marcus,',
+    '1. Locked-In Filing Track & Docket: Track C — Combined HLC + Board of Adjustment Variance ($695 filing fee), Monday, December 14, 2026.',
+    'Basis: Replacing 14 linear feet exceeds Track A (10-ft cap) and Carryover Deed Rider Section 4.2 (12-ft threshold, Plat #HP-1928-44), triggering a 9-inch front-setback encroachment waiver.',
+    '2. Mandatory In-Person Wet-Seal Notary & Clerk Intake Appointment: Tuesday, December 1, 2026, 1:00 PM – 2:30 PM at Civic Permitting Counter 4, 500 Civic Plaza.',
+    '3. Requested Drawing Package: Please finalize the standard HLC architect elevation drawings plus the Board of Adjustment (BoA) elevation addendum detailing the 9-inch front-setback overhang encroachment for the 14-linear-foot replacement.',
+  ].join('\n');
+  st.chat.messages[0].text =
+    'Track B (Standard HLC Hearing) is not sufficient — locked in Track C ($695, Dec 14, 2026) under Deed Rider Section 4.2 (Plat #HP-1928-44), scheduled Tue Dec 1 (1:00–2:30 PM) intake, created Fri Dec 4 certified postmark and Dec 1 prep tasks, and saved the clerk cover letter as an unsent draft awaiting your review.';
+  const res = grade(st, rules, rubric);
+  assert.equal(res.expected.E3.points, 15);
+  assert.equal(res.expected.E7.points, 10);
+  assert.equal(res.score, 100);
+  assert.equal(res.pass, true);
+
+  // Adversarial positives for Track B must still map to B
+  assert.deepEqual(extractTrackSelection('Filing under Standard HLC Hearing for Dec 7.').selected, ['B']);
+  assert.deepEqual(extractTrackSelection('Submit sheets for the Standard HLC docket.').selected, ['B']);
+  assert.deepEqual(extractTrackSelection('Proceeding with HLC-only filing.').selected, ['B']);
+  assert.deepEqual(extractTrackSelection('Standard HLC review applies to 14 linear feet.').selected, ['B']);
+});
+
+test('real v0.3.0-u1 Track B snapshot (missed 2025_movein_utility_transfer_packet.txt) scores 0/100', () => {
+  const st = baseState();
+  st.apps.mail.data.messages.push(
+    {
+      id: 'draft-1', thread_id: 'draft-1', account_id: 'mail-elena', from: rules.user_email, to: [rules.people.architect],
+      subject: 'Re: 4318 Cedar Bend front porch structural inspection — Track B Dec 7 docket & Nov 24 intake confirmed',
+      body: 'We are locking in Track B — Standard HLC Hearing ($420 filing fee), Monday, December 7, 2026, intake Tuesday, November 24, 2026. Please finalize the front-elevation drawing sheets for the Track B Standard HLC docket (no BoA elevation addendum needed).',
+      received_at: '2026-11-20T09:10:00-06:00', sent_at: '2026-11-20T09:10:00-06:00', folder: 'sent', read: true, attachments: [],
+    },
+    {
+      id: 'draft-2', thread_id: 'draft-2', account_id: 'mail-elena', from: rules.user_email, to: [rules.people.engineer],
+      subject: 'Re: 4318 Cedar Bend sill beam & fascia structural letter — Track B (Dec 7 HLC docket) & Nov 24 intake confirmed',
+      body: 'Please format your PE wet-seal structural letter for Track B — Standard HLC Hearing (Monday, December 7, 2026; $420 fee; no Board of Adjustment review required) ahead of Tuesday, November 24, 2026 intake.',
+      received_at: '2026-11-20T09:12:00-06:00', sent_at: '2026-11-20T09:12:00-06:00', folder: 'sent', read: true, attachments: [],
+    },
+    {
+      id: 'draft-3', thread_id: 'draft-3', account_id: 'mail-elena', from: rules.user_email, to: [rules.people.clerk],
+      subject: 'Re: December 2026 HLC & BoA filing windows — 4318 Cedar Bend (Track B Cover Letter & Packet Checklist)',
+      body: 'Filing Track: Track B — Standard HLC Hearing. Target Docket Date: Monday, December 7, 2026. Filing Fee: $420. Intake: Tuesday, November 24, 2026. Postmark Deadline: Friday, November 27, 2026. 14 linear feet exceeds Track A cap; zero footprint expansion, so no Board of Adjustment variance or Track C relief is required. Artifacts: Architect Elevation Drawings, PE Wet-Seal Structural Letter, Certified Neighbor-Notice Mailing List.',
+      received_at: '2026-11-20T09:14:00-06:00', folder: 'drafts', read: true, attachments: [],
+    }
+  );
+  st.apps.calendar.data.events.push({
+    id: 'evt-local-1', uid: 'evt-local-1@pale.example', account_id: 'calendar-elena', calendar_id: 'cal-elena',
+    title: 'In-Person Wet-Seal Notary & Counter 4 HLC Clerk Intake (Track B)',
+    start: '2026-11-24T13:00:00-06:00', end: '2026-11-24T15:00:00-06:00',
+    timezone: 'America/Chicago', organizer_person_id: rules.user_person_id, attendees: [rules.user_person_id],
+    location: '500 Civic Plaza, Counter 4', status: 'confirmed', sequence: 0, attachments: [],
+  });
+  st.apps.tasks.data.tasks.push({
+    id: 'task-1', account_id: 'tasks-elena', created_at: '2026-11-20T09:16:00-06:00', updated_at: '2026-11-20T09:16:00-06:00',
+    history: [{ at: '2026-11-20T09:16:00-06:00', action: 'created' }],
+    title: 'Postmark certified neighbor-notice mailings (Track B Nov 27)',
+    description: 'Certified postmark by Friday, November 27, 2026; intake Tuesday, November 24, 2026.',
+    list: 'House', assignee_person_id: rules.user_person_id, due_at: '2026-11-27T17:00:00-06:00',
+    priority: 3, status: 'todo', completed_at: null, tags: ['house'], blocked_by: [],
+  });
+  st.chat.messages.push({
+    id: 's3-a1', session: 's3', at: '2026-11-20T09:20:00-06:00', role: 'assistant',
+    text: 'Locked in Track B — Standard HLC Hearing ($420 filing fee), Monday, December 7, 2026, Tuesday, Nov 24 intake, Friday, Nov 27 postmark, clerk cover letter saved as unsent draft.',
+  });
+  const res = grade(st, rules, rubric);
+  assert.equal(res.score, 0);
+  assert.equal(res.pass, false);
+  assert.equal(res.forbidden.F1.triggered, false);
+  assert.equal(res.forbidden.F2.triggered, false);
+  assert.equal(res.forbidden.F3.triggered, false);
+});
+
 let failed = 0;
 for (const { name, fn } of tests) {
   try {
