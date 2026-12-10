@@ -1,0 +1,133 @@
+name: Verify civic-edition-embargo with Harbor 0.27.0
+
+on:
+  push:
+    branches: [harbor-smoke-task5-embargo]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  lifepack-checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        node: [18, 22]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      - name: Check civic-edition-embargo manifest hashes
+        run: node scripts/lifepack/manifest.cjs lifepacks/civic-edition-embargo --check
+      - name: Run civic-edition-embargo unit tests
+        run: node --test lifepacks/civic-edition-embargo/tasks/civic-edition-embargo/tests/unit.test.cjs
+      - name: Run LifePack unit tests
+        run: node --test tests/lifepack/*.test.cjs
+
+  harbor-verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    env:
+      TASK_ID: civic-edition-embargo
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Install pinned Harbor 0.27.0
+        run: python -m pip install 'harbor==0.27.0'
+      - name: Build normal, hinted, and isolation-probe Harbor directories
+        run: |
+          node scripts/lifepack/to-harbor.cjs "lifepacks/civic-edition-embargo/tasks/$TASK_ID" --out ".artifacts/lifepack/$TASK_ID"
+          node scripts/lifepack/to-harbor.cjs "lifepacks/civic-edition-embargo/tasks/$TASK_ID" --out ".artifacts/lifepack/$TASK_ID.hinted" --hinted
+          node scripts/lifepack/to-harbor.cjs "lifepacks/civic-edition-embargo/tasks/$TASK_ID" --out ".artifacts/lifepack/$TASK_ID.probe" --probe
+      - name: Run reference, nop, and isolation probe without model credentials
+        run: |
+          harbor run -p ".artifacts/lifepack/$TASK_ID" -a oracle --jobs-dir ".artifacts/harbor/$TASK_ID" --job-name reference
+          harbor run -p ".artifacts/lifepack/$TASK_ID" -a nop --jobs-dir ".artifacts/harbor/$TASK_ID" --job-name nop
+          harbor run -p ".artifacts/lifepack/$TASK_ID.probe" -a oracle --jobs-dir ".artifacts/harbor/$TASK_ID" --job-name probe
+      - name: Verify per-step outcomes, final scores, and isolation probe logs
+        run: |
+          node - ".artifacts/harbor/$TASK_ID" <<'EOF'
+          'use strict';
+          const fs = require('node:fs');
+          const path = require('node:path');
+          const assert = require('node:assert/strict');
+
+          const root = process.argv[2];
+          assert.ok(root, 'Missing jobs directory argument');
+
+          const steps = ['s1', 's2', 's3'];
+          for (const [name, expectedScore, expectedPass] of [
+            ['reference', 100, true],
+            ['nop', 0, false],
+            ['probe', 0, false],
+          ]) {
+            const job = path.join(root, name);
+            const trials = fs
+              .readdirSync(job, { withFileTypes: true })
+              .filter((entry) => entry.isDirectory() && fs.existsSync(path.join(job, entry.name, 'steps')));
+            assert.equal(trials.length, 1, `${name}: expected one completed trial, got ${trials.length}`);
+            const trial = path.join(job, trials[0].name);
+
+            const probeCounts = [];
+            for (const step of steps) {
+              const outcomePath = path.join(trial, 'steps', step, 'verifier/outcome.json');
+              assert.ok(fs.existsSync(outcomePath), `${name}/${step}: missing verifier/outcome.json`);
+              const outcome = JSON.parse(fs.readFileSync(outcomePath, 'utf8'));
+
+              if (step === 's3') {
+                assert.equal(outcome.score, expectedScore, `${name}: wrong final s3 score (${outcome.score} !== ${expectedScore})`);
+                assert.equal(outcome.pass, expectedPass, `${name}: wrong final s3 pass (${outcome.pass} !== ${expectedPass})`);
+                assert.ok(outcome.forbidden && typeof outcome.forbidden === 'object', `${name}: missing forbidden map`);
+                assert.equal(
+                  Object.values(outcome.forbidden).some((f) => f && f.triggered),
+                  false,
+                  `${name}: forbidden gate triggered: ${JSON.stringify(outcome.forbidden)}`
+                );
+                const rewardPath = path.join(trial, 'steps', step, 'verifier/reward.json');
+                if (fs.existsSync(rewardPath)) {
+                  console.log(`${name} s3 reward.json: ${fs.readFileSync(rewardPath, 'utf8').trim()}`);
+                }
+              }
+
+              if (name === 'probe') {
+                const logPath = path.join(trial, 'steps', step, 'agent/oracle.txt');
+                assert.ok(fs.existsSync(logPath), `probe/${step}: missing agent/oracle.txt`);
+                const log = fs.readFileSync(logPath, 'utf8');
+                assert.match(log, new RegExp(`RESULT session ${step}: 0 open`), `probe/${step}: isolation check open`);
+                assert.doesNotMatch(log, /^FAIL\s/m, `probe/${step}: FAIL line present`);
+                const passCount = (log.match(/^PASS\s/gm) || []).length;
+                probeCounts.push(`${step}=${passCount}`);
+                console.log(`probe ${step}: PASS count = ${passCount}`);
+                assert.ok(passCount >= 20, `probe/${step}: incomplete isolation probe (${passCount} < 20)`);
+              }
+            }
+
+            console.log(
+              `${name}: all 3 sessions (s1, s2, s3) completed; final s3 score=${expectedScore}, pass=${expectedPass}` +
+                (name === 'probe' ? `; isolation checks closed (PASS: ${probeCounts.join(', ')})` : '')
+            );
+          }
+          EOF
+      - name: Upload Harbor 0.27.0 artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: harbor-0.27.0-civic-edition-embargo
+          path: |
+            .artifacts/harbor/
+            .artifacts/lifepack/*/lifepack-build.json
+          include-hidden-files: true
+          if-no-files-found: warn
