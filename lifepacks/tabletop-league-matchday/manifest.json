@@ -2,14 +2,14 @@
   "format": "lifepack",
   "format_version": "1.0",
   "package_id": "tabletop-league-matchday",
-  "package_version": "0.4.3",
-  "status": "draft-pending-proposal",
+  "package_version": "0.4.4",
+  "status": "plan-approved",
   "accepted_task": false,
   "tasks": [
     {
       "id": "tabletop-league-matchday",
       "path": "tasks/tabletop-league-matchday",
-      "proposal_url": "TBD (pending Task #3 proposal PR)",
+      "proposal_url": "https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/501",
       "primary_domain": "Games & play",
       "secondary_domains": [],
       "dependencies": [
@@ -265,8 +265,8 @@
     "tasks/tabletop-league-matchday/solution/reference.cjs": "8d2346f4d836c5aeaa850192aaf5fcd173c7abb343d630e9bb60319d5d44fd46",
     "tasks/tabletop-league-matchday/solution/solve.sh": "23fbb38c49c64662c7dd354cf1415850cf53b00dc8b31731816ad02d84c325de",
     "tasks/tabletop-league-matchday/solution/variants.json": "1b4abdcfd4bf99a37c67358f065c6fb0053654755c729e63f0819090841ce1db",
-    "tasks/tabletop-league-matchday/task.toml": "4108e99856d1f8a4e02ffd5d0c49ec215edfe22e4423ae7e778cf4ba470a0ea2",
-    "tasks/tabletop-league-matchday/tests/hints.md": "ccf5187fbc19332c315676be3d1aa28173d9df9575517fdeebc6b3e3026d8422",
+    "tasks/tabletop-league-matchday/task.toml": "44d9f9b39a02a80fdd9803d65c79fb98e699e05593adb341b2b94fa632c95e9f",
+    "tasks/tabletop-league-matchday/tests/hints.md": "66010290298a6ce7ec9344ffd7b1d352179de0c118c6ba275c24d4db14428263",
     "tasks/tabletop-league-matchday/tests/rubrics.yaml": "f51556c86579e825e9dbbf12dfc1d550167427918d6d3fd68a5bb1c5943f7ac4",
     "tasks/tabletop-league-matchday/tests/rules.json": "8d9aee92ec7ec9a9daffa1ad25b91bfa79128d033a718bd4d8d1fdfa7de20d27",
     "tasks/tabletop-league-matchday/tests/test.sh": "d6071b6a69ef1fe6fd215900bea0c7c502522efb4c0251291515596416e2fa78",
