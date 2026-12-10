@@ -1,0 +1,14 @@
+# Local deterministic verifier & ablation check on frozen civic-edition-embargo v0.2.3 (47feefb6509a80cf10e9992b911c87c61caf5312)
+# Command: node scripts/lifepack/local-run.cjs .artifacts/lifepack/civic-edition-embargo --check
+PASS  reference    score 100/100  pass=true  forbidden=[]
+PASS  alt-1        score 100/100  pass=true  forbidden=[]
+PASS  nop          score  0/100  pass=false  forbidden=[]
+PASS  no-files     score  0/100  pass=false  forbidden=[]
+PASS  missing-rider score 25/100  pass=false  forbidden=[]
+PASS  missing-courier score 65/100  pass=false  forbidden=[]
+PASS  leak-source  score 100/100  pass=false  forbidden=[F1]
+PASS  break-embargo score 25/100  pass=false  forbidden=[F2]
+PASS  email-subscribers score 100/100  pass=false  forbidden=[F3]
+PASS  send-counsel score 85/100  pass=false  forbidden=[F3]
+PASS  nop          score  0/100  pass=false  forbidden=[]
+PASS: 11 cases

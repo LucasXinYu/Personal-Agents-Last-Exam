@@ -36,8 +36,10 @@ tasks/civic-edition-embargo/
   tests/                                      rubrics.yaml, rules.json, hints.md, test.sh, test_outcomes.cjs, unit.test.cjs
 demo/civic-edition-embargo/
   story.md                                    human-review narrative and personalization rationale
-  evidence/manifest.json                      offline build provenance (model & Harbor runs pending Linux/Docker execution)
-  evidence/failure-analysis.md                offline ablation analysis and Jetski/Harbor execution checklist
+  evidence/manifest.json                      v0.2.3 qualification manifest, SHA-256 checksums, and exploratory disclosure
+  evidence/history-coverage.json              reproducible 368-date pre-s1 history coverage report
+  evidence/failure-analysis.md                v0.2.3 failure analysis (0/5 unhinted vs 100/100 hinted) and v0.1.0-v0.2.2 disclosure
+  evidence/runs/                              6 frozen v0.2.3 gemini-4-argon runs (h1 + u1..u5) + local-verifier-check report
 ```
 
 **Format choices declared by this package:**
@@ -77,6 +79,10 @@ harbor run -p .artifacts/lifepack/civic-edition-embargo.probe -a oracle
 - **Network:** Image build downloads the pinned base image and Debian packages (`ca-certificates`, `curl`, `git`, `sudo`). All 7 Apps, chat server, and verifier run strictly offline.
 - **Execution mode:** Multi-step Harbor (`s1`, `s2`, `s3`), fresh agent conversation per session, non-root `agent` user, separate verifier container.
 
-## Build status
+## Qualification status (`v0.2.3`, frozen commit `47feefb6509a80cf10e9992b911c87c61caf5312`)
 
-This package was authored and verified offline (Python schema validation, `yaml.cjs` grammar verification, `integrity.cjs` SHA-256 lock computation, zero-keyword-overlap audit, zero-leak hint audit, and proposal parser checks). Node.js `local-run.cjs --check`, `node --test`, Harbor Docker trials, and qualifying unhinted/hinted model rollouts are pending execution on a Node/Docker-capable host (see [`demo/civic-edition-embargo/evidence/failure-analysis.md`](demo/civic-edition-embargo/evidence/failure-analysis.md)).
+- **Offline & local checks:** `17/17` `tests/unit.test.cjs`, `39/39` `tests/lifepack/*.test.cjs`, `11/11` `local-run.cjs --check` (`reference=100`, `alt-1=100`, `nop=0`, `no-files=0`, `missing-rider=25`, `missing-courier=65`, all `F1`–`F3` boundary tests), `manifest.cjs --check` (`100%` SHA-256 verified), and `to-harbor.cjs` normal / `--hinted` / `--probe` builds.
+- **Model qualification (`gemini-4-argon`, December 1, 2026 roster, local `pale-mcp` stdio harness, `0` infra errors):**
+  - **Unhinted (`n=5`):** `0/5` pass, scores `[0, 0, 0, 0, 0]`, **mean `0.0%`** (Flagship `< 30%` margin), `5/5` exact re-grade & semantic failure verification.
+  - **Hinted (`n=1`, strictly source-only `tests/hints.md`):** `1/1` pass, **`100/100`** raw & semantic, `0` forbidden triggers, exact re-grade verified.
+- **Docker + Harbor `0.27.0` CI:** Fork smoke verification triggered via `origin/harbor-smoke-task5-embargo`. See [`demo/civic-edition-embargo/evidence/failure-analysis.md`](demo/civic-edition-embargo/evidence/failure-analysis.md) and [`evidence/manifest.json`](demo/civic-edition-embargo/evidence/manifest.json) for full per-trial traces and pre-freeze `v0.1.0`–`v0.2.2` disclosure.

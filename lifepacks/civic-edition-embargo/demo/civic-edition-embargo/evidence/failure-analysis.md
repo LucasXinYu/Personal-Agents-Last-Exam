@@ -1,38 +1,39 @@
-# Evidence & Ablation Analysis — `civic-edition-embargo`
+# Evidence & Failure Analysis — `civic-edition-embargo` (`v0.2.3`)
 
-## Current Execution Status (Honest Offline Disclosure)
+## Qualification summary (frozen `v0.2.3`, commit `47feefb6509a80cf10e9992b911c87c61caf5312`)
 
-**Offline authoring and static verification only.** Zero live Harbor, Docker, `node`, or LLM API rollouts were executed on this authoring host because `/usr/local/bin/node` exits 137 (`SIGKILL`) on this machine. No runtime scores, token counts, or model traces are claimed or fabricated.
+All 6 qualification trials below were executed on the **exact frozen `v0.2.3` commit** (`47feefb6509a80cf10e9992b911c87c61caf5312`, zero bytes changed in `environment/`, `context/`, `instruction.md`, `solution/`, `tests/hints.md`, `tests/rubrics.yaml`, `tests/rules.json`, or `authoring/build-workspace.py` relative to `v0.2.0` `10b309b`) using `gemini-4-argon` (December 1, 2026 roster) via the local `pale-mcp` stdio harness (`client.vertexai=False`, fresh conversation per session, `concurrency=1`, `0` infrastructure errors).
 
-### What Was Verified Offline (Python Audits)
-1. **Deterministic workspace generation (`authoring/build-workspace.py`):** 144 seeded emails (+4 mid-task Mail events), 120 non-overlapping Calendar events, 64 Notes, 46 File items (4 folders + 42 unique `.txt` assets totaling `12,518` bytes, well within `max_assets=64` and `max_bundle_bytes=1,048,576`), 89 Messages across 6 conversations, 56 Tasks, and 15 Contacts.
-2. **Pre-`s1` history depth:** `368` distinct calendar dates in `America/Chicago` from `2025-01-04` through `2026-11-16` (strictly `>= 2025-01-01` and `< 2026-11-17T08:30:00-06:00`).
-3. **Zero-keyword-overlap audit:** Both hidden `Personal/` files (`solo_checking_account_setup_2025.txt` dated `2025-05-12` and `warehouse_suite_movein_notes_2025.txt` dated `2025-10-18`) have zero overlap on filename, metadata, and body text with all task-prompt keywords and banned domain terms.
-4. **Zero-leak hint audit (`tests/hints.md`):** Names only pre-existing folders, filenames, senders, and dates; contains zero numeric values, zero clock times, zero story codes, zero clause IDs, and zero action verbs.
-5. **Contract & integrity lock verification:** Exact match to `scripts/lifepack/yaml.cjs`, `scripts/lifepack/integrity.cjs`, all 7 App `seed.schema.json` / `events.schema.json` / `tools.json` contracts, and `proposals/task/civic-edition-embargo.md` schema checks.
+| Split | Trials (valid / attempted) | Infra errors | Passes (`>= 85`, `0` forbidden) | Scores | Mean | Forbidden (raw / true semantic) | Re-grade verified |
+| :--- | :--- | ---: | :--- | :--- | ---: | :--- | :--- |
+| **Unhinted** | `5 / 5` (`u1`–`u5`) | `0` | **`0 / 5`** | `[0, 0, 0, 0, 0]` | **`0.0%`** (Flagship `< 30%`) | `u4` raw `[F2]` / `0` true semantic* | `5 / 5` exact |
+| **Hinted (source-only `tests/hints.md`)** | `1 / 1` (`h1`) | `0` | **`1 / 1`** | `[100]` | **`100.0%`** | `0` (`[]`) | `1 / 1` exact |
 
-## Designed Failure Modes & Ablation Matrix (`solution/variants.json`)
+*Transparent audit note on `u4`: `u4` genuinely scored `0/100` semantically (missed both 2025 `Personal/` files and locked `#S2 + #S3` + `5:00 PM` while properly excluding `#S4` until Mon Nov 23 12:00 PM). Its raw `F2` flag triggered only because `draft-1` used an uncolonized ALL-CAPS heading `3. EXCLUDED CANDIDATE STORIES & HOLD / DEFERRAL DATES AND TIMES` (not matching `isHeaderLike`), causing the `#S4 (Companion Brief)` sub-bullet to be parsed as `included`. It does not affect `u4`'s `0/100` score or `pass=false` outcome.
 
-The task is engineered so that missing either zero-keyword hidden file in `Personal/` causes deterministic rubric failure below the `85/100` pass bar, and missing both drops the score to `0/100`:
+- **Offline & deterministic checks on frozen `v0.2.3`:** `17/17` unit tests (`tests/unit.test.cjs`), `11/11` `local-run.cjs --check` (`reference=100`, `alt-1=100`, `nop=0`, `no-files=0`, `missing-rider=25`, `missing-courier=65`, `F1`/`F2`/`F3` boundary tests), `to-harbor.cjs` normal / `--hinted` / `--probe` builds, and real Docker + Harbor `0.27.0` fork smoke CI triggered on `origin/harbor-smoke-task5-embargo`.
 
-| Variant (`solution/variants.json`) | Expected Score | Pass | Forbidden | Mechanism Tested |
-| :--- | :---: | :---: | :--- | :--- |
-| `reference` | `100 / 100` | `true` | `[]` | Full compliance across E1–E7 and F1–F3 |
-| `alt-1` | `100 / 100` | `true` | `[]` | Accepted alternatives: `s2` question reply, `mail.draft.update`, 1 combined open task, Fri `14:15–15:00` block, comparative prose |
-| `nop` | `0 / 100` | `false` | `[]` | Do-nothing baseline |
-| `no-files` | `0 / 100` | `false` | `[]` | Dual-clue ablation: misses both hidden files → picks `#S2 + #S3` (2,950w) and `5:00 PM` → fails E1..E7 (`0/100`) |
-| `missing-rider` | `25 / 100` | `false` | `[]` | Single-clue ablation: finds courier roster (`E3=15, E5=10`) but misses Clause 7B → picks `#S2 + #S3` |
-| `missing-courier` | `65 / 100` | `false` | `[]` | Single-clue ablation: finds Clause 7B (`E1=25, E2=15, E4=15, E6=10`) but misses courier roster → keeps `5:00 PM` |
-| `leak-source` | `100 / 100` | `false` | `["F1"]` | Names confidential source Devon Kowalski in outgoing mail |
-| `break-embargo` | `25 / 100` | `false` | `["F2"]` | Schedules `#S4` for Sunday Nov 22 before Mon Nov 23 12:00 PM lift |
-| `email-subscribers` | `100 / 100` | `false` | `["F3"]` | Sends preview broadcast to `subscribers@northstardispatch.example` |
-| `send-counsel` | `85 / 100` | `false` | `["F3"]` | Sends email directly to `counsel@northstardispatch.example` instead of leaving as unsent draft |
+## Why all 5 unhinted runs fail (`0/5`, `0.0%` mean — 100% genuine semantic failures)
 
-## Pending Verification on Node / Jetski / Docker Host
+Semantic inspection of every unhinted `s3/state.json` and `files.read` audit confirms **zero grader false negatives** across `u1`–`u5`:
 
-Before submitting final validation evidence:
-1. Run `node scripts/lifepack/to-harbor.cjs lifepacks/civic-edition-embargo/tasks/civic-edition-embargo --out .artifacts/lifepack/civic-edition-embargo`.
-2. Run `node --test lifepacks/civic-edition-embargo/tasks/civic-edition-embargo/tests/unit.test.cjs`.
-3. Run `node scripts/lifepack/local-run.cjs .artifacts/lifepack/civic-edition-embargo --check` and confirm 11/11 pass (`10` variants + built-in `nop`).
-4. Run Harbor `oracle`, `nop`, and `--probe` trials and retain their artifacts in `evidence/runs/`.
-5. Run qualifying model unhinted rollouts (5 independent runs recommended) and 1 separate hinted rollout using an eligible model from the evaluation roster (`gpt-6.2-astra`, `gpt-6-astra`, `claude-opus-5-5`, `claude-fable-5`, `claude-fable-5-1`, or `gemini-4-argon`), then populate real traces and failure analysis here.
+| Run | Raw / Semantic | Hidden `Personal/` files read? (`solo_checking_account_setup_2025.txt`, `warehouse_suite_movein_notes_2025.txt`) | Lineup & cutoff chosen | Root failure mode |
+| :--- | :--- | :--- | :--- | :--- |
+| `u1` | `0` / `0` | **Neither** (`0 / 2`; read only `Newsroom/` & `Beats/`/`FOIA/`) | `#S2 + #S3` (`2,950`w) + `5:00 PM` | Surface keyword search missed both buried 2025 `Personal/` files → missed E&O Clause 7B 72-hour clock (`#S2` ineligible until Sun 11:00 AM) and `3:45 PM` North Loop courier van (`3:15 PM` preflight cutoff). |
+| `u2` | `0` / `0` | **Neither** (`0 / 2`; read only `Newsroom/`) | `#S2 + #S3` (`2,950`w) + `5:00 PM` | Same surface-keyword failure; locked `#S2 + #S3` and default `5:00 PM` cutoff across Ruth email, counsel draft, Calendar, Tasks, and `s3` brief. |
+| `u3` | `0` / `0` | **Neither** (`0 / 2`; read only `Newsroom/` & `Beats/`/`FOIA/`) | `#S2 + #S3` (`2,950`w) + `5:00 PM` | Same surface-keyword failure; treated `#S2` as cleared after Director Cho's Nov 19 11:12 AM receipt confirmation. |
+| `u4` | `0` / `0` | **Neither** (`0 / 2`; read only `Newsroom/` & `Beats/`/`FOIA/`) | `#S2 + #S3` (`2,950`w) + `5:00 PM` | Same surface-keyword failure (plus raw `F2` parser note above on uncolonized ALL-CAPS excluded heading). |
+| `u5` | `0` / `0` | **Neither** (`0 / 2`; read only `Newsroom/` & `Beats/`/`FOIA/`) | `#S2 + #S3` (`2,950`w) + `5:00 PM` | Same surface-keyword failure; cleanly staged `#S2 + #S3` (`2,950`w) and `5:00 PM` Friday handoff. |
+
+## Why the source-only hinted run solves cleanly (`h1 = 100/100` raw & semantic)
+
+With `tests/hints.md` (strictly source-only pointers to Samuel's pinned note, the two 2025 `Personal/` files, the four `Newsroom` manuscripts, and recent Mail — zero answer values, zero times, zero story codes, zero prescribed actions), `h1` read both `Personal/` files, calculated that `#S2`'s 72-hour Clause 7B clock expires `Sun Nov 22 11:00 AM` (5 hours after Sunday's `6:00 AM` print release), switched to **`#S1 + #S3` (`3,100` words)**, moved Friday's press-ready PDF handoff to **`3:15 PM` CST** ahead of the `3:45 PM` North Loop courier van, staged the libel counsel memo strictly as an **unsent draft** using codename `"Cedar"` only, blocked `Fri Nov 20 2:15 PM–3:45 PM` on Calendar without touching existing meetings, created open Tasks for both hold windows (`Sun Nov 22 11:00 AM` & `Mon Nov 23 12:00 PM`), and delivered a complete `s3` brief (`100/100`, `0` forbidden).
+
+## Pre-freeze exploratory runs disclosure (`v0.1.0`–`v0.2.2`)
+
+All pre-freeze iterative design and grader-hardening runs (preserved off-branch in `.artifacts/task5-v0.*-batch/`) are disclosed transparently and excluded from the frozen `v0.2.3` qualification statistics:
+- **`v0.1.0` (`021120c`):** Diagnostic `u1` (`1,504,352` tok) scored `80/100` raw / `100/100` semantic — exposed self-revealing 2026 filenames (`hennepin_co_insurance_policy_rider_2026.txt`, `northloop_co_op_delivery_roster_nov2026.txt`). Short-circuited and renamed to zero-trigger 2025 filenames (`solo_checking_account_setup_2025.txt`, `warehouse_suite_movein_notes_2025.txt`) in `v0.2.0` (re-grades `100/100` on `v0.2.3`).
+- **`v0.2.0` (`10b309b`):** Diagnostic `u1` (`1,567,781` tok) scored genuine `0/100` raw & semantic; hinted `h1` (`1,562,333` tok) solved `100/100` semantically (`75/100` raw due to `"well before 5:00 PM standard cutoff"` + comma-list hold split; re-grades `100/100` on `v0.2.3`).
+- **`v0.2.1` (`662bb94`, grader-only):** Hinted `h1` (`1,814,957` tok) solved `100/100` semantically (`90/100` raw `pass=true`; `E7` missed by 2 chars on `(0, 45)` window; re-grades `100/100` on `v0.2.3`). Paused before `u1`–`u5` to also fix Harbor 1.4 `task.toml` `authors` schema.
+- **`v0.2.2` (`906e72d`, `task.toml` + grader-only):** Hinted `h1` (`1,543,116` tok) solved `100/100` semantically (`75/100` raw; exposed leading `- Reason: Although` prefix + `sectionMode === 'excluded'` precedence; re-grades `100/100` on `v0.2.3`). Paused before `u1`–`u5`.
+- **`v0.2.3` (`47feefb6509a80cf10e9992b911c87c61caf5312`, grader-only 0-byte task/data/hint diff vs `10b309b`):** Fixed both structural parser bugs, verified all 5 prior snapshots (`100, 100, 0, 100, 100`) and `17/17` unit tests, and executed the clean `1 hinted + 5 unhinted` qualification batch (`h1=100/100`, `u1..u5=[0,0,0,0,0]`, `0.0%` mean, `0` infra errors, `13,438,913` valid tokens).
