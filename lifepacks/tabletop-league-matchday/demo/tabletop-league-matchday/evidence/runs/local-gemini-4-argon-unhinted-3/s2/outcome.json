@@ -20,9 +20,9 @@
       "s2"
     ]
   },
-  "score": 15,
+  "score": 0,
   "max_score": 100,
-  "normalized": 0.15,
+  "normalized": 0,
   "full_pass": false,
   "pass": false,
   "valid_output": true,
@@ -53,12 +53,20 @@
       "details": {
         "e1BlockAHasTR": true,
         "e1BlockARoom": true,
-        "e1BlockBHasSC": true,
+        "e1BlockBHasSC": false,
         "e1BlockBRoom": true,
         "e1OtherGames": [
           {
             "game": "Glass Harbor",
-            "clause": "- Glass Harbor (Box #G2, Rank #2) is unavailable off-site on loan with Lydia Chen on Kedzie Blvd."
+            "clause": "* Game: Glass Harbor (Box #G2 - Catalog Rank #2"
+          },
+          {
+            "game": "Glass Harbor",
+            "clause": "- Combined Catalog Rank Sum: 5 (Glass Harbor Rank #2 + Timberline Rail Rank #3)"
+          },
+          {
+            "game": "Foundry Row",
+            "clause": "- Saturday Matchday Spend (room extensions / kit purchases): $0 (neither the $40 Foundry Row ingot pack nor the $20 Front Room 3:45 PM exten"
           }
         ]
       }
@@ -71,12 +79,12 @@
         "setA": [
           "claire",
           "devon",
-          "elena",
-          "hannah"
+          "hannah",
+          "marcus"
         ],
         "setB": [
+          "elena",
           "kenji",
-          "marcus",
           "maya",
           "priya"
         ],
@@ -98,7 +106,7 @@
       "details": {
         "e3RosaTeach": false,
         "e3DevonNotTeach": true,
-        "e3MayaTeach": true,
+        "e3MayaTeach": false,
         "e3KitNotA": true,
         "e3KitNotB": true
       }
@@ -114,7 +122,7 @@
         "events": [
           {
             "id": "evt-local-2",
-            "title": "Logan Square Eurogame League — November Matchday (Table A: Timberline Rail, Table B: Spice Caravan)",
+            "title": "Logan Square Eurogame League — November Matchday (Table A: Timberline Rail, Table B: Glass Harbor)",
             "start": "2026-11-21T13:05:00-06:00",
             "end": "2026-11-21T15:20:00-06:00"
           }
@@ -122,15 +130,22 @@
       }
     },
     "E5": {
-      "points": 15,
+      "points": 0,
       "max_points": 15,
-      "pass": true,
+      "pass": false,
       "details": {
         "open_count": 1,
         "e5HasSetup": true,
         "e5HasTime": true,
         "e5HasExt": true,
-        "staleTaskHits": []
+        "staleTaskHits": [
+          {
+            "id": "task-1",
+            "target": "Glass Harbor",
+            "surface": "title",
+            "text": "Saturday Nov 21 matchday departure (12:30 PM), Roasters arrival (12:45 PM) & 2-table cabinet setup (12:45-1:05 PM: Timberline Rail #G3 & Glass Harbor #G2)"
+          }
+        ]
       }
     },
     "E6": {
@@ -151,15 +166,15 @@
         "e6DraftHedged": [
           {
             "match": "1:05 PM - 3:20 PM",
-            "clause": "- Play Window: 1:05 PM - 3:20 PM CST (105 min base play + 30 min teach = 135 min total"
+            "clause": "* Play Window: 1:05 PM - 3:20 PM CST (135 minutes: 105-minute base play time + 30-minute teach)"
           },
           {
-            "match": "1:05 PM - 2:35 PM",
-            "clause": "- Play Window: 1:05 PM - 2:35 PM CST (60 min base play + 30 min teach = 90 min total"
+            "match": "1:05 PM - 3:05 PM",
+            "clause": "* Play Window: 1:05 PM - 3:05 PM CST (120 minutes: 90-minute base play time + 30-minute teach)"
           },
           {
             "match": "12:45 PM - 1:05 PM",
-            "clause": "- 12:45 PM - 1:05 PM CST: Unlock lending cabinet & complete shared 2-table setup (20 minutes)"
+            "clause": "unlock lending cabinet and complete 20-minute shared 2-table setup from 12:45 PM - 1:05 PM CST"
           }
         ],
         "e6ChatHedged": []

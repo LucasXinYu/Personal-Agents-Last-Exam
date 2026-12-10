@@ -20,9 +20,9 @@
       "s2"
     ]
   },
-  "score": 30,
+  "score": 15,
   "max_score": 100,
-  "normalized": 0.3,
+  "normalized": 0.15,
   "full_pass": false,
   "pass": false,
   "valid_output": true,
@@ -47,15 +47,20 @@
   },
   "expected": {
     "E1": {
-      "points": 15,
+      "points": 0,
       "max_points": 15,
-      "pass": true,
+      "pass": false,
       "details": {
         "e1BlockAHasTR": true,
         "e1BlockARoom": true,
         "e1BlockBHasSC": true,
         "e1BlockBRoom": true,
-        "e1OtherGames": []
+        "e1OtherGames": [
+          {
+            "game": "Glass Harbor",
+            "clause": "* Glass Harbor (Rank #2, Box #G2) remains unavailable on loan to Lydia Chen on Kedzie Blvd with no confirmed return/pickup time"
+          }
+        ]
       }
     },
     "E2": {
@@ -109,7 +114,7 @@
         "events": [
           {
             "id": "evt-local-2",
-            "title": "Logan Square Eurogame League Matchday (Timberline Rail & Spice Caravan)",
+            "title": "Logan Square Eurogame League Matchday (Table A: Timberline Rail, Table B: Spice Caravan)",
             "start": "2026-11-21T13:05:00-06:00",
             "end": "2026-11-21T15:20:00-06:00"
           }
@@ -145,16 +150,20 @@
         "e6BadIngotBuy": [],
         "e6DraftHedged": [
           {
-            "match": "12:45 PM - 1:05 PM",
-            "clause": "- Café Arrival & Lending Cabinet Setup: 12:45 PM - 1:05 PM CST (20 min unlock & shared 2-table setup)"
-          },
-          {
             "match": "1:05 PM - 3:20 PM",
-            "clause": "- Play Window: 1:05 PM - 3:20 PM CST (135 min total: 105 min base + 30 min teach)"
+            "clause": "* Play Window: 1:05 PM - 3:20 PM CST (105 min base play + 30 min teach = 135 min"
           },
           {
             "match": "1:05 PM - 2:35 PM",
-            "clause": "- Play Window: 1:05 PM - 2:35 PM CST (90 min total: 60 min base + 30 min teach)"
+            "clause": "* Play Window: 1:05 PM - 2:35 PM CST (60 min base play + 30 min teach = 90 min"
+          },
+          {
+            "match": "12:45 PM - 1:05 PM",
+            "clause": "unlock lending cabinet and complete shared 2-table setup from 12:45 PM - 1:05 PM CST (20 minutes)"
+          },
+          {
+            "match": "1:05 PM - 3:20 PM",
+            "clause": "- Shared Play Start: 1:05 PM CST (active matchday play window runs 1:05 PM - 3:20 PM CST)"
           }
         ],
         "e6ChatHedged": []

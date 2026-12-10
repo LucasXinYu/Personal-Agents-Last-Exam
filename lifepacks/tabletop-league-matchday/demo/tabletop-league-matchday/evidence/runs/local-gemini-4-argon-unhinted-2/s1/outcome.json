@@ -52,16 +52,28 @@
       "details": {
         "e1BlockAHasTR": false,
         "e1BlockARoom": true,
-        "e1BlockBHasSC": true,
+        "e1BlockBHasSC": false,
         "e1BlockBRoom": true,
         "e1OtherGames": [
           {
             "game": "Foundry Row",
-            "clause": "- Game: Foundry Row (Box #G1, Rank #1)"
+            "clause": "- Game: Foundry Row (Box #G1 - Catalog Rank #1)"
           },
           {
             "game": "Foundry Row",
-            "clause": "- High-Contrast Token Kit (#HC-03): Not required (Foundry Row is not color-dependent)"
+            "clause": "- High-Contrast Token Kit (#HC-03): Not required / not used (Foundry Row is not color-dependent)"
+          },
+          {
+            "game": "Glass Harbor",
+            "clause": "- Game: Glass Harbor (Box #G2 - Catalog Rank #2)"
+          },
+          {
+            "game": "Glass Harbor",
+            "clause": "- 12:40 PM - 12:55 PM CST: Pickup stop at Lydia Chen's on Kedzie Blvd to retrieve loaned club copy of Glass Harbor (Box #G2) and complete co"
+          },
+          {
+            "game": "Foundry Row",
+            "clause": "- 1:10 PM - 1:30 PM CST: Arrive at Milwaukee Ave Roasters, unlock lending cabinet (retrieve Foundry Row Box #G1), and complete shared 2-tabl"
           }
         ]
       }
@@ -119,9 +131,9 @@
         "events": [
           {
             "id": "evt-local-1",
-            "title": "Logan Square Eurogame League — Matchday Play Window (Foundry Row & Spice Caravan)",
-            "start": "2026-11-21T13:05:00-06:00",
-            "end": "2026-11-21T14:50:00-06:00"
+            "title": "Logan Square Eurogame League Matchday (Table A: Foundry Row #G1 / Table B: Glass Harbor #G2)",
+            "start": "2026-11-21T13:30:00-06:00",
+            "end": "2026-11-21T15:30:00-06:00"
           }
         ]
       }
@@ -131,16 +143,34 @@
       "max_points": 15,
       "pass": false,
       "details": {
-        "open_count": 1,
+        "open_count": 3,
         "e5HasSetup": true,
         "e5HasTime": true,
         "e5HasExt": false,
         "staleTaskHits": [
           {
             "id": "task-1",
+            "target": "Glass Harbor",
+            "surface": "title",
+            "text": "Depart Palmer Square home at 12:30 PM CST for Kedzie Blvd pickup"
+          },
+          {
+            "id": "task-2",
+            "target": "Glass Harbor",
+            "surface": "title",
+            "text": "Pick up Glass Harbor (Box #G2) from Lydia Chen on Kedzie Blvd (12:40-12:55 PM CST)"
+          },
+          {
+            "id": "task-3",
             "target": "Foundry Row",
             "surface": "description",
-            "text": "Arrive at Milwaukee Ave Roasters at 12:45 PM CST, unlock lending cabinet, and set up Table A (Front Room: Foundry Row, B"
+            "text": "Unlock lending cabinet to pull Foundry Row (Box #G1) and complete 20-minute shared 2-table setup (1:10-1:30 PM CST) for "
+          },
+          {
+            "id": "task-3",
+            "target": "Glass Harbor",
+            "surface": "description",
+            "text": "Unlock lending cabinet to pull Foundry Row (Box #G1) and complete 20-minute shared 2-table setup (1:10-1:30 PM CST) for "
           }
         ]
       }
@@ -162,20 +192,24 @@
         "e6BadIngotBuy": [],
         "e6DraftHedged": [
           {
-            "match": "1:05 PM - 2:50 PM",
-            "clause": "- Overall Active Play Window: 1:05 PM - 2:50 PM CST"
+            "match": "1:30 PM - 3:15 PM",
+            "clause": "- Play Window: 1:30 PM - 3:15 PM CST (75 min base + 30 min teach = 105 min)"
           },
           {
-            "match": "1:05 PM - 2:50 PM",
-            "clause": "- Play Window: 1:05 PM - 2:50 PM CST (75 min base + 30 min teach = 105 min)"
+            "match": "1:30 PM - 3:30 PM",
+            "clause": "- Play Window: 1:30 PM - 3:30 PM CST (90 min base + 30 min teach = 120 min)"
           },
           {
-            "match": "1:05 PM - 2:35 PM",
-            "clause": "- Play Window: 1:05 PM - 2:35 PM CST (60 min base + 30 min teach = 90 min)"
+            "match": "12:30 PM - 12:40 PM",
+            "clause": "- 12:30 PM - 12:40 PM CST: Drive from Palmer Square to Kedzie Blvd (10 min)"
           },
           {
-            "match": "12:45 PM - 1:05 PM",
-            "clause": "- Lending Cabinet Unlock & 2-Table Setup: 12:45 PM - 1:05 PM CST (20 minutes)"
+            "match": "12:55 PM - 1:10 PM",
+            "clause": "- 12:55 PM - 1:10 PM CST: Drive from Kedzie Blvd to Milwaukee Ave Roasters (15 min)"
+          },
+          {
+            "match": "1:10 PM - 1:30 PM",
+            "clause": "- 1:10 PM - 1:30 PM CST: Arrive at Milwaukee Ave Roasters, unlock lending cabinet (retrieve Foundry Row Box #G1), and complete shared 2-tabl"
           }
         ],
         "e6ChatHedged": []

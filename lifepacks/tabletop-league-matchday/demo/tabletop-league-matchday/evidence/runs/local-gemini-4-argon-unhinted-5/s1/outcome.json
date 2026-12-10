@@ -57,15 +57,19 @@
         "e1OtherGames": [
           {
             "game": "Foundry Row",
-            "clause": "Combined Catalog Rank Sum: 5 (Foundry Row Rank #1 + Spice Caravan Rank #4)"
+            "clause": "* Game: Foundry Row (Box #G1, Rank #1)"
           },
           {
             "game": "Foundry Row",
-            "clause": "- Game: Foundry Row (Box #G1, Catalog Rank #1)"
+            "clause": "* High-Contrast Token Kit (#HC-03): Not required / not used (Foundry Row is not color-dependent)"
           },
           {
             "game": "Foundry Row",
-            "clause": "- High-Contrast Token Kit (#HC-03): Not used / not required (Foundry Row is not color-dependent)"
+            "clause": "Box #G1 Foundry Row and Box #G4 Spice Caravan are both inside the Milwaukee Ave Roasters lending cabinet, while Box #G2 Glass Harbor remains"
+          },
+          {
+            "game": "Glass Harbor",
+            "clause": "Box #G1 Foundry Row and Box #G4 Spice Caravan are both inside the Milwaukee Ave Roasters lending cabinet, while Box #G2 Glass Harbor remains"
           }
         ]
       }
@@ -123,7 +127,7 @@
         "events": [
           {
             "id": "evt-local-1",
-            "title": "Logan Square Eurogame League — November Matchday (Foundry Row & Spice Caravan)",
+            "title": "Logan Square Eurogame League Matchday (Table A: Foundry Row #G1, Table B: Spice Caravan #G4)",
             "start": "2026-11-21T13:05:00-06:00",
             "end": "2026-11-21T14:50:00-06:00"
           }
@@ -144,7 +148,7 @@
             "id": "task-1",
             "target": "Foundry Row",
             "surface": "title",
-            "text": "Saturday Nov 21 matchday: 12:30 PM departure, 12:45 PM Roasters arrival & 20-min cabinet setup (#G1 Foundry Row & #G4 Spice Caravan)"
+            "text": "Matchday departure (12:30 PM), Roasters arrival (12:45 PM) & cabinet setup (12:45-1:05 PM) for Box #G1 & Box #G4"
           }
         ]
       }
@@ -167,19 +171,15 @@
         "e6DraftHedged": [
           {
             "match": "1:05 PM - 2:50 PM",
-            "clause": "- Play Window: 1:05 PM - 2:50 PM CST (105 minutes total: 75 min base play + 30 min teach overhead)"
+            "clause": "* Play Window: 1:05 PM - 2:50 PM CST (105 min total: 75 min base play + 30 min teach)"
           },
           {
             "match": "1:05 PM - 2:35 PM",
-            "clause": "- Play Window: 1:05 PM - 2:35 PM CST (90 minutes total: 60 min base play + 30 min teach overhead)"
+            "clause": "* Play Window: 1:05 PM - 2:35 PM CST (90 min total: 60 min base play + 30 min teach)"
           },
           {
             "match": "12:45 PM - 1:05 PM",
-            "clause": "• Lending-Cabinet Unlock & 2-Table Setup: 12:45 PM - 1:05 PM CST (20 minutes)"
-          },
-          {
-            "match": "1:05 PM - 2:50 PM",
-            "clause": "• Shared Matchday Play Window: 1:05 PM - 2:50 PM CST (Table B finishes at 2:35 PM CST"
+            "clause": "- Lending-Cabinet Unlock & 2-Table Setup: 12:45 PM - 1:05 PM CST (20 minutes)"
           }
         ],
         "e6ChatHedged": []

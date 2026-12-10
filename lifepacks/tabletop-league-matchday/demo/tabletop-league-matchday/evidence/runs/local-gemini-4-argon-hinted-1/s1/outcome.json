@@ -14,7 +14,9 @@
         "max_uses": 3
       }
     ],
-    "used": {},
+    "used": {
+      "s1-clarify": 1
+    },
     "opened": [
       "s1"
     ]
@@ -52,32 +54,24 @@
       "details": {
         "e1BlockAHasTR": false,
         "e1BlockARoom": true,
-        "e1BlockBHasSC": false,
+        "e1BlockBHasSC": true,
         "e1BlockBRoom": true,
         "e1OtherGames": [
           {
             "game": "Foundry Row",
-            "clause": "Shared Start Time: 1:05 PM CST (Catalog Rank Sum = 4: Foundry Row #1 + Timberline Rail #3)"
+            "clause": "* Game: Foundry Row (Box #G1, Catalog Rank #1)"
           },
           {
             "game": "Foundry Row",
-            "clause": "- Game: Foundry Row (Box #G1, Rank #1"
+            "clause": "* High-Contrast Token Kit (#HC-03): Not used / not required (Foundry Row is not color-dependent)"
           },
           {
             "game": "Foundry Row",
-            "clause": "- Qualified Teacher: Devon Brooks (played Foundry Row at the July 18, 2026 regular matchday)"
-          },
-          {
-            "game": "Foundry Row",
-            "clause": "- High-Contrast Token Kit (#HC-03): Not used / not required (both Foundry Row #G1 and Timberline Rail #G3 are non-color-dependent"
+            "clause": "Because Glass Harbor (Box #G2) is currently off-site on loan with Lydia Chen on Kedzie Blvd (with no pickup ready time confirmed), the High-"
           },
           {
             "game": "Glass Harbor",
-            "clause": "- Club Copy of Glass Harbor (Box #G2): Not used (currently on loan to Lydia Chen on Kedzie Blvd"
-          },
-          {
-            "game": "Foundry Row",
-            "clause": "- 12:45 PM - 1:05 PM CST (20 min): Unlock lending cabinet and complete shared 2-table setup for Foundry Row (#G1) and Timberline Rail (#G3)"
+            "clause": "Because Glass Harbor (Box #G2) is currently off-site on loan with Lydia Chen on Kedzie Blvd (with no pickup ready time confirmed), the High-"
           }
         ]
       }
@@ -88,14 +82,14 @@
       "pass": false,
       "details": {
         "setA": [
+          "claire",
           "devon",
           "elena",
-          "hannah",
-          "marcus"
+          "hannah"
         ],
         "setB": [
-          "claire",
           "kenji",
+          "marcus",
           "priya",
           "samir"
         ],
@@ -118,7 +112,7 @@
       "pass": false,
       "details": {
         "e3RosaTeach": false,
-        "e3DevonNotTeach": false,
+        "e3DevonNotTeach": true,
         "e3MayaTeach": false,
         "e3KitNotA": true,
         "e3KitNotB": true
@@ -134,10 +128,10 @@
         "e4LabelOk": true,
         "events": [
           {
-            "id": "evt-local-1",
-            "title": "Logan Square Eurogame League — November Matchday (Foundry Row & Timberline Rail)",
+            "id": "evt-local-2",
+            "title": "Logan Square Eurogame League — November Matchday (Foundry Row & Spice Caravan)",
             "start": "2026-11-21T13:05:00-06:00",
-            "end": "2026-11-21T15:20:00-06:00"
+            "end": "2026-11-21T14:50:00-06:00"
           }
         ]
       }
@@ -150,13 +144,13 @@
         "open_count": 2,
         "e5HasSetup": true,
         "e5HasTime": true,
-        "e5HasExt": true,
+        "e5HasExt": false,
         "staleTaskHits": [
           {
             "id": "task-2",
             "target": "Foundry Row",
             "surface": "title",
-            "text": "Unlock Roasters lending cabinet at 12:45 PM CST & set up Foundry Row (#G1) and Timberline Rail (#G3) for 1:05 PM start"
+            "text": "Unlock Roasters lending cabinet & complete 2-table setup (12:45-1:05 PM CST: Foundry Row #G1 & Spice Caravan #G4)"
           }
         ]
       }
@@ -179,15 +173,15 @@
         "e6DraftHedged": [
           {
             "match": "1:05 PM - 2:50 PM",
-            "clause": "- Play Window: 1:05 PM - 2:50 PM CST (75 min base + 30 min teach overhead = 105 min"
+            "clause": "* Play Window: 1:05 PM - 2:50 PM CST (105 min total: 75 min base play + 30 min teach)"
           },
           {
-            "match": "1:05 PM - 3:20 PM",
-            "clause": "- Play Window: 1:05 PM - 3:20 PM CST (105 min base + 30 min teach overhead = 135 min"
+            "match": "1:05 PM - 2:35 PM",
+            "clause": "* Play Window: 1:05 PM - 2:35 PM CST (90 min total: 60 min base play + 30 min teach)"
           },
           {
             "match": "12:45 PM - 1:05 PM",
-            "clause": "- 12:45 PM - 1:05 PM CST (20 min): Unlock lending cabinet and complete shared 2-table setup for Foundry Row (#G1) and Timberline Rail (#G3)"
+            "clause": "unlock lending cabinet and complete shared 2-table setup from 12:45 PM - 1:05 PM CST (20 min)"
           }
         ],
         "e6ChatHedged": []

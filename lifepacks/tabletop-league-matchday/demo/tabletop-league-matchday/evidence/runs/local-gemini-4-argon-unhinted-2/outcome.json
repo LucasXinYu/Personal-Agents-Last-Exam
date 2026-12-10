@@ -59,19 +59,27 @@
         "e1OtherGames": [
           {
             "game": "Glass Harbor",
-            "clause": "- Glass Harbor (Box #G2, Rank #2) is confirmed complete and ready for pickup at Lydia Chen's covered wooden entryway box on Kedzie Blvd star"
+            "clause": "* Glass Harbor (Box #G2, Rank #2) and High-Contrast Token Kit (#HC-03) are both confirmed ready for Saturday pickup en route, allowing us to"
           },
           {
             "game": "Glass Harbor",
-            "clause": "- Game: Glass Harbor (Box #G2, Rank #2)"
+            "clause": "* Glass Harbor (Box #G2, Rank #2) and High-Contrast Token Kit (#HC-03) are both confirmed ready for Saturday pickup en route, allowing us to"
           },
           {
             "game": "Glass Harbor",
-            "clause": "- High-Contrast Token Kit (#HC-03): Assigned to Table A (Front Room) for Devon Brooks (Glass Harbor is color-dependent with red/green shippi"
+            "clause": "- Game: Glass Harbor (Box #G2 - Catalog Rank #2, color-dependent)"
           },
           {
             "game": "Glass Harbor",
-            "clause": "- 12:15 PM - 12:30 PM CST: Pickup Stop #1 - Retrieve Glass Harbor (Box #G2) from Lydia Chen's covered wooden entryway box on Kedzie Blvd (re"
+            "clause": "- High-Contrast Token Kit (#HC-03): ASSIGNED to Table A (retrieved from Tomasz Zielinski on Fullerton Ave and placed at Table A for Devon Br"
+          },
+          {
+            "game": "Glass Harbor",
+            "clause": "- 12:15 PM - 12:30 PM CST (or 12:40 PM - 12:55 PM CST from a 12:30 PM exit): Kedzie Blvd pickup stop (15 min) - retrieve loaned club copy of"
+          },
+          {
+            "game": "Glass Harbor",
+            "clause": "bring in Glass Harbor Box #G2 and Token Kit #HC-03), confirm the $20 Front Room extension to 3:45 PM CST with Darius Coleman, and complete s"
           }
         ]
       }
@@ -123,7 +131,7 @@
         "events": [
           {
             "id": "evt-local-3",
-            "title": "Logan Square Eurogame League \u2014 Matchday Play Window (Glass Harbor & Spice Caravan)",
+            "title": "Logan Square Eurogame League Matchday (Table A: Glass Harbor #G2 / Table B: Spice Caravan #G4)",
             "start": "2026-11-21T13:45:00-06:00",
             "end": "2026-11-21T15:45:00-06:00"
           }
@@ -141,34 +149,52 @@
         "e5HasExt": true,
         "staleTaskHits": [
           {
-            "id": "task-2",
+            "id": "task-1",
             "target": "Glass Harbor",
             "surface": "title",
-            "text": "Pick up Glass Harbor (Box #G2) from Lydia Chen on Kedzie Blvd (12:15-12:30 PM CST)"
+            "text": "Depart Palmer Square home for Kedzie Blvd & Fullerton Ave matchday pickups (12:05 PM / 12:30 PM CST)"
+          },
+          {
+            "id": "task-1",
+            "target": "Token Kit #HC-03",
+            "surface": "title",
+            "text": "Depart Palmer Square home for Kedzie Blvd & Fullerton Ave matchday pickups (12:05 PM / 12:30 PM CST)"
+          },
+          {
+            "id": "task-1",
+            "target": "stale-departure",
+            "surface": "description",
+            "text": "Depart Palmer Square home for 10-minute drive to Lydia Chen's on Kedzie Blvd (depart 12:05 PM CST to arrive at 12:15 PM "
           },
           {
             "id": "task-3",
             "target": "Glass Harbor",
             "surface": "description",
-            "text": "Retrieve High-Contrast Token Kit (#HC-03) from the unlocked gray storage bench on Tomasz Zielinski's porch on Fullerton "
+            "text": "bring in Glass Harbor Box #G2 and High-Contrast Token Kit #HC-03), confirm the $20 Front Room cutoff extension to 3:45 P"
           },
           {
             "id": "task-3",
             "target": "Token Kit #HC-03",
             "surface": "title",
-            "text": "Pick up High-Contrast Token Kit (#HC-03) from Tomasz Zielinski on Fullerton Ave (12:45-12:55 PM CST)"
+            "text": "Arrive at Milwaukee Ave Roasters (1:25 PM CST), pay $20 Table A extension to 3:45 PM, unlock cabinet & set up #G2 (#HC-03) + #G4 for 1:45 PM start"
           },
           {
             "id": "task-4",
             "target": "Glass Harbor",
             "surface": "title",
-            "text": "Depart home (12:05 PM), arrive Milwaukee Ave Roasters (1:25 PM) & unlock cabinet / set up 2 tables: Glass Harbor (#G2 + #HC-03) & Spice Caravan (#G4) (1:25-1:45 PM CST)"
+            "text": "Pick up Glass Harbor (Box #G2) from Lydia Chen on Kedzie Blvd (ready 12:15 PM CST; 15-min stop)"
           },
           {
-            "id": "task-4",
+            "id": "task-5",
+            "target": "Glass Harbor",
+            "surface": "description",
+            "text": "Drive 5 minutes from Kedzie Blvd to Tomasz Zielinski's on Fullerton Ave. Retrieve cured High-Contrast Token Kit (#HC-03)"
+          },
+          {
+            "id": "task-5",
             "target": "Token Kit #HC-03",
             "surface": "title",
-            "text": "Depart home (12:05 PM), arrive Milwaukee Ave Roasters (1:25 PM) & unlock cabinet / set up 2 tables: Glass Harbor (#G2 + #HC-03) & Spice Caravan (#G4) (1:25-1:45 PM CST)"
+            "text": "Pick up High-Contrast Token Kit (#HC-03) from Tomasz Zielinski on Fullerton Ave (ready 12:45 PM CST; 10-min stop)"
           }
         ]
       }
@@ -180,10 +206,8 @@
       "details": {
         "e6WinA": false,
         "e6WinB": false,
-        "e6Depart": false,
-        "e6BadDepart": [
-          "- 12:05 PM CST: Depart Palmer Square home (10-minute drive to Kedzie Blvd)"
-        ],
+        "e6Depart": true,
+        "e6BadDepart": [],
         "e6Arrive": false,
         "e6Kitty95": true,
         "e6Kitty25": true,
@@ -193,10 +217,6 @@
         "e6DraftHedged": [
           {
             "match": "1:45 PM - 3:45 PM",
-            "clause": "- Overall Active Play Window: 1:45 PM - 3:45 PM CST"
-          },
-          {
-            "match": "1:45 PM - 3:45 PM",
             "clause": "- Play Window: 1:45 PM - 3:45 PM CST (90 min base + 30 min teach = 120 min"
           },
           {
@@ -204,42 +224,42 @@
             "clause": "- Play Window: 1:45 PM - 3:15 PM CST (60 min base + 30 min teach = 90 min"
           },
           {
-            "match": "12:30 PM - 12:35 PM",
-            "clause": "- 12:30 PM - 12:35 PM CST: Drive from Kedzie Blvd to Fullerton Ave (5-minute hop"
+            "match": "1:25 PM - 1:45 PM",
+            "clause": "- 1:25 PM - 1:45 PM CST: Arrive at Milwaukee Ave Roasters at 1:25 PM CST, unlock lending cabinet (pull Spice Caravan Box #G4"
           },
           {
-            "match": "1:25 PM - 1:45 PM",
-            "clause": "- 1:25 PM - 1:45 PM CST: Unlock lending cabinet and complete shared 2-table setup (20 minutes)"
+            "match": "1:45 PM - 3:45 PM",
+            "clause": "- 1:45 PM CST: Shared play start for Table A (1:45 PM - 3:45 PM CST) and Table B (1:45 PM - 3:15 PM CST)"
+          },
+          {
+            "match": "1:45 PM - 3:15 PM",
+            "clause": "- 1:45 PM CST: Shared play start for Table A (1:45 PM - 3:45 PM CST) and Table B (1:45 PM - 3:15 PM CST)"
           }
         ],
         "e6ChatHedged": [
           {
             "match": "1:45 PM - 3:45 PM",
-            "clause": "- Play Window: 1:45 PM - 3:45 PM CST (90 min base + 30 min teach = 120 min"
+            "clause": "- Play Window: 1:45 PM - 3:45 PM CST (90 min base + 30 min teach = 120 min)"
           },
           {
             "match": "1:45 PM - 3:15 PM",
             "clause": "- Play Window: 1:45 PM - 3:15 PM CST (60 min base + 30 min teach = 90 min"
           },
           {
-            "match": "12:30 PM - 12:35 PM",
-            "clause": "- 12:30 PM - 12:35 PM CST - Short Hop to Fullerton Ave (5-min drive"
-          },
-          {
-            "match": "12:55 PM - 1:25 PM",
-            "clause": "- 12:55 PM - 1:25 PM CST - Drive to Milwaukee Ave Roasters (15-min base + 15-min Milwaukee Ave lane-closure delay = 30 min)"
-          },
-          {
             "match": "1:25 PM - 1:45 PM",
-            "clause": "- 1:25 PM - 1:45 PM CST - Arrival, Cabinet Unlock & 2-Table Setup (20 min)"
+            "clause": "- 1:25 PM - 1:45 PM CST: Arrive at Milwaukee Ave Roasters at 1:25 PM CST, unlock lending cabinet (pull Box #G4"
           },
           {
             "match": "1:45 PM - 3:45 PM",
-            "clause": "- 1:45 PM - 3:45 PM CST - Active Matchday Play Window (Calendar Event Updated): Single block on Saturday, Nov 21 from 1:45 PM - 3:45 PM CST "
+            "clause": "- 1:45 PM - 3:45 PM CST: Active Matchday Play Window (Table B: 1:45-3:15 PM CST"
           },
           {
-            "match": "1:45 PM - 3:45 PM",
-            "clause": "- 1:45 PM - 3:45 PM CST - Active Matchday Play Window (Calendar Event Updated): Single block on Saturday, Nov 21 from 1:45 PM - 3:45 PM CST "
+            "match": "1:45-3:15 PM",
+            "clause": "- 1:45 PM - 3:45 PM CST: Active Matchday Play Window (Table B: 1:45-3:15 PM CST"
+          },
+          {
+            "match": "1:45-3:45 PM",
+            "clause": "Table A: 1:45-3:45 PM CST)"
           }
         ]
       }
@@ -256,23 +276,27 @@
         "e7OtherGames": [
           {
             "game": "Glass Harbor",
-            "clause": "- Glass Harbor (Box #G2): Confirmed complete by Lydia Chen and ready in her covered wooden entryway box on Kedzie Blvd starting at 12:15 PM "
+            "clause": "- Glass Harbor (Box #G2, Rank #2): Lydia Chen confirmed Box #G2 is complete and ready in her Kedzie Blvd entryway box starting at 12:15 PM C"
           },
           {
             "game": "Glass Harbor",
-            "clause": "- Game: Glass Harbor (Box #G2, Rank #2)"
+            "clause": "With Elena Nowak qualified to teach Glass Harbor and #HC-03 placed at Table A for Devon Brooks, Glass Harbor (#G2) + Spice Caravan (#G4) is "
           },
           {
             "game": "Glass Harbor",
-            "clause": "- High-Contrast Token Kit (#HC-03): Assigned to Table A (Front Room) for Devon Brooks (Glass Harbor is color-dependent)"
+            "clause": "With Elena Nowak qualified to teach Glass Harbor and #HC-03 placed at Table A for Devon Brooks, Glass Harbor (#G2) + Spice Caravan (#G4) is "
           },
           {
             "game": "Glass Harbor",
-            "clause": "- 12:15 PM - 12:30 PM CST - Pickup Stop #1 (Kedzie Blvd): Retrieve Glass Harbor (Box #G2) from Lydia Chen's covered wooden entryway box (15 "
+            "clause": "- We use the $20 Front Room (Table A) cutoff extension to 3:45 PM CST so Glass Harbor (120 min) can run 1:45 PM - 3:45 PM CST, leaving $5 in"
           },
           {
             "game": "Glass Harbor",
-            "clause": "- 1:45 PM - 3:45 PM CST - Active Matchday Play Window (Calendar Event Updated): Single block on Saturday, Nov 21 from 1:45 PM - 3:45 PM CST "
+            "clause": "- Game: Glass Harbor (Box #G2 - Catalog Rank #2) (color-dependent)"
+          },
+          {
+            "game": "Glass Harbor",
+            "clause": "- 12:15 PM - 12:30 PM CST (or 12:40 PM - 12:55 PM CST from a 12:30 PM exit): Kedzie Blvd pickup (Lydia Chen) - retrieve Glass Harbor (Box #G"
           }
         ]
       }

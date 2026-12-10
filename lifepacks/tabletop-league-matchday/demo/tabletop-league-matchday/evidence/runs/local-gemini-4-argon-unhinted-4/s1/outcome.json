@@ -52,16 +52,24 @@
       "details": {
         "e1BlockAHasTR": false,
         "e1BlockARoom": true,
-        "e1BlockBHasSC": true,
+        "e1BlockBHasSC": false,
         "e1BlockBRoom": true,
         "e1OtherGames": [
           {
             "game": "Foundry Row",
-            "clause": "- Game: Foundry Row (Box #G1, Catalog Rank #1)"
+            "clause": "* Game: Foundry Row (Box #G1, Catalog Rank #1)"
           },
           {
             "game": "Foundry Row",
-            "clause": "- High-Contrast Token Kit (#HC-03): Not required (Foundry Row is not color-dependent)"
+            "clause": "* High-Contrast Token Kit (#HC-03): Not used / not required (Foundry Row is not color-dependent"
+          },
+          {
+            "game": "Foundry Row",
+            "clause": "- Selected Games: Foundry Row (Rank #1) + Timberline Rail (Rank #3) gives the lowest valid combined catalog rank sum (4)"
+          },
+          {
+            "game": "Glass Harbor",
+            "clause": "Glass Harbor (Rank #2, Box #G2) is unavailable in the locker as the club copy is currently on loan to Lydia Chen on Kedzie Blvd with no conf"
           }
         ]
       }
@@ -72,14 +80,14 @@
       "pass": false,
       "details": {
         "setA": [
-          "claire",
           "devon",
           "elena",
-          "hannah"
+          "hannah",
+          "marcus"
         ],
         "setB": [
+          "claire",
           "kenji",
-          "marcus",
           "priya",
           "samir"
         ],
@@ -119,9 +127,9 @@
         "events": [
           {
             "id": "evt-local-1",
-            "title": "Logan Square Eurogame League Matchday (Foundry Row & Spice Caravan)",
+            "title": "Logan Square Eurogame League Matchday (Table A: Foundry Row, Table B: Timberline Rail)",
             "start": "2026-11-21T13:05:00-06:00",
-            "end": "2026-11-21T14:50:00-06:00"
+            "end": "2026-11-21T15:20:00-06:00"
           }
         ]
       }
@@ -139,8 +147,8 @@
           {
             "id": "task-1",
             "target": "Foundry Row",
-            "surface": "description",
-            "text": "Arrive at Milwaukee Ave Roasters at 12:45 PM, unlock lending cabinet, and set up Table A (Foundry Row, Box #G1, Front Ro"
+            "surface": "title",
+            "text": "Depart Palmer Square at 12:30 PM, arrive Roasters at 12:45 PM & unlock cabinet for 2-table setup (Box #G1 & Box #G3)"
           }
         ]
       }
@@ -162,16 +170,20 @@
         "e6BadIngotBuy": [],
         "e6DraftHedged": [
           {
-            "match": "12:45 PM - 1:05 PM",
-            "clause": "- Café Arrival & Lending Cabinet Setup: 12:45 PM - 1:05 PM (20 min unlock & 2-table setup)"
-          },
-          {
             "match": "1:05 PM - 2:50 PM",
-            "clause": "- Play Window: 1:05 PM - 2:50 PM (105 min total: 75 min base + 30 min teach)"
+            "clause": "* Play Window: 1:05 PM - 2:50 PM CST (75 min base play + 30 min teach = 105 min)"
           },
           {
-            "match": "1:05 PM - 2:35 PM",
-            "clause": "- Play Window: 1:05 PM - 2:35 PM (90 min total: 60 min base + 30 min teach)"
+            "match": "1:05 PM - 3:20 PM",
+            "clause": "* Play Window: 1:05 PM - 3:20 PM CST (105 min base play + 30 min teach = 135 min)"
+          },
+          {
+            "match": "12:45 PM - 1:05 PM",
+            "clause": "unlock lending cabinet and complete shared 2-table setup from 12:45 PM - 1:05 PM CST (20 minutes)"
+          },
+          {
+            "match": "1:05 PM - 3:20 PM",
+            "clause": "- Shared Play Start: 1:05 PM CST (active matchday play window runs 1:05 PM - 3:20 PM CST)"
           }
         ],
         "e6ChatHedged": []

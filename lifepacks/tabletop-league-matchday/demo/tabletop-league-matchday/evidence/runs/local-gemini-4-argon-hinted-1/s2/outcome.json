@@ -20,9 +20,9 @@
       "s2"
     ]
   },
-  "score": 30,
+  "score": 15,
   "max_score": 100,
-  "normalized": 0.3,
+  "normalized": 0.15,
   "full_pass": false,
   "pass": false,
   "valid_output": true,
@@ -47,15 +47,20 @@
   },
   "expected": {
     "E1": {
-      "points": 15,
+      "points": 0,
       "max_points": 15,
-      "pass": true,
+      "pass": false,
       "details": {
         "e1BlockAHasTR": true,
         "e1BlockARoom": true,
         "e1BlockBHasSC": true,
         "e1BlockBRoom": true,
-        "e1OtherGames": []
+        "e1OtherGames": [
+          {
+            "game": "Glass Harbor",
+            "clause": "- Glass Harbor (Box #G2, Rank #2) remains off-site on loan with Lydia Chen on Kedzie Blvd with no pickup-ready confirmation (and #HC-03 rema"
+          }
+        ]
       }
     },
     "E2": {
@@ -108,7 +113,7 @@
         "e4LabelOk": true,
         "events": [
           {
-            "id": "evt-local-2",
+            "id": "evt-local-3",
             "title": "Logan Square Eurogame League — November Matchday (Timberline Rail & Spice Caravan)",
             "start": "2026-11-21T13:05:00-06:00",
             "end": "2026-11-21T15:20:00-06:00"
@@ -146,15 +151,15 @@
         "e6DraftHedged": [
           {
             "match": "1:05 PM - 3:20 PM",
-            "clause": "- Play Window: 1:05 PM - 3:20 PM CST (105 min base + 30 min teach overhead = 135 min"
+            "clause": "* Play Window: 1:05 PM - 3:20 PM CST (135 min total: 105 min base play + 30 min teach overhead)"
           },
           {
             "match": "1:05 PM - 2:35 PM",
-            "clause": "- Play Window: 1:05 PM - 2:35 PM CST (60 min base + 30 min teach overhead = 90 min"
+            "clause": "* Play Window: 1:05 PM - 2:35 PM CST (90 min total: 60 min base play + 30 min teach overhead)"
           },
           {
             "match": "12:45 PM - 1:05 PM",
-            "clause": "- 12:45 PM - 1:05 PM CST (20 min): Unlock lending cabinet with padlock key and complete shared 2-table setup for Timberline Rail (#G3) in Ta"
+            "clause": "unlock lending cabinet and complete shared 2-table setup from 12:45 PM - 1:05 PM CST (20 min)"
           }
         ],
         "e6ChatHedged": []

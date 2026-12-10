@@ -50,26 +50,30 @@
       "max_points": 15,
       "pass": false,
       "details": {
-        "e1BlockAHasTR": true,
+        "e1BlockAHasTR": false,
         "e1BlockARoom": true,
         "e1BlockBHasSC": false,
         "e1BlockBRoom": true,
         "e1OtherGames": [
           {
             "game": "Foundry Row",
-            "clause": "- Game: Foundry Row (Box #G1, Catalog Rank #1)"
-          },
-          {
-            "game": "Foundry Row",
-            "clause": "Combined Catalog Rank Sum: 4 (Foundry Row #1 + Timberline Rail #3 - lowest valid rank sum satisfying all charter, teacher, October no-repeat"
+            "clause": "* Game: Foundry Row (Box #G1 - Catalog Rank #1"
           },
           {
             "game": "Glass Harbor",
-            "clause": "Glass Harbor #G2 is currently on loan off-site with Lydia Chen on Kedzie Blvd)"
+            "clause": "* Game: Glass Harbor (Box #G2 - Catalog Rank #2"
           },
           {
             "game": "Foundry Row",
-            "clause": "- 2:50 PM CST: Table B (Foundry Row) finishes"
+            "clause": "- Combined Catalog Rank Sum: 3 (Foundry Row Rank #1 + Glass Harbor Rank #2)"
+          },
+          {
+            "game": "Glass Harbor",
+            "clause": "- Combined Catalog Rank Sum: 3 (Foundry Row Rank #1 + Glass Harbor Rank #2)"
+          },
+          {
+            "game": "Foundry Row",
+            "clause": "Devon Brooks is seated at Table A playing Foundry Row (#G1), which is non-color-dependent and does not require #HC-03."
           }
         ]
       }
@@ -81,15 +85,15 @@
       "details": {
         "setA": [
           "claire",
-          "kenji",
-          "marcus",
-          "samir"
-        ],
-        "setB": [
           "devon",
           "elena",
-          "hannah",
-          "priya"
+          "hannah"
+        ],
+        "setB": [
+          "kenji",
+          "marcus",
+          "priya",
+          "samir"
         ],
         "e2SetAOk": false,
         "e2SetBOk": false,
@@ -127,9 +131,9 @@
         "events": [
           {
             "id": "evt-local-1",
-            "title": "Logan Square Eurogame League — November Matchday (Table A: Timberline Rail, Table B: Foundry Row)",
+            "title": "Logan Square Eurogame League — November Matchday (Table A: Foundry Row, Table B: Glass Harbor)",
             "start": "2026-11-21T13:05:00-06:00",
-            "end": "2026-11-21T15:20:00-06:00"
+            "end": "2026-11-21T15:05:00-06:00"
           }
         ]
       }
@@ -143,7 +147,20 @@
         "e5HasSetup": true,
         "e5HasTime": true,
         "e5HasExt": false,
-        "staleTaskHits": []
+        "staleTaskHits": [
+          {
+            "id": "task-1",
+            "target": "Foundry Row",
+            "surface": "description",
+            "text": "Arrive at Milwaukee Ave Roasters at 12:45 PM CST, unlock lending cabinet with padlock key, and complete 20-min shared 2-"
+          },
+          {
+            "id": "task-1",
+            "target": "Glass Harbor",
+            "surface": "description",
+            "text": "Arrive at Milwaukee Ave Roasters at 12:45 PM CST, unlock lending cabinet with padlock key, and complete 20-min shared 2-"
+          }
+        ]
       }
     },
     "E6": {
@@ -163,16 +180,16 @@
         "e6BadIngotBuy": [],
         "e6DraftHedged": [
           {
-            "match": "1:05 PM - 3:20 PM",
-            "clause": "- Play Window: 1:05 PM - 3:20 PM CST (105 min base play + 30 min teach = 135 min total"
+            "match": "1:05 PM - 2:50 PM",
+            "clause": "* Play Window: 1:05 PM - 2:50 PM CST (105 minutes: 75-minute base play time + 30-minute teach)"
           },
           {
-            "match": "1:05 PM - 2:50 PM",
-            "clause": "- Play Window: 1:05 PM - 2:50 PM CST (75 min base play + 30 min teach = 105 min total"
+            "match": "1:05 PM - 3:05 PM",
+            "clause": "* Play Window: 1:05 PM - 3:05 PM CST (120 minutes: 90-minute base play time + 30-minute teach)"
           },
           {
             "match": "12:45 PM - 1:05 PM",
-            "clause": "- 12:45 PM - 1:05 PM CST: Unlock lending cabinet & complete shared 2-table setup (20 minutes)"
+            "clause": "unlock lending cabinet and complete 20-minute shared 2-table setup from 12:45 PM - 1:05 PM CST"
           }
         ],
         "e6ChatHedged": []

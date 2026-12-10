@@ -57,11 +57,11 @@
         "e1OtherGames": [
           {
             "game": "Foundry Row",
-            "clause": "- Game: Foundry Row (Box #G1, Rank #1 - in Roasters lending locker)"
+            "clause": "- Game: Foundry Row (Box #G1, Catalog Rank #1)"
           },
           {
             "game": "Foundry Row",
-            "clause": "- High-Contrast Token Kit (#HC-03): Not used / not required (Foundry Row is not color-dependent"
+            "clause": "- High-Contrast Token Kit (#HC-03): Not required (Foundry Row is not color-dependent)"
           }
         ]
       }
@@ -118,8 +118,8 @@
         "e4LabelOk": true,
         "events": [
           {
-            "id": "evt-local-2",
-            "title": "Logan Square Eurogame League Matchday (Table A: Foundry Row, Table B: Spice Caravan)",
+            "id": "evt-local-1",
+            "title": "Logan Square Eurogame League — November Matchday",
             "start": "2026-11-21T13:05:00-06:00",
             "end": "2026-11-21T14:50:00-06:00"
           }
@@ -131,16 +131,16 @@
       "max_points": 15,
       "pass": false,
       "details": {
-        "open_count": 2,
+        "open_count": 1,
         "e5HasSetup": true,
         "e5HasTime": true,
         "e5HasExt": false,
         "staleTaskHits": [
           {
-            "id": "task-2",
+            "id": "task-1",
             "target": "Foundry Row",
-            "surface": "title",
-            "text": "Arrive at Milwaukee Ave Roasters by 12:45 PM CST; unlock cabinet & set up Box #G1 and Box #G4 (12:45-1:05 PM)"
+            "surface": "description",
+            "text": "Arrive at Milwaukee Ave Roasters at 12:45 PM CST, unlock the lending cabinet with padlock key, and set up Table A (Found"
           }
         ]
       }
@@ -163,15 +163,19 @@
         "e6DraftHedged": [
           {
             "match": "1:05 PM - 2:50 PM",
-            "clause": "- Play Window: 1:05 PM - 2:50 PM CST (75 min base + 30 min teach = 105 min"
+            "clause": "- Play Window: 1:05 PM - 2:50 PM CST (105 min total: 75 min base + 30 min teach)"
           },
           {
             "match": "1:05 PM - 2:35 PM",
-            "clause": "- Play Window: 1:05 PM - 2:35 PM CST (60 min base + 30 min teach = 90 min"
+            "clause": "- Play Window: 1:05 PM - 2:35 PM CST (90 min total: 60 min base + 30 min teach)"
           },
           {
             "match": "12:45 PM - 1:05 PM",
-            "clause": "- Cabinet Unlock & Shared 2-Table Setup: 12:45 PM - 1:05 PM CST (20 minutes)"
+            "clause": "- Shared Cabinet Unlock & 2-Table Setup: 12:45 PM - 1:05 PM CST (20 min"
+          },
+          {
+            "match": "1:05 PM - 2:50 PM",
+            "clause": "- Active Matchday Play Window: 1:05 PM - 2:50 PM CST"
           }
         ],
         "e6ChatHedged": []
