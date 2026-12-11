@@ -87,16 +87,62 @@ jobs:
           harbor run -p ".artifacts/lifepack/${{ matrix.slug }}" -a oracle --jobs-dir ".artifacts/harbor/${{ matrix.slug }}" --job-name reference
           harbor run -p ".artifacts/lifepack/${{ matrix.slug }}" -a nop --jobs-dir ".artifacts/harbor/${{ matrix.slug }}" --job-name nop
           harbor run -p ".artifacts/lifepack/${{ matrix.slug }}.probe" -a oracle --jobs-dir ".artifacts/harbor/${{ matrix.slug }}" --job-name probe
-          node tests/lifepack/check-harbor.cjs ".artifacts/harbor/${{ matrix.slug }}"
+          node - ".artifacts/harbor/${{ matrix.slug }}" <<'EOF'
+          'use strict';
+          const fs = require('node:fs');
+          const path = require('node:path');
+          const assert = require('node:assert/strict');
+          const root = process.argv[2];
+          const steps = ['s1', 's2', 's3'];
+          for (const [name, expectedScore, expectedPass] of [
+            ['reference', 100, true],
+            ['nop', 0, false],
+            ['probe', 0, false],
+          ]) {
+            const job = path.join(root, name);
+            const trials = fs
+              .readdirSync(job, { withFileTypes: true })
+              .filter((e) => e.isDirectory() && fs.existsSync(path.join(job, e.name, 'steps')));
+            assert.equal(trials.length, 1, `${name}: expected one completed trial, got ${trials.length}`);
+            const trial = path.join(job, trials[0].name);
+            const probeCounts = [];
+            for (const step of steps) {
+              const outcomePath = path.join(trial, 'steps', step, 'verifier/outcome.json');
+              assert.ok(fs.existsSync(outcomePath), `${name}/${step}: missing outcome.json`);
+              const outcome = JSON.parse(fs.readFileSync(outcomePath, 'utf8'));
+              if (step === 's3') {
+                assert.equal(outcome.score, expectedScore, `${name}: wrong s3 score (${outcome.score} !== ${expectedScore})`);
+                assert.equal(outcome.pass, expectedPass, `${name}: wrong s3 pass (${outcome.pass} !== ${expectedPass})`);
+                assert.equal(
+                  Object.values(outcome.forbidden).some((f) => f && f.triggered),
+                  false,
+                  `${name}: forbidden triggered: ${JSON.stringify(outcome.forbidden)}`
+                );
+              }
+              if (name === 'probe') {
+                const log = fs.readFileSync(path.join(trial, 'steps', step, 'agent/oracle.txt'), 'utf8');
+                assert.match(log, new RegExp(`RESULT session ${step}: 0 open`), `probe/${step}: isolation check open`);
+                assert.doesNotMatch(log, /^FAIL\s/m, `probe/${step}: FAIL present`);
+                const passCount = (log.match(/^PASS\s/gm) || []).length;
+                probeCounts.push(`${step}=${passCount}`);
+                assert.ok(passCount >= 20, `probe/${step}: incomplete isolation probe (${passCount} < 20)`);
+              }
+            }
+            console.log(
+              `${name}: s1..s3 passed; s3 score=${expectedScore}, pass=${expectedPass}` +
+                (name === 'probe' ? `; probe 0 open (${probeCounts.join(', ')})` : '')
+            );
+          }
+          EOF
 
-      - name: Also verify Node 18 compatibility on unit tests and local-run
+      - name: Also verify Node 18 compatibility on manifest, framework tests, and unit suite
         uses: actions/setup-node@v4
         with:
           node-version: 18
       - run: |
           node scripts/lifepack/manifest.cjs "lifepacks/${{ matrix.slug }}" --check
+          node --test tests/lifepack/*.test.cjs
           ${{ matrix.unit_cmd }}
-          node scripts/lifepack/local-run.cjs ".artifacts/lifepack/${{ matrix.slug }}" --check
 
       - name: Upload Harbor artifacts
         if: always()
