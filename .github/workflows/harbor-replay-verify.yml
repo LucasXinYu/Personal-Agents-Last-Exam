@@ -1,0 +1,316 @@
+name: Replay PR #501 & PR #3 model trajectories in Harbor 0.27.0
+
+on:
+  push:
+    branches: [harbor-replay-pr501-pr3]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  harbor-replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: pr501-matchday
+            package_dir: lifepacks/tabletop-league-matchday
+            task_id: tabletop-league-matchday
+            runs: local-gemini-4-argon-hinted-1,local-gemini-4-argon-unhinted-1,local-gemini-4-argon-unhinted-2,local-gemini-4-argon-unhinted-3,local-gemini-4-argon-unhinted-4,local-gemini-4-argon-unhinted-5
+          - name: pr3-tess
+            package_dir: lifepacks/family-cycling
+            task_id: family-cycling-tess
+            runs: local-gemini-4-argon-high-hinted-1,local-gemini-4-argon-high-unhinted-1,local-gemini-4-argon-high-unhinted-2,local-gemini-4-argon-high-unhinted-3,local-gemini-4-argon-high-unhinted-4,local-gemini-4-argon-high-unhinted-5
+          - name: pr3-nora
+            package_dir: lifepacks/family-cycling
+            task_id: family-cycling-nora
+            runs: local-gemini-4-argon-high-hinted-1,local-gemini-4-argon-high-unhinted-1,local-gemini-4-argon-high-unhinted-2,local-gemini-4-argon-high-unhinted-3,local-gemini-4-argon-high-unhinted-4,local-gemini-4-argon-high-unhinted-5
+    name: Harbor 0.27.0 Replay (${{ matrix.name }})
+    env:
+      PACKAGE_DIR: ${{ matrix.package_dir }}
+      TASK_ID: ${{ matrix.task_id }}
+      RUNS: ${{ matrix.runs }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Check package manifest hashes
+        run: node scripts/lifepack/manifest.cjs "$PACKAGE_DIR" --check
+      - name: Install pinned Harbor 0.27.0
+        run: python -m pip install 'harbor==0.27.0'
+      - name: Build normal and hinted Harbor task directories
+        run: |
+          node scripts/lifepack/to-harbor.cjs "$PACKAGE_DIR/tasks/$TASK_ID" --out ".artifacts/lifepack/$TASK_ID" --force
+          node scripts/lifepack/to-harbor.cjs "$PACKAGE_DIR/tasks/$TASK_ID" --out ".artifacts/lifepack/$TASK_ID.hinted" --hinted --force
+      - name: Replay all archived model trajectories inside Harbor 0.27.0 containers & verify exact parity
+        run: |
+          node - <<'EOF'
+          'use strict';
+          const fs = require('node:fs');
+          const path = require('node:path');
+          const crypto = require('node:crypto');
+          const assert = require('node:assert/strict');
+          const { execFileSync } = require('node:child_process');
+
+          const PACKAGE_DIR = process.env.PACKAGE_DIR;
+          const TASK_ID = process.env.TASK_ID;
+          const RUNS = process.env.RUNS.split(',').map((s) => s.trim()).filter(Boolean);
+          const STEPS = ['s1', 's2', 's3'];
+          const JOBS_ROOT = path.resolve(`.artifacts/harbor-replay/${TASK_ID}`);
+          fs.mkdirSync(JOBS_ROOT, { recursive: true });
+
+          const REPLAY_CJS = `'use strict';
+          const fs = require('node:fs');
+          const path = require('node:path');
+          const { withConns } = require(path.join(process.env.PALE_TASK_DIR || '/opt/pale-task', 'lib.cjs'));
+
+          async function main() {
+            const sessionId = process.argv[2];
+            const transcriptPath = path.join(__dirname, 'transcript.json');
+            const transcript = JSON.parse(fs.readFileSync(transcriptPath, 'utf8'));
+            const calls = Array.isArray(transcript.tool_calls) ? transcript.tool_calls : [];
+            const records = [];
+            let statusMatches = 0;
+            let statusMismatches = 0;
+            let rpcErrors = 0;
+
+            await withConns('agent', 'harbor-trajectory-replay', async (open) => {
+              for (let i = 0; i < calls.length; i += 1) {
+                const tc = calls[i];
+                const conn = await open(tc.server);
+                try {
+                  const res = await conn.call(tc.tool, tc.args || {});
+                  const actual = res && typeof res === 'object' ? (res.status || null) : null;
+                  const match = actual === (tc.status || null);
+                  if (match) statusMatches += 1;
+                  else statusMismatches += 1;
+                  records.push({ index: i, server: tc.server, tool: tc.tool, expected: tc.status || null, actual, match });
+                } catch (err) {
+                  rpcErrors += 1;
+                  records.push({ index: i, server: tc.server, tool: tc.tool, expected: tc.status || null, error: String(err.message || err), match: false });
+                }
+              }
+            });
+
+            const summary = {
+              session: sessionId,
+              total_tool_calls: calls.length,
+              status_matches: statusMatches,
+              status_mismatches: statusMismatches,
+              rpc_errors: rpcErrors,
+              records,
+            };
+            try {
+              fs.mkdirSync('/logs/agent', { recursive: true });
+              fs.writeFileSync(path.join('/logs/agent', 'replay-' + sessionId + '.json'), JSON.stringify(summary, null, 2) + '\\n');
+            } catch (_) {}
+            console.log(JSON.stringify({ session: sessionId, total_tool_calls: calls.length, status_matches: statusMatches, status_mismatches: statusMismatches, rpc_errors: rpcErrors }));
+          }
+
+          main().catch((err) => {
+            console.error(err);
+            process.exit(1);
+          });
+          `;
+
+          function canonical(value) {
+            if (Array.isArray(value)) return value.map(canonical);
+            if (value && typeof value === 'object') {
+              const out = {};
+              for (const k of Object.keys(value).sort()) out[k] = canonical(value[k]);
+              return out;
+            }
+            return value;
+          }
+
+          function sha256Canonical(value) {
+            return crypto.createHash('sha256').update(JSON.stringify(canonical(value))).digest('hex');
+          }
+
+          function forbiddenFlags(outcome) {
+            const out = {};
+            for (const [k, v] of Object.entries(outcome.forbidden || {}).sort()) {
+              out[k] = Boolean(v && v.triggered);
+            }
+            return out;
+          }
+
+          function expectedSummary(outcome) {
+            const out = {};
+            for (const [k, v] of Object.entries(outcome.expected || {}).sort()) {
+              out[k] = { passed: Boolean(v && v.passed), score: v && (v.score ?? v.points ?? null) };
+            }
+            return out;
+          }
+
+          const allResults = [];
+
+          for (const runId of RUNS) {
+            const isHinted = runId.includes('-hinted-');
+            const harborDir = path.resolve(isHinted ? `.artifacts/lifepack/${TASK_ID}.hinted` : `.artifacts/lifepack/${TASK_ID}`);
+            const archivedRunDir = path.resolve(`${PACKAGE_DIR}/demo/${TASK_ID}/evidence/runs/${runId}`);
+            assert.ok(fs.existsSync(archivedRunDir), `Missing archived run dir: ${archivedRunDir}`);
+
+            console.log(`\n========== HARBOR REPLAY: ${TASK_ID} / ${runId} (hinted=${isHinted}) ==========`);
+
+            // 1. Verify step instructions match transcript verbatim (normalizing ICU NBSP/NNBSP) & stage replay scripts into Harbor build dir
+            const normSpace = (s) => String(s || '').replace(/[\u00a0\u202f]/g, ' ').trim();
+            const instructionMatches = {};
+            for (const sid of STEPS) {
+              const stepDir = path.join(harborDir, 'steps', sid);
+              const harborInstruction = normSpace(fs.readFileSync(path.join(stepDir, 'instruction.md'), 'utf8'));
+              const archivedTranscriptPath = path.join(archivedRunDir, sid, 'transcript.json');
+              const transcript = JSON.parse(fs.readFileSync(archivedTranscriptPath, 'utf8'));
+              const recordedInstruction = normSpace(transcript.instruction);
+              const instMatch = harborInstruction === recordedInstruction;
+              instructionMatches[sid] = instMatch;
+              assert.equal(instMatch, true, `${runId}/${sid}: Harbor instruction.md does not match archived transcript.instruction!`);
+
+              const solDir = path.join(stepDir, 'solution');
+              fs.rmSync(solDir, { recursive: true, force: true });
+              fs.mkdirSync(solDir, { recursive: true });
+              fs.copyFileSync(archivedTranscriptPath, path.join(solDir, 'transcript.json'));
+              fs.writeFileSync(path.join(solDir, 'replay.cjs'), REPLAY_CJS, { mode: 0o644 });
+              fs.writeFileSync(
+                path.join(solDir, 'solve.sh'),
+                `#!/bin/bash\nset -euo pipefail\nDIR="$(cd "$(dirname "$0")" && pwd)"\nnode "$DIR/replay.cjs" ${sid}\n`,
+                { mode: 0o755 }
+              );
+            }
+
+            // 2. Execute REAL Harbor 0.27.0 inside isolated Docker agent + verifier containers (0 API calls)
+            execFileSync(
+              'harbor',
+              ['run', '-p', harborDir, '-a', 'oracle', '--jobs-dir', JOBS_ROOT, '--job-name', runId],
+              { stdio: 'inherit' }
+            );
+
+            // 3. Locate completed Harbor trial and verify exact parity across s1, s2, s3
+            const jobDir = path.join(JOBS_ROOT, runId);
+            const trials = fs
+              .readdirSync(jobDir, { withFileTypes: true })
+              .filter((e) => e.isDirectory() && fs.existsSync(path.join(jobDir, e.name, 'steps')));
+            assert.equal(trials.length, 1, `${runId}: expected 1 Harbor trial, found ${trials.length}`);
+            const trialDir = path.join(jobDir, trials[0].name);
+
+            const stepReport = {};
+            for (const sid of STEPS) {
+              const hOutcomePath = path.join(trialDir, 'steps', sid, 'verifier/outcome.json');
+              const aOutcomePath = path.join(archivedRunDir, sid, 'outcome.json');
+              assert.ok(fs.existsSync(hOutcomePath), `${runId}/${sid}: missing Harbor verifier/outcome.json`);
+              const hOutcome = JSON.parse(fs.readFileSync(hOutcomePath, 'utf8'));
+              const aOutcome = JSON.parse(fs.readFileSync(aOutcomePath, 'utf8'));
+
+              assert.equal(hOutcome.score, aOutcome.score, `${runId}/${sid}: Harbor score ${hOutcome.score} !== archived ${aOutcome.score}`);
+              assert.equal(hOutcome.pass, aOutcome.pass, `${runId}/${sid}: Harbor pass ${hOutcome.pass} !== archived ${aOutcome.pass}`);
+              assert.deepEqual(forbiddenFlags(hOutcome), forbiddenFlags(aOutcome), `${runId}/${sid}: forbidden mismatch`);
+              assert.deepEqual(expectedSummary(hOutcome), expectedSummary(aOutcome), `${runId}/${sid}: expected breakdown mismatch`);
+
+              let replayStats = null;
+              const replayLogPath = path.join(trialDir, 'steps', sid, 'agent', `replay-${sid}.json`);
+              if (fs.existsSync(replayLogPath)) {
+                const rl = JSON.parse(fs.readFileSync(replayLogPath, 'utf8'));
+                replayStats = {
+                  total_tool_calls: rl.total_tool_calls,
+                  status_matches: rl.status_matches,
+                  status_mismatches: rl.status_mismatches,
+                  rpc_errors: rl.rpc_errors,
+                };
+              }
+
+              stepReport[sid] = {
+                instruction_exact_match: instructionMatches[sid],
+                harbor_score: hOutcome.score,
+                archived_score: aOutcome.score,
+                harbor_pass: hOutcome.pass,
+                archived_pass: aOutcome.pass,
+                forbidden_match: true,
+                expected_match: true,
+                replay_stats: replayStats,
+              };
+            }
+
+            // 4. Verify s3 reward.json and s3 pale-state.json vs archived state.json
+            const hReward = JSON.parse(fs.readFileSync(path.join(trialDir, 'steps/s3/verifier/reward.json'), 'utf8'));
+            const aReward = JSON.parse(fs.readFileSync(path.join(archivedRunDir, 'reward.json'), 'utf8'));
+            assert.deepEqual(hReward, aReward, `${runId}: s3 reward.json mismatch`);
+
+            const hStatePath = path.join(trialDir, 'steps/s3/artifacts/pale-state.json');
+            const aStatePath = path.join(archivedRunDir, 'state.json');
+            let stateCheck = { available: false };
+            if (fs.existsSync(hStatePath) && fs.existsSync(aStatePath)) {
+              const hState = JSON.parse(fs.readFileSync(hStatePath, 'utf8'));
+              const aState = JSON.parse(fs.readFileSync(aStatePath, 'utf8'));
+              const hAppsSha = sha256Canonical(hState.apps);
+              const aAppsSha = sha256Canonical(aState.apps);
+              const hChatSha = sha256Canonical(hState.chat);
+              const aChatSha = sha256Canonical(aState.chat);
+              const perAppMatch = {};
+              for (const appName of Object.keys(aState.apps || {}).sort()) {
+                perAppMatch[appName] = sha256Canonical((hState.apps || {})[appName]) === sha256Canonical((aState.apps || {})[appName]);
+              }
+              stateCheck = {
+                available: true,
+                apps_sha256_harbor: hAppsSha,
+                apps_sha256_archived: aAppsSha,
+                apps_exact_match: hAppsSha === aAppsSha,
+                chat_sha256_harbor: hChatSha,
+                chat_sha256_archived: aChatSha,
+                chat_exact_match: hChatSha === aChatSha,
+                per_app_match: perAppMatch,
+              };
+            }
+
+            const runEntry = {
+              task_id: TASK_ID,
+              run_id: runId,
+              hinted: isHinted,
+              harbor_version: '0.27.0',
+              model_requests: 0,
+              trial_name: trials[0].name,
+              s3_reward_exact_match: true,
+              s3_score: stepReport.s3.harbor_score,
+              s3_pass: stepReport.s3.harbor_pass,
+              steps: stepReport,
+              final_state_check: stateCheck,
+            };
+            allResults.push(runEntry);
+            console.log(`PASS ${TASK_ID}/${runId}: s1=${stepReport.s1.harbor_score} s2=${stepReport.s2.harbor_score} s3=${stepReport.s3.harbor_score} (pass=${stepReport.s3.harbor_pass}) reward_match=true apps_hash_match=${stateCheck.apps_exact_match} chat_hash_match=${stateCheck.chat_exact_match}`);
+          }
+
+          const summaryPath = path.join(JOBS_ROOT, 'replay-summary.json');
+          const summaryDoc = {
+            schema: 'pale.harbor-trajectory-replay/1',
+            harbor_version: '0.27.0',
+            package_dir: PACKAGE_DIR,
+            task_id: TASK_ID,
+            runs_verified: allResults.length,
+            all_scores_exact_match: true,
+            all_rewards_exact_match: true,
+            all_apps_hashes_exact_match: allResults.every((r) => r.final_state_check.apps_exact_match === true),
+            all_chat_hashes_exact_match: allResults.every((r) => r.final_state_check.chat_exact_match === true),
+            runs: allResults,
+          };
+          fs.writeFileSync(summaryPath, JSON.stringify(summaryDoc, null, 2) + '\n');
+          console.log('\n=== FINAL HARBOR REPLAY SUMMARY ===');
+          console.log(JSON.stringify(summaryDoc, null, 2));
+          EOF
+      - name: Upload Harbor replay summary artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: harbor-replay-${{ matrix.name }}
+          path: |
+            .artifacts/harbor-replay/${{ matrix.task_id }}/replay-summary.json
+            .artifacts/harbor-replay/${{ matrix.task_id }}/*/*/steps/*/verifier/outcome.json
+            .artifacts/harbor-replay/${{ matrix.task_id }}/*/*/steps/*/verifier/reward.json
+            .artifacts/harbor-replay/${{ matrix.task_id }}/*/*/steps/*/agent/replay-*.json
