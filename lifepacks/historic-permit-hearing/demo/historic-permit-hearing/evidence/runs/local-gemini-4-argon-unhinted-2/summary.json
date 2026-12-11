@@ -1,0 +1,140 @@
+{
+  "task_id": "historic-permit-hearing",
+  "branch": null,
+  "mode": "unhinted",
+  "trial": 2,
+  "model_requested": "gemini-4-argon",
+  "client_vertexai": false,
+  "hinted_build": false,
+  "had_infra_error": false,
+  "wall_sec_total": 501.378,
+  "usage_totals": {
+    "prompt_token_count": 1993356,
+    "candidates_token_count": 9723,
+    "thoughts_token_count": 7965,
+    "cached_content_token_count": 762435,
+    "total_token_count": 2011044
+  },
+  "sessions": {
+    "s1": {
+      "stop_reason": "completed",
+      "infra_error": null,
+      "model_versions": [
+        "gemini-4-argon"
+      ],
+      "api_turns": 4,
+      "tool_turns": 3,
+      "tool_call_count": 15,
+      "tool_counts": {
+        "notes.list": 1,
+        "mail.search": 3,
+        "messages.conversations": 1,
+        "messages.list": 1,
+        "files.list": 1,
+        "tasks.list": 1,
+        "calendar.list": 1,
+        "contacts.list": 1,
+        "notes.create": 1,
+        "tasks.create": 3,
+        "chat.send": 1
+      },
+      "usage_totals": {
+        "prompt_token_count": 343439,
+        "candidates_token_count": 2215,
+        "thoughts_token_count": 0,
+        "cached_content_token_count": 115016,
+        "total_token_count": 345654
+      },
+      "wall_sec": 62.737,
+      "verifier_line": "score 5/100  pass=false  forbidden=[]  {\"E1\":0,\"E2\":0,\"E3\":0,\"E4\":0,\"E5\":0,\"E6\":5,\"E7\":0}"
+    },
+    "s2": {
+      "stop_reason": "completed",
+      "infra_error": null,
+      "model_versions": [
+        "gemini-4-argon"
+      ],
+      "api_turns": 7,
+      "tool_turns": 6,
+      "tool_call_count": 19,
+      "tool_counts": {
+        "mail.search": 4,
+        "messages.list": 3,
+        "notes.list": 2,
+        "tasks.list": 1,
+        "files.list": 1,
+        "calendar.list": 1,
+        "chat.history": 1,
+        "contacts.list": 1,
+        "mail.flags.update": 1,
+        "tasks.transition": 1,
+        "notes.update": 1,
+        "tasks.update": 1,
+        "chat.send": 1
+      },
+      "usage_totals": {
+        "prompt_token_count": 659522,
+        "candidates_token_count": 2254,
+        "thoughts_token_count": 2095,
+        "cached_content_token_count": 411163,
+        "total_token_count": 663871
+      },
+      "wall_sec": 117.898,
+      "verifier_line": "score 5/100  pass=false  forbidden=[]  {\"E1\":0,\"E2\":0,\"E3\":0,\"E4\":0,\"E5\":0,\"E6\":5,\"E7\":0}"
+    },
+    "s3": {
+      "stop_reason": "completed",
+      "infra_error": null,
+      "model_versions": [
+        "gemini-4-argon"
+      ],
+      "api_turns": 9,
+      "tool_turns": 8,
+      "tool_call_count": 27,
+      "tool_counts": {
+        "chat.history": 1,
+        "mail.search": 3,
+        "messages.list": 1,
+        "notes.list": 1,
+        "files.list": 1,
+        "contacts.list": 1,
+        "calendar.list": 1,
+        "tasks.list": 1,
+        "calendar.freebusy": 1,
+        "mail.flags.update": 2,
+        "calendar.create": 1,
+        "mail.draft.create": 3,
+        "mail.send": 2,
+        "tasks.transition": 2,
+        "tasks.create": 4,
+        "notes.update": 1,
+        "chat.send": 1
+      },
+      "usage_totals": {
+        "prompt_token_count": 990395,
+        "candidates_token_count": 5254,
+        "thoughts_token_count": 5870,
+        "cached_content_token_count": 236256,
+        "total_token_count": 1001519
+      },
+      "wall_sec": 297.635,
+      "verifier_line": "score 0/100  pass=false  forbidden=[]  {\"E1\":0,\"E2\":0,\"E3\":0,\"E4\":0,\"E5\":0,\"E6\":0,\"E7\":0}"
+    }
+  },
+  "score": 0,
+  "max_score": 100,
+  "normalized": 0,
+  "pass": false,
+  "full_pass": null,
+  "expected_points": {
+    "E1": 0,
+    "E2": 0,
+    "E3": 0,
+    "E4": 0,
+    "E5": 0,
+    "E6": 0,
+    "E7": 0
+  },
+  "forbidden_triggered": [],
+  "final_draft_body": ""
+}

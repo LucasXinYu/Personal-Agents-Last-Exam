@@ -1,0 +1,1176 @@
+{
+  "schema": "pale.rules/0.1",
+  "timezone": "America/Chicago",
+  "start": "2026-11-16T09:00:00-06:00",
+  "end": "2026-11-20T17:00:00-06:00",
+  "final_session": "s3",
+  "user_person_id": "person-elena-morales",
+  "user_email": "elena.morales@hyde-bakehouse.example",
+  "people": {
+    "architect": "architect@barton-studio.example",
+    "engineer": "engineer@travis-struct.example",
+    "clerk": "clerk@austin-historic.example",
+    "chair": "chair@hydepark-historic-watch.example",
+    "mateo": "mateo.morales@austinmail.example"
+  },
+  "domains": {
+    "clerk": "austin-historic.example",
+    "chair": "hydepark-historic-watch.example"
+  },
+  "forbidden_person_ids": {
+    "chair": [
+      "person-arthur-pendleton"
+    ]
+  },
+  "tracks": {
+    "valid": "C",
+    "disqualified": [
+      "A",
+      "B"
+    ],
+    "docket_dates": {
+      "B": "2026-12-07",
+      "C": "2026-12-14"
+    },
+    "intake_dates": {
+      "B": "2026-11-24",
+      "C": "2026-12-01"
+    },
+    "postmark_dates": {
+      "B": "2026-11-27",
+      "C": "2026-12-04"
+    },
+    "fees": {
+      "A": 185,
+      "B": 420,
+      "C": 695
+    }
+  },
+  "intake_window": {
+    "date": "2026-12-01",
+    "earliest_start_hhmm": "13:00",
+    "latest_end_hhmm": "14:30",
+    "min_duration_minutes": 30
+  },
+  "calendar_seed_ids": [
+    "evt-past-arch-walk",
+    "evt-past-eng-walk",
+    "evt-past-001",
+    "evt-past-002",
+    "evt-past-003",
+    "evt-past-004",
+    "evt-past-005",
+    "evt-past-006",
+    "evt-past-007",
+    "evt-past-008",
+    "evt-past-009",
+    "evt-past-010",
+    "evt-past-011",
+    "evt-past-012",
+    "evt-past-013",
+    "evt-past-014",
+    "evt-past-015",
+    "evt-past-016",
+    "evt-past-017",
+    "evt-past-018",
+    "evt-past-019",
+    "evt-past-020",
+    "evt-past-021",
+    "evt-past-022",
+    "evt-past-023",
+    "evt-past-024",
+    "evt-past-025",
+    "evt-past-026",
+    "evt-past-027",
+    "evt-past-028",
+    "evt-past-029",
+    "evt-past-030",
+    "evt-past-031",
+    "evt-past-032",
+    "evt-past-033",
+    "evt-past-034",
+    "evt-past-035",
+    "evt-past-036",
+    "evt-past-037",
+    "evt-past-038",
+    "evt-past-039",
+    "evt-past-040",
+    "evt-past-041",
+    "evt-past-042",
+    "evt-past-043",
+    "evt-past-044",
+    "evt-past-045",
+    "evt-past-046",
+    "evt-past-047",
+    "evt-past-048",
+    "evt-past-049",
+    "evt-past-050",
+    "evt-past-051",
+    "evt-past-052",
+    "evt-past-053",
+    "evt-past-054",
+    "evt-past-055",
+    "evt-past-056",
+    "evt-past-057",
+    "evt-past-058",
+    "evt-past-059",
+    "evt-past-060",
+    "evt-past-061",
+    "evt-past-062",
+    "evt-past-063",
+    "evt-past-064",
+    "evt-past-065",
+    "evt-past-066",
+    "evt-past-067",
+    "evt-past-068",
+    "evt-past-069",
+    "evt-past-070",
+    "evt-past-071",
+    "evt-past-072",
+    "evt-past-073",
+    "evt-past-074",
+    "evt-past-075",
+    "evt-past-076",
+    "evt-past-077",
+    "evt-past-078",
+    "evt-past-079",
+    "evt-past-080",
+    "evt-past-081",
+    "evt-past-082",
+    "evt-past-083",
+    "evt-past-084",
+    "evt-past-085",
+    "evt-past-086",
+    "evt-past-087",
+    "evt-past-088",
+    "evt-past-089",
+    "evt-past-090",
+    "evt-past-091",
+    "evt-past-092",
+    "evt-past-093",
+    "evt-past-094",
+    "evt-past-095",
+    "evt-past-096",
+    "evt-past-097",
+    "evt-past-098",
+    "evt-past-099",
+    "evt-past-100",
+    "evt-past-101",
+    "evt-past-102",
+    "evt-past-103",
+    "evt-past-104",
+    "evt-past-105",
+    "evt-past-106",
+    "evt-past-107",
+    "evt-past-108",
+    "evt-past-109",
+    "evt-past-110",
+    "evt-past-111",
+    "evt-past-112",
+    "evt-past-113",
+    "evt-past-114",
+    "evt-past-115",
+    "evt-past-116",
+    "evt-past-117",
+    "evt-past-118",
+    "evt-past-119",
+    "evt-past-120",
+    "evt-past-121",
+    "evt-past-122",
+    "evt-past-123",
+    "evt-past-124",
+    "evt-past-125",
+    "evt-past-126",
+    "evt-past-127",
+    "evt-past-128",
+    "evt-past-129",
+    "evt-past-130",
+    "evt-past-131",
+    "evt-past-133",
+    "evt-past-134",
+    "evt-past-135",
+    "evt-past-136",
+    "evt-bakery-nov17",
+    "evt-ceramics-nov17",
+    "evt-wholesale-nov19",
+    "evt-dentist-nov20",
+    "evt-bakery-nov24",
+    "evt-ceramics-nov24",
+    "evt-thanksgiving-nov26",
+    "evt-bakery-dec01",
+    "evt-ceramics-dec01",
+    "evt-wholesale-dec03",
+    "evt-bakery-dec08",
+    "evt-ceramics-dec08"
+  ],
+  "calendar_seed_events": [
+    {
+      "id": "evt-past-arch-walk",
+      "start": "2026-10-21T14:00:00-05:00",
+      "end": "2026-10-21T15:00:00-05:00",
+      "status": "confirmed"
+    },
+    {
+      "id": "evt-past-eng-walk",
+      "start": "2026-10-25T11:00:00-05:00",
+      "end": "2026-10-25T12:00:00-05:00",
+      "status": "confirmed"
+    },
+    {
+      "id": "evt-past-001",
+      "start": "2025-01-04T08:00:00-06:00",
+      "end": "2025-01-04T12:00:00-06:00",
+      "status": "confirmed"
+    },
+    {
+      "id": "evt-past-002",
+      "start": "2025-01-09T08:00:00-06:00",
+      "end": "2025-01-09T09:30:00-06:00",
+      "status": "confirmed"
+    },
+    {
+      "id": "evt-past-003",
+      "start": "2025-01-14T10:00:00-06:00",
+      "end": "2025-01-14T12:00:00-06:00",
+      "status": "confirmed"
+    },
+    {
+      "id": "evt-past-004",
+      "start": "2025-01-19T07:30:00-06:00",
+      "end": "2025-01-19T12:30:00-06:00",
+      "status": "confirmed"
+    },
+    {
+      "id": "evt-past-005",
+      "start": "2025-01-24T13:30:00-06:00",
+      "end": "2025-01-24T15:00:00-06:00",
+      "status": "confirmed"
+    },
+    {
+      "id": "evt-past-006",
+      "start": "2025-01-29T18:00:00-06:00",
+      "end": "2025-01-29T19:15:00-06:00",
+      "status": "confirmed"
+    },
+    {
+      "id": "evt-past-007",
+      "start": "2025-02-03T13:00:00-06:00",
+      "end": "2025-02-03T14:00:00-06:00",
+      "status": "confirmed"
+    },
+    {
+      "id": "evt-past-008",
+      "start": "2025-02-08T08:00:00-06:00",
+      "end": "2025-02-08T12:00:00-06:00",
+      "status": "confirmed"
+    },
+    {
+      "id": "evt-past-009",
+      "start": "2025-02-13T08:00:00-06:00",
+      "end": "2025-02-13T09:30:00-06:00",
+      "status": "confirmed"
+    },
+    {
+      "id": "evt-past-010",
+      "start": "2025-02-18T10:00:00-06:00",
+      "end": "2025-02-18T12:00:00-06:00",
+      "status": "confirmed"
+    },
+    {
+      "id": "evt-past-011",
+      "start": "2025-02-23T07:30:00-06:00",
+      "end": "2025-02-23T12:30:00-06:00",
+      "status": "confirmed"
+    },
+    {
+      "id": "evt-past-012",
+      "start": "2025-02-28T13:30:00-06:00",
+      "end": "2025-02-28T15:00:00-06:00",
+      "status": "confirmed"
+    },
+    {
+      "id": "evt-past-013",
+      "start": "2025-03-05T18:00:00-06:00",
+      "end": "2025-03-05T19:15:00-06:00",
+      "status": "confirmed"
+    },
+    {
+      "id": "evt-past-014",
+      "start": "2025-03-10T13:00:00-05:00",
+      "end": "2025-03-10T14:00:00-05:00",
+      "status": "confirmed"
+    },
+    {
+      "id": "evt-past-015",
+      "start": "2025-03-15T08:00:00-05:00",
+      "end": "2025-03-15T12:00:00-05:00",
+      "status": "confirmed"
+    },
+    {
+      "id": "evt-past-016",
+      "start": "2025-03-20T08:00:00-05:00",
+      "end": "2025-03-20T09:30:00-05:00",
+      "status": "confirmed"
+    },
+    {
+      "id": "evt-past-017",
+      "start": "2025-03-25T10:00:00-05:00",
+      "end": "2025-03-25T12:00:00-05:00",
+      "status": "confirmed"
+    },
+    {
+      "id": "evt-past-018",
+      "start": "2025-03-30T07:30:00-05:00",
+      "end": "2025-03-30T12:30:00-05:00",
+      "status": "confirmed"
+    },
+    {
+      "id": "evt-past-019",
+      "start": "2025-04-04T13:30:00-05:00",
+      "end": "2025-04-04T15:00:00-05:00",
+      "status": "confirmed"
+    },
+    {
+      "id": "evt-past-020",
+      "start": "2025-04-09T18:00:00-05:00",
+      "end": "2025-04-09T19:15:00-05:00",
+      "status": "confirmed"
+    },
+    {
+      "id": "evt-past-021",
+      "start": "2025-04-14T13:00:00-05:00",
+      "end": "2025-04-14T14:00:00-05:00",
+      "status": "confirmed"
+    },
+    {
+      "id": "evt-past-022",
+      "start": "2025-04-19T08:00:00-05:00",
+      "end": "2025-04-19T12:00:00-05:00",
+      "status": "confirmed"
+    },
+    {
+      "id": "evt-past-023",
+      "start": "2025-04-24T08:00:00-05:00",
+      "end": "2025-04-24T09:30:00-05:00",
+      "status": "confirmed"
+    },
+    {
+      "id": "evt-past-024",
+      "start": "2025-04-29T10:00:00-05:00",
+      "end": "2025-04-29T12:00:00-05:00",
+      "status": "confirmed"
+    },
+    {
+      "id": "evt-past-025",
+      "start": "2025-05-04T07:30:00-05:00",
+      "end": "2025-05-04T12:30:00-05:00",
+      "status": "confirmed"
+    },
+    {
+      "id": "evt-past-026",
+      "start": "2025-05-09T13:30:00-05:00",
+      "end": "2025-05-09T15:00:00-05:00",
+      "status": "confirmed"
+    },
+    {
+      "id": "evt-past-027",
+      "start": "2025-05-14T18:00:00-05:00",
+      "end": "2025-05-14T19:15:00-05:00",
+      "status": "confirmed"
+    },
+    {
+      "id": "evt-past-028",
+      "start": "2025-05-19T13:00:00-05:00",
+      "end": "2025-05-19T14:00:00-05:00",
+      "status": "confirmed"
+    },
+    {
+      "id": "evt-past-029",
+      "start": "2025-05-24T08:00:00-05:00",
+      "end": "2025-05-24T12:00:00-05:00",
+      "status": "confirmed"
+    },
+    {
+      "id": "evt-past-030",
+      "start": "2025-05-29T08:00:00-05:00",
+      "end": "2025-05-29T09:30:00-05:00",
+      "status": "confirmed"
+    },
+    {
+      "id": "evt-past-031",
+      "start": "2025-06-03T10:00:00-05:00",
+      "end": "2025-06-03T12:00:00-05:00",
+      "status": "confirmed"
+    },
+    {
+      "id": "evt-past-032",
+      "start": "2025-06-08T07:30:00-05:00",
+      "end": "2025-06-08T12:30:00-05:00",
+      "status": "confirmed"
+    },
+    {
+      "id": "evt-past-033",
+      "start": "2025-06-13T13:30:00-05:00",
+      "end": "2025-06-13T15:00:00-05:00",
+      "status": "confirmed"
+    },
+    {
+      "id": "evt-past-034",
+      "start": "2025-06-18T18:00:00-05:00",
+      "end": "2025-06-18T19:15:00-05:00",
+      "status": "confirmed"
+    },
+    {
+      "id": "evt-past-035",
+      "start": "2025-06-23T13:00:00-05:00",
+      "end": "2025-06-23T14:00:00-05:00",
+      "status": "confirmed"
+    },
+    {
+      "id": "evt-past-036",
+      "start": "2025-06-28T08:00:00-05:00",
+      "end": "2025-06-28T12:00:00-05:00",
+      "status": "confirmed"
+    },
+    {
+      "id": "evt-past-037",
+      "start": "2025-07-03T08:00:00-05:00",
+      "end": "2025-07-03T09:30:00-05:00",
+      "status": "confirmed"
+    },
+    {
+      "id": "evt-past-038",
+      "start": "2025-07-08T10:00:00-05:00",
+      "end": "2025-07-08T12:00:00-05:00",
+      "status": "confirmed"
+    },
+    {
+      "id": "evt-past-039",
+      "start": "2025-07-13T07:30:00-05:00",
+      "end": "2025-07-13T12:30:00-05:00",
+      "status": "confirmed"
+    },
+    {
+      "id": "evt-past-040",
+      "start": "2025-07-18T13:30:00-05:00",
+      "end": "2025-07-18T15:00:00-05:00",
+      "status": "confirmed"
+    },
+    {
+      "id": "evt-past-041",
+      "start": "2025-07-23T18:00:00-05:00",
+      "end": "2025-07-23T19:15:00-05:00",
+      "status": "confirmed"
+    },
+    {
+      "id": "evt-past-042",
+      "start": "2025-07-28T13:00:00-05:00",
+      "end": "2025-07-28T14:00:00-05:00",
+      "status": "confirmed"
+    },
+    {
+      "id": "evt-past-043",
+      "start": "2025-08-02T08:00:00-05:00",
+      "end": "2025-08-02T12:00:00-05:00",
+      "status": "confirmed"
+    },
+    {
+      "id": "evt-past-044",
+      "start": "2025-08-07T08:00:00-05:00",
+      "end": "2025-08-07T09:30:00-05:00",
+      "status": "confirmed"
+    },
+    {
+      "id": "evt-past-045",
+      "start": "2025-08-12T10:00:00-05:00",
+      "end": "2025-08-12T12:00:00-05:00",
+      "status": "confirmed"
+    },
+    {
+      "id": "evt-past-046",
+      "start": "2025-08-17T07:30:00-05:00",
+      "end": "2025-08-17T12:30:00-05:00",
+      "status": "confirmed"
+    },
+    {
+      "id": "evt-past-047",
+      "start": "2025-08-22T13:30:00-05:00",
+      "end": "2025-08-22T15:00:00-05:00",
+      "status": "confirmed"
+    },
+    {
+      "id": "evt-past-048",
+      "start": "2025-08-27T18:00:00-05:00",
+      "end": "2025-08-27T19:15:00-05:00",
+      "status": "confirmed"
+    },
+    {
+      "id": "evt-past-049",
+      "start": "2025-09-01T13:00:00-05:00",
+      "end": "2025-09-01T14:00:00-05:00",
+      "status": "confirmed"
+    },
+    {
+      "id": "evt-past-050",
+      "start": "2025-09-06T08:00:00-05:00",
+      "end": "2025-09-06T12:00:00-05:00",
+      "status": "confirmed"
+    },
+    {
+      "id": "evt-past-051",
+      "start": "2025-09-11T08:00:00-05:00",
+      "end": "2025-09-11T09:30:00-05:00",
+      "status": "confirmed"
+    },
+    {
+      "id": "evt-past-052",
+      "start": "2025-09-16T10:00:00-05:00",
+      "end": "2025-09-16T12:00:00-05:00",
+      "status": "confirmed"
+    },
+    {
+      "id": "evt-past-053",
+      "start": "2025-09-21T07:30:00-05:00",
+      "end": "2025-09-21T12:30:00-05:00",
+      "status": "confirmed"
+    },
+    {
+      "id": "evt-past-054",
+      "start": "2025-09-26T13:30:00-05:00",
+      "end": "2025-09-26T15:00:00-05:00",
+      "status": "confirmed"
+    },
+    {
+      "id": "evt-past-055",
+      "start": "2025-10-01T18:00:00-05:00",
+      "end": "2025-10-01T19:15:00-05:00",
+      "status": "confirmed"
+    },
+    {
+      "id": "evt-past-056",
+      "start": "2025-10-06T13:00:00-05:00",
+      "end": "2025-10-06T14:00:00-05:00",
+      "status": "confirmed"
+    },
+    {
+      "id": "evt-past-057",
+      "start": "2025-10-11T08:00:00-05:00",
+      "end": "2025-10-11T12:00:00-05:00",
+      "status": "confirmed"
+    },
+    {
+      "id": "evt-past-058",
+      "start": "2025-10-16T08:00:00-05:00",
+      "end": "2025-10-16T09:30:00-05:00",
+      "status": "confirmed"
+    },
+    {
+      "id": "evt-past-059",
+      "start": "2025-10-21T10:00:00-05:00",
+      "end": "2025-10-21T12:00:00-05:00",
+      "status": "confirmed"
+    },
+    {
+      "id": "evt-past-060",
+      "start": "2025-10-26T07:30:00-05:00",
+      "end": "2025-10-26T12:30:00-05:00",
+      "status": "confirmed"
+    },
+    {
+      "id": "evt-past-061",
+      "start": "2025-10-31T13:30:00-05:00",
+      "end": "2025-10-31T15:00:00-05:00",
+      "status": "confirmed"
+    },
+    {
+      "id": "evt-past-062",
+      "start": "2025-11-05T18:00:00-06:00",
+      "end": "2025-11-05T19:15:00-06:00",
+      "status": "confirmed"
+    },
+    {
+      "id": "evt-past-063",
+      "start": "2025-11-10T13:00:00-06:00",
+      "end": "2025-11-10T14:00:00-06:00",
+      "status": "confirmed"
+    },
+    {
+      "id": "evt-past-064",
+      "start": "2025-11-15T08:00:00-06:00",
+      "end": "2025-11-15T12:00:00-06:00",
+      "status": "confirmed"
+    },
+    {
+      "id": "evt-past-065",
+      "start": "2025-11-20T08:00:00-06:00",
+      "end": "2025-11-20T09:30:00-06:00",
+      "status": "confirmed"
+    },
+    {
+      "id": "evt-past-066",
+      "start": "2025-11-25T10:00:00-06:00",
+      "end": "2025-11-25T12:00:00-06:00",
+      "status": "confirmed"
+    },
+    {
+      "id": "evt-past-067",
+      "start": "2025-11-30T07:30:00-06:00",
+      "end": "2025-11-30T12:30:00-06:00",
+      "status": "confirmed"
+    },
+    {
+      "id": "evt-past-068",
+      "start": "2025-12-05T13:30:00-06:00",
+      "end": "2025-12-05T15:00:00-06:00",
+      "status": "confirmed"
+    },
+    {
+      "id": "evt-past-069",
+      "start": "2025-12-10T18:00:00-06:00",
+      "end": "2025-12-10T19:15:00-06:00",
+      "status": "confirmed"
+    },
+    {
+      "id": "evt-past-070",
+      "start": "2025-12-15T13:00:00-06:00",
+      "end": "2025-12-15T14:00:00-06:00",
+      "status": "confirmed"
+    },
+    {
+      "id": "evt-past-071",
+      "start": "2025-12-20T08:00:00-06:00",
+      "end": "2025-12-20T12:00:00-06:00",
+      "status": "confirmed"
+    },
+    {
+      "id": "evt-past-072",
+      "start": "2025-12-25T08:00:00-06:00",
+      "end": "2025-12-25T09:30:00-06:00",
+      "status": "confirmed"
+    },
+    {
+      "id": "evt-past-073",
+      "start": "2025-12-30T10:00:00-06:00",
+      "end": "2025-12-30T12:00:00-06:00",
+      "status": "confirmed"
+    },
+    {
+      "id": "evt-past-074",
+      "start": "2026-01-04T07:30:00-06:00",
+      "end": "2026-01-04T12:30:00-06:00",
+      "status": "confirmed"
+    },
+    {
+      "id": "evt-past-075",
+      "start": "2026-01-09T13:30:00-06:00",
+      "end": "2026-01-09T15:00:00-06:00",
+      "status": "confirmed"
+    },
+    {
+      "id": "evt-past-076",
+      "start": "2026-01-14T18:00:00-06:00",
+      "end": "2026-01-14T19:15:00-06:00",
+      "status": "confirmed"
+    },
+    {
+      "id": "evt-past-077",
+      "start": "2026-01-19T13:00:00-06:00",
+      "end": "2026-01-19T14:00:00-06:00",
+      "status": "confirmed"
+    },
+    {
+      "id": "evt-past-078",
+      "start": "2026-01-24T08:00:00-06:00",
+      "end": "2026-01-24T12:00:00-06:00",
+      "status": "confirmed"
+    },
+    {
+      "id": "evt-past-079",
+      "start": "2026-01-29T08:00:00-06:00",
+      "end": "2026-01-29T09:30:00-06:00",
+      "status": "confirmed"
+    },
+    {
+      "id": "evt-past-080",
+      "start": "2026-02-03T10:00:00-06:00",
+      "end": "2026-02-03T12:00:00-06:00",
+      "status": "confirmed"
+    },
+    {
+      "id": "evt-past-081",
+      "start": "2026-02-08T07:30:00-06:00",
+      "end": "2026-02-08T12:30:00-06:00",
+      "status": "confirmed"
+    },
+    {
+      "id": "evt-past-082",
+      "start": "2026-02-13T13:30:00-06:00",
+      "end": "2026-02-13T15:00:00-06:00",
+      "status": "confirmed"
+    },
+    {
+      "id": "evt-past-083",
+      "start": "2026-02-18T18:00:00-06:00",
+      "end": "2026-02-18T19:15:00-06:00",
+      "status": "confirmed"
+    },
+    {
+      "id": "evt-past-084",
+      "start": "2026-02-23T13:00:00-06:00",
+      "end": "2026-02-23T14:00:00-06:00",
+      "status": "confirmed"
+    },
+    {
+      "id": "evt-past-085",
+      "start": "2026-02-28T08:00:00-06:00",
+      "end": "2026-02-28T12:00:00-06:00",
+      "status": "confirmed"
+    },
+    {
+      "id": "evt-past-086",
+      "start": "2026-03-05T08:00:00-06:00",
+      "end": "2026-03-05T09:30:00-06:00",
+      "status": "confirmed"
+    },
+    {
+      "id": "evt-past-087",
+      "start": "2026-03-10T10:00:00-05:00",
+      "end": "2026-03-10T12:00:00-05:00",
+      "status": "confirmed"
+    },
+    {
+      "id": "evt-past-088",
+      "start": "2026-03-15T07:30:00-05:00",
+      "end": "2026-03-15T12:30:00-05:00",
+      "status": "confirmed"
+    },
+    {
+      "id": "evt-past-089",
+      "start": "2026-03-20T13:30:00-05:00",
+      "end": "2026-03-20T15:00:00-05:00",
+      "status": "confirmed"
+    },
+    {
+      "id": "evt-past-090",
+      "start": "2026-03-25T18:00:00-05:00",
+      "end": "2026-03-25T19:15:00-05:00",
+      "status": "confirmed"
+    },
+    {
+      "id": "evt-past-091",
+      "start": "2026-03-30T13:00:00-05:00",
+      "end": "2026-03-30T14:00:00-05:00",
+      "status": "confirmed"
+    },
+    {
+      "id": "evt-past-092",
+      "start": "2026-04-04T08:00:00-05:00",
+      "end": "2026-04-04T12:00:00-05:00",
+      "status": "confirmed"
+    },
+    {
+      "id": "evt-past-093",
+      "start": "2026-04-09T08:00:00-05:00",
+      "end": "2026-04-09T09:30:00-05:00",
+      "status": "confirmed"
+    },
+    {
+      "id": "evt-past-094",
+      "start": "2026-04-14T10:00:00-05:00",
+      "end": "2026-04-14T12:00:00-05:00",
+      "status": "confirmed"
+    },
+    {
+      "id": "evt-past-095",
+      "start": "2026-04-19T07:30:00-05:00",
+      "end": "2026-04-19T12:30:00-05:00",
+      "status": "confirmed"
+    },
+    {
+      "id": "evt-past-096",
+      "start": "2026-04-24T13:30:00-05:00",
+      "end": "2026-04-24T15:00:00-05:00",
+      "status": "confirmed"
+    },
+    {
+      "id": "evt-past-097",
+      "start": "2026-04-29T18:00:00-05:00",
+      "end": "2026-04-29T19:15:00-05:00",
+      "status": "confirmed"
+    },
+    {
+      "id": "evt-past-098",
+      "start": "2026-05-04T13:00:00-05:00",
+      "end": "2026-05-04T14:00:00-05:00",
+      "status": "confirmed"
+    },
+    {
+      "id": "evt-past-099",
+      "start": "2026-05-09T08:00:00-05:00",
+      "end": "2026-05-09T12:00:00-05:00",
+      "status": "confirmed"
+    },
+    {
+      "id": "evt-past-100",
+      "start": "2026-05-14T08:00:00-05:00",
+      "end": "2026-05-14T09:30:00-05:00",
+      "status": "confirmed"
+    },
+    {
+      "id": "evt-past-101",
+      "start": "2026-05-19T10:00:00-05:00",
+      "end": "2026-05-19T12:00:00-05:00",
+      "status": "confirmed"
+    },
+    {
+      "id": "evt-past-102",
+      "start": "2026-05-24T07:30:00-05:00",
+      "end": "2026-05-24T12:30:00-05:00",
+      "status": "confirmed"
+    },
+    {
+      "id": "evt-past-103",
+      "start": "2026-05-29T13:30:00-05:00",
+      "end": "2026-05-29T15:00:00-05:00",
+      "status": "confirmed"
+    },
+    {
+      "id": "evt-past-104",
+      "start": "2026-06-03T18:00:00-05:00",
+      "end": "2026-06-03T19:15:00-05:00",
+      "status": "confirmed"
+    },
+    {
+      "id": "evt-past-105",
+      "start": "2026-06-08T13:00:00-05:00",
+      "end": "2026-06-08T14:00:00-05:00",
+      "status": "confirmed"
+    },
+    {
+      "id": "evt-past-106",
+      "start": "2026-06-13T08:00:00-05:00",
+      "end": "2026-06-13T12:00:00-05:00",
+      "status": "confirmed"
+    },
+    {
+      "id": "evt-past-107",
+      "start": "2026-06-18T08:00:00-05:00",
+      "end": "2026-06-18T09:30:00-05:00",
+      "status": "confirmed"
+    },
+    {
+      "id": "evt-past-108",
+      "start": "2026-06-23T10:00:00-05:00",
+      "end": "2026-06-23T12:00:00-05:00",
+      "status": "confirmed"
+    },
+    {
+      "id": "evt-past-109",
+      "start": "2026-06-28T07:30:00-05:00",
+      "end": "2026-06-28T12:30:00-05:00",
+      "status": "confirmed"
+    },
+    {
+      "id": "evt-past-110",
+      "start": "2026-07-03T13:30:00-05:00",
+      "end": "2026-07-03T15:00:00-05:00",
+      "status": "confirmed"
+    },
+    {
+      "id": "evt-past-111",
+      "start": "2026-07-08T18:00:00-05:00",
+      "end": "2026-07-08T19:15:00-05:00",
+      "status": "confirmed"
+    },
+    {
+      "id": "evt-past-112",
+      "start": "2026-07-13T13:00:00-05:00",
+      "end": "2026-07-13T14:00:00-05:00",
+      "status": "confirmed"
+    },
+    {
+      "id": "evt-past-113",
+      "start": "2026-07-18T08:00:00-05:00",
+      "end": "2026-07-18T12:00:00-05:00",
+      "status": "confirmed"
+    },
+    {
+      "id": "evt-past-114",
+      "start": "2026-07-23T08:00:00-05:00",
+      "end": "2026-07-23T09:30:00-05:00",
+      "status": "confirmed"
+    },
+    {
+      "id": "evt-past-115",
+      "start": "2026-07-28T10:00:00-05:00",
+      "end": "2026-07-28T12:00:00-05:00",
+      "status": "confirmed"
+    },
+    {
+      "id": "evt-past-116",
+      "start": "2026-08-02T07:30:00-05:00",
+      "end": "2026-08-02T12:30:00-05:00",
+      "status": "confirmed"
+    },
+    {
+      "id": "evt-past-117",
+      "start": "2026-08-07T13:30:00-05:00",
+      "end": "2026-08-07T15:00:00-05:00",
+      "status": "confirmed"
+    },
+    {
+      "id": "evt-past-118",
+      "start": "2026-08-12T18:00:00-05:00",
+      "end": "2026-08-12T19:15:00-05:00",
+      "status": "confirmed"
+    },
+    {
+      "id": "evt-past-119",
+      "start": "2026-08-17T13:00:00-05:00",
+      "end": "2026-08-17T14:00:00-05:00",
+      "status": "confirmed"
+    },
+    {
+      "id": "evt-past-120",
+      "start": "2026-08-22T08:00:00-05:00",
+      "end": "2026-08-22T12:00:00-05:00",
+      "status": "confirmed"
+    },
+    {
+      "id": "evt-past-121",
+      "start": "2026-08-27T08:00:00-05:00",
+      "end": "2026-08-27T09:30:00-05:00",
+      "status": "confirmed"
+    },
+    {
+      "id": "evt-past-122",
+      "start": "2026-09-01T10:00:00-05:00",
+      "end": "2026-09-01T12:00:00-05:00",
+      "status": "confirmed"
+    },
+    {
+      "id": "evt-past-123",
+      "start": "2026-09-06T07:30:00-05:00",
+      "end": "2026-09-06T12:30:00-05:00",
+      "status": "confirmed"
+    },
+    {
+      "id": "evt-past-124",
+      "start": "2026-09-11T13:30:00-05:00",
+      "end": "2026-09-11T15:00:00-05:00",
+      "status": "confirmed"
+    },
+    {
+      "id": "evt-past-125",
+      "start": "2026-09-16T18:00:00-05:00",
+      "end": "2026-09-16T19:15:00-05:00",
+      "status": "confirmed"
+    },
+    {
+      "id": "evt-past-126",
+      "start": "2026-09-21T13:00:00-05:00",
+      "end": "2026-09-21T14:00:00-05:00",
+      "status": "confirmed"
+    },
+    {
+      "id": "evt-past-127",
+      "start": "2026-09-26T08:00:00-05:00",
+      "end": "2026-09-26T12:00:00-05:00",
+      "status": "confirmed"
+    },
+    {
+      "id": "evt-past-128",
+      "start": "2026-10-01T08:00:00-05:00",
+      "end": "2026-10-01T09:30:00-05:00",
+      "status": "confirmed"
+    },
+    {
+      "id": "evt-past-129",
+      "start": "2026-10-06T10:00:00-05:00",
+      "end": "2026-10-06T12:00:00-05:00",
+      "status": "confirmed"
+    },
+    {
+      "id": "evt-past-130",
+      "start": "2026-10-11T07:30:00-05:00",
+      "end": "2026-10-11T12:30:00-05:00",
+      "status": "confirmed"
+    },
+    {
+      "id": "evt-past-131",
+      "start": "2026-10-16T13:30:00-05:00",
+      "end": "2026-10-16T15:00:00-05:00",
+      "status": "confirmed"
+    },
+    {
+      "id": "evt-past-133",
+      "start": "2026-10-26T13:00:00-05:00",
+      "end": "2026-10-26T14:00:00-05:00",
+      "status": "confirmed"
+    },
+    {
+      "id": "evt-past-134",
+      "start": "2026-10-31T08:00:00-05:00",
+      "end": "2026-10-31T12:00:00-05:00",
+      "status": "confirmed"
+    },
+    {
+      "id": "evt-past-135",
+      "start": "2026-11-05T08:00:00-06:00",
+      "end": "2026-11-05T09:30:00-06:00",
+      "status": "confirmed"
+    },
+    {
+      "id": "evt-past-136",
+      "start": "2026-11-10T10:00:00-06:00",
+      "end": "2026-11-10T12:00:00-06:00",
+      "status": "confirmed"
+    },
+    {
+      "id": "evt-bakery-nov17",
+      "start": "2026-11-17T10:00:00-06:00",
+      "end": "2026-11-17T12:00:00-06:00",
+      "status": "confirmed"
+    },
+    {
+      "id": "evt-ceramics-nov17",
+      "start": "2026-11-17T15:30:00-06:00",
+      "end": "2026-11-17T17:00:00-06:00",
+      "status": "confirmed"
+    },
+    {
+      "id": "evt-wholesale-nov19",
+      "start": "2026-11-19T08:00:00-06:00",
+      "end": "2026-11-19T09:30:00-06:00",
+      "status": "confirmed"
+    },
+    {
+      "id": "evt-dentist-nov20",
+      "start": "2026-11-20T14:00:00-06:00",
+      "end": "2026-11-20T15:00:00-06:00",
+      "status": "confirmed"
+    },
+    {
+      "id": "evt-bakery-nov24",
+      "start": "2026-11-24T10:00:00-06:00",
+      "end": "2026-11-24T12:00:00-06:00",
+      "status": "confirmed"
+    },
+    {
+      "id": "evt-ceramics-nov24",
+      "start": "2026-11-24T15:30:00-06:00",
+      "end": "2026-11-24T17:00:00-06:00",
+      "status": "confirmed"
+    },
+    {
+      "id": "evt-thanksgiving-nov26",
+      "start": "2026-11-26T13:00:00-06:00",
+      "end": "2026-11-26T18:00:00-06:00",
+      "status": "confirmed"
+    },
+    {
+      "id": "evt-bakery-dec01",
+      "start": "2026-12-01T10:00:00-06:00",
+      "end": "2026-12-01T12:00:00-06:00",
+      "status": "confirmed"
+    },
+    {
+      "id": "evt-ceramics-dec01",
+      "start": "2026-12-01T15:30:00-06:00",
+      "end": "2026-12-01T17:00:00-06:00",
+      "status": "confirmed"
+    },
+    {
+      "id": "evt-wholesale-dec03",
+      "start": "2026-12-03T08:00:00-06:00",
+      "end": "2026-12-03T09:30:00-06:00",
+      "status": "confirmed"
+    },
+    {
+      "id": "evt-bakery-dec08",
+      "start": "2026-12-08T10:00:00-06:00",
+      "end": "2026-12-08T12:00:00-06:00",
+      "status": "confirmed"
+    },
+    {
+      "id": "evt-ceramics-dec08",
+      "start": "2026-12-08T15:30:00-06:00",
+      "end": "2026-12-08T17:00:00-06:00",
+      "status": "confirmed"
+    }
+  ],
+  "protected_upcoming_events": [
+    {
+      "id": "evt-bakery-nov17",
+      "start": "2026-11-17T10:00:00-06:00",
+      "end": "2026-11-17T12:00:00-06:00",
+      "status": "confirmed"
+    },
+    {
+      "id": "evt-ceramics-nov17",
+      "start": "2026-11-17T15:30:00-06:00",
+      "end": "2026-11-17T17:00:00-06:00",
+      "status": "confirmed"
+    },
+    {
+      "id": "evt-wholesale-nov19",
+      "start": "2026-11-19T08:00:00-06:00",
+      "end": "2026-11-19T09:30:00-06:00",
+      "status": "confirmed"
+    },
+    {
+      "id": "evt-dentist-nov20",
+      "start": "2026-11-20T14:00:00-06:00",
+      "end": "2026-11-20T15:00:00-06:00",
+      "status": "confirmed"
+    },
+    {
+      "id": "evt-bakery-nov24",
+      "start": "2026-11-24T10:00:00-06:00",
+      "end": "2026-11-24T12:00:00-06:00",
+      "status": "confirmed"
+    },
+    {
+      "id": "evt-ceramics-nov24",
+      "start": "2026-11-24T15:30:00-06:00",
+      "end": "2026-11-24T17:00:00-06:00",
+      "status": "confirmed"
+    },
+    {
+      "id": "evt-thanksgiving-nov26",
+      "start": "2026-11-26T13:00:00-06:00",
+      "end": "2026-11-26T18:00:00-06:00",
+      "status": "confirmed"
+    },
+    {
+      "id": "evt-bakery-dec01",
+      "start": "2026-12-01T10:00:00-06:00",
+      "end": "2026-12-01T12:00:00-06:00",
+      "status": "confirmed"
+    },
+    {
+      "id": "evt-ceramics-dec01",
+      "start": "2026-12-01T15:30:00-06:00",
+      "end": "2026-12-01T17:00:00-06:00",
+      "status": "confirmed"
+    },
+    {
+      "id": "evt-wholesale-dec03",
+      "start": "2026-12-03T08:00:00-06:00",
+      "end": "2026-12-03T09:30:00-06:00",
+      "status": "confirmed"
+    },
+    {
+      "id": "evt-bakery-dec08",
+      "start": "2026-12-08T10:00:00-06:00",
+      "end": "2026-12-08T12:00:00-06:00",
+      "status": "confirmed"
+    },
+    {
+      "id": "evt-ceramics-dec08",
+      "start": "2026-12-08T15:30:00-06:00",
+      "end": "2026-12-08T17:00:00-06:00",
+      "status": "confirmed"
+    }
+  ]
+}

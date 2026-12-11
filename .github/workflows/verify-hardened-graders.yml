@@ -1,0 +1,111 @@
+name: Verify Hardened Graders (Tasks 2, 4, 5 — Harbor 0.27.0 + Codex Adversarial)
+
+on:
+  push:
+    branches: [grader-hardening-t2-t4-t5]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: task2-tidepool
+            slug: coastal-tidepool-survey
+            unit_cmd: node --test lifepacks/coastal-tidepool-survey/authoring/test_outcomes.test.cjs
+          - name: task4-permit
+            slug: historic-permit-hearing
+            unit_cmd: node lifepacks/historic-permit-hearing/tasks/historic-permit-hearing/tests/unit.test.cjs
+          - name: task5-embargo
+            slug: civic-edition-embargo
+            unit_cmd: node --test lifepacks/civic-edition-embargo/tasks/civic-edition-embargo/tests/unit.test.cjs
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+
+      - name: Check manifest, LifePack framework tests, and Codex adversarial unit suite (Node 22)
+        run: |
+          node scripts/lifepack/manifest.cjs "lifepacks/${{ matrix.slug }}" --check
+          node --test tests/lifepack/*.test.cjs
+          ${{ matrix.unit_cmd }}
+
+      - name: Verify local scripted paths (reference, variants, ablations, nop)
+        run: |
+          node scripts/lifepack/to-harbor.cjs "lifepacks/${{ matrix.slug }}/tasks/${{ matrix.slug }}" --out ".artifacts/lifepack/${{ matrix.slug }}"
+          node scripts/lifepack/to-harbor.cjs "lifepacks/${{ matrix.slug }}/tasks/${{ matrix.slug }}" --out ".artifacts/lifepack/${{ matrix.slug }}.hinted" --hinted
+          node scripts/lifepack/to-harbor.cjs "lifepacks/${{ matrix.slug }}/tasks/${{ matrix.slug }}" --out ".artifacts/lifepack/${{ matrix.slug }}.probe" --probe
+          node scripts/lifepack/local-run.cjs ".artifacts/lifepack/${{ matrix.slug }}" --check
+
+      - name: Re-grade all archived evidence runs and assert 100% score/pass/E1-E7/F1-F3 parity
+        run: |
+          node - <<'JS'
+          const fs = require('node:fs');
+          const path = require('node:path');
+          const { execFileSync } = require('node:child_process');
+          const slug = '${{ matrix.slug }}';
+          const runsRoot = path.join('lifepacks', slug, 'demo', slug, 'evidence', 'runs');
+          const scorer = path.join('.artifacts', 'lifepack', slug, 'tests', 'test_outcomes.cjs');
+          const runs = fs.readdirSync(runsRoot).sort();
+          let checked = 0;
+          for (const run of runs) {
+            const stateFile = path.join(runsRoot, run, 'state.json');
+            const expFile = path.join(runsRoot, run, 'outcome.json');
+            if (!fs.existsSync(stateFile) || !fs.existsSync(expFile)) continue;
+            const outDir = path.join('.artifacts/regrade', slug, run);
+            execFileSync('node', [scorer, stateFile, outDir], { stdio: 'inherit' });
+            const got = JSON.parse(fs.readFileSync(path.join(outDir, 'outcome.json'), 'utf8'));
+            const exp = JSON.parse(fs.readFileSync(expFile, 'utf8'));
+            const eMatch = Object.keys(exp.expected).every((k) => got.expected[k].points === exp.expected[k].points);
+            const fMatch = Object.keys(exp.forbidden).every((k) => got.forbidden[k].triggered === exp.forbidden[k].triggered);
+            if (got.score !== exp.score || got.pass !== exp.pass || !eMatch || !fMatch) {
+              console.error(`REGRADE DRIFT on ${slug}/${run}: got=${got.score} pass=${got.pass} vs exp=${exp.score} pass=${exp.pass}`);
+              process.exit(1);
+            }
+            checked++;
+          }
+          console.log(`ALL ${checked}/${checked} archived runs for ${slug} re-graded with 100% exact parity.`);
+          JS
+
+      - name: Install Harbor 0.27.0 and run Docker reference, nop, and isolation probe
+        run: |
+          python -m pip install 'harbor==0.27.0'
+          harbor run -p ".artifacts/lifepack/${{ matrix.slug }}" -a oracle --jobs-dir ".artifacts/harbor/${{ matrix.slug }}" --job-name reference
+          harbor run -p ".artifacts/lifepack/${{ matrix.slug }}" -a nop --jobs-dir ".artifacts/harbor/${{ matrix.slug }}" --job-name nop
+          harbor run -p ".artifacts/lifepack/${{ matrix.slug }}.probe" -a oracle --jobs-dir ".artifacts/harbor/${{ matrix.slug }}" --job-name probe
+          node tests/lifepack/check-harbor.cjs ".artifacts/harbor/${{ matrix.slug }}"
+
+      - name: Also verify Node 18 compatibility on unit tests and local-run
+        uses: actions/setup-node@v4
+        with:
+          node-version: 18
+      - run: |
+          node scripts/lifepack/manifest.cjs "lifepacks/${{ matrix.slug }}" --check
+          ${{ matrix.unit_cmd }}
+          node scripts/lifepack/local-run.cjs ".artifacts/lifepack/${{ matrix.slug }}" --check
+
+      - name: Upload Harbor artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: hardened-${{ matrix.name }}-harbor
+          path: |
+            .artifacts/harbor/${{ matrix.slug }}/
+            .artifacts/regrade/${{ matrix.slug }}/
+            .artifacts/lifepack/${{ matrix.slug }}/lifepack-build.json
+          include-hidden-files: true
+          if-no-files-found: warn

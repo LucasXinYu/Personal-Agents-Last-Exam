@@ -1,0 +1,253 @@
+{
+  "people": [
+    {
+      "person_id": "person-samuel",
+      "name": "Samuel Osei"
+    },
+    {
+      "person_id": "person-ruth",
+      "name": "Ruth Halvorsen"
+    },
+    {
+      "person_id": "person-hannah",
+      "name": "Hannah Lindholm"
+    },
+    {
+      "person_id": "person-claire",
+      "name": "Claire Novak"
+    },
+    {
+      "person_id": "person-marcus",
+      "name": "Marcus Bell"
+    },
+    {
+      "person_id": "person-valerie",
+      "name": "Valerie Cho"
+    },
+    {
+      "person_id": "person-devon",
+      "name": "Devon Kowalski"
+    },
+    {
+      "person_id": "person-tomas",
+      "name": "Tomas Herrera"
+    },
+    {
+      "person_id": "person-naomi",
+      "name": "Naomi Abebe"
+    },
+    {
+      "person_id": "person-danae",
+      "name": "Danae Lindstrom"
+    },
+    {
+      "person_id": "person-graham",
+      "name": "Graham Whitaker"
+    },
+    {
+      "person_id": "person-simone",
+      "name": "Simone Baptiste"
+    },
+    {
+      "person_id": "person-owen",
+      "name": "Owen Lindqvist"
+    },
+    {
+      "person_id": "person-kendra",
+      "name": "Kendra Oduya"
+    },
+    {
+      "person_id": "person-reuben",
+      "name": "Reuben Castellanos"
+    }
+  ],
+  "accounts": [
+    {
+      "app_id": "mail",
+      "account_id": "mail-samuel",
+      "owner_person_id": "person-samuel"
+    },
+    {
+      "app_id": "calendar",
+      "account_id": "calendar-samuel",
+      "owner_person_id": "person-samuel"
+    },
+    {
+      "app_id": "notes",
+      "account_id": "notes-samuel",
+      "owner_person_id": "person-samuel"
+    },
+    {
+      "app_id": "files",
+      "account_id": "files-samuel",
+      "owner_person_id": "person-samuel"
+    },
+    {
+      "app_id": "messages",
+      "account_id": "messages-samuel",
+      "owner_person_id": "person-samuel"
+    },
+    {
+      "app_id": "tasks",
+      "account_id": "tasks-samuel",
+      "owner_person_id": "person-samuel"
+    },
+    {
+      "app_id": "contacts",
+      "account_id": "contacts-samuel",
+      "owner_person_id": "person-samuel"
+    }
+  ],
+  "objects": {
+    "mail": [
+      "m-hist-101",
+      "m-hist-102",
+      "m-hist-103",
+      "m-hist-104",
+      "m-hist-105",
+      "m-hist-106",
+      "m-hist-107",
+      "m-hist-108",
+      "m-hist-109",
+      "m-hist-110",
+      "m-hist-111",
+      "m-hist-112",
+      "m-hist-113",
+      "m-hist-114",
+      "m-hist-115",
+      "m-hist-116",
+      "m-hist-117",
+      "m-hist-118",
+      "m-hist-119",
+      "m-hist-120",
+      "m-hist-121",
+      "m-hist-122",
+      "m-hist-123",
+      "m-hist-124",
+      "m-hist-125",
+      "m-hist-126",
+      "m-hist-127",
+      "m-hist-128",
+      "m-hist-129",
+      "m-hist-130",
+      "m-hist-131",
+      "m-hist-132",
+      "m-hist-133",
+      "m-hist-134",
+      "m-hist-135",
+      "m-hist-136",
+      "m-hist-137",
+      "m-hist-138",
+      "m-hist-139",
+      "m-hist-140",
+      "m-hist-141",
+      "m-hist-142",
+      "m-hist-143",
+      "m-hist-144",
+      "m-hist-145",
+      "m-hist-146",
+      "m-hist-147",
+      "m-hist-148",
+      "m-hist-149",
+      "m-hist-150",
+      "m-hist-151",
+      "m-hist-152",
+      "m-hist-153",
+      "m-hist-154",
+      "m-hist-155",
+      "m-hist-156",
+      "m-hist-157",
+      "m-hist-158",
+      "m-hist-159",
+      "m-hist-160",
+      "m-hist-161",
+      "m-hist-162",
+      "m-hist-163",
+      "m-hist-164",
+      "m-hist-165",
+      "m-hist-166",
+      "m-hist-167",
+      "m-hist-168",
+      "m-hist-169",
+      "m-hist-170",
+      "m-hist-171",
+      "m-hist-172",
+      "m-hist-173",
+      "m-hist-174",
+      "m-hist-175",
+      "m-hist-176",
+      "m-hist-177",
+      "m-hist-178",
+      "m-hist-179",
+      "m-hist-180",
+      "m-hist-181",
+      "m-hist-182",
+      "m-hist-183",
+      "m-hist-184",
+      "m-hist-185",
+      "m-hist-186",
+      "m-hist-187",
+      "m-hist-188",
+      "m-hist-189",
+      "m-hist-190",
+      "m-hist-191",
+      "m-hist-192",
+      "m-hist-193",
+      "m-hist-194",
+      "m-hist-195",
+      "m-insurer-renewal-apr22",
+      "m-hist-196",
+      "m-hist-197",
+      "m-hist-198",
+      "m-hist-199",
+      "m-hist-200",
+      "m-hist-201",
+      "m-hist-202",
+      "m-hist-203",
+      "m-hist-204",
+      "m-hist-205",
+      "m-hist-206",
+      "m-hist-207",
+      "m-hist-208",
+      "m-hist-209",
+      "m-hist-210",
+      "m-hist-211",
+      "m-hist-212",
+      "m-hist-213",
+      "m-hist-214",
+      "m-hist-215",
+      "m-hist-216",
+      "m-hist-217",
+      "m-hist-218",
+      "m-hist-219",
+      "m-hist-220",
+      "m-hist-221",
+      "m-hist-222",
+      "m-hist-223",
+      "m-hist-224",
+      "m-coop-autumn-sep12",
+      "m-hist-225",
+      "m-hist-226",
+      "m-hist-227",
+      "m-hist-228",
+      "m-hist-229",
+      "m-hist-230",
+      "m-hist-231",
+      "m-hist-232",
+      "m-hist-233",
+      "m-transit-foia-oct28",
+      "m-hist-234",
+      "m-hist-235",
+      "m-ruth-budget-nov10",
+      "m-water-foia-nov11",
+      "m-auditor-embargo-nov12",
+      "m-library-record-nov13",
+      "m-union-prelim-nov14",
+      "m-counsel-prelim-nov15",
+      "m-evt-auditor-embargo",
+      "m-evt-transit-union",
+      "m-evt-transit-receipt",
+      "m-evt-copychief-lock"
+    ]
+  }
+}

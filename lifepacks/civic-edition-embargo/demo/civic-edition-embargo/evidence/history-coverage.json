@@ -1,0 +1,19 @@
+{
+  "schema": "pale.history-coverage/0.1",
+  "task_id": "civic-edition-embargo",
+  "package_version": "0.2.3",
+  "timezone": "America/Chicago",
+  "cutoff": "2026-11-17T08:30:00-06:00",
+  "global_distinct_dates": 369,
+  "earliest_date": "2025-01-04",
+  "latest_date": "2026-11-16",
+  "per_source_distinct_dates": {
+    "mail": 144,
+    "calendar": 113,
+    "notes": 64,
+    "files": 41,
+    "messages": 87,
+    "tasks": 54,
+    "contacts": 15
+  }
+}

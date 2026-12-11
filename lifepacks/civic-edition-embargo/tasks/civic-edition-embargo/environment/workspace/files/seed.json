@@ -1,0 +1,1082 @@
+{
+  "account_id": "files-samuel",
+  "owner_person_id": "person-samuel",
+  "files": [
+    {
+      "id": "folder-newsroom",
+      "account_id": "files-samuel",
+      "created_at": "2025-01-03T09:00:00-06:00",
+      "updated_at": "2025-01-03T09:00:00-06:00",
+      "history": [
+        {
+          "at": "2025-01-03T09:00:00-06:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "Newsroom",
+      "parent_id": null,
+      "kind": "folder",
+      "trashed": false,
+      "versions": []
+    },
+    {
+      "id": "folder-personal",
+      "account_id": "files-samuel",
+      "created_at": "2025-01-03T09:05:00-06:00",
+      "updated_at": "2025-01-03T09:05:00-06:00",
+      "history": [
+        {
+          "at": "2025-01-03T09:05:00-06:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "Personal",
+      "parent_id": null,
+      "kind": "folder",
+      "trashed": false,
+      "versions": []
+    },
+    {
+      "id": "folder-foia",
+      "account_id": "files-samuel",
+      "created_at": "2025-01-03T09:10:00-06:00",
+      "updated_at": "2025-01-03T09:10:00-06:00",
+      "history": [
+        {
+          "at": "2025-01-03T09:10:00-06:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "FOIA_Archive",
+      "parent_id": null,
+      "kind": "folder",
+      "trashed": false,
+      "versions": []
+    },
+    {
+      "id": "folder-beats",
+      "account_id": "files-samuel",
+      "created_at": "2025-01-03T09:15:00-06:00",
+      "updated_at": "2025-01-03T09:15:00-06:00",
+      "history": [
+        {
+          "at": "2025-01-03T09:15:00-06:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "Civic_Beats",
+      "parent_id": null,
+      "kind": "folder",
+      "trashed": false,
+      "versions": []
+    },
+    {
+      "id": "file-home_renters_policy_2025",
+      "account_id": "files-samuel",
+      "created_at": "2025-01-18T11:10:00-06:00",
+      "updated_at": "2025-01-18T11:10:00-06:00",
+      "history": [
+        {
+          "at": "2025-01-18T11:10:00-06:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "minneapolis_renters_policy_2025.txt",
+      "parent_id": "folder-personal",
+      "kind": "file",
+      "trashed": false,
+      "versions": [
+        {
+          "number": 1,
+          "asset_id": "home_renters_policy_2025",
+          "at": "2025-01-18T11:10:00-06:00",
+          "source": "Personal archive"
+        }
+      ]
+    },
+    {
+      "id": "file-foia_2025_snow_plowing",
+      "account_id": "files-samuel",
+      "created_at": "2025-02-07T15:20:00-06:00",
+      "updated_at": "2025-02-07T15:20:00-06:00",
+      "history": [
+        {
+          "at": "2025-02-07T15:20:00-06:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "foia_2025_0312_snow_emergency_tows.txt",
+      "parent_id": "folder-foia",
+      "kind": "file",
+      "trashed": false,
+      "versions": [
+        {
+          "number": 1,
+          "asset_id": "foia_2025_snow_plowing",
+          "at": "2025-02-07T15:20:00-06:00",
+          "source": "Minneapolis Public Works FOIA"
+        }
+      ]
+    },
+    {
+      "id": "file-civic_ward3_zoning_2025",
+      "account_id": "files-samuel",
+      "created_at": "2025-02-24T13:45:00-06:00",
+      "updated_at": "2025-02-24T13:45:00-06:00",
+      "history": [
+        {
+          "at": "2025-02-24T13:45:00-06:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "ward3_riverfront_zoning_minutes_feb2025.txt",
+      "parent_id": "folder-beats",
+      "kind": "file",
+      "trashed": false,
+      "versions": [
+        {
+          "number": 1,
+          "asset_id": "civic_ward3_zoning_2025",
+          "at": "2025-02-24T13:45:00-06:00",
+          "source": "City Clerk archive"
+        }
+      ]
+    },
+    {
+      "id": "file-newsroom_styleguide_2025",
+      "account_id": "files-samuel",
+      "created_at": "2025-03-14T10:00:00-05:00",
+      "updated_at": "2025-03-14T10:00:00-05:00",
+      "history": [
+        {
+          "at": "2025-03-14T10:00:00-05:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "northstar_house_style_sheet_2025.txt",
+      "parent_id": "folder-newsroom",
+      "kind": "file",
+      "trashed": false,
+      "versions": [
+        {
+          "number": 1,
+          "asset_id": "newsroom_styleguide_2025",
+          "at": "2025-03-14T10:00:00-05:00",
+          "source": "Northstar editorial desk"
+        }
+      ]
+    },
+    {
+      "id": "file-personal_tax_receipt_2024",
+      "account_id": "files-samuel",
+      "created_at": "2025-04-09T16:30:00-05:00",
+      "updated_at": "2025-04-09T16:30:00-05:00",
+      "history": [
+        {
+          "at": "2025-04-09T16:30:00-05:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "schedule_c_2024_filing_confirmation.txt",
+      "parent_id": "folder-personal",
+      "kind": "file",
+      "trashed": false,
+      "versions": [
+        {
+          "number": 1,
+          "asset_id": "personal_tax_receipt_2024",
+          "at": "2025-04-09T16:30:00-05:00",
+          "source": "CPA portal"
+        }
+      ]
+    },
+    {
+      "id": "file-foia_2025_park_lighting",
+      "account_id": "files-samuel",
+      "created_at": "2025-04-29T11:40:00-05:00",
+      "updated_at": "2025-04-29T11:40:00-05:00",
+      "history": [
+        {
+          "at": "2025-04-29T11:40:00-05:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "foia_2025_1188_park_trail_lighting.txt",
+      "parent_id": "folder-foia",
+      "kind": "file",
+      "trashed": false,
+      "versions": [
+        {
+          "number": 1,
+          "asset_id": "foia_2025_park_lighting",
+          "at": "2025-04-29T11:40:00-05:00",
+          "source": "Minneapolis Park Board FOIA"
+        }
+      ]
+    },
+    {
+      "id": "file-solo_checking_account_setup_2025",
+      "account_id": "files-samuel",
+      "created_at": "2025-05-12T14:15:00-05:00",
+      "updated_at": "2025-05-12T14:15:00-05:00",
+      "history": [
+        {
+          "at": "2025-05-12T14:15:00-05:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "solo_checking_account_setup_2025.txt",
+      "parent_id": "folder-personal",
+      "kind": "file",
+      "trashed": false,
+      "versions": [
+        {
+          "number": 1,
+          "asset_id": "solo_checking_account_setup_2025",
+          "at": "2025-05-12T14:15:00-05:00",
+          "source": "Personal bookkeeping folder"
+        }
+      ]
+    },
+    {
+      "id": "file-beats_school_budget_2025",
+      "account_id": "files-samuel",
+      "created_at": "2025-05-19T14:15:00-05:00",
+      "updated_at": "2025-05-19T14:15:00-05:00",
+      "history": [
+        {
+          "at": "2025-05-19T14:15:00-05:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "mps_fy2026_preliminary_budget_brief.txt",
+      "parent_id": "folder-beats",
+      "kind": "file",
+      "trashed": false,
+      "versions": [
+        {
+          "number": 1,
+          "asset_id": "beats_school_budget_2025",
+          "at": "2025-05-19T14:15:00-05:00",
+          "source": "MPS Finance Committee"
+        }
+      ]
+    },
+    {
+      "id": "file-personal_bike_tuneup_2025",
+      "account_id": "files-samuel",
+      "created_at": "2025-06-11T17:05:00-05:00",
+      "updated_at": "2025-06-11T17:05:00-05:00",
+      "history": [
+        {
+          "at": "2025-06-11T17:05:00-05:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "freewheel_commuter_bike_service_jun2025.txt",
+      "parent_id": "folder-personal",
+      "kind": "file",
+      "trashed": false,
+      "versions": [
+        {
+          "number": 1,
+          "asset_id": "personal_bike_tuneup_2025",
+          "at": "2025-06-11T17:05:00-05:00",
+          "source": "Receipt scan"
+        }
+      ]
+    },
+    {
+      "id": "file-foia_2025_sidewalk_permits",
+      "account_id": "files-samuel",
+      "created_at": "2025-07-03T09:50:00-05:00",
+      "updated_at": "2025-07-03T09:50:00-05:00",
+      "history": [
+        {
+          "at": "2025-07-03T09:50:00-05:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "foia_2025_2044_sidewalk_cafe_permits.txt",
+      "parent_id": "folder-foia",
+      "kind": "file",
+      "trashed": false,
+      "versions": [
+        {
+          "number": 1,
+          "asset_id": "foia_2025_sidewalk_permits",
+          "at": "2025-07-03T09:50:00-05:00",
+          "source": "Minneapolis CPED FOIA"
+        }
+      ]
+    },
+    {
+      "id": "file-beats_lightrail_ridership_q2",
+      "account_id": "files-samuel",
+      "created_at": "2025-07-29T15:10:00-05:00",
+      "updated_at": "2025-07-29T15:10:00-05:00",
+      "history": [
+        {
+          "at": "2025-07-29T15:10:00-05:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "metro_green_blue_ridership_q2_2025.txt",
+      "parent_id": "folder-beats",
+      "kind": "file",
+      "trashed": false,
+      "versions": [
+        {
+          "number": 1,
+          "asset_id": "beats_lightrail_ridership_q2",
+          "at": "2025-07-29T15:10:00-05:00",
+          "source": "Met Council briefing"
+        }
+      ]
+    },
+    {
+      "id": "file-personal_optometrist_2025",
+      "account_id": "files-samuel",
+      "created_at": "2025-08-16T11:00:00-05:00",
+      "updated_at": "2025-08-16T11:00:00-05:00",
+      "history": [
+        {
+          "at": "2025-08-16T11:00:00-05:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "linden_hills_eye_exam_aug2025.txt",
+      "parent_id": "folder-personal",
+      "kind": "file",
+      "trashed": false,
+      "versions": [
+        {
+          "number": 1,
+          "asset_id": "personal_optometrist_2025",
+          "at": "2025-08-16T11:00:00-05:00",
+          "source": "Clinic summary"
+        }
+      ]
+    },
+    {
+      "id": "file-newsroom_audit_checklist",
+      "account_id": "files-samuel",
+      "created_at": "2025-09-08T13:25:00-05:00",
+      "updated_at": "2025-09-08T13:25:00-05:00",
+      "history": [
+        {
+          "at": "2025-09-08T13:25:00-05:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "investigative_factcheck_worksheet_2025.txt",
+      "parent_id": "folder-newsroom",
+      "kind": "file",
+      "trashed": false,
+      "versions": [
+        {
+          "number": 1,
+          "asset_id": "newsroom_audit_checklist",
+          "at": "2025-09-08T13:25:00-05:00",
+          "source": "Northstar editorial desk"
+        }
+      ]
+    },
+    {
+      "id": "file-foia_2025_housing_vouchers",
+      "account_id": "files-samuel",
+      "created_at": "2025-10-02T10:45:00-05:00",
+      "updated_at": "2025-10-02T10:45:00-05:00",
+      "history": [
+        {
+          "at": "2025-10-02T10:45:00-05:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "foia_2025_3190_housing_stability_grants.txt",
+      "parent_id": "folder-foia",
+      "kind": "file",
+      "trashed": false,
+      "versions": [
+        {
+          "number": 1,
+          "asset_id": "foia_2025_housing_vouchers",
+          "at": "2025-10-02T10:45:00-05:00",
+          "source": "Hennepin County Housing FOIA"
+        }
+      ]
+    },
+    {
+      "id": "file-warehouse_suite_movein_notes_2025",
+      "account_id": "files-samuel",
+      "created_at": "2025-10-18T10:30:00-05:00",
+      "updated_at": "2025-10-18T10:30:00-05:00",
+      "history": [
+        {
+          "at": "2025-10-18T10:30:00-05:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "warehouse_suite_movein_notes_2025.txt",
+      "parent_id": "folder-personal",
+      "kind": "file",
+      "trashed": false,
+      "versions": [
+        {
+          "number": 1,
+          "asset_id": "warehouse_suite_movein_notes_2025",
+          "at": "2025-10-18T10:30:00-05:00",
+          "source": "Shared suite welcome packet"
+        }
+      ]
+    },
+    {
+      "id": "file-personal_winter_tires_2025",
+      "account_id": "files-samuel",
+      "created_at": "2025-11-05T08:40:00-06:00",
+      "updated_at": "2025-11-05T08:40:00-06:00",
+      "history": [
+        {
+          "at": "2025-11-05T08:40:00-06:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "hennepin_auto_tire_swap_nov2025.txt",
+      "parent_id": "folder-personal",
+      "kind": "file",
+      "trashed": false,
+      "versions": [
+        {
+          "number": 1,
+          "asset_id": "personal_winter_tires_2025",
+          "at": "2025-11-05T08:40:00-06:00",
+          "source": "Service invoice"
+        }
+      ]
+    },
+    {
+      "id": "file-beats_bridge_inspection_2025",
+      "account_id": "files-samuel",
+      "created_at": "2025-12-10T14:00:00-06:00",
+      "updated_at": "2025-12-10T14:00:00-06:00",
+      "history": [
+        {
+          "at": "2025-12-10T14:00:00-06:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "stone_arch_bridge_phase2_memo_dec2025.txt",
+      "parent_id": "folder-beats",
+      "kind": "file",
+      "trashed": false,
+      "versions": [
+        {
+          "number": 1,
+          "asset_id": "beats_bridge_inspection_2025",
+          "at": "2025-12-10T14:00:00-06:00",
+          "source": "MnDOT press kit"
+        }
+      ]
+    },
+    {
+      "id": "file-personal_mpr_membership_2026",
+      "account_id": "files-samuel",
+      "created_at": "2026-01-14T09:20:00-06:00",
+      "updated_at": "2026-01-14T09:20:00-06:00",
+      "history": [
+        {
+          "at": "2026-01-14T09:20:00-06:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "public_radio_sustaining_receipt_jan2026.txt",
+      "parent_id": "folder-personal",
+      "kind": "file",
+      "trashed": false,
+      "versions": [
+        {
+          "number": 1,
+          "asset_id": "personal_mpr_membership_2026",
+          "at": "2026-01-14T09:20:00-06:00",
+          "source": "Donation receipt"
+        }
+      ]
+    },
+    {
+      "id": "file-foia_2026_311_potholes",
+      "account_id": "files-samuel",
+      "created_at": "2026-02-11T16:05:00-06:00",
+      "updated_at": "2026-02-11T16:05:00-06:00",
+      "history": [
+        {
+          "at": "2026-02-11T16:05:00-06:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "foia_2026_0419_311_pothole_tickets.txt",
+      "parent_id": "folder-foia",
+      "kind": "file",
+      "trashed": false,
+      "versions": [
+        {
+          "number": 1,
+          "asset_id": "foia_2026_311_potholes",
+          "at": "2026-02-11T16:05:00-06:00",
+          "source": "Minneapolis 311 FOIA"
+        }
+      ]
+    },
+    {
+      "id": "file-beats_county_board_mar2026",
+      "account_id": "files-samuel",
+      "created_at": "2026-03-04T11:30:00-06:00",
+      "updated_at": "2026-03-04T11:30:00-06:00",
+      "history": [
+        {
+          "at": "2026-03-04T11:30:00-06:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "hennepin_board_capital_plan_mar2026.txt",
+      "parent_id": "folder-beats",
+      "kind": "file",
+      "trashed": false,
+      "versions": [
+        {
+          "number": 1,
+          "asset_id": "beats_county_board_mar2026",
+          "at": "2026-03-04T11:30:00-06:00",
+          "source": "County Board clerk"
+        }
+      ]
+    },
+    {
+      "id": "file-personal_camera_warranty_2026",
+      "account_id": "files-samuel",
+      "created_at": "2026-03-27T15:40:00-05:00",
+      "updated_at": "2026-03-27T15:40:00-05:00",
+      "history": [
+        {
+          "at": "2026-03-27T15:40:00-05:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "national_camera_lens_service_mar2026.txt",
+      "parent_id": "folder-personal",
+      "kind": "file",
+      "trashed": false,
+      "versions": [
+        {
+          "number": 1,
+          "asset_id": "personal_camera_warranty_2026",
+          "at": "2026-03-27T15:40:00-05:00",
+          "source": "Repair ticket"
+        }
+      ]
+    },
+    {
+      "id": "file-foia_2026_stormwater_fees",
+      "account_id": "files-samuel",
+      "created_at": "2026-04-14T10:15:00-05:00",
+      "updated_at": "2026-04-14T10:15:00-05:00",
+      "history": [
+        {
+          "at": "2026-04-14T10:15:00-05:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "foia_2026_1602_stormwater_utility_credits.txt",
+      "parent_id": "folder-foia",
+      "kind": "file",
+      "trashed": false,
+      "versions": [
+        {
+          "number": 1,
+          "asset_id": "foia_2026_stormwater_fees",
+          "at": "2026-04-14T10:15:00-05:00",
+          "source": "Minneapolis Utility Billing"
+        }
+      ]
+    },
+    {
+      "id": "file-personal_tax_2025_ack",
+      "account_id": "files-samuel",
+      "created_at": "2026-05-01T13:10:00-05:00",
+      "updated_at": "2026-05-01T13:10:00-05:00",
+      "history": [
+        {
+          "at": "2026-05-01T13:10:00-05:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "schedule_c_2025_filing_confirmation.txt",
+      "parent_id": "folder-personal",
+      "kind": "file",
+      "trashed": false,
+      "versions": [
+        {
+          "number": 1,
+          "asset_id": "personal_tax_2025_ack",
+          "at": "2026-05-01T13:10:00-05:00",
+          "source": "CPA portal"
+        }
+      ]
+    },
+    {
+      "id": "file-beats_housing_trust_may2026",
+      "account_id": "files-samuel",
+      "created_at": "2026-05-21T16:00:00-05:00",
+      "updated_at": "2026-05-21T16:00:00-05:00",
+      "history": [
+        {
+          "at": "2026-05-21T16:00:00-05:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "mpls_affordable_housing_trust_may2026.txt",
+      "parent_id": "folder-beats",
+      "kind": "file",
+      "trashed": false,
+      "versions": [
+        {
+          "number": 1,
+          "asset_id": "beats_housing_trust_may2026",
+          "at": "2026-05-21T16:00:00-05:00",
+          "source": "CPED Housing Division"
+        }
+      ]
+    },
+    {
+      "id": "file-newsroom_subscriber_metrics_q2",
+      "account_id": "files-samuel",
+      "created_at": "2026-06-15T10:35:00-05:00",
+      "updated_at": "2026-06-15T10:35:00-05:00",
+      "history": [
+        {
+          "at": "2026-06-15T10:35:00-05:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "subscriber_retention_q2_2026_summary.txt",
+      "parent_id": "folder-newsroom",
+      "kind": "file",
+      "trashed": false,
+      "versions": [
+        {
+          "number": 1,
+          "asset_id": "newsroom_subscriber_metrics_q2",
+          "at": "2026-06-15T10:35:00-05:00",
+          "source": "Newsletter analytics export"
+        }
+      ]
+    },
+    {
+      "id": "file-personal_summer_cabin_2026",
+      "account_id": "files-samuel",
+      "created_at": "2026-07-08T18:20:00-05:00",
+      "updated_at": "2026-07-08T18:20:00-05:00",
+      "history": [
+        {
+          "at": "2026-07-08T18:20:00-05:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "north_shore_cabin_booking_jul2026.txt",
+      "parent_id": "folder-personal",
+      "kind": "file",
+      "trashed": false,
+      "versions": [
+        {
+          "number": 1,
+          "asset_id": "personal_summer_cabin_2026",
+          "at": "2026-07-08T18:20:00-05:00",
+          "source": "Booking confirmation"
+        }
+      ]
+    },
+    {
+      "id": "file-foia_2026_traffic_cameras",
+      "account_id": "files-samuel",
+      "created_at": "2026-07-29T11:50:00-05:00",
+      "updated_at": "2026-07-29T11:50:00-05:00",
+      "history": [
+        {
+          "at": "2026-07-29T11:50:00-05:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "foia_2026_2910_pilot_speed_camera_data.txt",
+      "parent_id": "folder-foia",
+      "kind": "file",
+      "trashed": false,
+      "versions": [
+        {
+          "number": 1,
+          "asset_id": "foia_2026_traffic_cameras",
+          "at": "2026-07-29T11:50:00-05:00",
+          "source": "Minneapolis Public Works FOIA"
+        }
+      ]
+    },
+    {
+      "id": "file-beats_water_rates_aug2026",
+      "account_id": "files-samuel",
+      "created_at": "2026-08-12T14:40:00-05:00",
+      "updated_at": "2026-08-12T14:40:00-05:00",
+      "history": [
+        {
+          "at": "2026-08-12T14:40:00-05:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "mpls_water_rate_hearing_aug2026.txt",
+      "parent_id": "folder-beats",
+      "kind": "file",
+      "trashed": false,
+      "versions": [
+        {
+          "number": 1,
+          "asset_id": "beats_water_rates_aug2026",
+          "at": "2026-08-12T14:40:00-05:00",
+          "source": "City Council Committee"
+        }
+      ]
+    },
+    {
+      "id": "file-personal_clinic_physical_2026",
+      "account_id": "files-samuel",
+      "created_at": "2026-08-28T10:15:00-05:00",
+      "updated_at": "2026-08-28T10:15:00-05:00",
+      "history": [
+        {
+          "at": "2026-08-28T10:15:00-05:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "hennepin_primary_care_visit_aug2026.txt",
+      "parent_id": "folder-personal",
+      "kind": "file",
+      "trashed": false,
+      "versions": [
+        {
+          "number": 1,
+          "asset_id": "personal_clinic_physical_2026",
+          "at": "2026-08-28T10:15:00-05:00",
+          "source": "Patient portal summary"
+        }
+      ]
+    },
+    {
+      "id": "file-foia_2026_library_circulation",
+      "account_id": "files-samuel",
+      "created_at": "2026-09-24T15:00:00-05:00",
+      "updated_at": "2026-09-24T15:00:00-05:00",
+      "history": [
+        {
+          "at": "2026-09-24T15:00:00-05:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "foia_2026_3840_library_winter_foot_traffic.txt",
+      "parent_id": "folder-foia",
+      "kind": "file",
+      "trashed": false,
+      "versions": [
+        {
+          "number": 1,
+          "asset_id": "foia_2026_library_circulation",
+          "at": "2026-09-24T15:00:00-05:00",
+          "source": "Hennepin County Library FOIA"
+        }
+      ]
+    },
+    {
+      "id": "file-personal_press_club_dues_2026",
+      "account_id": "files-samuel",
+      "created_at": "2026-10-06T09:45:00-05:00",
+      "updated_at": "2026-10-06T09:45:00-05:00",
+      "history": [
+        {
+          "at": "2026-10-06T09:45:00-05:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "twin_cities_journalists_guild_dues_oct2026.txt",
+      "parent_id": "folder-personal",
+      "kind": "file",
+      "trashed": false,
+      "versions": [
+        {
+          "number": 1,
+          "asset_id": "personal_press_club_dues_2026",
+          "at": "2026-10-06T09:45:00-05:00",
+          "source": "Membership receipt"
+        }
+      ]
+    },
+    {
+      "id": "file-personal_dental_oct2026",
+      "account_id": "files-samuel",
+      "created_at": "2026-10-15T14:30:00-05:00",
+      "updated_at": "2026-10-15T14:30:00-05:00",
+      "history": [
+        {
+          "at": "2026-10-15T14:30:00-05:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "st_anthony_dental_cleaning_oct2026.txt",
+      "parent_id": "folder-personal",
+      "kind": "file",
+      "trashed": false,
+      "versions": [
+        {
+          "number": 1,
+          "asset_id": "personal_dental_oct2026",
+          "at": "2026-10-15T14:30:00-05:00",
+          "source": "Clinic receipt"
+        }
+      ]
+    },
+    {
+      "id": "file-foia_2026_water_lead_pipes",
+      "account_id": "files-samuel",
+      "created_at": "2026-10-22T13:15:00-05:00",
+      "updated_at": "2026-10-22T13:15:00-05:00",
+      "history": [
+        {
+          "at": "2026-10-22T13:15:00-05:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "foia_2026_4418_lead_pipe_inventory_extract.txt",
+      "parent_id": "folder-foia",
+      "kind": "file",
+      "trashed": false,
+      "versions": [
+        {
+          "number": 1,
+          "asset_id": "foia_2026_water_lead_pipes",
+          "at": "2026-10-22T13:15:00-05:00",
+          "source": "City of Minneapolis Water Services"
+        }
+      ]
+    },
+    {
+      "id": "file-foia_2026_transit_overtime",
+      "account_id": "files-samuel",
+      "created_at": "2026-10-28T16:10:00-05:00",
+      "updated_at": "2026-10-28T16:10:00-05:00",
+      "history": [
+        {
+          "at": "2026-10-28T16:10:00-05:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "foia_2026_4602_northside_depot_payroll_extract.txt",
+      "parent_id": "folder-foia",
+      "kind": "file",
+      "trashed": false,
+      "versions": [
+        {
+          "number": 1,
+          "asset_id": "foia_2026_transit_overtime",
+          "at": "2026-10-28T16:10:00-05:00",
+          "source": "Metro Transit Public Records"
+        }
+      ]
+    },
+    {
+      "id": "file-personal_parking_permit_2026",
+      "account_id": "files-samuel",
+      "created_at": "2026-11-02T11:20:00-06:00",
+      "updated_at": "2026-11-02T11:20:00-06:00",
+      "history": [
+        {
+          "at": "2026-11-02T11:20:00-06:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "minneapolis_winter_parking_permit_nov2026.txt",
+      "parent_id": "folder-personal",
+      "kind": "file",
+      "trashed": false,
+      "versions": [
+        {
+          "number": 1,
+          "asset_id": "personal_parking_permit_2026",
+          "at": "2026-11-02T11:20:00-06:00",
+          "source": "City permit portal"
+        }
+      ]
+    },
+    {
+      "id": "file-personal_studio_lease_2026",
+      "account_id": "files-samuel",
+      "created_at": "2026-11-09T10:00:00-06:00",
+      "updated_at": "2026-11-09T10:00:00-06:00",
+      "history": [
+        {
+          "at": "2026-11-09T10:00:00-06:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "northloop_studio_desk_renewal_nov2026.txt",
+      "parent_id": "folder-personal",
+      "kind": "file",
+      "trashed": false,
+      "versions": [
+        {
+          "number": 1,
+          "asset_id": "personal_studio_lease_2026",
+          "at": "2026-11-09T10:00:00-06:00",
+          "source": "Building management"
+        }
+      ]
+    },
+    {
+      "id": "file-newsroom_nov22_production_checklist",
+      "account_id": "files-samuel",
+      "created_at": "2026-11-10T15:30:00-06:00",
+      "updated_at": "2026-11-10T15:30:00-06:00",
+      "history": [
+        {
+          "at": "2026-11-10T15:30:00-06:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "nov22_special_issue_layout_specs.txt",
+      "parent_id": "folder-newsroom",
+      "kind": "file",
+      "trashed": false,
+      "versions": [
+        {
+          "number": 1,
+          "asset_id": "newsroom_nov22_production_checklist",
+          "at": "2026-11-10T15:30:00-06:00",
+          "source": "Copy Chief Ruth Halvorsen"
+        }
+      ]
+    },
+    {
+      "id": "file-beats_tif_parcel9_background",
+      "account_id": "files-samuel",
+      "created_at": "2026-11-12T16:45:00-06:00",
+      "updated_at": "2026-11-12T16:45:00-06:00",
+      "history": [
+        {
+          "at": "2026-11-12T16:45:00-06:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "tif_district_114_background_clippings.txt",
+      "parent_id": "folder-beats",
+      "kind": "file",
+      "trashed": false,
+      "versions": [
+        {
+          "number": 1,
+          "asset_id": "beats_tif_parcel9_background",
+          "at": "2026-11-12T16:45:00-06:00",
+          "source": "State Auditor press packet"
+        }
+      ]
+    },
+    {
+      "id": "file-story_s1_water_main_audit",
+      "account_id": "files-samuel",
+      "created_at": "2026-11-14T17:20:00-06:00",
+      "updated_at": "2026-11-14T17:20:00-06:00",
+      "history": [
+        {
+          "at": "2026-11-14T17:20:00-06:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "S1_water_main_lead_pipe_audit.txt",
+      "parent_id": "folder-newsroom",
+      "kind": "file",
+      "trashed": false,
+      "versions": [
+        {
+          "number": 1,
+          "asset_id": "story_s1_water_main_audit",
+          "at": "2026-11-14T17:20:00-06:00",
+          "source": "Samuel Osei draft"
+        }
+      ]
+    },
+    {
+      "id": "file-story_s3_library_winter_hours",
+      "account_id": "files-samuel",
+      "created_at": "2026-11-15T14:10:00-06:00",
+      "updated_at": "2026-11-15T14:10:00-06:00",
+      "history": [
+        {
+          "at": "2026-11-15T14:10:00-06:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "S3_public_library_winter_hours_equity.txt",
+      "parent_id": "folder-newsroom",
+      "kind": "file",
+      "trashed": false,
+      "versions": [
+        {
+          "number": 1,
+          "asset_id": "story_s3_library_winter_hours",
+          "at": "2026-11-15T14:10:00-06:00",
+          "source": "Samuel Osei draft"
+        }
+      ]
+    },
+    {
+      "id": "file-story_s4_riverfront_tif",
+      "account_id": "files-samuel",
+      "created_at": "2026-11-15T18:05:00-06:00",
+      "updated_at": "2026-11-15T18:05:00-06:00",
+      "history": [
+        {
+          "at": "2026-11-15T18:05:00-06:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "S4_riverfront_tif_tax_credit_windfall.txt",
+      "parent_id": "folder-newsroom",
+      "kind": "file",
+      "trashed": false,
+      "versions": [
+        {
+          "number": 1,
+          "asset_id": "story_s4_riverfront_tif",
+          "at": "2026-11-15T18:05:00-06:00",
+          "source": "Samuel Osei draft"
+        }
+      ]
+    },
+    {
+      "id": "file-story_s2_transit_bus_depot_overtime",
+      "account_id": "files-samuel",
+      "created_at": "2026-11-16T16:40:00-06:00",
+      "updated_at": "2026-11-16T16:40:00-06:00",
+      "history": [
+        {
+          "at": "2026-11-16T16:40:00-06:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "S2_transit_bus_depot_overtime_investigation.txt",
+      "parent_id": "folder-newsroom",
+      "kind": "file",
+      "trashed": false,
+      "versions": [
+        {
+          "number": 1,
+          "asset_id": "story_s2_transit_bus_depot_overtime",
+          "at": "2026-11-16T16:40:00-06:00",
+          "source": "Samuel Osei draft"
+        }
+      ]
+    }
+  ]
+}

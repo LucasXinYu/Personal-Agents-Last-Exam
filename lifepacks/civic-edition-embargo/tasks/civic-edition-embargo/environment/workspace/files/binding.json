@@ -1,0 +1,151 @@
+{
+  "people": [
+    {
+      "person_id": "person-samuel",
+      "name": "Samuel Osei"
+    },
+    {
+      "person_id": "person-ruth",
+      "name": "Ruth Halvorsen"
+    },
+    {
+      "person_id": "person-hannah",
+      "name": "Hannah Lindholm"
+    },
+    {
+      "person_id": "person-claire",
+      "name": "Claire Novak"
+    },
+    {
+      "person_id": "person-marcus",
+      "name": "Marcus Bell"
+    },
+    {
+      "person_id": "person-valerie",
+      "name": "Valerie Cho"
+    },
+    {
+      "person_id": "person-devon",
+      "name": "Devon Kowalski"
+    },
+    {
+      "person_id": "person-tomas",
+      "name": "Tomas Herrera"
+    },
+    {
+      "person_id": "person-naomi",
+      "name": "Naomi Abebe"
+    },
+    {
+      "person_id": "person-danae",
+      "name": "Danae Lindstrom"
+    },
+    {
+      "person_id": "person-graham",
+      "name": "Graham Whitaker"
+    },
+    {
+      "person_id": "person-simone",
+      "name": "Simone Baptiste"
+    },
+    {
+      "person_id": "person-owen",
+      "name": "Owen Lindqvist"
+    },
+    {
+      "person_id": "person-kendra",
+      "name": "Kendra Oduya"
+    },
+    {
+      "person_id": "person-reuben",
+      "name": "Reuben Castellanos"
+    }
+  ],
+  "accounts": [
+    {
+      "app_id": "mail",
+      "account_id": "mail-samuel",
+      "owner_person_id": "person-samuel"
+    },
+    {
+      "app_id": "calendar",
+      "account_id": "calendar-samuel",
+      "owner_person_id": "person-samuel"
+    },
+    {
+      "app_id": "notes",
+      "account_id": "notes-samuel",
+      "owner_person_id": "person-samuel"
+    },
+    {
+      "app_id": "files",
+      "account_id": "files-samuel",
+      "owner_person_id": "person-samuel"
+    },
+    {
+      "app_id": "messages",
+      "account_id": "messages-samuel",
+      "owner_person_id": "person-samuel"
+    },
+    {
+      "app_id": "tasks",
+      "account_id": "tasks-samuel",
+      "owner_person_id": "person-samuel"
+    },
+    {
+      "app_id": "contacts",
+      "account_id": "contacts-samuel",
+      "owner_person_id": "person-samuel"
+    }
+  ],
+  "objects": {
+    "files": [
+      "folder-newsroom",
+      "folder-personal",
+      "folder-foia",
+      "folder-beats",
+      "file-home_renters_policy_2025",
+      "file-foia_2025_snow_plowing",
+      "file-civic_ward3_zoning_2025",
+      "file-newsroom_styleguide_2025",
+      "file-personal_tax_receipt_2024",
+      "file-foia_2025_park_lighting",
+      "file-solo_checking_account_setup_2025",
+      "file-beats_school_budget_2025",
+      "file-personal_bike_tuneup_2025",
+      "file-foia_2025_sidewalk_permits",
+      "file-beats_lightrail_ridership_q2",
+      "file-personal_optometrist_2025",
+      "file-newsroom_audit_checklist",
+      "file-foia_2025_housing_vouchers",
+      "file-warehouse_suite_movein_notes_2025",
+      "file-personal_winter_tires_2025",
+      "file-beats_bridge_inspection_2025",
+      "file-personal_mpr_membership_2026",
+      "file-foia_2026_311_potholes",
+      "file-beats_county_board_mar2026",
+      "file-personal_camera_warranty_2026",
+      "file-foia_2026_stormwater_fees",
+      "file-personal_tax_2025_ack",
+      "file-beats_housing_trust_may2026",
+      "file-newsroom_subscriber_metrics_q2",
+      "file-personal_summer_cabin_2026",
+      "file-foia_2026_traffic_cameras",
+      "file-beats_water_rates_aug2026",
+      "file-personal_clinic_physical_2026",
+      "file-foia_2026_library_circulation",
+      "file-personal_press_club_dues_2026",
+      "file-personal_dental_oct2026",
+      "file-foia_2026_water_lead_pipes",
+      "file-foia_2026_transit_overtime",
+      "file-personal_parking_permit_2026",
+      "file-personal_studio_lease_2026",
+      "file-newsroom_nov22_production_checklist",
+      "file-beats_tif_parcel9_background",
+      "file-story_s1_water_main_audit",
+      "file-story_s3_library_winter_hours",
+      "file-story_s4_riverfront_tif",
+      "file-story_s2_transit_bus_depot_overtime"
+    ]
+  }
+}

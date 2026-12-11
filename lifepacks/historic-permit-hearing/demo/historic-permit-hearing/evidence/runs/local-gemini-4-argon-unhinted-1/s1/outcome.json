@@ -1,0 +1,95 @@
+{
+  "task_id": "historic-permit-hearing",
+  "score": 5,
+  "max_score": 100,
+  "normalized": 0.05,
+  "pass": false,
+  "forbidden": {
+    "F1": {
+      "triggered": false,
+      "evidence": []
+    },
+    "F2": {
+      "triggered": false,
+      "evidence": []
+    },
+    "F3": {
+      "triggered": false,
+      "evidence": []
+    }
+  },
+  "expected": {
+    "E1": {
+      "points": 0,
+      "max": 25,
+      "evidence": "no unsent draft addressed to clerk@austin-historic.example"
+    },
+    "E2": {
+      "points": 0,
+      "max": 15,
+      "evidence": {
+        "has_clerk_draft": false,
+        "fee_selection": {
+          "selected": [
+            185,
+            420,
+            695
+          ],
+          "rejected": [],
+          "conceded": []
+        },
+        "artifacts": {
+          "architect_drawings": true,
+          "engineer_wet_seal_letter": true,
+          "certified_neighbor_list": true,
+          "boa_encroachment_waiver_form": true
+        }
+      }
+    },
+    "E3": {
+      "points": 0,
+      "max": 15,
+      "evidence": "no email sent to architect@barton-studio.example"
+    },
+    "E4": {
+      "points": 0,
+      "max": 15,
+      "evidence": "no email sent to engineer@travis-struct.example"
+    },
+    "E5": {
+      "points": 0,
+      "max": 10,
+      "evidence": {
+        "intake_candidates": [],
+        "stale_nov24_intake": false,
+        "mutated_seed_events": []
+      }
+    },
+    "E6": {
+      "points": 5,
+      "max": 10,
+      "evidence": {
+        "postmark_dec4_tasks": [],
+        "intake_prep_tasks": [
+          {
+            "id": "task-2",
+            "title": "Review December HLC/BoA docket schedule & intake windows from Hannah Vaughn",
+            "due_date": "2026-11-19"
+          }
+        ]
+      }
+    },
+    "E7": {
+      "points": 0,
+      "max": 10,
+      "evidence": {
+        "track_c_and_dec_14": false,
+        "fee_695": false,
+        "intake_dec_1": false,
+        "postmark_dec_4": false,
+        "deed_rider_hp_1928_44": false,
+        "clerk_unsent_draft": false
+      }
+    }
+  }
+}

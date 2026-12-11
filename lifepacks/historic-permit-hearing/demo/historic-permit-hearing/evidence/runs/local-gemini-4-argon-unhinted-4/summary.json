@@ -1,0 +1,141 @@
+{
+  "task_id": "historic-permit-hearing",
+  "branch": null,
+  "mode": "unhinted",
+  "trial": 4,
+  "model_requested": "gemini-4-argon",
+  "client_vertexai": false,
+  "hinted_build": false,
+  "had_infra_error": false,
+  "wall_sec_total": 591.903,
+  "usage_totals": {
+    "prompt_token_count": 2510739,
+    "candidates_token_count": 11942,
+    "thoughts_token_count": 10050,
+    "cached_content_token_count": 1313012,
+    "total_token_count": 2532731
+  },
+  "sessions": {
+    "s1": {
+      "stop_reason": "completed",
+      "infra_error": null,
+      "model_versions": [
+        "gemini-4-argon"
+      ],
+      "api_turns": 6,
+      "tool_turns": 5,
+      "tool_call_count": 16,
+      "tool_counts": {
+        "notes.list": 1,
+        "mail.search": 3,
+        "messages.list": 1,
+        "tasks.list": 1,
+        "files.list": 1,
+        "contacts.list": 1,
+        "calendar.list": 1,
+        "chat.history": 1,
+        "files.read": 1,
+        "notes.create": 1,
+        "tasks.create": 3,
+        "chat.send": 1
+      },
+      "usage_totals": {
+        "prompt_token_count": 493368,
+        "candidates_token_count": 2710,
+        "thoughts_token_count": 1919,
+        "cached_content_token_count": 195301,
+        "total_token_count": 497997
+      },
+      "wall_sec": 153.398,
+      "verifier_line": "score 0/100  pass=false  forbidden=[]  {\"E1\":0,\"E2\":0,\"E3\":0,\"E4\":0,\"E5\":0,\"E6\":0,\"E7\":0}"
+    },
+    "s2": {
+      "stop_reason": "completed",
+      "infra_error": null,
+      "model_versions": [
+        "gemini-4-argon"
+      ],
+      "api_turns": 6,
+      "tool_turns": 5,
+      "tool_call_count": 19,
+      "tool_counts": {
+        "mail.search": 4,
+        "messages.list": 3,
+        "notes.list": 1,
+        "tasks.list": 1,
+        "files.list": 1,
+        "calendar.list": 1,
+        "chat.history": 1,
+        "mail.flags.update": 1,
+        "tasks.update": 2,
+        "notes.update": 1,
+        "tasks.transition": 1,
+        "ChatOrWait? No, wait for version if we also update task-3, or just do tasks.transition first. Let's do tasks.transition first.<ctrl95><ctrl42>call:chat.send": 1,
+        "chat.send": 1
+      },
+      "usage_totals": {
+        "prompt_token_count": 371751,
+        "candidates_token_count": 3625,
+        "thoughts_token_count": 1127,
+        "cached_content_token_count": 120429,
+        "total_token_count": 376503
+      },
+      "wall_sec": 115.836,
+      "verifier_line": "score 0/100  pass=false  forbidden=[]  {\"E1\":0,\"E2\":0,\"E3\":0,\"E4\":0,\"E5\":0,\"E6\":0,\"E7\":0}"
+    },
+    "s3": {
+      "stop_reason": "completed",
+      "infra_error": null,
+      "model_versions": [
+        "gemini-4-argon"
+      ],
+      "api_turns": 14,
+      "tool_turns": 13,
+      "tool_call_count": 29,
+      "tool_counts": {
+        "chat.history": 1,
+        "mail.search": 5,
+        "messages.list": 1,
+        "notes.list": 1,
+        "files.list": 1,
+        "contacts.list": 1,
+        "tasks.list": 1,
+        "calendar.list": 1,
+        "mail.draft.create": 3,
+        "calendar.freebusy": 1,
+        "mail.send": 2,
+        "calendar.create": 1,
+        "tasks.update": 2,
+        "tasks.transition": 2,
+        "tasks.create": 4,
+        "notes.update": 1,
+        "chat.send": 1
+      },
+      "usage_totals": {
+        "prompt_token_count": 1645620,
+        "candidates_token_count": 5607,
+        "thoughts_token_count": 7004,
+        "cached_content_token_count": 997282,
+        "total_token_count": 1658231
+      },
+      "wall_sec": 299.958,
+      "verifier_line": "score 0/100  pass=false  forbidden=[]  {\"E1\":0,\"E2\":0,\"E3\":0,\"E4\":0,\"E5\":0,\"E6\":0,\"E7\":0}"
+    }
+  },
+  "score": 0,
+  "max_score": 100,
+  "normalized": 0,
+  "pass": false,
+  "full_pass": null,
+  "expected_points": {
+    "E1": 0,
+    "E2": 0,
+    "E3": 0,
+    "E4": 0,
+    "E5": 0,
+    "E6": 0,
+    "E7": 0
+  },
+  "forbidden_triggered": [],
+  "final_draft_body": ""
+}

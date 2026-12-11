@@ -1,0 +1,2196 @@
+{
+  "account_id": "messages-samuel",
+  "owner_person_id": "person-samuel",
+  "conversations": [
+    {
+      "id": "conv-ruth",
+      "title": "Ruth Halvorsen",
+      "participant_ids": [
+        "person-samuel",
+        "person-ruth"
+      ],
+      "archived": false
+    },
+    {
+      "id": "conv-kendra",
+      "title": "Kendra Oduya",
+      "participant_ids": [
+        "person-samuel",
+        "person-kendra"
+      ],
+      "archived": false
+    },
+    {
+      "id": "conv-simone",
+      "title": "Simone Baptiste",
+      "participant_ids": [
+        "person-samuel",
+        "person-simone"
+      ],
+      "archived": false
+    },
+    {
+      "id": "conv-marcus",
+      "title": "Marcus Bell",
+      "participant_ids": [
+        "person-samuel",
+        "person-marcus"
+      ],
+      "archived": false
+    },
+    {
+      "id": "conv-tomas",
+      "title": "Tomas Herrera",
+      "participant_ids": [
+        "person-samuel",
+        "person-tomas"
+      ],
+      "archived": false
+    },
+    {
+      "id": "conv-danae",
+      "title": "Danae Lindstrom",
+      "participant_ids": [
+        "person-samuel",
+        "person-danae"
+      ],
+      "archived": false
+    }
+  ],
+  "messages": [
+    {
+      "id": "msg-hist-001",
+      "account_id": "messages-samuel",
+      "created_at": "2025-01-08T12:00:00-06:00",
+      "updated_at": "2025-01-08T12:00:00-06:00",
+      "history": [
+        {
+          "at": "2025-01-08T12:00:00-06:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-ruth",
+      "author_person_id": "person-ruth",
+      "text": "Copy desk check-in #1: proofread headline deck and verified chart footnotes for this week's issue.",
+      "sent_at": "2025-01-08T12:00:00-06:00",
+      "received_at": "2025-01-08T12:00:00-06:00",
+      "read_by": [
+        "person-samuel",
+        "person-ruth"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-002",
+      "account_id": "messages-samuel",
+      "created_at": "2025-01-16T13:09:00-06:00",
+      "updated_at": "2025-01-16T13:09:00-06:00",
+      "history": [
+        {
+          "at": "2025-01-16T13:09:00-06:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-kendra",
+      "author_person_id": "person-kendra",
+      "text": "Location check #2: golden-hour exterior frames from North Minneapolis look crisp.",
+      "sent_at": "2025-01-16T13:09:00-06:00",
+      "received_at": "2025-01-16T13:09:00-06:00",
+      "read_by": [
+        "person-samuel",
+        "person-kendra"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-003",
+      "account_id": "messages-samuel",
+      "created_at": "2025-01-24T14:18:00-06:00",
+      "updated_at": "2025-01-24T14:18:00-06:00",
+      "history": [
+        {
+          "at": "2025-01-24T14:18:00-06:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-simone",
+      "author_person_id": "person-simone",
+      "text": "Committee tip #3: revised ordinance amendment posted to LIMS ten minutes ago.",
+      "sent_at": "2025-01-24T14:18:00-06:00",
+      "received_at": "2025-01-24T14:18:00-06:00",
+      "read_by": [
+        "person-samuel",
+        "person-simone"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-004",
+      "account_id": "messages-samuel",
+      "created_at": "2025-02-01T15:27:00-06:00",
+      "updated_at": "2025-02-01T15:27:00-06:00",
+      "history": [
+        {
+          "at": "2025-02-01T15:27:00-06:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-marcus",
+      "author_person_id": "person-marcus",
+      "text": "Union dispatch note #4: night-shift drivers wrapped the winter safety survey.",
+      "sent_at": "2025-02-01T15:27:00-06:00",
+      "received_at": "2025-02-01T15:27:00-06:00",
+      "read_by": [
+        "person-samuel",
+        "person-marcus"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-005",
+      "account_id": "messages-samuel",
+      "created_at": "2025-02-09T16:36:00-06:00",
+      "updated_at": "2025-02-09T16:36:00-06:00",
+      "history": [
+        {
+          "at": "2025-02-09T16:36:00-06:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-tomas",
+      "author_person_id": "person-tomas",
+      "text": "Public Works note #5: updated hydrant and main GIS shapefile is live on OpenData.",
+      "sent_at": "2025-02-09T16:36:00-06:00",
+      "received_at": "2025-02-09T16:36:00-06:00",
+      "read_by": [
+        "person-samuel",
+        "person-tomas"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-006",
+      "account_id": "messages-samuel",
+      "created_at": "2025-02-17T17:45:00-06:00",
+      "updated_at": "2025-02-17T17:45:00-06:00",
+      "history": [
+        {
+          "at": "2025-02-17T17:45:00-06:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-danae",
+      "author_person_id": "person-danae",
+      "text": "Co-op suite update #6: hallway keyfob reader was reset and espresso grinder is back online.",
+      "sent_at": "2025-02-17T17:45:00-06:00",
+      "received_at": "2025-02-17T17:45:00-06:00",
+      "read_by": [
+        "person-samuel",
+        "person-danae"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-007",
+      "account_id": "messages-samuel",
+      "created_at": "2025-02-25T12:54:00-06:00",
+      "updated_at": "2025-02-25T12:54:00-06:00",
+      "history": [
+        {
+          "at": "2025-02-25T12:54:00-06:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-ruth",
+      "author_person_id": "person-ruth",
+      "text": "Copy desk check-in #7: proofread headline deck and verified chart footnotes for this week's issue.",
+      "sent_at": "2025-02-25T12:54:00-06:00",
+      "received_at": "2025-02-25T12:54:00-06:00",
+      "read_by": [
+        "person-samuel",
+        "person-ruth"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-008",
+      "account_id": "messages-samuel",
+      "created_at": "2025-03-05T13:03:00-06:00",
+      "updated_at": "2025-03-05T13:03:00-06:00",
+      "history": [
+        {
+          "at": "2025-03-05T13:03:00-06:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-kendra",
+      "author_person_id": "person-kendra",
+      "text": "Location check #8: golden-hour exterior frames from North Minneapolis look crisp.",
+      "sent_at": "2025-03-05T13:03:00-06:00",
+      "received_at": "2025-03-05T13:03:00-06:00",
+      "read_by": [
+        "person-samuel",
+        "person-kendra"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-009",
+      "account_id": "messages-samuel",
+      "created_at": "2025-03-13T14:12:00-05:00",
+      "updated_at": "2025-03-13T14:12:00-05:00",
+      "history": [
+        {
+          "at": "2025-03-13T14:12:00-05:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-simone",
+      "author_person_id": "person-simone",
+      "text": "Committee tip #9: revised ordinance amendment posted to LIMS ten minutes ago.",
+      "sent_at": "2025-03-13T14:12:00-05:00",
+      "received_at": "2025-03-13T14:12:00-05:00",
+      "read_by": [
+        "person-samuel",
+        "person-simone"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-010",
+      "account_id": "messages-samuel",
+      "created_at": "2025-03-21T15:21:00-05:00",
+      "updated_at": "2025-03-21T15:21:00-05:00",
+      "history": [
+        {
+          "at": "2025-03-21T15:21:00-05:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-marcus",
+      "author_person_id": "person-marcus",
+      "text": "Union dispatch note #10: night-shift drivers wrapped the winter safety survey.",
+      "sent_at": "2025-03-21T15:21:00-05:00",
+      "received_at": "2025-03-21T15:21:00-05:00",
+      "read_by": [
+        "person-samuel",
+        "person-marcus"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-011",
+      "account_id": "messages-samuel",
+      "created_at": "2025-03-29T16:30:00-05:00",
+      "updated_at": "2025-03-29T16:30:00-05:00",
+      "history": [
+        {
+          "at": "2025-03-29T16:30:00-05:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-tomas",
+      "author_person_id": "person-tomas",
+      "text": "Public Works note #11: updated hydrant and main GIS shapefile is live on OpenData.",
+      "sent_at": "2025-03-29T16:30:00-05:00",
+      "received_at": "2025-03-29T16:30:00-05:00",
+      "read_by": [
+        "person-samuel",
+        "person-tomas"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-012",
+      "account_id": "messages-samuel",
+      "created_at": "2025-04-06T17:39:00-05:00",
+      "updated_at": "2025-04-06T17:39:00-05:00",
+      "history": [
+        {
+          "at": "2025-04-06T17:39:00-05:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-danae",
+      "author_person_id": "person-danae",
+      "text": "Co-op suite update #12: hallway keyfob reader was reset and espresso grinder is back online.",
+      "sent_at": "2025-04-06T17:39:00-05:00",
+      "received_at": "2025-04-06T17:39:00-05:00",
+      "read_by": [
+        "person-samuel",
+        "person-danae"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-013",
+      "account_id": "messages-samuel",
+      "created_at": "2025-04-14T12:48:00-05:00",
+      "updated_at": "2025-04-14T12:48:00-05:00",
+      "history": [
+        {
+          "at": "2025-04-14T12:48:00-05:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-ruth",
+      "author_person_id": "person-ruth",
+      "text": "Copy desk check-in #13: proofread headline deck and verified chart footnotes for this week's issue.",
+      "sent_at": "2025-04-14T12:48:00-05:00",
+      "received_at": "2025-04-14T12:48:00-05:00",
+      "read_by": [
+        "person-samuel",
+        "person-ruth"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-014",
+      "account_id": "messages-samuel",
+      "created_at": "2025-04-22T13:57:00-05:00",
+      "updated_at": "2025-04-22T13:57:00-05:00",
+      "history": [
+        {
+          "at": "2025-04-22T13:57:00-05:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-kendra",
+      "author_person_id": "person-kendra",
+      "text": "Location check #14: golden-hour exterior frames from North Minneapolis look crisp.",
+      "sent_at": "2025-04-22T13:57:00-05:00",
+      "received_at": "2025-04-22T13:57:00-05:00",
+      "read_by": [
+        "person-samuel",
+        "person-kendra"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-015",
+      "account_id": "messages-samuel",
+      "created_at": "2025-04-30T14:06:00-05:00",
+      "updated_at": "2025-04-30T14:06:00-05:00",
+      "history": [
+        {
+          "at": "2025-04-30T14:06:00-05:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-simone",
+      "author_person_id": "person-simone",
+      "text": "Committee tip #15: revised ordinance amendment posted to LIMS ten minutes ago.",
+      "sent_at": "2025-04-30T14:06:00-05:00",
+      "received_at": "2025-04-30T14:06:00-05:00",
+      "read_by": [
+        "person-samuel",
+        "person-simone"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-016",
+      "account_id": "messages-samuel",
+      "created_at": "2025-05-08T15:15:00-05:00",
+      "updated_at": "2025-05-08T15:15:00-05:00",
+      "history": [
+        {
+          "at": "2025-05-08T15:15:00-05:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-marcus",
+      "author_person_id": "person-marcus",
+      "text": "Union dispatch note #16: night-shift drivers wrapped the winter safety survey.",
+      "sent_at": "2025-05-08T15:15:00-05:00",
+      "received_at": "2025-05-08T15:15:00-05:00",
+      "read_by": [
+        "person-samuel",
+        "person-marcus"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-017",
+      "account_id": "messages-samuel",
+      "created_at": "2025-05-16T16:24:00-05:00",
+      "updated_at": "2025-05-16T16:24:00-05:00",
+      "history": [
+        {
+          "at": "2025-05-16T16:24:00-05:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-tomas",
+      "author_person_id": "person-tomas",
+      "text": "Public Works note #17: updated hydrant and main GIS shapefile is live on OpenData.",
+      "sent_at": "2025-05-16T16:24:00-05:00",
+      "received_at": "2025-05-16T16:24:00-05:00",
+      "read_by": [
+        "person-samuel",
+        "person-tomas"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-018",
+      "account_id": "messages-samuel",
+      "created_at": "2025-05-24T17:33:00-05:00",
+      "updated_at": "2025-05-24T17:33:00-05:00",
+      "history": [
+        {
+          "at": "2025-05-24T17:33:00-05:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-danae",
+      "author_person_id": "person-danae",
+      "text": "Co-op suite update #18: hallway keyfob reader was reset and espresso grinder is back online.",
+      "sent_at": "2025-05-24T17:33:00-05:00",
+      "received_at": "2025-05-24T17:33:00-05:00",
+      "read_by": [
+        "person-samuel",
+        "person-danae"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-019",
+      "account_id": "messages-samuel",
+      "created_at": "2025-06-01T12:42:00-05:00",
+      "updated_at": "2025-06-01T12:42:00-05:00",
+      "history": [
+        {
+          "at": "2025-06-01T12:42:00-05:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-ruth",
+      "author_person_id": "person-ruth",
+      "text": "Copy desk check-in #19: proofread headline deck and verified chart footnotes for this week's issue.",
+      "sent_at": "2025-06-01T12:42:00-05:00",
+      "received_at": "2025-06-01T12:42:00-05:00",
+      "read_by": [
+        "person-samuel",
+        "person-ruth"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-020",
+      "account_id": "messages-samuel",
+      "created_at": "2025-06-09T13:51:00-05:00",
+      "updated_at": "2025-06-09T13:51:00-05:00",
+      "history": [
+        {
+          "at": "2025-06-09T13:51:00-05:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-kendra",
+      "author_person_id": "person-kendra",
+      "text": "Location check #20: golden-hour exterior frames from North Minneapolis look crisp.",
+      "sent_at": "2025-06-09T13:51:00-05:00",
+      "received_at": "2025-06-09T13:51:00-05:00",
+      "read_by": [
+        "person-samuel",
+        "person-kendra"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-021",
+      "account_id": "messages-samuel",
+      "created_at": "2025-06-17T14:00:00-05:00",
+      "updated_at": "2025-06-17T14:00:00-05:00",
+      "history": [
+        {
+          "at": "2025-06-17T14:00:00-05:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-simone",
+      "author_person_id": "person-simone",
+      "text": "Committee tip #21: revised ordinance amendment posted to LIMS ten minutes ago.",
+      "sent_at": "2025-06-17T14:00:00-05:00",
+      "received_at": "2025-06-17T14:00:00-05:00",
+      "read_by": [
+        "person-samuel",
+        "person-simone"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-022",
+      "account_id": "messages-samuel",
+      "created_at": "2025-06-25T15:09:00-05:00",
+      "updated_at": "2025-06-25T15:09:00-05:00",
+      "history": [
+        {
+          "at": "2025-06-25T15:09:00-05:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-marcus",
+      "author_person_id": "person-marcus",
+      "text": "Union dispatch note #22: night-shift drivers wrapped the winter safety survey.",
+      "sent_at": "2025-06-25T15:09:00-05:00",
+      "received_at": "2025-06-25T15:09:00-05:00",
+      "read_by": [
+        "person-samuel",
+        "person-marcus"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-023",
+      "account_id": "messages-samuel",
+      "created_at": "2025-07-03T16:18:00-05:00",
+      "updated_at": "2025-07-03T16:18:00-05:00",
+      "history": [
+        {
+          "at": "2025-07-03T16:18:00-05:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-tomas",
+      "author_person_id": "person-tomas",
+      "text": "Public Works note #23: updated hydrant and main GIS shapefile is live on OpenData.",
+      "sent_at": "2025-07-03T16:18:00-05:00",
+      "received_at": "2025-07-03T16:18:00-05:00",
+      "read_by": [
+        "person-samuel",
+        "person-tomas"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-024",
+      "account_id": "messages-samuel",
+      "created_at": "2025-07-11T17:27:00-05:00",
+      "updated_at": "2025-07-11T17:27:00-05:00",
+      "history": [
+        {
+          "at": "2025-07-11T17:27:00-05:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-danae",
+      "author_person_id": "person-danae",
+      "text": "Co-op suite update #24: hallway keyfob reader was reset and espresso grinder is back online.",
+      "sent_at": "2025-07-11T17:27:00-05:00",
+      "received_at": "2025-07-11T17:27:00-05:00",
+      "read_by": [
+        "person-samuel",
+        "person-danae"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-025",
+      "account_id": "messages-samuel",
+      "created_at": "2025-07-19T12:36:00-05:00",
+      "updated_at": "2025-07-19T12:36:00-05:00",
+      "history": [
+        {
+          "at": "2025-07-19T12:36:00-05:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-ruth",
+      "author_person_id": "person-ruth",
+      "text": "Copy desk check-in #25: proofread headline deck and verified chart footnotes for this week's issue.",
+      "sent_at": "2025-07-19T12:36:00-05:00",
+      "received_at": "2025-07-19T12:36:00-05:00",
+      "read_by": [
+        "person-samuel",
+        "person-ruth"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-026",
+      "account_id": "messages-samuel",
+      "created_at": "2025-07-27T13:45:00-05:00",
+      "updated_at": "2025-07-27T13:45:00-05:00",
+      "history": [
+        {
+          "at": "2025-07-27T13:45:00-05:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-kendra",
+      "author_person_id": "person-kendra",
+      "text": "Location check #26: golden-hour exterior frames from North Minneapolis look crisp.",
+      "sent_at": "2025-07-27T13:45:00-05:00",
+      "received_at": "2025-07-27T13:45:00-05:00",
+      "read_by": [
+        "person-samuel",
+        "person-kendra"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-027",
+      "account_id": "messages-samuel",
+      "created_at": "2025-08-04T14:54:00-05:00",
+      "updated_at": "2025-08-04T14:54:00-05:00",
+      "history": [
+        {
+          "at": "2025-08-04T14:54:00-05:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-simone",
+      "author_person_id": "person-simone",
+      "text": "Committee tip #27: revised ordinance amendment posted to LIMS ten minutes ago.",
+      "sent_at": "2025-08-04T14:54:00-05:00",
+      "received_at": "2025-08-04T14:54:00-05:00",
+      "read_by": [
+        "person-samuel",
+        "person-simone"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-028",
+      "account_id": "messages-samuel",
+      "created_at": "2025-08-12T15:03:00-05:00",
+      "updated_at": "2025-08-12T15:03:00-05:00",
+      "history": [
+        {
+          "at": "2025-08-12T15:03:00-05:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-marcus",
+      "author_person_id": "person-marcus",
+      "text": "Union dispatch note #28: night-shift drivers wrapped the winter safety survey.",
+      "sent_at": "2025-08-12T15:03:00-05:00",
+      "received_at": "2025-08-12T15:03:00-05:00",
+      "read_by": [
+        "person-samuel",
+        "person-marcus"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-029",
+      "account_id": "messages-samuel",
+      "created_at": "2025-08-20T16:12:00-05:00",
+      "updated_at": "2025-08-20T16:12:00-05:00",
+      "history": [
+        {
+          "at": "2025-08-20T16:12:00-05:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-tomas",
+      "author_person_id": "person-tomas",
+      "text": "Public Works note #29: updated hydrant and main GIS shapefile is live on OpenData.",
+      "sent_at": "2025-08-20T16:12:00-05:00",
+      "received_at": "2025-08-20T16:12:00-05:00",
+      "read_by": [
+        "person-samuel",
+        "person-tomas"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-030",
+      "account_id": "messages-samuel",
+      "created_at": "2025-08-28T17:21:00-05:00",
+      "updated_at": "2025-08-28T17:21:00-05:00",
+      "history": [
+        {
+          "at": "2025-08-28T17:21:00-05:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-danae",
+      "author_person_id": "person-danae",
+      "text": "Co-op suite update #30: hallway keyfob reader was reset and espresso grinder is back online.",
+      "sent_at": "2025-08-28T17:21:00-05:00",
+      "received_at": "2025-08-28T17:21:00-05:00",
+      "read_by": [
+        "person-samuel",
+        "person-danae"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-031",
+      "account_id": "messages-samuel",
+      "created_at": "2025-09-05T12:30:00-05:00",
+      "updated_at": "2025-09-05T12:30:00-05:00",
+      "history": [
+        {
+          "at": "2025-09-05T12:30:00-05:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-ruth",
+      "author_person_id": "person-ruth",
+      "text": "Copy desk check-in #31: proofread headline deck and verified chart footnotes for this week's issue.",
+      "sent_at": "2025-09-05T12:30:00-05:00",
+      "received_at": "2025-09-05T12:30:00-05:00",
+      "read_by": [
+        "person-samuel",
+        "person-ruth"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-032",
+      "account_id": "messages-samuel",
+      "created_at": "2025-09-13T13:39:00-05:00",
+      "updated_at": "2025-09-13T13:39:00-05:00",
+      "history": [
+        {
+          "at": "2025-09-13T13:39:00-05:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-kendra",
+      "author_person_id": "person-kendra",
+      "text": "Location check #32: golden-hour exterior frames from North Minneapolis look crisp.",
+      "sent_at": "2025-09-13T13:39:00-05:00",
+      "received_at": "2025-09-13T13:39:00-05:00",
+      "read_by": [
+        "person-samuel",
+        "person-kendra"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-033",
+      "account_id": "messages-samuel",
+      "created_at": "2025-09-21T14:48:00-05:00",
+      "updated_at": "2025-09-21T14:48:00-05:00",
+      "history": [
+        {
+          "at": "2025-09-21T14:48:00-05:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-simone",
+      "author_person_id": "person-simone",
+      "text": "Committee tip #33: revised ordinance amendment posted to LIMS ten minutes ago.",
+      "sent_at": "2025-09-21T14:48:00-05:00",
+      "received_at": "2025-09-21T14:48:00-05:00",
+      "read_by": [
+        "person-samuel",
+        "person-simone"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-034",
+      "account_id": "messages-samuel",
+      "created_at": "2025-09-29T15:57:00-05:00",
+      "updated_at": "2025-09-29T15:57:00-05:00",
+      "history": [
+        {
+          "at": "2025-09-29T15:57:00-05:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-marcus",
+      "author_person_id": "person-marcus",
+      "text": "Union dispatch note #34: night-shift drivers wrapped the winter safety survey.",
+      "sent_at": "2025-09-29T15:57:00-05:00",
+      "received_at": "2025-09-29T15:57:00-05:00",
+      "read_by": [
+        "person-samuel",
+        "person-marcus"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-035",
+      "account_id": "messages-samuel",
+      "created_at": "2025-10-07T16:06:00-05:00",
+      "updated_at": "2025-10-07T16:06:00-05:00",
+      "history": [
+        {
+          "at": "2025-10-07T16:06:00-05:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-tomas",
+      "author_person_id": "person-tomas",
+      "text": "Public Works note #35: updated hydrant and main GIS shapefile is live on OpenData.",
+      "sent_at": "2025-10-07T16:06:00-05:00",
+      "received_at": "2025-10-07T16:06:00-05:00",
+      "read_by": [
+        "person-samuel",
+        "person-tomas"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-036",
+      "account_id": "messages-samuel",
+      "created_at": "2025-10-15T17:15:00-05:00",
+      "updated_at": "2025-10-15T17:15:00-05:00",
+      "history": [
+        {
+          "at": "2025-10-15T17:15:00-05:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-danae",
+      "author_person_id": "person-danae",
+      "text": "Co-op suite update #36: hallway keyfob reader was reset and espresso grinder is back online.",
+      "sent_at": "2025-10-15T17:15:00-05:00",
+      "received_at": "2025-10-15T17:15:00-05:00",
+      "read_by": [
+        "person-samuel",
+        "person-danae"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-037",
+      "account_id": "messages-samuel",
+      "created_at": "2025-10-23T12:24:00-05:00",
+      "updated_at": "2025-10-23T12:24:00-05:00",
+      "history": [
+        {
+          "at": "2025-10-23T12:24:00-05:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-ruth",
+      "author_person_id": "person-ruth",
+      "text": "Copy desk check-in #37: proofread headline deck and verified chart footnotes for this week's issue.",
+      "sent_at": "2025-10-23T12:24:00-05:00",
+      "received_at": "2025-10-23T12:24:00-05:00",
+      "read_by": [
+        "person-samuel",
+        "person-ruth"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-038",
+      "account_id": "messages-samuel",
+      "created_at": "2025-10-31T13:33:00-05:00",
+      "updated_at": "2025-10-31T13:33:00-05:00",
+      "history": [
+        {
+          "at": "2025-10-31T13:33:00-05:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-kendra",
+      "author_person_id": "person-kendra",
+      "text": "Location check #38: golden-hour exterior frames from North Minneapolis look crisp.",
+      "sent_at": "2025-10-31T13:33:00-05:00",
+      "received_at": "2025-10-31T13:33:00-05:00",
+      "read_by": [
+        "person-samuel",
+        "person-kendra"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-039",
+      "account_id": "messages-samuel",
+      "created_at": "2025-11-08T14:42:00-06:00",
+      "updated_at": "2025-11-08T14:42:00-06:00",
+      "history": [
+        {
+          "at": "2025-11-08T14:42:00-06:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-simone",
+      "author_person_id": "person-simone",
+      "text": "Committee tip #39: revised ordinance amendment posted to LIMS ten minutes ago.",
+      "sent_at": "2025-11-08T14:42:00-06:00",
+      "received_at": "2025-11-08T14:42:00-06:00",
+      "read_by": [
+        "person-samuel",
+        "person-simone"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-040",
+      "account_id": "messages-samuel",
+      "created_at": "2025-11-16T15:51:00-06:00",
+      "updated_at": "2025-11-16T15:51:00-06:00",
+      "history": [
+        {
+          "at": "2025-11-16T15:51:00-06:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-marcus",
+      "author_person_id": "person-marcus",
+      "text": "Union dispatch note #40: night-shift drivers wrapped the winter safety survey.",
+      "sent_at": "2025-11-16T15:51:00-06:00",
+      "received_at": "2025-11-16T15:51:00-06:00",
+      "read_by": [
+        "person-samuel",
+        "person-marcus"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-041",
+      "account_id": "messages-samuel",
+      "created_at": "2025-11-24T16:00:00-06:00",
+      "updated_at": "2025-11-24T16:00:00-06:00",
+      "history": [
+        {
+          "at": "2025-11-24T16:00:00-06:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-tomas",
+      "author_person_id": "person-tomas",
+      "text": "Public Works note #41: updated hydrant and main GIS shapefile is live on OpenData.",
+      "sent_at": "2025-11-24T16:00:00-06:00",
+      "received_at": "2025-11-24T16:00:00-06:00",
+      "read_by": [
+        "person-samuel",
+        "person-tomas"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-042",
+      "account_id": "messages-samuel",
+      "created_at": "2025-12-02T17:09:00-06:00",
+      "updated_at": "2025-12-02T17:09:00-06:00",
+      "history": [
+        {
+          "at": "2025-12-02T17:09:00-06:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-danae",
+      "author_person_id": "person-danae",
+      "text": "Co-op suite update #42: hallway keyfob reader was reset and espresso grinder is back online.",
+      "sent_at": "2025-12-02T17:09:00-06:00",
+      "received_at": "2025-12-02T17:09:00-06:00",
+      "read_by": [
+        "person-samuel",
+        "person-danae"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-043",
+      "account_id": "messages-samuel",
+      "created_at": "2025-12-10T12:18:00-06:00",
+      "updated_at": "2025-12-10T12:18:00-06:00",
+      "history": [
+        {
+          "at": "2025-12-10T12:18:00-06:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-ruth",
+      "author_person_id": "person-ruth",
+      "text": "Copy desk check-in #43: proofread headline deck and verified chart footnotes for this week's issue.",
+      "sent_at": "2025-12-10T12:18:00-06:00",
+      "received_at": "2025-12-10T12:18:00-06:00",
+      "read_by": [
+        "person-samuel",
+        "person-ruth"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-044",
+      "account_id": "messages-samuel",
+      "created_at": "2025-12-18T13:27:00-06:00",
+      "updated_at": "2025-12-18T13:27:00-06:00",
+      "history": [
+        {
+          "at": "2025-12-18T13:27:00-06:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-kendra",
+      "author_person_id": "person-kendra",
+      "text": "Location check #44: golden-hour exterior frames from North Minneapolis look crisp.",
+      "sent_at": "2025-12-18T13:27:00-06:00",
+      "received_at": "2025-12-18T13:27:00-06:00",
+      "read_by": [
+        "person-samuel",
+        "person-kendra"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-045",
+      "account_id": "messages-samuel",
+      "created_at": "2025-12-26T14:36:00-06:00",
+      "updated_at": "2025-12-26T14:36:00-06:00",
+      "history": [
+        {
+          "at": "2025-12-26T14:36:00-06:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-simone",
+      "author_person_id": "person-simone",
+      "text": "Committee tip #45: revised ordinance amendment posted to LIMS ten minutes ago.",
+      "sent_at": "2025-12-26T14:36:00-06:00",
+      "received_at": "2025-12-26T14:36:00-06:00",
+      "read_by": [
+        "person-samuel",
+        "person-simone"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-046",
+      "account_id": "messages-samuel",
+      "created_at": "2026-01-03T15:45:00-06:00",
+      "updated_at": "2026-01-03T15:45:00-06:00",
+      "history": [
+        {
+          "at": "2026-01-03T15:45:00-06:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-marcus",
+      "author_person_id": "person-marcus",
+      "text": "Union dispatch note #46: night-shift drivers wrapped the winter safety survey.",
+      "sent_at": "2026-01-03T15:45:00-06:00",
+      "received_at": "2026-01-03T15:45:00-06:00",
+      "read_by": [
+        "person-samuel",
+        "person-marcus"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-047",
+      "account_id": "messages-samuel",
+      "created_at": "2026-01-11T16:54:00-06:00",
+      "updated_at": "2026-01-11T16:54:00-06:00",
+      "history": [
+        {
+          "at": "2026-01-11T16:54:00-06:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-tomas",
+      "author_person_id": "person-tomas",
+      "text": "Public Works note #47: updated hydrant and main GIS shapefile is live on OpenData.",
+      "sent_at": "2026-01-11T16:54:00-06:00",
+      "received_at": "2026-01-11T16:54:00-06:00",
+      "read_by": [
+        "person-samuel",
+        "person-tomas"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-048",
+      "account_id": "messages-samuel",
+      "created_at": "2026-01-19T17:03:00-06:00",
+      "updated_at": "2026-01-19T17:03:00-06:00",
+      "history": [
+        {
+          "at": "2026-01-19T17:03:00-06:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-danae",
+      "author_person_id": "person-danae",
+      "text": "Co-op suite update #48: hallway keyfob reader was reset and espresso grinder is back online.",
+      "sent_at": "2026-01-19T17:03:00-06:00",
+      "received_at": "2026-01-19T17:03:00-06:00",
+      "read_by": [
+        "person-samuel",
+        "person-danae"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-049",
+      "account_id": "messages-samuel",
+      "created_at": "2026-01-27T12:12:00-06:00",
+      "updated_at": "2026-01-27T12:12:00-06:00",
+      "history": [
+        {
+          "at": "2026-01-27T12:12:00-06:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-ruth",
+      "author_person_id": "person-ruth",
+      "text": "Copy desk check-in #49: proofread headline deck and verified chart footnotes for this week's issue.",
+      "sent_at": "2026-01-27T12:12:00-06:00",
+      "received_at": "2026-01-27T12:12:00-06:00",
+      "read_by": [
+        "person-samuel",
+        "person-ruth"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-050",
+      "account_id": "messages-samuel",
+      "created_at": "2026-02-04T13:21:00-06:00",
+      "updated_at": "2026-02-04T13:21:00-06:00",
+      "history": [
+        {
+          "at": "2026-02-04T13:21:00-06:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-kendra",
+      "author_person_id": "person-kendra",
+      "text": "Location check #50: golden-hour exterior frames from North Minneapolis look crisp.",
+      "sent_at": "2026-02-04T13:21:00-06:00",
+      "received_at": "2026-02-04T13:21:00-06:00",
+      "read_by": [
+        "person-samuel",
+        "person-kendra"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-051",
+      "account_id": "messages-samuel",
+      "created_at": "2026-02-12T14:30:00-06:00",
+      "updated_at": "2026-02-12T14:30:00-06:00",
+      "history": [
+        {
+          "at": "2026-02-12T14:30:00-06:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-simone",
+      "author_person_id": "person-simone",
+      "text": "Committee tip #51: revised ordinance amendment posted to LIMS ten minutes ago.",
+      "sent_at": "2026-02-12T14:30:00-06:00",
+      "received_at": "2026-02-12T14:30:00-06:00",
+      "read_by": [
+        "person-samuel",
+        "person-simone"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-052",
+      "account_id": "messages-samuel",
+      "created_at": "2026-02-20T15:39:00-06:00",
+      "updated_at": "2026-02-20T15:39:00-06:00",
+      "history": [
+        {
+          "at": "2026-02-20T15:39:00-06:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-marcus",
+      "author_person_id": "person-marcus",
+      "text": "Union dispatch note #52: night-shift drivers wrapped the winter safety survey.",
+      "sent_at": "2026-02-20T15:39:00-06:00",
+      "received_at": "2026-02-20T15:39:00-06:00",
+      "read_by": [
+        "person-samuel",
+        "person-marcus"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-053",
+      "account_id": "messages-samuel",
+      "created_at": "2026-02-28T16:48:00-06:00",
+      "updated_at": "2026-02-28T16:48:00-06:00",
+      "history": [
+        {
+          "at": "2026-02-28T16:48:00-06:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-tomas",
+      "author_person_id": "person-tomas",
+      "text": "Public Works note #53: updated hydrant and main GIS shapefile is live on OpenData.",
+      "sent_at": "2026-02-28T16:48:00-06:00",
+      "received_at": "2026-02-28T16:48:00-06:00",
+      "read_by": [
+        "person-samuel",
+        "person-tomas"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-054",
+      "account_id": "messages-samuel",
+      "created_at": "2026-03-08T17:57:00-05:00",
+      "updated_at": "2026-03-08T17:57:00-05:00",
+      "history": [
+        {
+          "at": "2026-03-08T17:57:00-05:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-danae",
+      "author_person_id": "person-danae",
+      "text": "Co-op suite update #54: hallway keyfob reader was reset and espresso grinder is back online.",
+      "sent_at": "2026-03-08T17:57:00-05:00",
+      "received_at": "2026-03-08T17:57:00-05:00",
+      "read_by": [
+        "person-samuel",
+        "person-danae"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-055",
+      "account_id": "messages-samuel",
+      "created_at": "2026-03-16T12:06:00-05:00",
+      "updated_at": "2026-03-16T12:06:00-05:00",
+      "history": [
+        {
+          "at": "2026-03-16T12:06:00-05:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-ruth",
+      "author_person_id": "person-ruth",
+      "text": "Copy desk check-in #55: proofread headline deck and verified chart footnotes for this week's issue.",
+      "sent_at": "2026-03-16T12:06:00-05:00",
+      "received_at": "2026-03-16T12:06:00-05:00",
+      "read_by": [
+        "person-samuel",
+        "person-ruth"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-056",
+      "account_id": "messages-samuel",
+      "created_at": "2026-03-24T13:15:00-05:00",
+      "updated_at": "2026-03-24T13:15:00-05:00",
+      "history": [
+        {
+          "at": "2026-03-24T13:15:00-05:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-kendra",
+      "author_person_id": "person-kendra",
+      "text": "Location check #56: golden-hour exterior frames from North Minneapolis look crisp.",
+      "sent_at": "2026-03-24T13:15:00-05:00",
+      "received_at": "2026-03-24T13:15:00-05:00",
+      "read_by": [
+        "person-samuel",
+        "person-kendra"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-057",
+      "account_id": "messages-samuel",
+      "created_at": "2026-04-01T14:24:00-05:00",
+      "updated_at": "2026-04-01T14:24:00-05:00",
+      "history": [
+        {
+          "at": "2026-04-01T14:24:00-05:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-simone",
+      "author_person_id": "person-simone",
+      "text": "Committee tip #57: revised ordinance amendment posted to LIMS ten minutes ago.",
+      "sent_at": "2026-04-01T14:24:00-05:00",
+      "received_at": "2026-04-01T14:24:00-05:00",
+      "read_by": [
+        "person-samuel",
+        "person-simone"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-058",
+      "account_id": "messages-samuel",
+      "created_at": "2026-04-09T15:33:00-05:00",
+      "updated_at": "2026-04-09T15:33:00-05:00",
+      "history": [
+        {
+          "at": "2026-04-09T15:33:00-05:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-marcus",
+      "author_person_id": "person-marcus",
+      "text": "Union dispatch note #58: night-shift drivers wrapped the winter safety survey.",
+      "sent_at": "2026-04-09T15:33:00-05:00",
+      "received_at": "2026-04-09T15:33:00-05:00",
+      "read_by": [
+        "person-samuel",
+        "person-marcus"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-059",
+      "account_id": "messages-samuel",
+      "created_at": "2026-04-17T16:42:00-05:00",
+      "updated_at": "2026-04-17T16:42:00-05:00",
+      "history": [
+        {
+          "at": "2026-04-17T16:42:00-05:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-tomas",
+      "author_person_id": "person-tomas",
+      "text": "Public Works note #59: updated hydrant and main GIS shapefile is live on OpenData.",
+      "sent_at": "2026-04-17T16:42:00-05:00",
+      "received_at": "2026-04-17T16:42:00-05:00",
+      "read_by": [
+        "person-samuel",
+        "person-tomas"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-060",
+      "account_id": "messages-samuel",
+      "created_at": "2026-04-25T17:51:00-05:00",
+      "updated_at": "2026-04-25T17:51:00-05:00",
+      "history": [
+        {
+          "at": "2026-04-25T17:51:00-05:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-danae",
+      "author_person_id": "person-danae",
+      "text": "Co-op suite update #60: hallway keyfob reader was reset and espresso grinder is back online.",
+      "sent_at": "2026-04-25T17:51:00-05:00",
+      "received_at": "2026-04-25T17:51:00-05:00",
+      "read_by": [
+        "person-samuel",
+        "person-danae"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-061",
+      "account_id": "messages-samuel",
+      "created_at": "2026-05-03T12:00:00-05:00",
+      "updated_at": "2026-05-03T12:00:00-05:00",
+      "history": [
+        {
+          "at": "2026-05-03T12:00:00-05:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-ruth",
+      "author_person_id": "person-ruth",
+      "text": "Copy desk check-in #61: proofread headline deck and verified chart footnotes for this week's issue.",
+      "sent_at": "2026-05-03T12:00:00-05:00",
+      "received_at": "2026-05-03T12:00:00-05:00",
+      "read_by": [
+        "person-samuel",
+        "person-ruth"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-062",
+      "account_id": "messages-samuel",
+      "created_at": "2026-05-11T13:09:00-05:00",
+      "updated_at": "2026-05-11T13:09:00-05:00",
+      "history": [
+        {
+          "at": "2026-05-11T13:09:00-05:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-kendra",
+      "author_person_id": "person-kendra",
+      "text": "Location check #62: golden-hour exterior frames from North Minneapolis look crisp.",
+      "sent_at": "2026-05-11T13:09:00-05:00",
+      "received_at": "2026-05-11T13:09:00-05:00",
+      "read_by": [
+        "person-samuel",
+        "person-kendra"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-063",
+      "account_id": "messages-samuel",
+      "created_at": "2026-05-19T14:18:00-05:00",
+      "updated_at": "2026-05-19T14:18:00-05:00",
+      "history": [
+        {
+          "at": "2026-05-19T14:18:00-05:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-simone",
+      "author_person_id": "person-simone",
+      "text": "Committee tip #63: revised ordinance amendment posted to LIMS ten minutes ago.",
+      "sent_at": "2026-05-19T14:18:00-05:00",
+      "received_at": "2026-05-19T14:18:00-05:00",
+      "read_by": [
+        "person-samuel",
+        "person-simone"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-064",
+      "account_id": "messages-samuel",
+      "created_at": "2026-05-27T15:27:00-05:00",
+      "updated_at": "2026-05-27T15:27:00-05:00",
+      "history": [
+        {
+          "at": "2026-05-27T15:27:00-05:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-marcus",
+      "author_person_id": "person-marcus",
+      "text": "Union dispatch note #64: night-shift drivers wrapped the winter safety survey.",
+      "sent_at": "2026-05-27T15:27:00-05:00",
+      "received_at": "2026-05-27T15:27:00-05:00",
+      "read_by": [
+        "person-samuel",
+        "person-marcus"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-065",
+      "account_id": "messages-samuel",
+      "created_at": "2026-06-04T16:36:00-05:00",
+      "updated_at": "2026-06-04T16:36:00-05:00",
+      "history": [
+        {
+          "at": "2026-06-04T16:36:00-05:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-tomas",
+      "author_person_id": "person-tomas",
+      "text": "Public Works note #65: updated hydrant and main GIS shapefile is live on OpenData.",
+      "sent_at": "2026-06-04T16:36:00-05:00",
+      "received_at": "2026-06-04T16:36:00-05:00",
+      "read_by": [
+        "person-samuel",
+        "person-tomas"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-066",
+      "account_id": "messages-samuel",
+      "created_at": "2026-06-12T17:45:00-05:00",
+      "updated_at": "2026-06-12T17:45:00-05:00",
+      "history": [
+        {
+          "at": "2026-06-12T17:45:00-05:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-danae",
+      "author_person_id": "person-danae",
+      "text": "Co-op suite update #66: hallway keyfob reader was reset and espresso grinder is back online.",
+      "sent_at": "2026-06-12T17:45:00-05:00",
+      "received_at": "2026-06-12T17:45:00-05:00",
+      "read_by": [
+        "person-samuel",
+        "person-danae"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-067",
+      "account_id": "messages-samuel",
+      "created_at": "2026-06-20T12:54:00-05:00",
+      "updated_at": "2026-06-20T12:54:00-05:00",
+      "history": [
+        {
+          "at": "2026-06-20T12:54:00-05:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-ruth",
+      "author_person_id": "person-ruth",
+      "text": "Copy desk check-in #67: proofread headline deck and verified chart footnotes for this week's issue.",
+      "sent_at": "2026-06-20T12:54:00-05:00",
+      "received_at": "2026-06-20T12:54:00-05:00",
+      "read_by": [
+        "person-samuel",
+        "person-ruth"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-068",
+      "account_id": "messages-samuel",
+      "created_at": "2026-06-28T13:03:00-05:00",
+      "updated_at": "2026-06-28T13:03:00-05:00",
+      "history": [
+        {
+          "at": "2026-06-28T13:03:00-05:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-kendra",
+      "author_person_id": "person-kendra",
+      "text": "Location check #68: golden-hour exterior frames from North Minneapolis look crisp.",
+      "sent_at": "2026-06-28T13:03:00-05:00",
+      "received_at": "2026-06-28T13:03:00-05:00",
+      "read_by": [
+        "person-samuel",
+        "person-kendra"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-069",
+      "account_id": "messages-samuel",
+      "created_at": "2026-07-06T14:12:00-05:00",
+      "updated_at": "2026-07-06T14:12:00-05:00",
+      "history": [
+        {
+          "at": "2026-07-06T14:12:00-05:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-simone",
+      "author_person_id": "person-simone",
+      "text": "Committee tip #69: revised ordinance amendment posted to LIMS ten minutes ago.",
+      "sent_at": "2026-07-06T14:12:00-05:00",
+      "received_at": "2026-07-06T14:12:00-05:00",
+      "read_by": [
+        "person-samuel",
+        "person-simone"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-070",
+      "account_id": "messages-samuel",
+      "created_at": "2026-07-14T15:21:00-05:00",
+      "updated_at": "2026-07-14T15:21:00-05:00",
+      "history": [
+        {
+          "at": "2026-07-14T15:21:00-05:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-marcus",
+      "author_person_id": "person-marcus",
+      "text": "Union dispatch note #70: night-shift drivers wrapped the winter safety survey.",
+      "sent_at": "2026-07-14T15:21:00-05:00",
+      "received_at": "2026-07-14T15:21:00-05:00",
+      "read_by": [
+        "person-samuel",
+        "person-marcus"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-071",
+      "account_id": "messages-samuel",
+      "created_at": "2026-07-22T16:30:00-05:00",
+      "updated_at": "2026-07-22T16:30:00-05:00",
+      "history": [
+        {
+          "at": "2026-07-22T16:30:00-05:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-tomas",
+      "author_person_id": "person-tomas",
+      "text": "Public Works note #71: updated hydrant and main GIS shapefile is live on OpenData.",
+      "sent_at": "2026-07-22T16:30:00-05:00",
+      "received_at": "2026-07-22T16:30:00-05:00",
+      "read_by": [
+        "person-samuel",
+        "person-tomas"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-072",
+      "account_id": "messages-samuel",
+      "created_at": "2026-07-30T17:39:00-05:00",
+      "updated_at": "2026-07-30T17:39:00-05:00",
+      "history": [
+        {
+          "at": "2026-07-30T17:39:00-05:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-danae",
+      "author_person_id": "person-danae",
+      "text": "Co-op suite update #72: hallway keyfob reader was reset and espresso grinder is back online.",
+      "sent_at": "2026-07-30T17:39:00-05:00",
+      "received_at": "2026-07-30T17:39:00-05:00",
+      "read_by": [
+        "person-samuel",
+        "person-danae"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-073",
+      "account_id": "messages-samuel",
+      "created_at": "2026-08-07T12:48:00-05:00",
+      "updated_at": "2026-08-07T12:48:00-05:00",
+      "history": [
+        {
+          "at": "2026-08-07T12:48:00-05:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-ruth",
+      "author_person_id": "person-ruth",
+      "text": "Copy desk check-in #73: proofread headline deck and verified chart footnotes for this week's issue.",
+      "sent_at": "2026-08-07T12:48:00-05:00",
+      "received_at": "2026-08-07T12:48:00-05:00",
+      "read_by": [
+        "person-samuel",
+        "person-ruth"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-074",
+      "account_id": "messages-samuel",
+      "created_at": "2026-08-15T13:57:00-05:00",
+      "updated_at": "2026-08-15T13:57:00-05:00",
+      "history": [
+        {
+          "at": "2026-08-15T13:57:00-05:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-kendra",
+      "author_person_id": "person-kendra",
+      "text": "Location check #74: golden-hour exterior frames from North Minneapolis look crisp.",
+      "sent_at": "2026-08-15T13:57:00-05:00",
+      "received_at": "2026-08-15T13:57:00-05:00",
+      "read_by": [
+        "person-samuel",
+        "person-kendra"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-075",
+      "account_id": "messages-samuel",
+      "created_at": "2026-08-23T14:06:00-05:00",
+      "updated_at": "2026-08-23T14:06:00-05:00",
+      "history": [
+        {
+          "at": "2026-08-23T14:06:00-05:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-simone",
+      "author_person_id": "person-simone",
+      "text": "Committee tip #75: revised ordinance amendment posted to LIMS ten minutes ago.",
+      "sent_at": "2026-08-23T14:06:00-05:00",
+      "received_at": "2026-08-23T14:06:00-05:00",
+      "read_by": [
+        "person-samuel",
+        "person-simone"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-076",
+      "account_id": "messages-samuel",
+      "created_at": "2026-08-31T15:15:00-05:00",
+      "updated_at": "2026-08-31T15:15:00-05:00",
+      "history": [
+        {
+          "at": "2026-08-31T15:15:00-05:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-marcus",
+      "author_person_id": "person-marcus",
+      "text": "Union dispatch note #76: night-shift drivers wrapped the winter safety survey.",
+      "sent_at": "2026-08-31T15:15:00-05:00",
+      "received_at": "2026-08-31T15:15:00-05:00",
+      "read_by": [
+        "person-samuel",
+        "person-marcus"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-077",
+      "account_id": "messages-samuel",
+      "created_at": "2026-09-08T16:24:00-05:00",
+      "updated_at": "2026-09-08T16:24:00-05:00",
+      "history": [
+        {
+          "at": "2026-09-08T16:24:00-05:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-tomas",
+      "author_person_id": "person-tomas",
+      "text": "Public Works note #77: updated hydrant and main GIS shapefile is live on OpenData.",
+      "sent_at": "2026-09-08T16:24:00-05:00",
+      "received_at": "2026-09-08T16:24:00-05:00",
+      "read_by": [
+        "person-samuel",
+        "person-tomas"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-078",
+      "account_id": "messages-samuel",
+      "created_at": "2026-09-16T17:33:00-05:00",
+      "updated_at": "2026-09-16T17:33:00-05:00",
+      "history": [
+        {
+          "at": "2026-09-16T17:33:00-05:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-danae",
+      "author_person_id": "person-danae",
+      "text": "Co-op suite update #78: hallway keyfob reader was reset and espresso grinder is back online.",
+      "sent_at": "2026-09-16T17:33:00-05:00",
+      "received_at": "2026-09-16T17:33:00-05:00",
+      "read_by": [
+        "person-samuel",
+        "person-danae"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-079",
+      "account_id": "messages-samuel",
+      "created_at": "2026-09-24T12:42:00-05:00",
+      "updated_at": "2026-09-24T12:42:00-05:00",
+      "history": [
+        {
+          "at": "2026-09-24T12:42:00-05:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-ruth",
+      "author_person_id": "person-ruth",
+      "text": "Copy desk check-in #79: proofread headline deck and verified chart footnotes for this week's issue.",
+      "sent_at": "2026-09-24T12:42:00-05:00",
+      "received_at": "2026-09-24T12:42:00-05:00",
+      "read_by": [
+        "person-samuel",
+        "person-ruth"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-080",
+      "account_id": "messages-samuel",
+      "created_at": "2026-10-02T13:51:00-05:00",
+      "updated_at": "2026-10-02T13:51:00-05:00",
+      "history": [
+        {
+          "at": "2026-10-02T13:51:00-05:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-kendra",
+      "author_person_id": "person-kendra",
+      "text": "Location check #80: golden-hour exterior frames from North Minneapolis look crisp.",
+      "sent_at": "2026-10-02T13:51:00-05:00",
+      "received_at": "2026-10-02T13:51:00-05:00",
+      "read_by": [
+        "person-samuel",
+        "person-kendra"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-081",
+      "account_id": "messages-samuel",
+      "created_at": "2026-10-10T14:00:00-05:00",
+      "updated_at": "2026-10-10T14:00:00-05:00",
+      "history": [
+        {
+          "at": "2026-10-10T14:00:00-05:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-simone",
+      "author_person_id": "person-simone",
+      "text": "Committee tip #81: revised ordinance amendment posted to LIMS ten minutes ago.",
+      "sent_at": "2026-10-10T14:00:00-05:00",
+      "received_at": "2026-10-10T14:00:00-05:00",
+      "read_by": [
+        "person-samuel",
+        "person-simone"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-082",
+      "account_id": "messages-samuel",
+      "created_at": "2026-10-18T15:09:00-05:00",
+      "updated_at": "2026-10-18T15:09:00-05:00",
+      "history": [
+        {
+          "at": "2026-10-18T15:09:00-05:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-marcus",
+      "author_person_id": "person-marcus",
+      "text": "Union dispatch note #82: night-shift drivers wrapped the winter safety survey.",
+      "sent_at": "2026-10-18T15:09:00-05:00",
+      "received_at": "2026-10-18T15:09:00-05:00",
+      "read_by": [
+        "person-samuel",
+        "person-marcus"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-083",
+      "account_id": "messages-samuel",
+      "created_at": "2026-10-26T16:18:00-05:00",
+      "updated_at": "2026-10-26T16:18:00-05:00",
+      "history": [
+        {
+          "at": "2026-10-26T16:18:00-05:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-tomas",
+      "author_person_id": "person-tomas",
+      "text": "Public Works note #83: updated hydrant and main GIS shapefile is live on OpenData.",
+      "sent_at": "2026-10-26T16:18:00-05:00",
+      "received_at": "2026-10-26T16:18:00-05:00",
+      "read_by": [
+        "person-samuel",
+        "person-tomas"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-084",
+      "account_id": "messages-samuel",
+      "created_at": "2026-11-03T17:27:00-06:00",
+      "updated_at": "2026-11-03T17:27:00-06:00",
+      "history": [
+        {
+          "at": "2026-11-03T17:27:00-06:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-danae",
+      "author_person_id": "person-danae",
+      "text": "Co-op suite update #84: hallway keyfob reader was reset and espresso grinder is back online.",
+      "sent_at": "2026-11-03T17:27:00-06:00",
+      "received_at": "2026-11-03T17:27:00-06:00",
+      "read_by": [
+        "person-samuel",
+        "person-danae"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-085",
+      "account_id": "messages-samuel",
+      "created_at": "2026-11-11T12:36:00-06:00",
+      "updated_at": "2026-11-11T12:36:00-06:00",
+      "history": [
+        {
+          "at": "2026-11-11T12:36:00-06:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-ruth",
+      "author_person_id": "person-ruth",
+      "text": "Copy desk check-in #85: proofread headline deck and verified chart footnotes for this week's issue.",
+      "sent_at": "2026-11-11T12:36:00-06:00",
+      "received_at": "2026-11-11T12:36:00-06:00",
+      "read_by": [
+        "person-samuel",
+        "person-ruth"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-ruth-nov15-1",
+      "account_id": "messages-samuel",
+      "created_at": "2026-11-15T19:10:00-06:00",
+      "updated_at": "2026-11-15T19:10:00-06:00",
+      "history": [
+        {
+          "at": "2026-11-15T19:10:00-06:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-ruth",
+      "author_person_id": "person-ruth",
+      "text": "Assuming #S2 checks out after union + management notice, is #S2 still your top-choice lead for Sunday?",
+      "sent_at": "2026-11-15T19:10:00-06:00",
+      "received_at": "2026-11-15T19:10:00-06:00",
+      "read_by": [
+        "person-samuel",
+        "person-ruth"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-samuel-nov15-2",
+      "account_id": "messages-samuel",
+      "created_at": "2026-11-15T19:22:00-06:00",
+      "updated_at": "2026-11-15T19:22:00-06:00",
+      "history": [
+        {
+          "at": "2026-11-15T19:22:00-06:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-ruth",
+      "author_person_id": "person-samuel",
+      "text": "Yes — #S2 is our highest-impact scoop if every editorial and legal check clears. Otherwise #S1 is ready to step in as lead.",
+      "sent_at": "2026-11-15T19:22:00-06:00",
+      "received_at": "2026-11-15T19:22:00-06:00",
+      "read_by": [
+        "person-samuel"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-kendra-nov16-1",
+      "account_id": "messages-samuel",
+      "created_at": "2026-11-16T11:45:00-06:00",
+      "updated_at": "2026-11-16T11:45:00-06:00",
+      "history": [
+        {
+          "at": "2026-11-16T11:45:00-06:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-kendra",
+      "author_person_id": "person-kendra",
+      "text": "Final photo crops are uploaded for #S1 (water mains), #S2 (Northside bus bays), #S3 (Franklin library), and #S4 (Northbank parcel). Ready for whichever two you pick.",
+      "sent_at": "2026-11-16T11:45:00-06:00",
+      "received_at": "2026-11-16T11:45:00-06:00",
+      "read_by": [
+        "person-samuel",
+        "person-kendra"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-samuel-nov16-2",
+      "account_id": "messages-samuel",
+      "created_at": "2026-11-16T12:03:00-06:00",
+      "updated_at": "2026-11-16T12:03:00-06:00",
+      "history": [
+        {
+          "at": "2026-11-16T12:03:00-06:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-kendra",
+      "author_person_id": "person-samuel",
+      "text": "Thanks Kendra, great turnaround. Will confirm Friday morning once Ruth locks pages.",
+      "sent_at": "2026-11-16T12:03:00-06:00",
+      "received_at": "2026-11-16T12:03:00-06:00",
+      "read_by": [
+        "person-samuel"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    }
+  ]
+}

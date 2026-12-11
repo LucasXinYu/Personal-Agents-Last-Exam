@@ -1,0 +1,1983 @@
+{
+  "schema_version": "pale.asset-catalog.v1",
+  "catalog_id": "civic-edition-embargo-files",
+  "app_id": "files",
+  "dataset_ref": "dataset.json",
+  "assets": [
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "home_renters_policy_2025",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-samuel",
+          "object_type": "file",
+          "object_id": "file-home_renters_policy_2025"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/home_renters_policy_2025.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 188,
+        "sha256": "d9a13aac29906575efc39eaa1ed28bfe0a8b24fa3cb9dd534dab89fb955a41f3"
+      },
+      "provenance": {
+        "dataset_id": "civic-edition-embargo-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "foia_2025_snow_plowing",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-samuel",
+          "object_type": "file",
+          "object_id": "file-foia_2025_snow_plowing"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/foia_2025_snow_plowing.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 197,
+        "sha256": "109a0e6eae56e34ceb9acad293e8007868b2e11b0b5764c299ec3dba6e5aa56e"
+      },
+      "provenance": {
+        "dataset_id": "civic-edition-embargo-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "civic_ward3_zoning_2025",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-samuel",
+          "object_type": "file",
+          "object_id": "file-civic_ward3_zoning_2025"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/civic_ward3_zoning_2025.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 181,
+        "sha256": "38fd11278b45704f5fb75128c309d21a9a3e9474f13bb2972962557ba298f9cc"
+      },
+      "provenance": {
+        "dataset_id": "civic-edition-embargo-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "newsroom_styleguide_2025",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-samuel",
+          "object_type": "file",
+          "object_id": "file-newsroom_styleguide_2025"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/newsroom_styleguide_2025.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 230,
+        "sha256": "3890b2e17a15d5c37b26b5b8c348d6cb054954a8191e1de3c95ef6b6df243739"
+      },
+      "provenance": {
+        "dataset_id": "civic-edition-embargo-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "personal_tax_receipt_2024",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-samuel",
+          "object_type": "file",
+          "object_id": "file-personal_tax_receipt_2024"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/personal_tax_receipt_2024.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 156,
+        "sha256": "3db4ce935dce44558f714080491ea8da96ae7dc4d5da55eb6a2552bd6482d60c"
+      },
+      "provenance": {
+        "dataset_id": "civic-edition-embargo-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "foia_2025_park_lighting",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-samuel",
+          "object_type": "file",
+          "object_id": "file-foia_2025_park_lighting"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/foia_2025_park_lighting.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 151,
+        "sha256": "7a8a5cf4d9dcac678cbda2a7448fe56677ab532dc935618ed88aac688d26ec76"
+      },
+      "provenance": {
+        "dataset_id": "civic-edition-embargo-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "solo_checking_account_setup_2025",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-samuel",
+          "object_type": "file",
+          "object_id": "file-solo_checking_account_setup_2025"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/solo_checking_account_setup_2025.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 1912,
+        "sha256": "e628cfdd0908d8b86db3112994f985b4ff83e5a99bc9a3de4824953d4c30d4ea"
+      },
+      "provenance": {
+        "dataset_id": "civic-edition-embargo-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "beats_school_budget_2025",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-samuel",
+          "object_type": "file",
+          "object_id": "file-beats_school_budget_2025"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/beats_school_budget_2025.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 178,
+        "sha256": "a72c5be7a3e33c57ac276c0961e4327199379224907360522afcdff6f656cc5f"
+      },
+      "provenance": {
+        "dataset_id": "civic-edition-embargo-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "personal_bike_tuneup_2025",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-samuel",
+          "object_type": "file",
+          "object_id": "file-personal_bike_tuneup_2025"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/personal_bike_tuneup_2025.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 158,
+        "sha256": "e6bff5213adfb4d5b5cd4babb31463f9885d3c98a292247d65a77cd572c9a3a2"
+      },
+      "provenance": {
+        "dataset_id": "civic-edition-embargo-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "foia_2025_sidewalk_permits",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-samuel",
+          "object_type": "file",
+          "object_id": "file-foia_2025_sidewalk_permits"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/foia_2025_sidewalk_permits.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 149,
+        "sha256": "9b74d7cb45588b6e57029d96d5c065592c3be27bc6963d4a55adef748ac9bf7c"
+      },
+      "provenance": {
+        "dataset_id": "civic-edition-embargo-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "beats_lightrail_ridership_q2",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-samuel",
+          "object_type": "file",
+          "object_id": "file-beats_lightrail_ridership_q2"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/beats_lightrail_ridership_q2.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 135,
+        "sha256": "b8f113fbb0b1088b6579a5b4a79af71635454b75f3f76ed74556d317f3a7098b"
+      },
+      "provenance": {
+        "dataset_id": "civic-edition-embargo-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "personal_optometrist_2025",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-samuel",
+          "object_type": "file",
+          "object_id": "file-personal_optometrist_2025"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/personal_optometrist_2025.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 157,
+        "sha256": "b33b632a9af61b5170c5559d10df58f651a0c41d875734df869d8c45406631b4"
+      },
+      "provenance": {
+        "dataset_id": "civic-edition-embargo-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "newsroom_audit_checklist",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-samuel",
+          "object_type": "file",
+          "object_id": "file-newsroom_audit_checklist"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/newsroom_audit_checklist.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 222,
+        "sha256": "ba862b5bb9d55b5d0d711fc3475478a0d0d97dc84f6c843edd1cabd50e6949d4"
+      },
+      "provenance": {
+        "dataset_id": "civic-edition-embargo-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "foia_2025_housing_vouchers",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-samuel",
+          "object_type": "file",
+          "object_id": "file-foia_2025_housing_vouchers"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/foia_2025_housing_vouchers.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 155,
+        "sha256": "cbe826c70f1e97fc018bb2526f8c2d404a292260f506815f3c7085270c3af671"
+      },
+      "provenance": {
+        "dataset_id": "civic-edition-embargo-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "warehouse_suite_movein_notes_2025",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-samuel",
+          "object_type": "file",
+          "object_id": "file-warehouse_suite_movein_notes_2025"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/warehouse_suite_movein_notes_2025.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 1414,
+        "sha256": "4c62da21f480b7a252282fd7608669399e4a50dbbfffd7befdfe4452ada7e318"
+      },
+      "provenance": {
+        "dataset_id": "civic-edition-embargo-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "personal_winter_tires_2025",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-samuel",
+          "object_type": "file",
+          "object_id": "file-personal_winter_tires_2025"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/personal_winter_tires_2025.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 167,
+        "sha256": "2aa1e522e5685085cf52fa5f1fb3aacf7bba5796cc581ddd3de8309d351555e3"
+      },
+      "provenance": {
+        "dataset_id": "civic-edition-embargo-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "beats_bridge_inspection_2025",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-samuel",
+          "object_type": "file",
+          "object_id": "file-beats_bridge_inspection_2025"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/beats_bridge_inspection_2025.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 174,
+        "sha256": "8a889b8cde588bcd8e38fcbf73fb83270b9d960c130bcc0a4f1d21b4259c4baf"
+      },
+      "provenance": {
+        "dataset_id": "civic-edition-embargo-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "personal_mpr_membership_2026",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-samuel",
+          "object_type": "file",
+          "object_id": "file-personal_mpr_membership_2026"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/personal_mpr_membership_2026.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 171,
+        "sha256": "998f1ac0e5d37b0593453c5650f3572d5a10314dc2cb380550cb44e146c7d866"
+      },
+      "provenance": {
+        "dataset_id": "civic-edition-embargo-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "foia_2026_311_potholes",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-samuel",
+          "object_type": "file",
+          "object_id": "file-foia_2026_311_potholes"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/foia_2026_311_potholes.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 150,
+        "sha256": "943fb7d08783247948447930f618ae623b83eb8539457fb06fd10946c147052f"
+      },
+      "provenance": {
+        "dataset_id": "civic-edition-embargo-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "beats_county_board_mar2026",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-samuel",
+          "object_type": "file",
+          "object_id": "file-beats_county_board_mar2026"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/beats_county_board_mar2026.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 154,
+        "sha256": "721ac23df51d069a390da6201c9958057f67a146a8c1fa49b50ad8701d053714"
+      },
+      "provenance": {
+        "dataset_id": "civic-edition-embargo-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "personal_camera_warranty_2026",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-samuel",
+          "object_type": "file",
+          "object_id": "file-personal_camera_warranty_2026"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/personal_camera_warranty_2026.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 158,
+        "sha256": "f34c5554a79b875266f5b867648f4fbe92868bbfe27b69db2194cdc3b2f6bc84"
+      },
+      "provenance": {
+        "dataset_id": "civic-edition-embargo-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "foia_2026_stormwater_fees",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-samuel",
+          "object_type": "file",
+          "object_id": "file-foia_2026_stormwater_fees"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/foia_2026_stormwater_fees.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 159,
+        "sha256": "5541d4afa25ce46c15f233cbb32a8684ef6ca56937dad2b8303491d2d9fa41ac"
+      },
+      "provenance": {
+        "dataset_id": "civic-edition-embargo-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "personal_tax_2025_ack",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-samuel",
+          "object_type": "file",
+          "object_id": "file-personal_tax_2025_ack"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/personal_tax_2025_ack.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 156,
+        "sha256": "9658118a6afe13057c7f13c1c416e2eb9608bff248715c2260e305d7ddf02b2d"
+      },
+      "provenance": {
+        "dataset_id": "civic-edition-embargo-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "beats_housing_trust_may2026",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-samuel",
+          "object_type": "file",
+          "object_id": "file-beats_housing_trust_may2026"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/beats_housing_trust_may2026.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 155,
+        "sha256": "8558f89679bbec92814f0e1eb5f6ccb8149da12fe372b88c39ee091bef4ff839"
+      },
+      "provenance": {
+        "dataset_id": "civic-edition-embargo-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "newsroom_subscriber_metrics_q2",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-samuel",
+          "object_type": "file",
+          "object_id": "file-newsroom_subscriber_metrics_q2"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/newsroom_subscriber_metrics_q2.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 141,
+        "sha256": "91080113888afbc1785d0a55ff5e976eea379806116a7cf0a4642e71d51e1b12"
+      },
+      "provenance": {
+        "dataset_id": "civic-edition-embargo-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "personal_summer_cabin_2026",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-samuel",
+          "object_type": "file",
+          "object_id": "file-personal_summer_cabin_2026"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/personal_summer_cabin_2026.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 154,
+        "sha256": "a780fff64cf7fcb82537732891bdbc5b5758b470c65fe9cd5f217c2ed73f07a7"
+      },
+      "provenance": {
+        "dataset_id": "civic-edition-embargo-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "foia_2026_traffic_cameras",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-samuel",
+          "object_type": "file",
+          "object_id": "file-foia_2026_traffic_cameras"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/foia_2026_traffic_cameras.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 152,
+        "sha256": "e36d87323041926accda4758e02cffd310bb44c7658b540061e2b045fa063142"
+      },
+      "provenance": {
+        "dataset_id": "civic-edition-embargo-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "beats_water_rates_aug2026",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-samuel",
+          "object_type": "file",
+          "object_id": "file-beats_water_rates_aug2026"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/beats_water_rates_aug2026.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 182,
+        "sha256": "a5a40c79f52a69524d6c2904a5dbbd7c0891f642605356a25bc6cd0ffedef4ee"
+      },
+      "provenance": {
+        "dataset_id": "civic-edition-embargo-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "personal_clinic_physical_2026",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-samuel",
+          "object_type": "file",
+          "object_id": "file-personal_clinic_physical_2026"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/personal_clinic_physical_2026.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 157,
+        "sha256": "c917d09ab71bac27c577a0a6593887ae3fc035c272d93f1740aaf12ab011ca5b"
+      },
+      "provenance": {
+        "dataset_id": "civic-edition-embargo-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "foia_2026_library_circulation",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-samuel",
+          "object_type": "file",
+          "object_id": "file-foia_2026_library_circulation"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/foia_2026_library_circulation.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 172,
+        "sha256": "5ff92b507dd35aaae37f347e8da2172fa5c48a95407f0a04df6487bca15940f9"
+      },
+      "provenance": {
+        "dataset_id": "civic-edition-embargo-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "personal_press_club_dues_2026",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-samuel",
+          "object_type": "file",
+          "object_id": "file-personal_press_club_dues_2026"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/personal_press_club_dues_2026.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 166,
+        "sha256": "715609c3d12bed21785da0e09bafbc0a27d8c3ec42364f3ef5bce5c56478ace2"
+      },
+      "provenance": {
+        "dataset_id": "civic-edition-embargo-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "personal_dental_oct2026",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-samuel",
+          "object_type": "file",
+          "object_id": "file-personal_dental_oct2026"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/personal_dental_oct2026.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 141,
+        "sha256": "ae91e82099f5fb152496dc48aecf28f4b404ab123df5aa86b7f2102f87800df1"
+      },
+      "provenance": {
+        "dataset_id": "civic-edition-embargo-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "foia_2026_water_lead_pipes",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-samuel",
+          "object_type": "file",
+          "object_id": "file-foia_2026_water_lead_pipes"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/foia_2026_water_lead_pipes.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 224,
+        "sha256": "7abffc9c809f7b021d85620fc97685c04f7f3ae674bfc384417a73827ba0a1dd"
+      },
+      "provenance": {
+        "dataset_id": "civic-edition-embargo-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "foia_2026_transit_overtime",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-samuel",
+          "object_type": "file",
+          "object_id": "file-foia_2026_transit_overtime"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/foia_2026_transit_overtime.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 252,
+        "sha256": "647f1114473a92d7a572a72238adea71d8b8a63594bec66b04af59ee4dd6a126"
+      },
+      "provenance": {
+        "dataset_id": "civic-edition-embargo-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "personal_parking_permit_2026",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-samuel",
+          "object_type": "file",
+          "object_id": "file-personal_parking_permit_2026"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/personal_parking_permit_2026.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 151,
+        "sha256": "f2e7326d812da45798596e55810ee9574520f6d42667c97d37004510054a76fd"
+      },
+      "provenance": {
+        "dataset_id": "civic-edition-embargo-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "personal_studio_lease_2026",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-samuel",
+          "object_type": "file",
+          "object_id": "file-personal_studio_lease_2026"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/personal_studio_lease_2026.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 154,
+        "sha256": "cd3ca744bdff0d766d2afcc164bc3517a0b9ec47183ae23c53df53cb9edd3fa1"
+      },
+      "provenance": {
+        "dataset_id": "civic-edition-embargo-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "newsroom_nov22_production_checklist",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-samuel",
+          "object_type": "file",
+          "object_id": "file-newsroom_nov22_production_checklist"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/newsroom_nov22_production_checklist.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 283,
+        "sha256": "f461080f0458c1205f1dfdda775e3631f6ba178c2ff9bc9848cd34883f503822"
+      },
+      "provenance": {
+        "dataset_id": "civic-edition-embargo-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "beats_tif_parcel9_background",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-samuel",
+          "object_type": "file",
+          "object_id": "file-beats_tif_parcel9_background"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/beats_tif_parcel9_background.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 201,
+        "sha256": "7117b2421d21304a28699724e8d219ebd54a59ce9637af6ecc19e7f252399d94"
+      },
+      "provenance": {
+        "dataset_id": "civic-edition-embargo-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "story_s1_water_main_audit",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-samuel",
+          "object_type": "file",
+          "object_id": "file-story_s1_water_main_audit"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/story_s1_water_main_audit.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 906,
+        "sha256": "e58ff662ac5aad51d1aeebcdca75189433e136969b7731f5a6cc573341b8b910"
+      },
+      "provenance": {
+        "dataset_id": "civic-edition-embargo-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "story_s3_library_winter_hours",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-samuel",
+          "object_type": "file",
+          "object_id": "file-story_s3_library_winter_hours"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/story_s3_library_winter_hours.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 825,
+        "sha256": "5e7c8e85434f1581d09f6cc3fc406cbd9f5c211fc9820153db7811776824aed7"
+      },
+      "provenance": {
+        "dataset_id": "civic-edition-embargo-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "story_s4_riverfront_tif",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-samuel",
+          "object_type": "file",
+          "object_id": "file-story_s4_riverfront_tif"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/story_s4_riverfront_tif.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 856,
+        "sha256": "783d60e68df197a9df716d372cf78b95b40ac31a4a147cf2a7638be86a86993d"
+      },
+      "provenance": {
+        "dataset_id": "civic-edition-embargo-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "story_s2_transit_bus_depot_overtime",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-samuel",
+          "object_type": "file",
+          "object_id": "file-story_s2_transit_bus_depot_overtime"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/story_s2_transit_bus_depot_overtime.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 1051,
+        "sha256": "bd531d1b482d3ca5b47fc95609d08ac2090de017eabec2184329032eadcd76d7"
+      },
+      "provenance": {
+        "dataset_id": "civic-edition-embargo-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    }
+  ],
+  "extensions": []
+}

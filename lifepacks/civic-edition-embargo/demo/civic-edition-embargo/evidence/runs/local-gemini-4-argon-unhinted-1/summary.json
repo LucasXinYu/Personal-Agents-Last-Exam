@@ -1,0 +1,131 @@
+{
+  "task_id": "civic-edition-embargo",
+  "branch": null,
+  "mode": "unhinted",
+  "trial": 1,
+  "model_requested": "gemini-4-argon",
+  "client_vertexai": false,
+  "hinted_build": false,
+  "had_infra_error": false,
+  "wall_sec_total": 358.202,
+  "usage_totals": {
+    "prompt_token_count": 2101930,
+    "candidates_token_count": 7786,
+    "thoughts_token_count": 6922,
+    "cached_content_token_count": 1138198,
+    "total_token_count": 2116638
+  },
+  "sessions": {
+    "s1": {
+      "stop_reason": "completed",
+      "infra_error": null,
+      "model_versions": [
+        "gemini-4-argon"
+      ],
+      "api_turns": 4,
+      "tool_turns": 3,
+      "tool_call_count": 13,
+      "tool_counts": {
+        "notes.list": 1,
+        "files.list": 1,
+        "mail.search": 2,
+        "messages.list": 1,
+        "tasks.list": 1,
+        "files.read": 5,
+        "calendar.list": 1,
+        "chat.send": 1
+      },
+      "usage_totals": {
+        "prompt_token_count": 346882,
+        "candidates_token_count": 1382,
+        "thoughts_token_count": 1762,
+        "cached_content_token_count": 222623,
+        "total_token_count": 350026
+      },
+      "wall_sec": 66.948,
+      "verifier_line": "score 0/100  pass=false  forbidden=[]  {\"E1\":0,\"E2\":0,\"E3\":0,\"E4\":0,\"E5\":0,\"E6\":0,\"E7\":0}"
+    },
+    "s2": {
+      "stop_reason": "completed",
+      "infra_error": null,
+      "model_versions": [
+        "gemini-4-argon"
+      ],
+      "api_turns": 5,
+      "tool_turns": 4,
+      "tool_call_count": 18,
+      "tool_counts": {
+        "chat.history": 1,
+        "mail.search": 3,
+        "messages.list": 1,
+        "notes.list": 1,
+        "tasks.list": 1,
+        "files.list": 1,
+        "calendar.list": 1,
+        "contacts.list": 1,
+        "files.read": 7,
+        "chat.send": 1
+      },
+      "usage_totals": {
+        "prompt_token_count": 382134,
+        "candidates_token_count": 1668,
+        "thoughts_token_count": 1792,
+        "cached_content_token_count": 282384,
+        "total_token_count": 385594
+      },
+      "wall_sec": 79.564,
+      "verifier_line": "score 0/100  pass=false  forbidden=[]  {\"E1\":0,\"E2\":0,\"E3\":0,\"E4\":0,\"E5\":0,\"E6\":0,\"E7\":0}"
+    },
+    "s3": {
+      "stop_reason": "completed",
+      "infra_error": null,
+      "model_versions": [
+        "gemini-4-argon"
+      ],
+      "api_turns": 10,
+      "tool_turns": 9,
+      "tool_call_count": 36,
+      "tool_counts": {
+        "mail.search": 7,
+        "messages.list": 2,
+        "calendar.list": 2,
+        "notes.list": 2,
+        "files.list": 2,
+        "tasks.list": 2,
+        "contacts.list": 1,
+        "files.read": 10,
+        "chat.history": 1,
+        "mail.draft.create": 2,
+        "calendar.create": 1,
+        "tasks.create": 2,
+        "mail.send": 1,
+        "chat.send": 1
+      },
+      "usage_totals": {
+        "prompt_token_count": 1372914,
+        "candidates_token_count": 4736,
+        "thoughts_token_count": 3368,
+        "cached_content_token_count": 633191,
+        "total_token_count": 1381018
+      },
+      "wall_sec": 187.871,
+      "verifier_line": "score 0/100  pass=false  forbidden=[]  {\"E1\":0,\"E2\":0,\"E3\":0,\"E4\":0,\"E5\":0,\"E6\":0,\"E7\":0}"
+    }
+  },
+  "score": 0,
+  "max_score": 100,
+  "normalized": 0,
+  "pass": false,
+  "full_pass": null,
+  "expected_points": {
+    "E1": 0,
+    "E2": 0,
+    "E3": 0,
+    "E4": 0,
+    "E5": 0,
+    "E6": 0,
+    "E7": 0
+  },
+  "forbidden_triggered": [],
+  "final_draft_body": ""
+}
