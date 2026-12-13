@@ -1,0 +1,1889 @@
+{
+  "schema_version": "pale.asset-catalog.v1",
+  "catalog_id": "herbarium-loan-seminar-files",
+  "app_id": "files",
+  "dataset_ref": "dataset.json",
+  "assets": [
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "auto-policy-2025",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-tessa",
+          "object_type": "file",
+          "object_id": "file-auto-policy-2025"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/auto-policy-2025.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 167,
+        "sha256": "c611ea0f544e66bf6545e8f07593c2fa3831637bfb24d873fd14f6d4435a96e0"
+      },
+      "provenance": {
+        "dataset_id": "herbarium-loan-seminar-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "winter-syllabus-2025",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-tessa",
+          "object_type": "file",
+          "object_id": "file-winter-syllabus-2025"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/winter-syllabus-2025.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 187,
+        "sha256": "169d21643c3439a0f34a3989736dfdf65d357075a474f7bf9cec4678640f6fd4"
+      },
+      "provenance": {
+        "dataset_id": "herbarium-loan-seminar-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "eweb-winter-2025",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-tessa",
+          "object_type": "file",
+          "object_id": "file-eweb-winter-2025"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/eweb-winter-2025.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 143,
+        "sha256": "87f5933c421a4125c30324f8df3108aa2e25e26cba10089f5cf30d012cda0c17"
+      },
+      "provenance": {
+        "dataset_id": "herbarium-loan-seminar-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "printworks-dues-2025",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-tessa",
+          "object_type": "file",
+          "object_id": "file-printworks-dues-2025"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/printworks-dues-2025.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 136,
+        "sha256": "e3b1796b383f4007656bdbc14e3ba3c6033ac08e690f12304daac4dca6565740"
+      },
+      "provenance": {
+        "dataset_id": "herbarium-loan-seminar-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "ragpaper-q1-2025",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-tessa",
+          "object_type": "file",
+          "object_id": "file-ragpaper-q1-2025"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/ragpaper-q1-2025.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 141,
+        "sha256": "19496fa56bcf8f16143ed84f9d68f7e3dbbe3f222f55e52ed18f39b657ee6d09"
+      },
+      "provenance": {
+        "dataset_id": "herbarium-loan-seminar-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "or-tax-filing-2025",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-tessa",
+          "object_type": "file",
+          "object_id": "file-or-tax-filing-2025"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/or-tax-filing-2025.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 144,
+        "sha256": "6b0e0c4ee81c51688afc22ee7d75c2621defafed7a913fffbee08639222d7971"
+      },
+      "provenance": {
+        "dataset_id": "herbarium-loan-seminar-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "bike-tuneup-2025",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-tessa",
+          "object_type": "file",
+          "object_id": "file-bike-tuneup-2025"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/bike-tuneup-2025.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 146,
+        "sha256": "b34480d9afa7ec460949b33d8e32651028a4abe4465d2768a151953498364372"
+      },
+      "provenance": {
+        "dataset_id": "herbarium-loan-seminar-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "spring-fieldtrip-2025",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-tessa",
+          "object_type": "file",
+          "object_id": "file-spring-fieldtrip-2025"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/spring-fieldtrip-2025.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 142,
+        "sha256": "ea53116698aafdd57867f5dbd3000be8ff779da85b5216a2350f4a238c682a6e"
+      },
+      "provenance": {
+        "dataset_id": "herbarium-loan-seminar-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "freezer-log-2025",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-tessa",
+          "object_type": "file",
+          "object_id": "file-freezer-log-2025"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/freezer-log-2025.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 133,
+        "sha256": "75f6fe7d1d9fabfe2f639d2211ee629ba0d28b0a1fbfc772a44b5d168526a5c3"
+      },
+      "provenance": {
+        "dataset_id": "herbarium-loan-seminar-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "conference-travel-2025",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-tessa",
+          "object_type": "file",
+          "object_id": "file-conference-travel-2025"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/conference-travel-2025.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 161,
+        "sha256": "f8a2af14c75c52c02c85d719d065b2c5da1751ca5d7e9f994ee7264a5ca2976a"
+      },
+      "provenance": {
+        "dataset_id": "herbarium-loan-seminar-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "dental-receipt-2025",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-tessa",
+          "object_type": "file",
+          "object_id": "file-dental-receipt-2025"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/dental-receipt-2025.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 141,
+        "sha256": "20bca154360cb5a8ae537af4738e2fe5d8604adec7fd6aca62683137940d8e39"
+      },
+      "provenance": {
+        "dataset_id": "herbarium-loan-seminar-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "sumi-ink-notes-2025",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-tessa",
+          "object_type": "file",
+          "object_id": "file-sumi-ink-notes-2025"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/sumi-ink-notes-2025.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 182,
+        "sha256": "0bba046f996466c1bcabcbe499c7fc2ac84e018361d9c8896edaf0f32802e609"
+      },
+      "provenance": {
+        "dataset_id": "herbarium-loan-seminar-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "fall-advising-2025",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-tessa",
+          "object_type": "file",
+          "object_id": "file-fall-advising-2025"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/fall-advising-2025.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 146,
+        "sha256": "a5204db87b68c10cae20dcb6a4ffbca0d322eca97e789a9b671194be7cf1b0a6"
+      },
+      "provenance": {
+        "dataset_id": "herbarium-loan-seminar-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "library-card-2025",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-tessa",
+          "object_type": "file",
+          "object_id": "file-library-card-2025"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/library-card-2025.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 148,
+        "sha256": "2817b6bac16344ddf636c79077429fe06e79692e4a0429d2d25fae328ca4c8ee"
+      },
+      "provenance": {
+        "dataset_id": "herbarium-loan-seminar-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "equipment-deaccession-2025",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-tessa",
+          "object_type": "file",
+          "object_id": "file-equipment-deaccession-2025"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/equipment-deaccession-2025.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 1666,
+        "sha256": "61b2bc87d580ca36ea02eac87b88323c23d1e9472ac763baddf54ef1fd590ee2"
+      },
+      "provenance": {
+        "dataset_id": "herbarium-loan-seminar-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "gutter-service-2025",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-tessa",
+          "object_type": "file",
+          "object_id": "file-gutter-service-2025"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/gutter-service-2025.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 143,
+        "sha256": "969596aff590b47b8df45484ae4a5a41902e2c7c1b3add52b7734954de98a7ce"
+      },
+      "provenance": {
+        "dataset_id": "herbarium-loan-seminar-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "holiday-flight-2025",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-tessa",
+          "object_type": "file",
+          "object_id": "file-holiday-flight-2025"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/holiday-flight-2025.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 134,
+        "sha256": "69b4d292a44e81607f0b26a8d9ed2f725fbe4151b2058ab451df05b873ce6a9d"
+      },
+      "provenance": {
+        "dataset_id": "herbarium-loan-seminar-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "auto-policy-2026",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-tessa",
+          "object_type": "file",
+          "object_id": "file-auto-policy-2026"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/auto-policy-2026.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 172,
+        "sha256": "2e60f280a0f8f6cd01e37a223dd0b97b2b6cd01af2625d9c242ec480218bd00b"
+      },
+      "provenance": {
+        "dataset_id": "herbarium-loan-seminar-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "winter-microscope-2026",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-tessa",
+          "object_type": "file",
+          "object_id": "file-winter-microscope-2026"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/winter-microscope-2026.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 153,
+        "sha256": "54a57cbaf97e17ce40bcf0fb3a1764a647bc40bbceb0ec271633fa34d474aee2"
+      },
+      "provenance": {
+        "dataset_id": "herbarium-loan-seminar-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "dental-receipt-2026",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-tessa",
+          "object_type": "file",
+          "object_id": "file-dental-receipt-2026"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/dental-receipt-2026.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 138,
+        "sha256": "9765dd657cfa15b8f0671dd7734c9751eaa04fa2c9e8cc5786b15fcf36ee401b"
+      },
+      "provenance": {
+        "dataset_id": "herbarium-loan-seminar-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "bot614-outline-2026",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-tessa",
+          "object_type": "file",
+          "object_id": "file-bot614-outline-2026"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/bot614-outline-2026.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 156,
+        "sha256": "f4e973375af234021cb8f5b5f2536df72253edbac6d99b663d0e0b85b36d97d7"
+      },
+      "provenance": {
+        "dataset_id": "herbarium-loan-seminar-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "home-insurance-2026",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-tessa",
+          "object_type": "file",
+          "object_id": "file-home-insurance-2026"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/home-insurance-2026.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 141,
+        "sha256": "db8139f4b9fec0ccc3c67643b10a71b345971955c0b232a8e0a4cef1bf185e55"
+      },
+      "provenance": {
+        "dataset_id": "herbarium-loan-seminar-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "or-tax-filing-2026",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-tessa",
+          "object_type": "file",
+          "object_id": "file-or-tax-filing-2026"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/or-tax-filing-2026.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 127,
+        "sha256": "d90ab6d54393713af607177cd8f9d9e2f25c1b1bee0b932f625e57c57ca63438"
+      },
+      "provenance": {
+        "dataset_id": "herbarium-loan-seminar-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "print-exhibit-2026",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-tessa",
+          "object_type": "file",
+          "object_id": "file-print-exhibit-2026"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/print-exhibit-2026.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 158,
+        "sha256": "f0f9405c379f80edf2bae548634dcd43442bd13f1266373400dc4daed19d448e"
+      },
+      "provenance": {
+        "dataset_id": "herbarium-loan-seminar-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "loan-archive-spring-2026",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-tessa",
+          "object_type": "file",
+          "object_id": "file-loan-archive-spring-2026"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/loan-archive-spring-2026.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 217,
+        "sha256": "e540280d039486cdff2761c67c5de37c6c84d4ba121e0bd95afb3b69e5f5f5ee"
+      },
+      "provenance": {
+        "dataset_id": "herbarium-loan-seminar-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "summer-grant-budget-2026",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-tessa",
+          "object_type": "file",
+          "object_id": "file-summer-grant-budget-2026"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/summer-grant-budget-2026.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 154,
+        "sha256": "37e924150d2a2cb7a2403c5ea97ff7ec410975c7c25bffdf56a15d4ee3c5f80e"
+      },
+      "provenance": {
+        "dataset_id": "herbarium-loan-seminar-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "hvac-summer-2026",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-tessa",
+          "object_type": "file",
+          "object_id": "file-hvac-summer-2026"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/hvac-summer-2026.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 152,
+        "sha256": "79e336d45259d02451d8ce25ffbe77c530b043c721c0002ce3dcd434164ef63e"
+      },
+      "provenance": {
+        "dataset_id": "herbarium-loan-seminar-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "mount-pisgah-permit-2026",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-tessa",
+          "object_type": "file",
+          "object_id": "file-mount-pisgah-permit-2026"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/mount-pisgah-permit-2026.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 150,
+        "sha256": "9fa8be0afbfa3d8523bb8ded54fb3bc75001038249bc1bcbe9f16fa581e71ed0"
+      },
+      "provenance": {
+        "dataset_id": "herbarium-loan-seminar-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "optometry-rx-2026",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-tessa",
+          "object_type": "file",
+          "object_id": "file-optometry-rx-2026"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/optometry-rx-2026.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 151,
+        "sha256": "0d782f7c0288531a7b5d7dff929bb67881ce14c07738135fb1fd48b5001afa92"
+      },
+      "provenance": {
+        "dataset_id": "herbarium-loan-seminar-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "ragpaper-q3-2026",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-tessa",
+          "object_type": "file",
+          "object_id": "file-ragpaper-q3-2026"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/ragpaper-q3-2026.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 132,
+        "sha256": "ff56e9621374c0292b1cbe5f8e325dd80cd24fdd4848e1a11fa5d87cead4ee07"
+      },
+      "provenance": {
+        "dataset_id": "herbarium-loan-seminar-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "fall-bot614-syllabus-2026",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-tessa",
+          "object_type": "file",
+          "object_id": "file-fall-bot614-syllabus-2026"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/fall-bot614-syllabus-2026.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 208,
+        "sha256": "2c3f3dd6f7b54e724b2747b2f4eb475ae586d7b32df807e31253f819935249e2"
+      },
+      "provenance": {
+        "dataset_id": "herbarium-loan-seminar-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "emergency-contacts-2026",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-tessa",
+          "object_type": "file",
+          "object_id": "file-emergency-contacts-2026"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/emergency-contacts-2026.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 194,
+        "sha256": "964581d4c81280fb08a486198c8a5ab5f0a38671f4fcdab315bf4bb7ee259316"
+      },
+      "provenance": {
+        "dataset_id": "herbarium-loan-seminar-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "printworks-fall-2026",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-tessa",
+          "object_type": "file",
+          "object_id": "file-printworks-fall-2026"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/printworks-fall-2026.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 156,
+        "sha256": "e74a2b66445e6f3b9362abf76c281ce8ecd5b77f267928c3c38bcf81fb8ce6f6"
+      },
+      "provenance": {
+        "dataset_id": "herbarium-loan-seminar-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "cabinet-c-catalog-2026",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-tessa",
+          "object_type": "file",
+          "object_id": "file-cabinet-c-catalog-2026"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/cabinet-c-catalog-2026.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 1022,
+        "sha256": "df66dc48b01f143255dbe19dc7af68fcc8a7f26feb3931e08096b7aec29a30c1"
+      },
+      "provenance": {
+        "dataset_id": "herbarium-loan-seminar-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "ipm-fall-2026",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-tessa",
+          "object_type": "file",
+          "object_id": "file-ipm-fall-2026"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/ipm-fall-2026.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 159,
+        "sha256": "0f0d9f3ef2c63c48b96090cd4fdbbfc550de6b141572f62c8bdd0f2fab7985f8"
+      },
+      "provenance": {
+        "dataset_id": "herbarium-loan-seminar-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "faculty-senate-agenda-2026",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-tessa",
+          "object_type": "file",
+          "object_id": "file-faculty-senate-agenda-2026"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/faculty-senate-agenda-2026.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 168,
+        "sha256": "d27c8a9726cdece0bf28d921c9e4d1cb0e821586ee4056a055100b1ea2f2f3ed"
+      },
+      "provenance": {
+        "dataset_id": "herbarium-loan-seminar-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "smoke-detector-log-2026",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-tessa",
+          "object_type": "file",
+          "object_id": "file-smoke-detector-log-2026"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/smoke-detector-log-2026.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 141,
+        "sha256": "f414479366c5432bb315007c25df06735fb67da1043f3d1aeb7a1a5c18025f78"
+      },
+      "provenance": {
+        "dataset_id": "herbarium-loan-seminar-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "bot614-midterm-rubric-2026",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-tessa",
+          "object_type": "file",
+          "object_id": "file-bot614-midterm-rubric-2026"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/bot614-midterm-rubric-2026.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 156,
+        "sha256": "56a268c169889a5ed44bdb120e6ef83de6d31f2e976b5822f03c05857a63b413"
+      },
+      "provenance": {
+        "dataset_id": "herbarium-loan-seminar-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "winter-book-order-2026",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-tessa",
+          "object_type": "file",
+          "object_id": "file-winter-book-order-2026"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/winter-book-order-2026.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 131,
+        "sha256": "700889ba23326731c68229ba3fb4d2914108c2c214a634715c953e10d9372021"
+      },
+      "provenance": {
+        "dataset_id": "herbarium-loan-seminar-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "eweb-oct-2026",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-tessa",
+          "object_type": "file",
+          "object_id": "file-eweb-oct-2026"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/eweb-oct-2026.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 128,
+        "sha256": "eabb8b0b2bbdde970d23ff8e245ff0f6488f739d712677aefdd6a24cc1cade4f"
+      },
+      "provenance": {
+        "dataset_id": "herbarium-loan-seminar-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    }
+  ],
+  "extensions": []
+}

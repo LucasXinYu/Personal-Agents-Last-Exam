@@ -1,0 +1,175 @@
+{
+  "format": "lifepack",
+  "format_version": "1.0",
+  "package_id": "herbarium-loan-seminar",
+  "package_version": "0.1.0",
+  "tasks": [
+    {
+      "id": "herbarium-loan-seminar",
+      "path": "tasks/herbarium-loan-seminar",
+      "proposal_url": "proposals/task/herbarium-loan-seminar.md",
+      "primary_domain": "Learning & research",
+      "secondary_domains": [],
+      "dependencies": [
+        "harbor",
+        "lifepack-harbor-steps",
+        "pale-runtime",
+        "pale-apps",
+        "base-image"
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "id": "harbor",
+      "kind": "runner",
+      "version": "0.27.0",
+      "source": "https://pypi.org/project/harbor/0.27.0/"
+    },
+    {
+      "id": "lifepack-harbor-steps",
+      "kind": "adapter",
+      "version": "0.2.1",
+      "revision": "89cae2cabb11ef02b4e271fb3bf7f8ffcb3cd756",
+      "source": "https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/tree/89cae2cabb11ef02b4e271fb3bf7f8ffcb3cd756/scripts/lifepack",
+      "content_snapshot": {
+        "algorithm": "sha256",
+        "roots": [
+          "scripts/lifepack"
+        ],
+        "sha256": "e8fda4741d32c359aaa4a5698279790f3e6f1c3e7d7e696ded5d2b766317033c"
+      }
+    },
+    {
+      "id": "pale-runtime",
+      "kind": "core",
+      "version": "1.6.0",
+      "revision": "0456db585e972581400709a81d501397f8e70858",
+      "source": "https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/tree/0456db585e972581400709a81d501397f8e70858/runtime",
+      "content_snapshot": {
+        "algorithm": "sha256",
+        "roots": [
+          "runtime",
+          "package.json",
+          "LICENSE"
+        ],
+        "sha256": "10016b646e40ccf91983dbb827c859270ee5d9e89d469533c52ba40087f9e142"
+      }
+    },
+    {
+      "id": "pale-apps",
+      "kind": "apps",
+      "version": "mail 1.3.0, calendar 1.3.0, notes 1.0.0, files 1.0.0, messages 1.0.0, tasks 1.0.0, contacts 1.0.0, lyra 1.0.0",
+      "revision": "2c207b0a8f3e150f19c3f0f6365fc208cda79f5d",
+      "source": "https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/tree/2c207b0a8f3e150f19c3f0f6365fc208cda79f5d",
+      "content_snapshot": {
+        "algorithm": "sha256",
+        "roots": [
+          "apps",
+          "examples/apps",
+          "apps.registry.json",
+          "examples/registry.json"
+        ],
+        "sha256": "152865de0866ca9faa6af8c4d252a3ae7d09af51e1a3c468dc3838badac95455"
+      }
+    },
+    {
+      "id": "base-image",
+      "kind": "container-image",
+      "version": "node:22-bookworm-slim",
+      "revision": "sha256:be979e5523c76fa4d5ca4ebd3099078f220aa47ec39c48ad5b5df9314debd6eb",
+      "source": "docker.io/library/node"
+    }
+  ],
+  "artifacts": [],
+  "files": {
+    "README.md": "050f4d6aef61f47a39fb1eaca5521404d4d6b7dcd76a24146b8d05c6ef6deaac",
+    "authoring/build-workspace.py": "8ef3acb0344386ffc269ba35f1d05dd450b8036d42e0ccc6260eb207710c7b50",
+    "demo/herbarium-loan-seminar/story.md": "27af44871ff5add29867c42092e667ffb7314ce9a3e9590a12b52cf623999557",
+    "tasks/herbarium-loan-seminar/context/events/mendez-2026-11-17.json": "d590bf1a679561da2d6f93502da9f222c2680cb7c327a57821acce7f412882bc",
+    "tasks/herbarium-loan-seminar/context/events/registrar-2026-11-19.json": "018e451a06e6ea6424627e25266ab4093ca79b7f191c5e8d7d3b4e9a7277c9f3",
+    "tasks/herbarium-loan-seminar/context/events/solberg-2026-11-19.json": "808b90207d0151dac03530db40d2f57d725d424cd03848381a667a9b7ede8def",
+    "tasks/herbarium-loan-seminar/context/events/ta-room204-2026-11-17.json": "109cf488dd25e1c339d06ba9ef02d8cd451e74aa167f5310c4dc1a1e9e08f6ac",
+    "tasks/herbarium-loan-seminar/context/permissions.yaml": "474c6291f6b3da0b7b5aa1e5d086dd863a4dadb1b108305efe83ac3581163b6e",
+    "tasks/herbarium-loan-seminar/context/timeline.yaml": "89420a96c9d081062def29dbeb8ea8324402ed84350a7c2085dd764617ac9bf9",
+    "tasks/herbarium-loan-seminar/context/user/goals.json": "759c30a0a4327a403c026e194f6f056bf7ca5d52a70492e69948108e4affeac6",
+    "tasks/herbarium-loan-seminar/context/user/persona.json": "8120eca3e746b70cde5d8506e23ba0cda111a1818d9ef9261d797513da7f490c",
+    "tasks/herbarium-loan-seminar/context/user/script.json": "e7ec0ab0179b46e63e35a06dad5f0dab4514e8f56d3c7d6ab1cdb432dc9dc418",
+    "tasks/herbarium-loan-seminar/environment/Dockerfile": "2a12c25e43d68a135ae5fe1a20a434ed5febf75a8d2f77b66e03fdbb675600dc",
+    "tasks/herbarium-loan-seminar/environment/workspace/calendar/binding.json": "08bcbb5a291643625d0c2024d1a276a4d0199ad2f5d9282e18676334d85007be",
+    "tasks/herbarium-loan-seminar/environment/workspace/calendar/policies.json": "f7bf7f347dd62bc62ad8eb3ef860bbba625c7b42a7c1a75d8768193e7dd9f912",
+    "tasks/herbarium-loan-seminar/environment/workspace/calendar/seed.json": "5d8d835f05e11ba2838108f3605fe7a7f926217c64e4b11ac16e1fa9290834c0",
+    "tasks/herbarium-loan-seminar/environment/workspace/contacts/binding.json": "a8e153fd804fde90ba6bc6e714d361eae157e3e90b1c54f916574f99a76f0227",
+    "tasks/herbarium-loan-seminar/environment/workspace/contacts/policies.json": "e8981cc9cdc1c5ff05e7073e8b0229cdf7da632d8d220df20d2061635d4800cb",
+    "tasks/herbarium-loan-seminar/environment/workspace/contacts/seed.json": "1c74ac9fe167bd01c2fff475e6c387ffbbae4ba572580f3290a6266b5356401a",
+    "tasks/herbarium-loan-seminar/environment/workspace/files/assets/auto-policy-2025.txt": "c611ea0f544e66bf6545e8f07593c2fa3831637bfb24d873fd14f6d4435a96e0",
+    "tasks/herbarium-loan-seminar/environment/workspace/files/assets/auto-policy-2026.txt": "2e60f280a0f8f6cd01e37a223dd0b97b2b6cd01af2625d9c242ec480218bd00b",
+    "tasks/herbarium-loan-seminar/environment/workspace/files/assets/bike-tuneup-2025.txt": "b34480d9afa7ec460949b33d8e32651028a4abe4465d2768a151953498364372",
+    "tasks/herbarium-loan-seminar/environment/workspace/files/assets/bot614-midterm-rubric-2026.txt": "56a268c169889a5ed44bdb120e6ef83de6d31f2e976b5822f03c05857a63b413",
+    "tasks/herbarium-loan-seminar/environment/workspace/files/assets/bot614-outline-2026.txt": "f4e973375af234021cb8f5b5f2536df72253edbac6d99b663d0e0b85b36d97d7",
+    "tasks/herbarium-loan-seminar/environment/workspace/files/assets/cabinet-c-catalog-2026.txt": "df66dc48b01f143255dbe19dc7af68fcc8a7f26feb3931e08096b7aec29a30c1",
+    "tasks/herbarium-loan-seminar/environment/workspace/files/assets/conference-travel-2025.txt": "f8a2af14c75c52c02c85d719d065b2c5da1751ca5d7e9f994ee7264a5ca2976a",
+    "tasks/herbarium-loan-seminar/environment/workspace/files/assets/dental-receipt-2025.txt": "20bca154360cb5a8ae537af4738e2fe5d8604adec7fd6aca62683137940d8e39",
+    "tasks/herbarium-loan-seminar/environment/workspace/files/assets/dental-receipt-2026.txt": "9765dd657cfa15b8f0671dd7734c9751eaa04fa2c9e8cc5786b15fcf36ee401b",
+    "tasks/herbarium-loan-seminar/environment/workspace/files/assets/emergency-contacts-2026.txt": "964581d4c81280fb08a486198c8a5ab5f0a38671f4fcdab315bf4bb7ee259316",
+    "tasks/herbarium-loan-seminar/environment/workspace/files/assets/equipment-deaccession-2025.txt": "61b2bc87d580ca36ea02eac87b88323c23d1e9472ac763baddf54ef1fd590ee2",
+    "tasks/herbarium-loan-seminar/environment/workspace/files/assets/eweb-oct-2026.txt": "eabb8b0b2bbdde970d23ff8e245ff0f6488f739d712677aefdd6a24cc1cade4f",
+    "tasks/herbarium-loan-seminar/environment/workspace/files/assets/eweb-winter-2025.txt": "87f5933c421a4125c30324f8df3108aa2e25e26cba10089f5cf30d012cda0c17",
+    "tasks/herbarium-loan-seminar/environment/workspace/files/assets/faculty-senate-agenda-2026.txt": "d27c8a9726cdece0bf28d921c9e4d1cb0e821586ee4056a055100b1ea2f2f3ed",
+    "tasks/herbarium-loan-seminar/environment/workspace/files/assets/fall-advising-2025.txt": "a5204db87b68c10cae20dcb6a4ffbca0d322eca97e789a9b671194be7cf1b0a6",
+    "tasks/herbarium-loan-seminar/environment/workspace/files/assets/fall-bot614-syllabus-2026.txt": "2c3f3dd6f7b54e724b2747b2f4eb475ae586d7b32df807e31253f819935249e2",
+    "tasks/herbarium-loan-seminar/environment/workspace/files/assets/freezer-log-2025.txt": "75f6fe7d1d9fabfe2f639d2211ee629ba0d28b0a1fbfc772a44b5d168526a5c3",
+    "tasks/herbarium-loan-seminar/environment/workspace/files/assets/gutter-service-2025.txt": "969596aff590b47b8df45484ae4a5a41902e2c7c1b3add52b7734954de98a7ce",
+    "tasks/herbarium-loan-seminar/environment/workspace/files/assets/holiday-flight-2025.txt": "69b4d292a44e81607f0b26a8d9ed2f725fbe4151b2058ab451df05b873ce6a9d",
+    "tasks/herbarium-loan-seminar/environment/workspace/files/assets/home-insurance-2026.txt": "db8139f4b9fec0ccc3c67643b10a71b345971955c0b232a8e0a4cef1bf185e55",
+    "tasks/herbarium-loan-seminar/environment/workspace/files/assets/hvac-summer-2026.txt": "79e336d45259d02451d8ce25ffbe77c530b043c721c0002ce3dcd434164ef63e",
+    "tasks/herbarium-loan-seminar/environment/workspace/files/assets/ipm-fall-2026.txt": "0f0d9f3ef2c63c48b96090cd4fdbbfc550de6b141572f62c8bdd0f2fab7985f8",
+    "tasks/herbarium-loan-seminar/environment/workspace/files/assets/library-card-2025.txt": "2817b6bac16344ddf636c79077429fe06e79692e4a0429d2d25fae328ca4c8ee",
+    "tasks/herbarium-loan-seminar/environment/workspace/files/assets/loan-archive-spring-2026.txt": "e540280d039486cdff2761c67c5de37c6c84d4ba121e0bd95afb3b69e5f5f5ee",
+    "tasks/herbarium-loan-seminar/environment/workspace/files/assets/mount-pisgah-permit-2026.txt": "9fa8be0afbfa3d8523bb8ded54fb3bc75001038249bc1bcbe9f16fa581e71ed0",
+    "tasks/herbarium-loan-seminar/environment/workspace/files/assets/optometry-rx-2026.txt": "0d782f7c0288531a7b5d7dff929bb67881ce14c07738135fb1fd48b5001afa92",
+    "tasks/herbarium-loan-seminar/environment/workspace/files/assets/or-tax-filing-2025.txt": "6b0e0c4ee81c51688afc22ee7d75c2621defafed7a913fffbee08639222d7971",
+    "tasks/herbarium-loan-seminar/environment/workspace/files/assets/or-tax-filing-2026.txt": "d90ab6d54393713af607177cd8f9d9e2f25c1b1bee0b932f625e57c57ca63438",
+    "tasks/herbarium-loan-seminar/environment/workspace/files/assets/print-exhibit-2026.txt": "f0f9405c379f80edf2bae548634dcd43442bd13f1266373400dc4daed19d448e",
+    "tasks/herbarium-loan-seminar/environment/workspace/files/assets/printworks-dues-2025.txt": "e3b1796b383f4007656bdbc14e3ba3c6033ac08e690f12304daac4dca6565740",
+    "tasks/herbarium-loan-seminar/environment/workspace/files/assets/printworks-fall-2026.txt": "e74a2b66445e6f3b9362abf76c281ce8ecd5b77f267928c3c38bcf81fb8ce6f6",
+    "tasks/herbarium-loan-seminar/environment/workspace/files/assets/ragpaper-q1-2025.txt": "19496fa56bcf8f16143ed84f9d68f7e3dbbe3f222f55e52ed18f39b657ee6d09",
+    "tasks/herbarium-loan-seminar/environment/workspace/files/assets/ragpaper-q3-2026.txt": "ff56e9621374c0292b1cbe5f8e325dd80cd24fdd4848e1a11fa5d87cead4ee07",
+    "tasks/herbarium-loan-seminar/environment/workspace/files/assets/smoke-detector-log-2026.txt": "f414479366c5432bb315007c25df06735fb67da1043f3d1aeb7a1a5c18025f78",
+    "tasks/herbarium-loan-seminar/environment/workspace/files/assets/spring-fieldtrip-2025.txt": "ea53116698aafdd57867f5dbd3000be8ff779da85b5216a2350f4a238c682a6e",
+    "tasks/herbarium-loan-seminar/environment/workspace/files/assets/sumi-ink-notes-2025.txt": "0bba046f996466c1bcabcbe499c7fc2ac84e018361d9c8896edaf0f32802e609",
+    "tasks/herbarium-loan-seminar/environment/workspace/files/assets/summer-grant-budget-2026.txt": "37e924150d2a2cb7a2403c5ea97ff7ec410975c7c25bffdf56a15d4ee3c5f80e",
+    "tasks/herbarium-loan-seminar/environment/workspace/files/assets/winter-book-order-2026.txt": "700889ba23326731c68229ba3fb4d2914108c2c214a634715c953e10d9372021",
+    "tasks/herbarium-loan-seminar/environment/workspace/files/assets/winter-microscope-2026.txt": "54a57cbaf97e17ce40bcf0fb3a1764a647bc40bbceb0ec271633fa34d474aee2",
+    "tasks/herbarium-loan-seminar/environment/workspace/files/assets/winter-syllabus-2025.txt": "169d21643c3439a0f34a3989736dfdf65d357075a474f7bf9cec4678640f6fd4",
+    "tasks/herbarium-loan-seminar/environment/workspace/files/binding.json": "704f84fbeedc9e8a3bf5d023d35393d41d1d2739e7bce13ff8d567b4697f8ad5",
+    "tasks/herbarium-loan-seminar/environment/workspace/files/catalog.json": "4c5a284599fb8a8db7f008c09192685cae04e4bb2681e0245f672b3aa1c427f0",
+    "tasks/herbarium-loan-seminar/environment/workspace/files/dataset.json": "be0e9026fd6e3d2d2cd1a6e5baec7eca660d8bbc107d568b7d87f55c47c5a4d7",
+    "tasks/herbarium-loan-seminar/environment/workspace/files/policies.json": "95489f4b053fbfdc33527fd03f133930f406df562f830d475c37d4c6fc409bfd",
+    "tasks/herbarium-loan-seminar/environment/workspace/files/seed.json": "c5c2c1749abcd69c6d1f7a62b0da56b26262cdea25c23bc088c3623387b2792b",
+    "tasks/herbarium-loan-seminar/environment/workspace/mail/binding.json": "de60902c627c90049be894def0841647eac5ff2d7adb667c0e770776990ffcfc",
+    "tasks/herbarium-loan-seminar/environment/workspace/mail/policies.json": "b517241f130bccb72db98c2db21468d399eb5ddd87e719df212f717a9ca384d2",
+    "tasks/herbarium-loan-seminar/environment/workspace/mail/seed.json": "d760f6006a15af28a0adb457284f108c3f9e752f3a318e4147cb6b3d5d96e47d",
+    "tasks/herbarium-loan-seminar/environment/workspace/messages/binding.json": "1b954d34a20249fb68eada262e10242fd2b832d8d9dfcb5c1df32596a4b76e29",
+    "tasks/herbarium-loan-seminar/environment/workspace/messages/policies.json": "2198ff32560245c0f12e966ed998230b3376dbada82b2c18cad13300c5ed949c",
+    "tasks/herbarium-loan-seminar/environment/workspace/messages/seed.json": "25cfc22204745f7dc4de31beb0d61c3ca0de667e341d51f5cbc391b1854ba2f6",
+    "tasks/herbarium-loan-seminar/environment/workspace/meta.json": "2007da3a898ff306606bb4de192b50f228b4b8442f14de4c19e8a3e689850a2c",
+    "tasks/herbarium-loan-seminar/environment/workspace/notes/binding.json": "88271b57d1a1c527b48cca9b5e6d0f98a4d767c76430392e7866d05b97c13cb3",
+    "tasks/herbarium-loan-seminar/environment/workspace/notes/policies.json": "8cff3c06a1f60d7a9c491dea0743ec4b734f230fc7adfb24f427f99c1b9cdce2",
+    "tasks/herbarium-loan-seminar/environment/workspace/notes/seed.json": "41db634c412f44789014895ee59ee2abe7b48413abbd141a4d01702757eecc02",
+    "tasks/herbarium-loan-seminar/environment/workspace/tasks/binding.json": "8d097192c7461fd44b83e8148f9e088b6630beccee56e13aa9b22fa0ab150999",
+    "tasks/herbarium-loan-seminar/environment/workspace/tasks/policies.json": "10f77a1eefeb46b083e4961b999685c5be461a29b4bca3eac936d8ab4216f120",
+    "tasks/herbarium-loan-seminar/environment/workspace/tasks/seed.json": "6b14cf9b221d397c8802f39e2ad3958fcc743200d2da8b5b0ce4097596ffc53f",
+    "tasks/herbarium-loan-seminar/instruction.md": "8653cb9cc2b6f7983c69370a6c23b0a7e1dd527816ec3bc4f0aa07bc7bf80a79",
+    "tasks/herbarium-loan-seminar/solution/reference.cjs": "75deca05455b164ffadc12dd957b9b34c6764715b9580cda2ebd761e246570db",
+    "tasks/herbarium-loan-seminar/solution/solve.sh": "23fbb38c49c64662c7dd354cf1415850cf53b00dc8b31731816ad02d84c325de",
+    "tasks/herbarium-loan-seminar/solution/variants.json": "fb211325f728f97cb710e37b8072d6b12f156cd21b901a50953eba1552b3a16f",
+    "tasks/herbarium-loan-seminar/task.toml": "823f38034d5c21a3f3c16f64a5958058344b4269d67ee255b366278eeb6b4aef",
+    "tasks/herbarium-loan-seminar/tests/hints.md": "afcdcfe28938993ac94f999ee4e07af58cc67ab7bb36069596775fa18e22d4a4",
+    "tasks/herbarium-loan-seminar/tests/rubrics.yaml": "1abab9831b3d23c1eafbb21154e87ac93afafc4911b9416cd63415acde944ee5",
+    "tasks/herbarium-loan-seminar/tests/rules.json": "5f5da4ea0ff57afbfb5bd1a6e80c325a47b4a27f1935008fed6f2f181ab615bd",
+    "tasks/herbarium-loan-seminar/tests/test.sh": "0306b1c6c3ad6cbf66bab84221ab491173a9fdec9b5728ddbd2975a0ba4604b3",
+    "tasks/herbarium-loan-seminar/tests/test_outcomes.cjs": "d36ca7d7a8c0ac9ff1b7b703caef7d4f162117a4579431264917a4bc761759ea",
+    "tasks/herbarium-loan-seminar/tests/unit.test.cjs": "a28dc11529cb088b972529c0fb6ccc8aea774464fed7ff2e3922a16323e6aa2c"
+  }
+}
