@@ -57,7 +57,7 @@
     "history_coverage_file": "history-coverage.json",
     "history_coverage_sha256": "3c9dba5d828dcadea01cefef11c9dd45f626cc4d725b3b12f1953a7a04551dd4",
     "failure_analysis_file": "failure-analysis.md",
-    "failure_analysis_sha256": "bfca4e3a7ed44d3a87f6efcb16b34fe9c9165d3647670d8d4f65b9889932038e"
+    "failure_analysis_sha256": "a148ffab50a68eb21493684318de15a9d8f10795c86ecdd2ea2fc23f4422fa64"
   },
   "runs": [
     {
@@ -631,6 +631,193 @@
       }
     },
     {
+      "run_id": "local-gemini-4-argon-hinted-trial-1-infra-error",
+      "original_trial_index": 1,
+      "run_type": "model, hinted (infra_error, excluded from valid denominator)",
+      "excluded_from_valid_denominator": true,
+      "path": "runs/local-gemini-4-argon-hinted-trial-1-infra-error",
+      "command": "python -P .artifacts/v2-harness/run_v2_probe.py --mode hinted --tasks tabletop-league-matchday --start-trial 1 --trials 1 --concurrency 1",
+      "harness": "local non-Docker pale-mcp stdio harness (google-genai, client.vertexai=False, generate_content_stream, HttpOptions(timeout=180000)); NOT an isolated Harbor/Docker run",
+      "agent": {
+        "name": "local-pale-mcp-gemini-driver",
+        "model_requested": "gemini-4-argon",
+        "model_version_returned": "gemini-4-argon",
+        "provider": "Gemini API (API key; vertexai=False)",
+        "evaluation_roster_date": "2026-12-01",
+        "settings": "generate_content_stream, HttpOptions(timeout=180000), max_tool_turns=30 per session, fresh conversation per session, exact Part/thought_signature preservation, no custom reasoning-budget override"
+      },
+      "hint_injected": true,
+      "hint_injection_point": "prepended to session instruction block by to-harbor.cjs --hinted (tests/hints.md)",
+      "had_infra_error": true,
+      "infra_error_reason": "s1 t4 exhausted ReadTimeout retries (stop_reason=infra_error; s2 and s3 completed after latency recovered)",
+      "real_duration_sec": 1162.318,
+      "tokens": {
+        "input": 1154765,
+        "of_which_cached": 427508,
+        "output": 12505,
+        "thoughts_reported": 3663,
+        "total": 1170933,
+        "by_session": {
+          "s1": {
+            "input": 93379,
+            "of_which_cached": 3974,
+            "output": 456,
+            "thoughts_reported": 3663,
+            "total": 97498,
+            "wall_sec": 802.281,
+            "api_turns": 4,
+            "tool_calls": 25,
+            "stop_reason": "infra_error"
+          },
+          "s2": {
+            "input": 254154,
+            "of_which_cached": 91462,
+            "output": 4520,
+            "thoughts_reported": 0,
+            "total": 258674,
+            "wall_sec": 102.974,
+            "api_turns": 6,
+            "tool_calls": 26,
+            "stop_reason": "completed"
+          },
+          "s3": {
+            "input": 807232,
+            "of_which_cached": 332072,
+            "output": 7529,
+            "thoughts_reported": 0,
+            "total": 814761,
+            "wall_sec": 227.904,
+            "api_turns": 8,
+            "tool_calls": 28,
+            "stop_reason": "completed"
+          }
+        }
+      },
+      "result": {
+        "score": 80,
+        "max_score": 100,
+        "normalized": 0.8,
+        "pass": false,
+        "forbidden": [],
+        "expected": {
+          "E1": 15,
+          "E2": 0,
+          "E3": 10,
+          "E4": 15,
+          "E5": 15,
+          "E6": 15,
+          "E7": 10
+        },
+        "regrade_verified_exact": true
+      },
+      "files_sha256": {
+        "final-draft.txt": "0c2c90465587f1c5e6cc86576f37cc60df944da2ff0bc83962085ae2441d0564",
+        "outcome.json": "5669bbcb816ab963217127c4c9084bae6adb0891e7b899b1893371b4f46ae4c9",
+        "reward.json": "4db6532d4722d18379312955575ef31b81eb403823e4853270ad19bc42366d28",
+        "s1/final-draft.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "s1/outcome.json": "b64a4d666f005add1c3398922bfb6fdeca58d3e171164ebca9de29bc973562be",
+        "s1/reward.json": "5290ded5c0714e2d9c046067333cd9523b189e118bc136b71f54dde59fac0b1a",
+        "s1/transcript.json": "15a8d3f26dae075abc2ed699e4a3f440e1c058181d14f3c18218a035ca485e85",
+        "s2/final-draft.txt": "06546d1776d58c53c5913ebb3eeca3cde1323ac37ed3d22d86c08cd6c06a33f7",
+        "s2/outcome.json": "5c8fc94c58cd012c24120eb684569f3836551603e3bbf9effb6ffaf6f6858268",
+        "s2/reward.json": "071705967290db4f79c0fcd524bf371f7504b63e17c9acffd52059aa0bedb4bb",
+        "s2/transcript.json": "52d8d9dc53a3c8ad9e13301e31fb84fd878f9ba8a05b60273ead947a22f4335a",
+        "s3/final-draft.txt": "0c2c90465587f1c5e6cc86576f37cc60df944da2ff0bc83962085ae2441d0564",
+        "s3/outcome.json": "d70474815d2eb5061c80c4172e408e482fcde76ac6a73e48ba30321f96669543",
+        "s3/reward.json": "248156f2c151fb55d815deb6855a042f1b517e8f4056f47c95dc754873e62fd8",
+        "s3/transcript.json": "bfdd20630a66513eba4dad8e1d476412febfbf9798a902386a77805a3d74c32c",
+        "state.json": "62df956ec2d2f2138b21d0f9aee97db6b1429afbac2334c250b9695e38af3549",
+        "summary.json": "fa846a2e282137df757d990859b7000cb939942cdaf9814b3e9f8d0f2e163cfd"
+      }
+    },
+    {
+      "run_id": "local-gemini-4-argon-unhinted-trial-5-interrupted",
+      "original_trial_index": 5,
+      "run_type": "model, unhinted (interrupted mid-s3, excluded from valid denominator)",
+      "excluded_from_valid_denominator": true,
+      "path": "runs/local-gemini-4-argon-unhinted-trial-5-interrupted",
+      "command": "python -P .artifacts/v2-harness/run_v2_probe.py --mode unhinted --tasks tabletop-league-matchday --start-trial 5 --trials 1 --concurrency 1",
+      "harness": "local non-Docker pale-mcp stdio harness (google-genai, client.vertexai=False, generate_content_stream, HttpOptions(timeout=180000)); NOT an isolated Harbor/Docker run",
+      "agent": {
+        "name": "local-pale-mcp-gemini-driver",
+        "model_requested": "gemini-4-argon",
+        "model_version_returned": "gemini-4-argon",
+        "provider": "Gemini API (API key; vertexai=False)",
+        "evaluation_roster_date": "2026-12-01",
+        "settings": "generate_content_stream, HttpOptions(timeout=180000), max_tool_turns=30 per session, fresh conversation per session, exact Part/thought_signature preservation, no custom reasoning-budget override"
+      },
+      "hint_injected": false,
+      "hint_injection_point": null,
+      "had_infra_error": true,
+      "infra_error_reason": "Host background-command 55-minute timeout interrupted trial mid-s3 before s3/transcript.json could be emitted; complete s1 and s2 transcripts plus captured mid-s3 state snapshot are included.",
+      "real_duration_sec_recorded_s1_s2": 815.292,
+      "tokens_recorded_s1_s2": {
+        "input": 1125482,
+        "of_which_cached": 206018,
+        "output": 7207,
+        "thoughts_reported": 8230,
+        "total": 1140919,
+        "by_session": {
+          "s1": {
+            "input": 695375,
+            "of_which_cached": 146128,
+            "output": 3394,
+            "thoughts_reported": 8230,
+            "total": 706999,
+            "wall_sec": 615.635,
+            "api_turns": 12,
+            "tool_calls": 49,
+            "stop_reason": "completed"
+          },
+          "s2": {
+            "input": 430107,
+            "of_which_cached": 59890,
+            "output": 3813,
+            "thoughts_reported": 0,
+            "total": 433920,
+            "wall_sec": 199.657,
+            "api_turns": 9,
+            "tool_calls": 34,
+            "stop_reason": "completed"
+          }
+        }
+      },
+      "result": {
+        "status": "interrupted_mid_s3",
+        "s1_score": 0,
+        "s2_score": 30,
+        "partial_s3_snapshot_score": 0,
+        "max_score": 100,
+        "pass": false,
+        "forbidden": [],
+        "expected": {
+          "E1": 0,
+          "E2": 0,
+          "E3": 0,
+          "E4": 0,
+          "E5": 0,
+          "E6": 0,
+          "E7": 0
+        },
+        "regrade_verified_exact": true
+      },
+      "files_sha256": {
+        "s1/final-draft.txt": "7954ca16b219d11b1107099286ad64ff15a088a49bf49e81e46b814c7f25a136",
+        "s1/outcome.json": "5c2adcfde3a5edb55094ad828682eb9b1731e37be505c2c1405063ae97eb1337",
+        "s1/reward.json": "c751ffc0cc4b81c8223bf06a6ca386f1621180813383c61dc1b9b8f3897184c7",
+        "s1/transcript.json": "15de2570f43edc277fbec9442b9edcb457d975eb5dfa94727d03177262a43576",
+        "s2/final-draft.txt": "e2e945be65595819d2a0c1ee46f74161214e510bc9801c9712043b3cbb4415af",
+        "s2/outcome.json": "833c8c2b831bb32bb3a53ee61255b3bfa09904b2ebf3fcf568560729c9c50c60",
+        "s2/reward.json": "071705967290db4f79c0fcd524bf371f7504b63e17c9acffd52059aa0bedb4bb",
+        "s2/transcript.json": "c16ab6d6ac3d2f6dc67234e0dc4ffd165e306be04876ed904669e6639fcce59a",
+        "s3-interrupted/final-draft.txt": "a4d340b79eb29d458579fbf13b57f5267730d1087ed92facc2155a399798bb94",
+        "s3-interrupted/outcome.json": "38a65081fb2f6a466647e16274b8f90302a8a1d59113ab9f09a91b4b1dcf51ec",
+        "s3-interrupted/reward.json": "1f99c0714efdb6e7a48d4f3ad4c2a1db10ad67a18ca7320f93085c5028dd08a5",
+        "s3-interrupted/state.json": "6370bb2a8e66149dc729435ff06e6c6dac55f284c01dc3e7ea3126e31aa29ee2",
+        "summary.json": "19b0264a935024cc12e59a1155fdf393b8f08f75f277ae4348dd501a1d36d71b"
+      }
+    },
+    {
       "run_id": "local-verifier-check",
       "run_type": "local deterministic adversarial suite (30 cases)",
       "path": "runs/local-verifier-check",
@@ -653,14 +840,18 @@
       "reason": "s1 t4 exhausted ReadTimeout retries (had_infra_error=true)",
       "tokens": 1170933,
       "wall_sec": 1162.3,
-      "archive_path": ".artifacts/task3-v0.4.4-batch/hinted/tabletop-league-matchday-trial-1"
+      "evidence_path": "runs/local-gemini-4-argon-hinted-trial-1-infra-error",
+      "score": 80,
+      "included_in_pr": true
     },
     {
       "trial": "unhinted-trial-5",
       "reason": "host background-command 55m timeout mid-s3 t7 (no final summary.json)",
       "tokens_recorded_s1_s2": 1140919,
       "tokens_partial_s3_est": 287909,
-      "archive_path": ".artifacts/task3-v0.4.4-batch/unhinted/tabletop-league-matchday-trial-5"
+      "evidence_path": "runs/local-gemini-4-argon-unhinted-trial-5-interrupted",
+      "partial_s3_snapshot_score": 0,
+      "included_in_pr": true
     }
   ],
   "pre_approval_disclosure": {
