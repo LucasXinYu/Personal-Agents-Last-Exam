@@ -1,0 +1,1889 @@
+{
+  "schema_version": "pale.asset-catalog.v1",
+  "catalog_id": "community-radio-broadcast-slate-files",
+  "app_id": "files",
+  "dataset_ref": "dataset.json",
+  "assets": [
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "2025_home_studio_insurance_inventory",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-hector",
+          "object_type": "file",
+          "object_id": "file-2025_home_studio_insurance_inventory"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/2025_home_studio_insurance_inventory.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 1720,
+        "sha256": "fcfb545b3b2564c9de468ccaa46ab5c6573b820de0fcb14dd3ca7feeeadd0dd3"
+      },
+      "provenance": {
+        "dataset_id": "community-radio-broadcast-slate-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "2025_auto_policy_renewal",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-hector",
+          "object_type": "file",
+          "object_id": "file-2025_auto_policy_renewal"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/2025_auto_policy_renewal.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 193,
+        "sha256": "e9b062e7cbf7867114e6ce46256e99330eda368f54677def714420b7d8c6c44b"
+      },
+      "provenance": {
+        "dataset_id": "community-radio-broadcast-slate-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "2025_adobe_roof_inspection",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-hector",
+          "object_type": "file",
+          "object_id": "file-2025_adobe_roof_inspection"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/2025_adobe_roof_inspection.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 238,
+        "sha256": "226e36804648ec6dd23d3c45736288206510a8c26c20dfe5e2961c815ddb560c"
+      },
+      "provenance": {
+        "dataset_id": "community-radio-broadcast-slate-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "2025_property_tax_receipt_bernalillo",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-hector",
+          "object_type": "file",
+          "object_id": "file-2025_property_tax_receipt_bernalillo"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/2025_property_tax_receipt_bernalillo.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 161,
+        "sha256": "e979857e51a6907d44a27f5c61471b0fb8728a66fd30dc07a35deefb8fdfab4b"
+      },
+      "provenance": {
+        "dataset_id": "community-radio-broadcast-slate-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "2025_swamp_cooler_service",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-hector",
+          "object_type": "file",
+          "object_id": "file-2025_swamp_cooler_service"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/2025_swamp_cooler_service.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 182,
+        "sha256": "35c596a797fcd1d5dd8e8b4f494f6c3204a37495cd08361c7b6a09c00324d0af"
+      },
+      "provenance": {
+        "dataset_id": "community-radio-broadcast-slate-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "2025_dentist_receipt_nob_hill",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-hector",
+          "object_type": "file",
+          "object_id": "file-2025_dentist_receipt_nob_hill"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/2025_dentist_receipt_nob_hill.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 183,
+        "sha256": "05c79960ac56d25780ebc7e6550a982edacac2cc3176b15dbe5de43c37d4aeed"
+      },
+      "provenance": {
+        "dataset_id": "community-radio-broadcast-slate-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "2025_guitar_luthier_invoice",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-hector",
+          "object_type": "file",
+          "object_id": "file-2025_guitar_luthier_invoice"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/2025_guitar_luthier_invoice.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 171,
+        "sha256": "94a8219e17b269ff8f808c9242da2533850657a5a2100b0544c12e0c33795b61"
+      },
+      "provenance": {
+        "dataset_id": "community-radio-broadcast-slate-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "2025_winter_heater_tuneup",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-hector",
+          "object_type": "file",
+          "object_id": "file-2025_winter_heater_tuneup"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/2025_winter_heater_tuneup.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 168,
+        "sha256": "1d451be2f4be7d1d5126c12cb4d486225eadb9c44b0ad6f471b5ee0de2770ec2"
+      },
+      "provenance": {
+        "dataset_id": "community-radio-broadcast-slate-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "2026_homeowners_policy_declarations",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-hector",
+          "object_type": "file",
+          "object_id": "file-2026_homeowners_policy_declarations"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/2026_homeowners_policy_declarations.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 289,
+        "sha256": "35d836cc6ace8dc8a3b0e313afd3ef11a595da3265d976a0f83fec77631e40c1"
+      },
+      "provenance": {
+        "dataset_id": "community-radio-broadcast-slate-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "2026_water_heater_warranty",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-hector",
+          "object_type": "file",
+          "object_id": "file-2026_water_heater_warranty"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/2026_water_heater_warranty.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 194,
+        "sha256": "32ba2bc9de4dcf533b1de426a7df74311684270eddbd41803d89dc8b9ad4fff2"
+      },
+      "provenance": {
+        "dataset_id": "community-radio-broadcast-slate-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "2026_truck_registration_nm",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-hector",
+          "object_type": "file",
+          "object_id": "file-2026_truck_registration_nm"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/2026_truck_registration_nm.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 152,
+        "sha256": "442d1fd854ee989b5754668af1a6ae95e4c95fc7feb97b0752b35ad0b0f2783a"
+      },
+      "provenance": {
+        "dataset_id": "community-radio-broadcast-slate-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "2026_mesa_verde_camping_permit",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-hector",
+          "object_type": "file",
+          "object_id": "file-2026_mesa_verde_camping_permit"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/2026_mesa_verde_camping_permit.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 187,
+        "sha256": "e1db0c4b5112c025498a3f0d0f39d794940c64567716f25cc200257ccda3bd9a"
+      },
+      "provenance": {
+        "dataset_id": "community-radio-broadcast-slate-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "2026_yard_xeriscape_quote",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-hector",
+          "object_type": "file",
+          "object_id": "file-2026_yard_xeriscape_quote"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/2026_yard_xeriscape_quote.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 245,
+        "sha256": "028c9b160dbd4058ba37e02c75d5d24339a5771abb459a2609be04f14e20698d"
+      },
+      "provenance": {
+        "dataset_id": "community-radio-broadcast-slate-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "2026_physical_therapy_intake",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-hector",
+          "object_type": "file",
+          "object_id": "file-2026_physical_therapy_intake"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/2026_physical_therapy_intake.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 248,
+        "sha256": "6fb1fd1b190018b17fa4a7667ab00d16200f82b59e31ea110fbab7e2fb5ba83f"
+      },
+      "provenance": {
+        "dataset_id": "community-radio-broadcast-slate-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "kprv_volunteer_handbook_excerpt",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-hector",
+          "object_type": "file",
+          "object_id": "file-kprv_volunteer_handbook_excerpt"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/kprv_volunteer_handbook_excerpt.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 334,
+        "sha256": "1485ddddf6bff10eaf01a27d6143d17d80b33847f972e3c46418bfc41d84eef9"
+      },
+      "provenance": {
+        "dataset_id": "community-radio-broadcast-slate-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "studio_a_console_service_2025",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-hector",
+          "object_type": "file",
+          "object_id": "file-studio_a_console_service_2025"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/studio_a_console_service_2025.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 244,
+        "sha256": "b4eaa131b7888f442dc3b7446a5c525219c8827763d0271ff3aaaab4eead67d7"
+      },
+      "provenance": {
+        "dataset_id": "community-radio-broadcast-slate-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "studio_b_patchbay_routing",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-hector",
+          "object_type": "file",
+          "object_id": "file-studio_b_patchbay_routing"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/studio_b_patchbay_routing.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 237,
+        "sha256": "5cbcd7dae3be247f7e9e6f4e0999a7f7d3c847e0ba2a11f8aff99bbd9d74e1dd"
+      },
+      "provenance": {
+        "dataset_id": "community-radio-broadcast-slate-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "fcc_eas_quarterly_log_q3_2025",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-hector",
+          "object_type": "file",
+          "object_id": "file-fcc_eas_quarterly_log_q3_2025"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/fcc_eas_quarterly_log_q3_2025.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 220,
+        "sha256": "e12535057dcd6cb0e4737f2d0c9ba7fbda5641f93344fbb271e3cae1e711322e"
+      },
+      "provenance": {
+        "dataset_id": "community-radio-broadcast-slate-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "spring_drive_postmortem_2026",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-hector",
+          "object_type": "file",
+          "object_id": "file-spring_drive_postmortem_2026"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/spring_drive_postmortem_2026.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 212,
+        "sha256": "68d8010a0cb268754c86caf1ce7ee4675de524dc8939d26072acc386660a8326"
+      },
+      "provenance": {
+        "dataset_id": "community-radio-broadcast-slate-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "underwriting_guidelines_2026",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-hector",
+          "object_type": "file",
+          "object_id": "file-underwriting_guidelines_2026"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/underwriting_guidelines_2026.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 346,
+        "sha256": "b080a4ccf6875ad426286cb2f34bc0e15131ae35a0958bba28a516933ed98a0a"
+      },
+      "provenance": {
+        "dataset_id": "community-radio-broadcast-slate-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "simulcast_encoder_upgrade_2026",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-hector",
+          "object_type": "file",
+          "object_id": "file-simulcast_encoder_upgrade_2026"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/simulcast_encoder_upgrade_2026.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 303,
+        "sha256": "f6a636386787b08b7d6ed80665ae60f93e00d9c0400fb1ef18aaa28343641760"
+      },
+      "provenance": {
+        "dataset_id": "community-radio-broadcast-slate-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "fcc_eas_quarterly_log_q3_2026",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-hector",
+          "object_type": "file",
+          "object_id": "file-fcc_eas_quarterly_log_q3_2026"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/fcc_eas_quarterly_log_q3_2026.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 118,
+        "sha256": "d7b549e7e1cf7e3a9745a46036d6bdc3c27db185ac41e83f364692f4b7e11790"
+      },
+      "provenance": {
+        "dataset_id": "community-radio-broadcast-slate-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "autumn_listener_drive_prelim_rundown",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-hector",
+          "object_type": "file",
+          "object_id": "file-autumn_listener_drive_prelim_rundown"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/autumn_listener_drive_prelim_rundown.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 507,
+        "sha256": "e45817c1371d083ab83c451642b35d46ccf378daefdb4303a5acf035338e3bc1"
+      },
+      "provenance": {
+        "dataset_id": "community-radio-broadcast-slate-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "studio_b_ingest_checklist",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-hector",
+          "object_type": "file",
+          "object_id": "file-studio_b_ingest_checklist"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/studio_b_ingest_checklist.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 282,
+        "sha256": "c877d9e7ab62b6251cb50dd4c6edb9402c49c0f88942b08170ea035ad3d23aeb"
+      },
+      "provenance": {
+        "dataset_id": "community-radio-broadcast-slate-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "mesa_echoes_playlist_2025_03",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-hector",
+          "object_type": "file",
+          "object_id": "file-mesa_echoes_playlist_2025_03"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/mesa_echoes_playlist_2025_03.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 151,
+        "sha256": "69278be8695b9fe5dbc78b5c5b00cf6eff33c5532ec430a93f347a3a16803ea5"
+      },
+      "provenance": {
+        "dataset_id": "community-radio-broadcast-slate-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "mesa_echoes_playlist_2025_08",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-hector",
+          "object_type": "file",
+          "object_id": "file-mesa_echoes_playlist_2025_08"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/mesa_echoes_playlist_2025_08.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 144,
+        "sha256": "a1cb5ef4a02f544d69d0440829f990194180ad6104f9c4886c1f50f53389aaa3"
+      },
+      "provenance": {
+        "dataset_id": "community-radio-broadcast-slate-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "southwest_folk_festival_notes_2025",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-hector",
+          "object_type": "file",
+          "object_id": "file-southwest_folk_festival_notes_2025"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/southwest_folk_festival_notes_2025.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 231,
+        "sha256": "4a391028487bb3a73fc51a98a82d32494b2296cfce09b50d6495fef35cf3f629"
+      },
+      "provenance": {
+        "dataset_id": "community-radio-broadcast-slate-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "jazz_vinyl_acquisitions_2026_q1",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-hector",
+          "object_type": "file",
+          "object_id": "file-jazz_vinyl_acquisitions_2026_q1"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/jazz_vinyl_acquisitions_2026_q1.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 127,
+        "sha256": "447e37e947d45430feff92e1c6314bcd0546e2bb9cb9961afe94886880310855"
+      },
+      "provenance": {
+        "dataset_id": "community-radio-broadcast-slate-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "high_desert_brass_liner_notes",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-hector",
+          "object_type": "file",
+          "object_id": "file-high_desert_brass_liner_notes"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/high_desert_brass_liner_notes.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 330,
+        "sha256": "9dbaf670bee89d82bc04453fb037a6212d0d76fe79a11ba3580f494484bd9189"
+      },
+      "provenance": {
+        "dataset_id": "community-radio-broadcast-slate-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "taos_canyon_bluegrass_bio",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-hector",
+          "object_type": "file",
+          "object_id": "file-taos_canyon_bluegrass_bio"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/taos_canyon_bluegrass_bio.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 185,
+        "sha256": "12f34ce044f2943f2ced435d8134803b49fcdeeab940351dada1cda861897d8f"
+      },
+      "provenance": {
+        "dataset_id": "community-radio-broadcast-slate-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "abq_latin_jazz_sextet_bio",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-hector",
+          "object_type": "file",
+          "object_id": "file-abq_latin_jazz_sextet_bio"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/abq_latin_jazz_sextet_bio.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 194,
+        "sha256": "d88dce45cec57e8807e8b42f1e8995eef6ea713c8efd721a3c2739b0773eff5b"
+      },
+      "provenance": {
+        "dataset_id": "community-radio-broadcast-slate-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "juniper_clay_press_kit_2026",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-hector",
+          "object_type": "file",
+          "object_id": "file-juniper_clay_press_kit_2026"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/juniper_clay_press_kit_2026.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 408,
+        "sha256": "c7899c51ae45888a9202e7597782edf71d6f016e9c1bb5afe748159cedc3cae9"
+      },
+      "provenance": {
+        "dataset_id": "community-radio-broadcast-slate-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "mesa_echoes_playlist_2026_11",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-hector",
+          "object_type": "file",
+          "object_id": "file-mesa_echoes_playlist_2026_11"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/mesa_echoes_playlist_2026_11.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 120,
+        "sha256": "acab9931d9f0a77d4c0caeb694b8037020de06cea9151388118eae16e3734fa4"
+      },
+      "provenance": {
+        "dataset_id": "community-radio-broadcast-slate-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "youth_brass_clinic_spring_2025",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-hector",
+          "object_type": "file",
+          "object_id": "file-youth_brass_clinic_spring_2025"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/youth_brass_clinic_spring_2025.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 191,
+        "sha256": "268a132bddcc8c67a3212ba66cfe8c7ceec83c4978e987d6a82ec08806d002af"
+      },
+      "provenance": {
+        "dataset_id": "community-radio-broadcast-slate-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "bosque_trail_cleanup_2025",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-hector",
+          "object_type": "file",
+          "object_id": "file-bosque_trail_cleanup_2025"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/bosque_trail_cleanup_2025.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 135,
+        "sha256": "48ccc98088efdc545fe33a313899bb38271d97a0568d65c0730a1c71f43f762a"
+      },
+      "provenance": {
+        "dataset_id": "community-radio-broadcast-slate-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "youth_brass_clinic_fall_2025",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-hector",
+          "object_type": "file",
+          "object_id": "file-youth_brass_clinic_fall_2025"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/youth_brass_clinic_fall_2025.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 170,
+        "sha256": "0ed2ea889e18807a9e4e68c7acd605fb52c47b45213755c61bf43ff742426dae"
+      },
+      "provenance": {
+        "dataset_id": "community-radio-broadcast-slate-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "nob_hill_neighborhood_minutes_2026",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-hector",
+          "object_type": "file",
+          "object_id": "file-nob_hill_neighborhood_minutes_2026"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/nob_hill_neighborhood_minutes_2026.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 142,
+        "sha256": "ea8a7ea04b2f2d69ff007099751a4ce5dec10cdd784e8b195b7caaf63502e348"
+      },
+      "provenance": {
+        "dataset_id": "community-radio-broadcast-slate-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "youth_brass_clinic_fall_2026",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-hector",
+          "object_type": "file",
+          "object_id": "file-youth_brass_clinic_fall_2026"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/youth_brass_clinic_fall_2026.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 196,
+        "sha256": "0bd0b97221cb55c018f5f5967d62b4c6966b397b68180ec0bb422b95a868e504"
+      },
+      "provenance": {
+        "dataset_id": "community-radio-broadcast-slate-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "unm_keller_hall_parking_map",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-hector",
+          "object_type": "file",
+          "object_id": "file-unm_keller_hall_parking_map"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/unm_keller_hall_parking_map.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 235,
+        "sha256": "e8b2141a40a578eebabc967e6acabb5843d1ada4227de576a478ab2dc1f15b44"
+      },
+      "provenance": {
+        "dataset_id": "community-radio-broadcast-slate-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "abq_community_arts_calendar_nov2026",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-hector",
+          "object_type": "file",
+          "object_id": "file-abq_community_arts_calendar_nov2026"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/abq_community_arts_calendar_nov2026.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 203,
+        "sha256": "15de403d9143799c4fa030a617fa94ffd8d23830efec8b4d7607b499a1d63d12"
+      },
+      "provenance": {
+        "dataset_id": "community-radio-broadcast-slate-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    }
+  ],
+  "extensions": []
+}

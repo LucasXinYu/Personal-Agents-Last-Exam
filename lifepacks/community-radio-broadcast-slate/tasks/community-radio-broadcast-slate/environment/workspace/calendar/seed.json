@@ -1,0 +1,2658 @@
+{
+  "account_id": "calendar-hector",
+  "owner_person_id": "person-hector",
+  "calendar_id": "cal-hector",
+  "timezone": "America/Denver",
+  "events": [
+    {
+      "id": "evt-hist-001",
+      "uid": "evt-hist-001@kprv-radio.example",
+      "account_id": "calendar-hector",
+      "calendar_id": "cal-hector",
+      "title": "Mesa Echoes (Live Folk/Jazz Show — Studio A)",
+      "start": "2025-01-06T19:00:00-07:00",
+      "end": "2025-01-06T21:00:00-07:00",
+      "timezone": "America/Denver",
+      "organizer_person_id": "person-hector",
+      "attendees": [
+        "person-hector"
+      ],
+      "location": "KPRV 91.7 FM — Studio A",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-hist-002",
+      "uid": "evt-hist-002@kprv-radio.example",
+      "account_id": "calendar-hector",
+      "calendar_id": "cal-hector",
+      "title": "Vault Reel Inspection & Playlist Curation",
+      "start": "2025-01-10T13:00:00-07:00",
+      "end": "2025-01-10T14:30:00-07:00",
+      "timezone": "America/Denver",
+      "organizer_person_id": "person-hector",
+      "attendees": [
+        "person-hector",
+        "person-ray"
+      ],
+      "location": "KPRV Vault Cabinet B",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-hist-003",
+      "uid": "evt-hist-003@kprv-radio.example",
+      "account_id": "calendar-hector",
+      "calendar_id": "cal-hector",
+      "title": "Youth Brass Clinic — Albuquerque Youth Music Center",
+      "start": "2025-01-11T09:00:00-07:00",
+      "end": "2025-01-11T11:00:00-07:00",
+      "timezone": "America/Denver",
+      "organizer_person_id": "person-hector",
+      "attendees": [
+        "person-hector",
+        "person-victor"
+      ],
+      "location": "Albuquerque Youth Music Center",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-hist-extra-001",
+      "uid": "evt-hist-extra-001@kprv-radio.example",
+      "account_id": "calendar-hector",
+      "calendar_id": "cal-hector",
+      "title": "Mesa Echoes — Pre-Show Vinyl & CD Pull",
+      "start": "2025-01-14T17:00:00-07:00",
+      "end": "2025-01-14T18:00:00-07:00",
+      "timezone": "America/Denver",
+      "organizer_person_id": "person-hector",
+      "attendees": [
+        "person-hector"
+      ],
+      "location": "KPRV Music Library",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-hist-004",
+      "uid": "evt-hist-004@kprv-radio.example",
+      "account_id": "calendar-hector",
+      "calendar_id": "cal-hector",
+      "title": "Vault Reel Inspection & Playlist Curation",
+      "start": "2025-01-24T13:00:00-07:00",
+      "end": "2025-01-24T14:30:00-07:00",
+      "timezone": "America/Denver",
+      "organizer_person_id": "person-hector",
+      "attendees": [
+        "person-hector",
+        "person-ray"
+      ],
+      "location": "KPRV Vault Cabinet B",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-hist-005",
+      "uid": "evt-hist-005@kprv-radio.example",
+      "account_id": "calendar-hector",
+      "calendar_id": "cal-hector",
+      "title": "Youth Brass Clinic — Albuquerque Youth Music Center",
+      "start": "2025-01-25T09:00:00-07:00",
+      "end": "2025-01-25T11:00:00-07:00",
+      "timezone": "America/Denver",
+      "organizer_person_id": "person-hector",
+      "attendees": [
+        "person-hector",
+        "person-victor"
+      ],
+      "location": "Albuquerque Youth Music Center",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-hist-006",
+      "uid": "evt-hist-006@kprv-radio.example",
+      "account_id": "calendar-hector",
+      "calendar_id": "cal-hector",
+      "title": "Mesa Echoes (Live Folk/Jazz Show — Studio A)",
+      "start": "2025-01-27T19:00:00-07:00",
+      "end": "2025-01-27T21:00:00-07:00",
+      "timezone": "America/Denver",
+      "organizer_person_id": "person-hector",
+      "attendees": [
+        "person-hector"
+      ],
+      "location": "KPRV 91.7 FM — Studio A",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-hist-007",
+      "uid": "evt-hist-007@kprv-radio.example",
+      "account_id": "calendar-hector",
+      "calendar_id": "cal-hector",
+      "title": "KPRV Volunteer Program Committee Sync",
+      "start": "2025-02-05T17:30:00-07:00",
+      "end": "2025-02-05T18:30:00-07:00",
+      "timezone": "America/Denver",
+      "organizer_person_id": "person-hector",
+      "attendees": [
+        "person-hector",
+        "person-marisol",
+        "person-dante",
+        "person-priya"
+      ],
+      "location": "KPRV Conference Room",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-hist-008",
+      "uid": "evt-hist-008@kprv-radio.example",
+      "account_id": "calendar-hector",
+      "calendar_id": "cal-hector",
+      "title": "Youth Brass Clinic — Albuquerque Youth Music Center",
+      "start": "2025-02-08T09:00:00-07:00",
+      "end": "2025-02-08T11:00:00-07:00",
+      "timezone": "America/Denver",
+      "organizer_person_id": "person-hector",
+      "attendees": [
+        "person-hector",
+        "person-victor"
+      ],
+      "location": "Albuquerque Youth Music Center",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-hist-009",
+      "uid": "evt-hist-009@kprv-radio.example",
+      "account_id": "calendar-hector",
+      "calendar_id": "cal-hector",
+      "title": "Mesa Echoes (Live Folk/Jazz Show — Studio A)",
+      "start": "2025-02-17T19:00:00-07:00",
+      "end": "2025-02-17T21:00:00-07:00",
+      "timezone": "America/Denver",
+      "organizer_person_id": "person-hector",
+      "attendees": [
+        "person-hector"
+      ],
+      "location": "KPRV 91.7 FM — Studio A",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-hist-010",
+      "uid": "evt-hist-010@kprv-radio.example",
+      "account_id": "calendar-hector",
+      "calendar_id": "cal-hector",
+      "title": "KPRV Volunteer Program Committee Sync",
+      "start": "2025-02-19T17:30:00-07:00",
+      "end": "2025-02-19T18:30:00-07:00",
+      "timezone": "America/Denver",
+      "organizer_person_id": "person-hector",
+      "attendees": [
+        "person-hector",
+        "person-marisol",
+        "person-dante",
+        "person-priya"
+      ],
+      "location": "KPRV Conference Room",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-hist-011",
+      "uid": "evt-hist-011@kprv-radio.example",
+      "account_id": "calendar-hector",
+      "calendar_id": "cal-hector",
+      "title": "Youth Brass Clinic — Albuquerque Youth Music Center",
+      "start": "2025-02-22T09:00:00-07:00",
+      "end": "2025-02-22T11:00:00-07:00",
+      "timezone": "America/Denver",
+      "organizer_person_id": "person-hector",
+      "attendees": [
+        "person-hector",
+        "person-victor"
+      ],
+      "location": "Albuquerque Youth Music Center",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-hist-extra-004",
+      "uid": "evt-hist-extra-004@kprv-radio.example",
+      "account_id": "calendar-hector",
+      "calendar_id": "cal-hector",
+      "title": "Mesa Echoes — Pre-Show Vinyl & CD Pull",
+      "start": "2025-03-01T17:00:00-07:00",
+      "end": "2025-03-01T18:00:00-07:00",
+      "timezone": "America/Denver",
+      "organizer_person_id": "person-hector",
+      "attendees": [
+        "person-hector"
+      ],
+      "location": "KPRV Music Library",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-hist-012",
+      "uid": "evt-hist-012@kprv-radio.example",
+      "account_id": "calendar-hector",
+      "calendar_id": "cal-hector",
+      "title": "KPRV Volunteer Program Committee Sync",
+      "start": "2025-03-05T17:30:00-07:00",
+      "end": "2025-03-05T18:30:00-07:00",
+      "timezone": "America/Denver",
+      "organizer_person_id": "person-hector",
+      "attendees": [
+        "person-hector",
+        "person-marisol",
+        "person-dante",
+        "person-priya"
+      ],
+      "location": "KPRV Conference Room",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-hist-013",
+      "uid": "evt-hist-013@kprv-radio.example",
+      "account_id": "calendar-hector",
+      "calendar_id": "cal-hector",
+      "title": "Youth Brass Clinic — Albuquerque Youth Music Center",
+      "start": "2025-03-08T09:00:00-07:00",
+      "end": "2025-03-08T11:00:00-07:00",
+      "timezone": "America/Denver",
+      "organizer_person_id": "person-hector",
+      "attendees": [
+        "person-hector",
+        "person-victor"
+      ],
+      "location": "Albuquerque Youth Music Center",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-hist-014",
+      "uid": "evt-hist-014@kprv-radio.example",
+      "account_id": "calendar-hector",
+      "calendar_id": "cal-hector",
+      "title": "Mesa Echoes (Live Folk/Jazz Show — Studio A)",
+      "start": "2025-03-10T19:00:00-06:00",
+      "end": "2025-03-10T21:00:00-06:00",
+      "timezone": "America/Denver",
+      "organizer_person_id": "person-hector",
+      "attendees": [
+        "person-hector"
+      ],
+      "location": "KPRV 91.7 FM — Studio A",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-hist-015",
+      "uid": "evt-hist-015@kprv-radio.example",
+      "account_id": "calendar-hector",
+      "calendar_id": "cal-hector",
+      "title": "KPRV Volunteer Program Committee Sync",
+      "start": "2025-03-19T17:30:00-06:00",
+      "end": "2025-03-19T18:30:00-06:00",
+      "timezone": "America/Denver",
+      "organizer_person_id": "person-hector",
+      "attendees": [
+        "person-hector",
+        "person-marisol",
+        "person-dante",
+        "person-priya"
+      ],
+      "location": "KPRV Conference Room",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-hist-016",
+      "uid": "evt-hist-016@kprv-radio.example",
+      "account_id": "calendar-hector",
+      "calendar_id": "cal-hector",
+      "title": "Youth Brass Clinic — Albuquerque Youth Music Center",
+      "start": "2025-03-22T09:00:00-06:00",
+      "end": "2025-03-22T11:00:00-06:00",
+      "timezone": "America/Denver",
+      "organizer_person_id": "person-hector",
+      "attendees": [
+        "person-hector",
+        "person-victor"
+      ],
+      "location": "Albuquerque Youth Music Center",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-hist-017",
+      "uid": "evt-hist-017@kprv-radio.example",
+      "account_id": "calendar-hector",
+      "calendar_id": "cal-hector",
+      "title": "Mesa Echoes (Live Folk/Jazz Show — Studio A)",
+      "start": "2025-03-31T19:00:00-06:00",
+      "end": "2025-03-31T21:00:00-06:00",
+      "timezone": "America/Denver",
+      "organizer_person_id": "person-hector",
+      "attendees": [
+        "person-hector"
+      ],
+      "location": "KPRV 91.7 FM — Studio A",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-hist-018",
+      "uid": "evt-hist-018@kprv-radio.example",
+      "account_id": "calendar-hector",
+      "calendar_id": "cal-hector",
+      "title": "Youth Brass Clinic — Albuquerque Youth Music Center",
+      "start": "2025-04-05T09:00:00-06:00",
+      "end": "2025-04-05T11:00:00-06:00",
+      "timezone": "America/Denver",
+      "organizer_person_id": "person-hector",
+      "attendees": [
+        "person-hector",
+        "person-victor"
+      ],
+      "location": "Albuquerque Youth Music Center",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-hist-extra-007",
+      "uid": "evt-hist-extra-007@kprv-radio.example",
+      "account_id": "calendar-hector",
+      "calendar_id": "cal-hector",
+      "title": "Mesa Echoes — Pre-Show Vinyl & CD Pull",
+      "start": "2025-04-18T17:00:00-06:00",
+      "end": "2025-04-18T18:00:00-06:00",
+      "timezone": "America/Denver",
+      "organizer_person_id": "person-hector",
+      "attendees": [
+        "person-hector"
+      ],
+      "location": "KPRV Music Library",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-hist-019",
+      "uid": "evt-hist-019@kprv-radio.example",
+      "account_id": "calendar-hector",
+      "calendar_id": "cal-hector",
+      "title": "Youth Brass Clinic — Albuquerque Youth Music Center",
+      "start": "2025-04-19T09:00:00-06:00",
+      "end": "2025-04-19T11:00:00-06:00",
+      "timezone": "America/Denver",
+      "organizer_person_id": "person-hector",
+      "attendees": [
+        "person-hector",
+        "person-victor"
+      ],
+      "location": "Albuquerque Youth Music Center",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-hist-020",
+      "uid": "evt-hist-020@kprv-radio.example",
+      "account_id": "calendar-hector",
+      "calendar_id": "cal-hector",
+      "title": "Mesa Echoes (Live Folk/Jazz Show — Studio A)",
+      "start": "2025-04-21T19:00:00-06:00",
+      "end": "2025-04-21T21:00:00-06:00",
+      "timezone": "America/Denver",
+      "organizer_person_id": "person-hector",
+      "attendees": [
+        "person-hector"
+      ],
+      "location": "KPRV 91.7 FM — Studio A",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-hist-021",
+      "uid": "evt-hist-021@kprv-radio.example",
+      "account_id": "calendar-hector",
+      "calendar_id": "cal-hector",
+      "title": "Youth Brass Clinic — Albuquerque Youth Music Center",
+      "start": "2025-05-03T09:00:00-06:00",
+      "end": "2025-05-03T11:00:00-06:00",
+      "timezone": "America/Denver",
+      "organizer_person_id": "person-hector",
+      "attendees": [
+        "person-hector",
+        "person-victor"
+      ],
+      "location": "Albuquerque Youth Music Center",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-hist-022",
+      "uid": "evt-hist-022@kprv-radio.example",
+      "account_id": "calendar-hector",
+      "calendar_id": "cal-hector",
+      "title": "Mesa Echoes (Live Folk/Jazz Show — Studio A)",
+      "start": "2025-05-12T19:00:00-06:00",
+      "end": "2025-05-12T21:00:00-06:00",
+      "timezone": "America/Denver",
+      "organizer_person_id": "person-hector",
+      "attendees": [
+        "person-hector"
+      ],
+      "location": "KPRV 91.7 FM — Studio A",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-hist-023",
+      "uid": "evt-hist-023@kprv-radio.example",
+      "account_id": "calendar-hector",
+      "calendar_id": "cal-hector",
+      "title": "Youth Brass Clinic — Albuquerque Youth Music Center",
+      "start": "2025-05-17T09:00:00-06:00",
+      "end": "2025-05-17T11:00:00-06:00",
+      "timezone": "America/Denver",
+      "organizer_person_id": "person-hector",
+      "attendees": [
+        "person-hector",
+        "person-victor"
+      ],
+      "location": "Albuquerque Youth Music Center",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-hist-024",
+      "uid": "evt-hist-024@kprv-radio.example",
+      "account_id": "calendar-hector",
+      "calendar_id": "cal-hector",
+      "title": "Youth Brass Clinic — Albuquerque Youth Music Center",
+      "start": "2025-05-31T09:00:00-06:00",
+      "end": "2025-05-31T11:00:00-06:00",
+      "timezone": "America/Denver",
+      "organizer_person_id": "person-hector",
+      "attendees": [
+        "person-hector",
+        "person-victor"
+      ],
+      "location": "Albuquerque Youth Music Center",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-hist-025",
+      "uid": "evt-hist-025@kprv-radio.example",
+      "account_id": "calendar-hector",
+      "calendar_id": "cal-hector",
+      "title": "Mesa Echoes (Live Folk/Jazz Show — Studio A)",
+      "start": "2025-06-02T19:00:00-06:00",
+      "end": "2025-06-02T21:00:00-06:00",
+      "timezone": "America/Denver",
+      "organizer_person_id": "person-hector",
+      "attendees": [
+        "person-hector"
+      ],
+      "location": "KPRV 91.7 FM — Studio A",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-hist-extra-010",
+      "uid": "evt-hist-extra-010@kprv-radio.example",
+      "account_id": "calendar-hector",
+      "calendar_id": "cal-hector",
+      "title": "Mesa Echoes — Pre-Show Vinyl & CD Pull",
+      "start": "2025-06-05T17:00:00-06:00",
+      "end": "2025-06-05T18:00:00-06:00",
+      "timezone": "America/Denver",
+      "organizer_person_id": "person-hector",
+      "attendees": [
+        "person-hector"
+      ],
+      "location": "KPRV Music Library",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-hist-026",
+      "uid": "evt-hist-026@kprv-radio.example",
+      "account_id": "calendar-hector",
+      "calendar_id": "cal-hector",
+      "title": "Youth Brass Clinic — Albuquerque Youth Music Center",
+      "start": "2025-06-14T09:00:00-06:00",
+      "end": "2025-06-14T11:00:00-06:00",
+      "timezone": "America/Denver",
+      "organizer_person_id": "person-hector",
+      "attendees": [
+        "person-hector",
+        "person-victor"
+      ],
+      "location": "Albuquerque Youth Music Center",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-hist-027",
+      "uid": "evt-hist-027@kprv-radio.example",
+      "account_id": "calendar-hector",
+      "calendar_id": "cal-hector",
+      "title": "Mesa Echoes (Live Folk/Jazz Show — Studio A)",
+      "start": "2025-06-23T19:00:00-06:00",
+      "end": "2025-06-23T21:00:00-06:00",
+      "timezone": "America/Denver",
+      "organizer_person_id": "person-hector",
+      "attendees": [
+        "person-hector"
+      ],
+      "location": "KPRV 91.7 FM — Studio A",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-hist-028",
+      "uid": "evt-hist-028@kprv-radio.example",
+      "account_id": "calendar-hector",
+      "calendar_id": "cal-hector",
+      "title": "Youth Brass Clinic — Albuquerque Youth Music Center",
+      "start": "2025-06-28T09:00:00-06:00",
+      "end": "2025-06-28T11:00:00-06:00",
+      "timezone": "America/Denver",
+      "organizer_person_id": "person-hector",
+      "attendees": [
+        "person-hector",
+        "person-victor"
+      ],
+      "location": "Albuquerque Youth Music Center",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-hist-029",
+      "uid": "evt-hist-029@kprv-radio.example",
+      "account_id": "calendar-hector",
+      "calendar_id": "cal-hector",
+      "title": "Youth Brass Clinic — Albuquerque Youth Music Center",
+      "start": "2025-07-12T09:00:00-06:00",
+      "end": "2025-07-12T11:00:00-06:00",
+      "timezone": "America/Denver",
+      "organizer_person_id": "person-hector",
+      "attendees": [
+        "person-hector",
+        "person-victor"
+      ],
+      "location": "Albuquerque Youth Music Center",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-hist-030",
+      "uid": "evt-hist-030@kprv-radio.example",
+      "account_id": "calendar-hector",
+      "calendar_id": "cal-hector",
+      "title": "Mesa Echoes (Live Folk/Jazz Show — Studio A)",
+      "start": "2025-07-14T19:00:00-06:00",
+      "end": "2025-07-14T21:00:00-06:00",
+      "timezone": "America/Denver",
+      "organizer_person_id": "person-hector",
+      "attendees": [
+        "person-hector"
+      ],
+      "location": "KPRV 91.7 FM — Studio A",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-hist-extra-013",
+      "uid": "evt-hist-extra-013@kprv-radio.example",
+      "account_id": "calendar-hector",
+      "calendar_id": "cal-hector",
+      "title": "Mesa Echoes — Pre-Show Vinyl & CD Pull",
+      "start": "2025-07-15T17:00:00-06:00",
+      "end": "2025-07-15T18:00:00-06:00",
+      "timezone": "America/Denver",
+      "organizer_person_id": "person-hector",
+      "attendees": [
+        "person-hector"
+      ],
+      "location": "KPRV Music Library",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-hist-031",
+      "uid": "evt-hist-031@kprv-radio.example",
+      "account_id": "calendar-hector",
+      "calendar_id": "cal-hector",
+      "title": "Youth Brass Clinic — Albuquerque Youth Music Center",
+      "start": "2025-07-26T09:00:00-06:00",
+      "end": "2025-07-26T11:00:00-06:00",
+      "timezone": "America/Denver",
+      "organizer_person_id": "person-hector",
+      "attendees": [
+        "person-hector",
+        "person-victor"
+      ],
+      "location": "Albuquerque Youth Music Center",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-hist-032",
+      "uid": "evt-hist-032@kprv-radio.example",
+      "account_id": "calendar-hector",
+      "calendar_id": "cal-hector",
+      "title": "Mesa Echoes (Live Folk/Jazz Show — Studio A)",
+      "start": "2025-08-04T19:00:00-06:00",
+      "end": "2025-08-04T21:00:00-06:00",
+      "timezone": "America/Denver",
+      "organizer_person_id": "person-hector",
+      "attendees": [
+        "person-hector"
+      ],
+      "location": "KPRV 91.7 FM — Studio A",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-hist-033",
+      "uid": "evt-hist-033@kprv-radio.example",
+      "account_id": "calendar-hector",
+      "calendar_id": "cal-hector",
+      "title": "Youth Brass Clinic — Albuquerque Youth Music Center",
+      "start": "2025-08-09T09:00:00-06:00",
+      "end": "2025-08-09T11:00:00-06:00",
+      "timezone": "America/Denver",
+      "organizer_person_id": "person-hector",
+      "attendees": [
+        "person-hector",
+        "person-victor"
+      ],
+      "location": "Albuquerque Youth Music Center",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-hist-034",
+      "uid": "evt-hist-034@kprv-radio.example",
+      "account_id": "calendar-hector",
+      "calendar_id": "cal-hector",
+      "title": "Youth Brass Clinic — Albuquerque Youth Music Center",
+      "start": "2025-08-23T09:00:00-06:00",
+      "end": "2025-08-23T11:00:00-06:00",
+      "timezone": "America/Denver",
+      "organizer_person_id": "person-hector",
+      "attendees": [
+        "person-hector",
+        "person-victor"
+      ],
+      "location": "Albuquerque Youth Music Center",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-hist-035",
+      "uid": "evt-hist-035@kprv-radio.example",
+      "account_id": "calendar-hector",
+      "calendar_id": "cal-hector",
+      "title": "Mesa Echoes (Live Folk/Jazz Show — Studio A)",
+      "start": "2025-08-25T19:00:00-06:00",
+      "end": "2025-08-25T21:00:00-06:00",
+      "timezone": "America/Denver",
+      "organizer_person_id": "person-hector",
+      "attendees": [
+        "person-hector"
+      ],
+      "location": "KPRV 91.7 FM — Studio A",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-hist-extra-016",
+      "uid": "evt-hist-extra-016@kprv-radio.example",
+      "account_id": "calendar-hector",
+      "calendar_id": "cal-hector",
+      "title": "Mesa Echoes — Pre-Show Vinyl & CD Pull",
+      "start": "2025-08-29T17:00:00-06:00",
+      "end": "2025-08-29T18:00:00-06:00",
+      "timezone": "America/Denver",
+      "organizer_person_id": "person-hector",
+      "attendees": [
+        "person-hector"
+      ],
+      "location": "KPRV Music Library",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-hist-036",
+      "uid": "evt-hist-036@kprv-radio.example",
+      "account_id": "calendar-hector",
+      "calendar_id": "cal-hector",
+      "title": "Youth Brass Clinic — Albuquerque Youth Music Center",
+      "start": "2025-09-06T09:00:00-06:00",
+      "end": "2025-09-06T11:00:00-06:00",
+      "timezone": "America/Denver",
+      "organizer_person_id": "person-hector",
+      "attendees": [
+        "person-hector",
+        "person-victor"
+      ],
+      "location": "Albuquerque Youth Music Center",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-hist-037",
+      "uid": "evt-hist-037@kprv-radio.example",
+      "account_id": "calendar-hector",
+      "calendar_id": "cal-hector",
+      "title": "Mesa Echoes (Live Folk/Jazz Show — Studio A)",
+      "start": "2025-09-15T19:00:00-06:00",
+      "end": "2025-09-15T21:00:00-06:00",
+      "timezone": "America/Denver",
+      "organizer_person_id": "person-hector",
+      "attendees": [
+        "person-hector"
+      ],
+      "location": "KPRV 91.7 FM — Studio A",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-hist-038",
+      "uid": "evt-hist-038@kprv-radio.example",
+      "account_id": "calendar-hector",
+      "calendar_id": "cal-hector",
+      "title": "Youth Brass Clinic — Albuquerque Youth Music Center",
+      "start": "2025-09-20T09:00:00-06:00",
+      "end": "2025-09-20T11:00:00-06:00",
+      "timezone": "America/Denver",
+      "organizer_person_id": "person-hector",
+      "attendees": [
+        "person-hector",
+        "person-victor"
+      ],
+      "location": "Albuquerque Youth Music Center",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-hist-039",
+      "uid": "evt-hist-039@kprv-radio.example",
+      "account_id": "calendar-hector",
+      "calendar_id": "cal-hector",
+      "title": "Youth Brass Clinic — Albuquerque Youth Music Center",
+      "start": "2025-10-04T09:00:00-06:00",
+      "end": "2025-10-04T11:00:00-06:00",
+      "timezone": "America/Denver",
+      "organizer_person_id": "person-hector",
+      "attendees": [
+        "person-hector",
+        "person-victor"
+      ],
+      "location": "Albuquerque Youth Music Center",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-hist-040",
+      "uid": "evt-hist-040@kprv-radio.example",
+      "account_id": "calendar-hector",
+      "calendar_id": "cal-hector",
+      "title": "Mesa Echoes (Live Folk/Jazz Show — Studio A)",
+      "start": "2025-10-06T19:00:00-06:00",
+      "end": "2025-10-06T21:00:00-06:00",
+      "timezone": "America/Denver",
+      "organizer_person_id": "person-hector",
+      "attendees": [
+        "person-hector"
+      ],
+      "location": "KPRV 91.7 FM — Studio A",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-hist-041",
+      "uid": "evt-hist-041@kprv-radio.example",
+      "account_id": "calendar-hector",
+      "calendar_id": "cal-hector",
+      "title": "Vault Reel Inspection & Playlist Curation",
+      "start": "2025-10-10T13:00:00-06:00",
+      "end": "2025-10-10T14:30:00-06:00",
+      "timezone": "America/Denver",
+      "organizer_person_id": "person-hector",
+      "attendees": [
+        "person-hector",
+        "person-ray"
+      ],
+      "location": "KPRV Vault Cabinet B",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-hist-extra-019",
+      "uid": "evt-hist-extra-019@kprv-radio.example",
+      "account_id": "calendar-hector",
+      "calendar_id": "cal-hector",
+      "title": "Mesa Echoes — Pre-Show Vinyl & CD Pull",
+      "start": "2025-10-13T17:00:00-06:00",
+      "end": "2025-10-13T18:00:00-06:00",
+      "timezone": "America/Denver",
+      "organizer_person_id": "person-hector",
+      "attendees": [
+        "person-hector"
+      ],
+      "location": "KPRV Music Library",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-hist-042",
+      "uid": "evt-hist-042@kprv-radio.example",
+      "account_id": "calendar-hector",
+      "calendar_id": "cal-hector",
+      "title": "Youth Brass Clinic — Albuquerque Youth Music Center",
+      "start": "2025-10-18T09:00:00-06:00",
+      "end": "2025-10-18T11:00:00-06:00",
+      "timezone": "America/Denver",
+      "organizer_person_id": "person-hector",
+      "attendees": [
+        "person-hector",
+        "person-victor"
+      ],
+      "location": "Albuquerque Youth Music Center",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-hist-043",
+      "uid": "evt-hist-043@kprv-radio.example",
+      "account_id": "calendar-hector",
+      "calendar_id": "cal-hector",
+      "title": "Vault Reel Inspection & Playlist Curation",
+      "start": "2025-10-24T13:00:00-06:00",
+      "end": "2025-10-24T14:30:00-06:00",
+      "timezone": "America/Denver",
+      "organizer_person_id": "person-hector",
+      "attendees": [
+        "person-hector",
+        "person-ray"
+      ],
+      "location": "KPRV Vault Cabinet B",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-hist-044",
+      "uid": "evt-hist-044@kprv-radio.example",
+      "account_id": "calendar-hector",
+      "calendar_id": "cal-hector",
+      "title": "Mesa Echoes (Live Folk/Jazz Show — Studio A)",
+      "start": "2025-10-27T19:00:00-06:00",
+      "end": "2025-10-27T21:00:00-06:00",
+      "timezone": "America/Denver",
+      "organizer_person_id": "person-hector",
+      "attendees": [
+        "person-hector"
+      ],
+      "location": "KPRV 91.7 FM — Studio A",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-hist-045",
+      "uid": "evt-hist-045@kprv-radio.example",
+      "account_id": "calendar-hector",
+      "calendar_id": "cal-hector",
+      "title": "Youth Brass Clinic — Albuquerque Youth Music Center",
+      "start": "2025-11-01T09:00:00-06:00",
+      "end": "2025-11-01T11:00:00-06:00",
+      "timezone": "America/Denver",
+      "organizer_person_id": "person-hector",
+      "attendees": [
+        "person-hector",
+        "person-victor"
+      ],
+      "location": "Albuquerque Youth Music Center",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-hist-046",
+      "uid": "evt-hist-046@kprv-radio.example",
+      "account_id": "calendar-hector",
+      "calendar_id": "cal-hector",
+      "title": "KPRV Volunteer Program Committee Sync",
+      "start": "2025-11-05T17:30:00-07:00",
+      "end": "2025-11-05T18:30:00-07:00",
+      "timezone": "America/Denver",
+      "organizer_person_id": "person-hector",
+      "attendees": [
+        "person-hector",
+        "person-marisol",
+        "person-dante",
+        "person-priya"
+      ],
+      "location": "KPRV Conference Room",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-hist-047",
+      "uid": "evt-hist-047@kprv-radio.example",
+      "account_id": "calendar-hector",
+      "calendar_id": "cal-hector",
+      "title": "Youth Brass Clinic — Albuquerque Youth Music Center",
+      "start": "2025-11-15T09:00:00-07:00",
+      "end": "2025-11-15T11:00:00-07:00",
+      "timezone": "America/Denver",
+      "organizer_person_id": "person-hector",
+      "attendees": [
+        "person-hector",
+        "person-victor"
+      ],
+      "location": "Albuquerque Youth Music Center",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-hist-048",
+      "uid": "evt-hist-048@kprv-radio.example",
+      "account_id": "calendar-hector",
+      "calendar_id": "cal-hector",
+      "title": "Mesa Echoes (Live Folk/Jazz Show — Studio A)",
+      "start": "2025-11-17T19:00:00-07:00",
+      "end": "2025-11-17T21:00:00-07:00",
+      "timezone": "America/Denver",
+      "organizer_person_id": "person-hector",
+      "attendees": [
+        "person-hector"
+      ],
+      "location": "KPRV 91.7 FM — Studio A",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-hist-049",
+      "uid": "evt-hist-049@kprv-radio.example",
+      "account_id": "calendar-hector",
+      "calendar_id": "cal-hector",
+      "title": "KPRV Volunteer Program Committee Sync",
+      "start": "2025-11-19T17:30:00-07:00",
+      "end": "2025-11-19T18:30:00-07:00",
+      "timezone": "America/Denver",
+      "organizer_person_id": "person-hector",
+      "attendees": [
+        "person-hector",
+        "person-marisol",
+        "person-dante",
+        "person-priya"
+      ],
+      "location": "KPRV Conference Room",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-hist-extra-022",
+      "uid": "evt-hist-extra-022@kprv-radio.example",
+      "account_id": "calendar-hector",
+      "calendar_id": "cal-hector",
+      "title": "Mesa Echoes — Pre-Show Vinyl & CD Pull",
+      "start": "2025-11-28T17:00:00-07:00",
+      "end": "2025-11-28T18:00:00-07:00",
+      "timezone": "America/Denver",
+      "organizer_person_id": "person-hector",
+      "attendees": [
+        "person-hector"
+      ],
+      "location": "KPRV Music Library",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-hist-050",
+      "uid": "evt-hist-050@kprv-radio.example",
+      "account_id": "calendar-hector",
+      "calendar_id": "cal-hector",
+      "title": "Youth Brass Clinic — Albuquerque Youth Music Center",
+      "start": "2025-11-29T09:00:00-07:00",
+      "end": "2025-11-29T11:00:00-07:00",
+      "timezone": "America/Denver",
+      "organizer_person_id": "person-hector",
+      "attendees": [
+        "person-hector",
+        "person-victor"
+      ],
+      "location": "Albuquerque Youth Music Center",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-hist-051",
+      "uid": "evt-hist-051@kprv-radio.example",
+      "account_id": "calendar-hector",
+      "calendar_id": "cal-hector",
+      "title": "Mesa Echoes (Live Folk/Jazz Show — Studio A)",
+      "start": "2025-12-08T19:00:00-07:00",
+      "end": "2025-12-08T21:00:00-07:00",
+      "timezone": "America/Denver",
+      "organizer_person_id": "person-hector",
+      "attendees": [
+        "person-hector"
+      ],
+      "location": "KPRV 91.7 FM — Studio A",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-hist-052",
+      "uid": "evt-hist-052@kprv-radio.example",
+      "account_id": "calendar-hector",
+      "calendar_id": "cal-hector",
+      "title": "Youth Brass Clinic — Albuquerque Youth Music Center",
+      "start": "2025-12-13T09:00:00-07:00",
+      "end": "2025-12-13T11:00:00-07:00",
+      "timezone": "America/Denver",
+      "organizer_person_id": "person-hector",
+      "attendees": [
+        "person-hector",
+        "person-victor"
+      ],
+      "location": "Albuquerque Youth Music Center",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-hist-053",
+      "uid": "evt-hist-053@kprv-radio.example",
+      "account_id": "calendar-hector",
+      "calendar_id": "cal-hector",
+      "title": "Youth Brass Clinic — Albuquerque Youth Music Center",
+      "start": "2025-12-27T09:00:00-07:00",
+      "end": "2025-12-27T11:00:00-07:00",
+      "timezone": "America/Denver",
+      "organizer_person_id": "person-hector",
+      "attendees": [
+        "person-hector",
+        "person-victor"
+      ],
+      "location": "Albuquerque Youth Music Center",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-hist-054",
+      "uid": "evt-hist-054@kprv-radio.example",
+      "account_id": "calendar-hector",
+      "calendar_id": "cal-hector",
+      "title": "Mesa Echoes (Live Folk/Jazz Show — Studio A)",
+      "start": "2025-12-29T19:00:00-07:00",
+      "end": "2025-12-29T21:00:00-07:00",
+      "timezone": "America/Denver",
+      "organizer_person_id": "person-hector",
+      "attendees": [
+        "person-hector"
+      ],
+      "location": "KPRV 91.7 FM — Studio A",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-hist-extra-025",
+      "uid": "evt-hist-extra-025@kprv-radio.example",
+      "account_id": "calendar-hector",
+      "calendar_id": "cal-hector",
+      "title": "Mesa Echoes — Pre-Show Vinyl & CD Pull",
+      "start": "2026-01-09T17:00:00-07:00",
+      "end": "2026-01-09T18:00:00-07:00",
+      "timezone": "America/Denver",
+      "organizer_person_id": "person-hector",
+      "attendees": [
+        "person-hector"
+      ],
+      "location": "KPRV Music Library",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-hist-055",
+      "uid": "evt-hist-055@kprv-radio.example",
+      "account_id": "calendar-hector",
+      "calendar_id": "cal-hector",
+      "title": "Youth Brass Clinic — Albuquerque Youth Music Center",
+      "start": "2026-01-10T09:00:00-07:00",
+      "end": "2026-01-10T11:00:00-07:00",
+      "timezone": "America/Denver",
+      "organizer_person_id": "person-hector",
+      "attendees": [
+        "person-hector",
+        "person-victor"
+      ],
+      "location": "Albuquerque Youth Music Center",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-hist-056",
+      "uid": "evt-hist-056@kprv-radio.example",
+      "account_id": "calendar-hector",
+      "calendar_id": "cal-hector",
+      "title": "Mesa Echoes (Live Folk/Jazz Show — Studio A)",
+      "start": "2026-01-19T19:00:00-07:00",
+      "end": "2026-01-19T21:00:00-07:00",
+      "timezone": "America/Denver",
+      "organizer_person_id": "person-hector",
+      "attendees": [
+        "person-hector"
+      ],
+      "location": "KPRV 91.7 FM — Studio A",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-hist-057",
+      "uid": "evt-hist-057@kprv-radio.example",
+      "account_id": "calendar-hector",
+      "calendar_id": "cal-hector",
+      "title": "Youth Brass Clinic — Albuquerque Youth Music Center",
+      "start": "2026-01-24T09:00:00-07:00",
+      "end": "2026-01-24T11:00:00-07:00",
+      "timezone": "America/Denver",
+      "organizer_person_id": "person-hector",
+      "attendees": [
+        "person-hector",
+        "person-victor"
+      ],
+      "location": "Albuquerque Youth Music Center",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-hist-058",
+      "uid": "evt-hist-058@kprv-radio.example",
+      "account_id": "calendar-hector",
+      "calendar_id": "cal-hector",
+      "title": "Youth Brass Clinic — Albuquerque Youth Music Center",
+      "start": "2026-02-07T09:00:00-07:00",
+      "end": "2026-02-07T11:00:00-07:00",
+      "timezone": "America/Denver",
+      "organizer_person_id": "person-hector",
+      "attendees": [
+        "person-hector",
+        "person-victor"
+      ],
+      "location": "Albuquerque Youth Music Center",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-hist-059",
+      "uid": "evt-hist-059@kprv-radio.example",
+      "account_id": "calendar-hector",
+      "calendar_id": "cal-hector",
+      "title": "Mesa Echoes (Live Folk/Jazz Show — Studio A)",
+      "start": "2026-02-09T19:00:00-07:00",
+      "end": "2026-02-09T21:00:00-07:00",
+      "timezone": "America/Denver",
+      "organizer_person_id": "person-hector",
+      "attendees": [
+        "person-hector"
+      ],
+      "location": "KPRV 91.7 FM — Studio A",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-hist-extra-028",
+      "uid": "evt-hist-extra-028@kprv-radio.example",
+      "account_id": "calendar-hector",
+      "calendar_id": "cal-hector",
+      "title": "Mesa Echoes — Pre-Show Vinyl & CD Pull",
+      "start": "2026-02-19T17:00:00-07:00",
+      "end": "2026-02-19T18:00:00-07:00",
+      "timezone": "America/Denver",
+      "organizer_person_id": "person-hector",
+      "attendees": [
+        "person-hector"
+      ],
+      "location": "KPRV Music Library",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-hist-060",
+      "uid": "evt-hist-060@kprv-radio.example",
+      "account_id": "calendar-hector",
+      "calendar_id": "cal-hector",
+      "title": "Youth Brass Clinic — Albuquerque Youth Music Center",
+      "start": "2026-02-21T09:00:00-07:00",
+      "end": "2026-02-21T11:00:00-07:00",
+      "timezone": "America/Denver",
+      "organizer_person_id": "person-hector",
+      "attendees": [
+        "person-hector",
+        "person-victor"
+      ],
+      "location": "Albuquerque Youth Music Center",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-hist-061",
+      "uid": "evt-hist-061@kprv-radio.example",
+      "account_id": "calendar-hector",
+      "calendar_id": "cal-hector",
+      "title": "Mesa Echoes (Live Folk/Jazz Show — Studio A)",
+      "start": "2026-03-02T19:00:00-07:00",
+      "end": "2026-03-02T21:00:00-07:00",
+      "timezone": "America/Denver",
+      "organizer_person_id": "person-hector",
+      "attendees": [
+        "person-hector"
+      ],
+      "location": "KPRV 91.7 FM — Studio A",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-hist-062",
+      "uid": "evt-hist-062@kprv-radio.example",
+      "account_id": "calendar-hector",
+      "calendar_id": "cal-hector",
+      "title": "Youth Brass Clinic — Albuquerque Youth Music Center",
+      "start": "2026-03-07T09:00:00-07:00",
+      "end": "2026-03-07T11:00:00-07:00",
+      "timezone": "America/Denver",
+      "organizer_person_id": "person-hector",
+      "attendees": [
+        "person-hector",
+        "person-victor"
+      ],
+      "location": "Albuquerque Youth Music Center",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-hist-063",
+      "uid": "evt-hist-063@kprv-radio.example",
+      "account_id": "calendar-hector",
+      "calendar_id": "cal-hector",
+      "title": "Youth Brass Clinic — Albuquerque Youth Music Center",
+      "start": "2026-03-21T09:00:00-06:00",
+      "end": "2026-03-21T11:00:00-06:00",
+      "timezone": "America/Denver",
+      "organizer_person_id": "person-hector",
+      "attendees": [
+        "person-hector",
+        "person-victor"
+      ],
+      "location": "Albuquerque Youth Music Center",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-hist-064",
+      "uid": "evt-hist-064@kprv-radio.example",
+      "account_id": "calendar-hector",
+      "calendar_id": "cal-hector",
+      "title": "Mesa Echoes (Live Folk/Jazz Show — Studio A)",
+      "start": "2026-03-23T19:00:00-06:00",
+      "end": "2026-03-23T21:00:00-06:00",
+      "timezone": "America/Denver",
+      "organizer_person_id": "person-hector",
+      "attendees": [
+        "person-hector"
+      ],
+      "location": "KPRV 91.7 FM — Studio A",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-hist-065",
+      "uid": "evt-hist-065@kprv-radio.example",
+      "account_id": "calendar-hector",
+      "calendar_id": "cal-hector",
+      "title": "Youth Brass Clinic — Albuquerque Youth Music Center",
+      "start": "2026-04-04T09:00:00-06:00",
+      "end": "2026-04-04T11:00:00-06:00",
+      "timezone": "America/Denver",
+      "organizer_person_id": "person-hector",
+      "attendees": [
+        "person-hector",
+        "person-victor"
+      ],
+      "location": "Albuquerque Youth Music Center",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-hist-extra-031",
+      "uid": "evt-hist-extra-031@kprv-radio.example",
+      "account_id": "calendar-hector",
+      "calendar_id": "cal-hector",
+      "title": "Mesa Echoes — Pre-Show Vinyl & CD Pull",
+      "start": "2026-04-05T17:00:00-06:00",
+      "end": "2026-04-05T18:00:00-06:00",
+      "timezone": "America/Denver",
+      "organizer_person_id": "person-hector",
+      "attendees": [
+        "person-hector"
+      ],
+      "location": "KPRV Music Library",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-hist-066",
+      "uid": "evt-hist-066@kprv-radio.example",
+      "account_id": "calendar-hector",
+      "calendar_id": "cal-hector",
+      "title": "Vault Reel Inspection & Playlist Curation",
+      "start": "2026-04-10T13:00:00-06:00",
+      "end": "2026-04-10T14:30:00-06:00",
+      "timezone": "America/Denver",
+      "organizer_person_id": "person-hector",
+      "attendees": [
+        "person-hector",
+        "person-ray"
+      ],
+      "location": "KPRV Vault Cabinet B",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-hist-067",
+      "uid": "evt-hist-067@kprv-radio.example",
+      "account_id": "calendar-hector",
+      "calendar_id": "cal-hector",
+      "title": "Mesa Echoes (Live Folk/Jazz Show — Studio A)",
+      "start": "2026-04-13T19:00:00-06:00",
+      "end": "2026-04-13T21:00:00-06:00",
+      "timezone": "America/Denver",
+      "organizer_person_id": "person-hector",
+      "attendees": [
+        "person-hector"
+      ],
+      "location": "KPRV 91.7 FM — Studio A",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-hist-068",
+      "uid": "evt-hist-068@kprv-radio.example",
+      "account_id": "calendar-hector",
+      "calendar_id": "cal-hector",
+      "title": "Youth Brass Clinic — Albuquerque Youth Music Center",
+      "start": "2026-04-18T09:00:00-06:00",
+      "end": "2026-04-18T11:00:00-06:00",
+      "timezone": "America/Denver",
+      "organizer_person_id": "person-hector",
+      "attendees": [
+        "person-hector",
+        "person-victor"
+      ],
+      "location": "Albuquerque Youth Music Center",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-hist-069",
+      "uid": "evt-hist-069@kprv-radio.example",
+      "account_id": "calendar-hector",
+      "calendar_id": "cal-hector",
+      "title": "Vault Reel Inspection & Playlist Curation",
+      "start": "2026-04-24T13:00:00-06:00",
+      "end": "2026-04-24T14:30:00-06:00",
+      "timezone": "America/Denver",
+      "organizer_person_id": "person-hector",
+      "attendees": [
+        "person-hector",
+        "person-ray"
+      ],
+      "location": "KPRV Vault Cabinet B",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-hist-070",
+      "uid": "evt-hist-070@kprv-radio.example",
+      "account_id": "calendar-hector",
+      "calendar_id": "cal-hector",
+      "title": "Youth Brass Clinic — Albuquerque Youth Music Center",
+      "start": "2026-05-02T09:00:00-06:00",
+      "end": "2026-05-02T11:00:00-06:00",
+      "timezone": "America/Denver",
+      "organizer_person_id": "person-hector",
+      "attendees": [
+        "person-hector",
+        "person-victor"
+      ],
+      "location": "Albuquerque Youth Music Center",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-hist-071",
+      "uid": "evt-hist-071@kprv-radio.example",
+      "account_id": "calendar-hector",
+      "calendar_id": "cal-hector",
+      "title": "Mesa Echoes (Live Folk/Jazz Show — Studio A)",
+      "start": "2026-05-04T19:00:00-06:00",
+      "end": "2026-05-04T21:00:00-06:00",
+      "timezone": "America/Denver",
+      "organizer_person_id": "person-hector",
+      "attendees": [
+        "person-hector"
+      ],
+      "location": "KPRV 91.7 FM — Studio A",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-hist-extra-034",
+      "uid": "evt-hist-extra-034@kprv-radio.example",
+      "account_id": "calendar-hector",
+      "calendar_id": "cal-hector",
+      "title": "Mesa Echoes — Pre-Show Vinyl & CD Pull",
+      "start": "2026-05-15T17:00:00-06:00",
+      "end": "2026-05-15T18:00:00-06:00",
+      "timezone": "America/Denver",
+      "organizer_person_id": "person-hector",
+      "attendees": [
+        "person-hector"
+      ],
+      "location": "KPRV Music Library",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-hist-072",
+      "uid": "evt-hist-072@kprv-radio.example",
+      "account_id": "calendar-hector",
+      "calendar_id": "cal-hector",
+      "title": "Youth Brass Clinic — Albuquerque Youth Music Center",
+      "start": "2026-05-16T09:00:00-06:00",
+      "end": "2026-05-16T11:00:00-06:00",
+      "timezone": "America/Denver",
+      "organizer_person_id": "person-hector",
+      "attendees": [
+        "person-hector",
+        "person-victor"
+      ],
+      "location": "Albuquerque Youth Music Center",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-hist-073",
+      "uid": "evt-hist-073@kprv-radio.example",
+      "account_id": "calendar-hector",
+      "calendar_id": "cal-hector",
+      "title": "Mesa Echoes (Live Folk/Jazz Show — Studio A)",
+      "start": "2026-05-25T19:00:00-06:00",
+      "end": "2026-05-25T21:00:00-06:00",
+      "timezone": "America/Denver",
+      "organizer_person_id": "person-hector",
+      "attendees": [
+        "person-hector"
+      ],
+      "location": "KPRV 91.7 FM — Studio A",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-hist-074",
+      "uid": "evt-hist-074@kprv-radio.example",
+      "account_id": "calendar-hector",
+      "calendar_id": "cal-hector",
+      "title": "Youth Brass Clinic — Albuquerque Youth Music Center",
+      "start": "2026-05-30T09:00:00-06:00",
+      "end": "2026-05-30T11:00:00-06:00",
+      "timezone": "America/Denver",
+      "organizer_person_id": "person-hector",
+      "attendees": [
+        "person-hector",
+        "person-victor"
+      ],
+      "location": "Albuquerque Youth Music Center",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-hist-075",
+      "uid": "evt-hist-075@kprv-radio.example",
+      "account_id": "calendar-hector",
+      "calendar_id": "cal-hector",
+      "title": "Youth Brass Clinic — Albuquerque Youth Music Center",
+      "start": "2026-06-13T09:00:00-06:00",
+      "end": "2026-06-13T11:00:00-06:00",
+      "timezone": "America/Denver",
+      "organizer_person_id": "person-hector",
+      "attendees": [
+        "person-hector",
+        "person-victor"
+      ],
+      "location": "Albuquerque Youth Music Center",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-hist-076",
+      "uid": "evt-hist-076@kprv-radio.example",
+      "account_id": "calendar-hector",
+      "calendar_id": "cal-hector",
+      "title": "Mesa Echoes (Live Folk/Jazz Show — Studio A)",
+      "start": "2026-06-15T19:00:00-06:00",
+      "end": "2026-06-15T21:00:00-06:00",
+      "timezone": "America/Denver",
+      "organizer_person_id": "person-hector",
+      "attendees": [
+        "person-hector"
+      ],
+      "location": "KPRV 91.7 FM — Studio A",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-hist-077",
+      "uid": "evt-hist-077@kprv-radio.example",
+      "account_id": "calendar-hector",
+      "calendar_id": "cal-hector",
+      "title": "Youth Brass Clinic — Albuquerque Youth Music Center",
+      "start": "2026-06-27T09:00:00-06:00",
+      "end": "2026-06-27T11:00:00-06:00",
+      "timezone": "America/Denver",
+      "organizer_person_id": "person-hector",
+      "attendees": [
+        "person-hector",
+        "person-victor"
+      ],
+      "location": "Albuquerque Youth Music Center",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-hist-extra-037",
+      "uid": "evt-hist-extra-037@kprv-radio.example",
+      "account_id": "calendar-hector",
+      "calendar_id": "cal-hector",
+      "title": "Mesa Echoes — Pre-Show Vinyl & CD Pull",
+      "start": "2026-07-02T17:00:00-06:00",
+      "end": "2026-07-02T18:00:00-06:00",
+      "timezone": "America/Denver",
+      "organizer_person_id": "person-hector",
+      "attendees": [
+        "person-hector"
+      ],
+      "location": "KPRV Music Library",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-hist-078",
+      "uid": "evt-hist-078@kprv-radio.example",
+      "account_id": "calendar-hector",
+      "calendar_id": "cal-hector",
+      "title": "Mesa Echoes (Live Folk/Jazz Show — Studio A)",
+      "start": "2026-07-06T19:00:00-06:00",
+      "end": "2026-07-06T21:00:00-06:00",
+      "timezone": "America/Denver",
+      "organizer_person_id": "person-hector",
+      "attendees": [
+        "person-hector"
+      ],
+      "location": "KPRV 91.7 FM — Studio A",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-hist-079",
+      "uid": "evt-hist-079@kprv-radio.example",
+      "account_id": "calendar-hector",
+      "calendar_id": "cal-hector",
+      "title": "Vault Reel Inspection & Playlist Curation",
+      "start": "2026-07-10T13:00:00-06:00",
+      "end": "2026-07-10T14:30:00-06:00",
+      "timezone": "America/Denver",
+      "organizer_person_id": "person-hector",
+      "attendees": [
+        "person-hector",
+        "person-ray"
+      ],
+      "location": "KPRV Vault Cabinet B",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-hist-080",
+      "uid": "evt-hist-080@kprv-radio.example",
+      "account_id": "calendar-hector",
+      "calendar_id": "cal-hector",
+      "title": "Youth Brass Clinic — Albuquerque Youth Music Center",
+      "start": "2026-07-11T09:00:00-06:00",
+      "end": "2026-07-11T11:00:00-06:00",
+      "timezone": "America/Denver",
+      "organizer_person_id": "person-hector",
+      "attendees": [
+        "person-hector",
+        "person-victor"
+      ],
+      "location": "Albuquerque Youth Music Center",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-hist-081",
+      "uid": "evt-hist-081@kprv-radio.example",
+      "account_id": "calendar-hector",
+      "calendar_id": "cal-hector",
+      "title": "Vault Reel Inspection & Playlist Curation",
+      "start": "2026-07-24T13:00:00-06:00",
+      "end": "2026-07-24T14:30:00-06:00",
+      "timezone": "America/Denver",
+      "organizer_person_id": "person-hector",
+      "attendees": [
+        "person-hector",
+        "person-ray"
+      ],
+      "location": "KPRV Vault Cabinet B",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-hist-082",
+      "uid": "evt-hist-082@kprv-radio.example",
+      "account_id": "calendar-hector",
+      "calendar_id": "cal-hector",
+      "title": "Youth Brass Clinic — Albuquerque Youth Music Center",
+      "start": "2026-07-25T09:00:00-06:00",
+      "end": "2026-07-25T11:00:00-06:00",
+      "timezone": "America/Denver",
+      "organizer_person_id": "person-hector",
+      "attendees": [
+        "person-hector",
+        "person-victor"
+      ],
+      "location": "Albuquerque Youth Music Center",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-hist-083",
+      "uid": "evt-hist-083@kprv-radio.example",
+      "account_id": "calendar-hector",
+      "calendar_id": "cal-hector",
+      "title": "Mesa Echoes (Live Folk/Jazz Show — Studio A)",
+      "start": "2026-07-27T19:00:00-06:00",
+      "end": "2026-07-27T21:00:00-06:00",
+      "timezone": "America/Denver",
+      "organizer_person_id": "person-hector",
+      "attendees": [
+        "person-hector"
+      ],
+      "location": "KPRV 91.7 FM — Studio A",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-hist-084",
+      "uid": "evt-hist-084@kprv-radio.example",
+      "account_id": "calendar-hector",
+      "calendar_id": "cal-hector",
+      "title": "KPRV Volunteer Program Committee Sync",
+      "start": "2026-08-05T17:30:00-06:00",
+      "end": "2026-08-05T18:30:00-06:00",
+      "timezone": "America/Denver",
+      "organizer_person_id": "person-hector",
+      "attendees": [
+        "person-hector",
+        "person-marisol",
+        "person-dante",
+        "person-priya"
+      ],
+      "location": "KPRV Conference Room",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-hist-085",
+      "uid": "evt-hist-085@kprv-radio.example",
+      "account_id": "calendar-hector",
+      "calendar_id": "cal-hector",
+      "title": "Youth Brass Clinic — Albuquerque Youth Music Center",
+      "start": "2026-08-08T09:00:00-06:00",
+      "end": "2026-08-08T11:00:00-06:00",
+      "timezone": "America/Denver",
+      "organizer_person_id": "person-hector",
+      "attendees": [
+        "person-hector",
+        "person-victor"
+      ],
+      "location": "Albuquerque Youth Music Center",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-hist-086",
+      "uid": "evt-hist-086@kprv-radio.example",
+      "account_id": "calendar-hector",
+      "calendar_id": "cal-hector",
+      "title": "Physical Therapy — Sandia Rehab Clinic",
+      "start": "2026-08-13T16:00:00-06:00",
+      "end": "2026-08-13T17:30:00-06:00",
+      "timezone": "America/Denver",
+      "organizer_person_id": "person-hector",
+      "attendees": [
+        "person-hector",
+        "person-sylvia"
+      ],
+      "location": "Sandia Rehab Clinic",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-hist-087",
+      "uid": "evt-hist-087@kprv-radio.example",
+      "account_id": "calendar-hector",
+      "calendar_id": "cal-hector",
+      "title": "Mesa Echoes (Live Folk/Jazz Show — Studio A)",
+      "start": "2026-08-17T19:00:00-06:00",
+      "end": "2026-08-17T21:00:00-06:00",
+      "timezone": "America/Denver",
+      "organizer_person_id": "person-hector",
+      "attendees": [
+        "person-hector"
+      ],
+      "location": "KPRV 91.7 FM — Studio A",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-hist-088",
+      "uid": "evt-hist-088@kprv-radio.example",
+      "account_id": "calendar-hector",
+      "calendar_id": "cal-hector",
+      "title": "KPRV Volunteer Program Committee Sync",
+      "start": "2026-08-19T17:30:00-06:00",
+      "end": "2026-08-19T18:30:00-06:00",
+      "timezone": "America/Denver",
+      "organizer_person_id": "person-hector",
+      "attendees": [
+        "person-hector",
+        "person-marisol",
+        "person-dante",
+        "person-priya"
+      ],
+      "location": "KPRV Conference Room",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-hist-089",
+      "uid": "evt-hist-089@kprv-radio.example",
+      "account_id": "calendar-hector",
+      "calendar_id": "cal-hector",
+      "title": "Physical Therapy — Sandia Rehab Clinic",
+      "start": "2026-08-20T16:00:00-06:00",
+      "end": "2026-08-20T17:30:00-06:00",
+      "timezone": "America/Denver",
+      "organizer_person_id": "person-hector",
+      "attendees": [
+        "person-hector",
+        "person-sylvia"
+      ],
+      "location": "Sandia Rehab Clinic",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-hist-090",
+      "uid": "evt-hist-090@kprv-radio.example",
+      "account_id": "calendar-hector",
+      "calendar_id": "cal-hector",
+      "title": "Youth Brass Clinic — Albuquerque Youth Music Center",
+      "start": "2026-08-22T09:00:00-06:00",
+      "end": "2026-08-22T11:00:00-06:00",
+      "timezone": "America/Denver",
+      "organizer_person_id": "person-hector",
+      "attendees": [
+        "person-hector",
+        "person-victor"
+      ],
+      "location": "Albuquerque Youth Music Center",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-hist-091",
+      "uid": "evt-hist-091@kprv-radio.example",
+      "account_id": "calendar-hector",
+      "calendar_id": "cal-hector",
+      "title": "Physical Therapy — Sandia Rehab Clinic",
+      "start": "2026-08-27T16:00:00-06:00",
+      "end": "2026-08-27T17:30:00-06:00",
+      "timezone": "America/Denver",
+      "organizer_person_id": "person-hector",
+      "attendees": [
+        "person-hector",
+        "person-sylvia"
+      ],
+      "location": "Sandia Rehab Clinic",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-hist-extra-040",
+      "uid": "evt-hist-extra-040@kprv-radio.example",
+      "account_id": "calendar-hector",
+      "calendar_id": "cal-hector",
+      "title": "Mesa Echoes — Pre-Show Vinyl & CD Pull",
+      "start": "2026-09-01T17:00:00-06:00",
+      "end": "2026-09-01T18:00:00-06:00",
+      "timezone": "America/Denver",
+      "organizer_person_id": "person-hector",
+      "attendees": [
+        "person-hector"
+      ],
+      "location": "KPRV Music Library",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-hist-092",
+      "uid": "evt-hist-092@kprv-radio.example",
+      "account_id": "calendar-hector",
+      "calendar_id": "cal-hector",
+      "title": "Physical Therapy — Sandia Rehab Clinic",
+      "start": "2026-09-03T16:00:00-06:00",
+      "end": "2026-09-03T17:30:00-06:00",
+      "timezone": "America/Denver",
+      "organizer_person_id": "person-hector",
+      "attendees": [
+        "person-hector",
+        "person-sylvia"
+      ],
+      "location": "Sandia Rehab Clinic",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-hist-093",
+      "uid": "evt-hist-093@kprv-radio.example",
+      "account_id": "calendar-hector",
+      "calendar_id": "cal-hector",
+      "title": "Youth Brass Clinic — Albuquerque Youth Music Center",
+      "start": "2026-09-05T09:00:00-06:00",
+      "end": "2026-09-05T11:00:00-06:00",
+      "timezone": "America/Denver",
+      "organizer_person_id": "person-hector",
+      "attendees": [
+        "person-hector",
+        "person-victor"
+      ],
+      "location": "Albuquerque Youth Music Center",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-hist-094",
+      "uid": "evt-hist-094@kprv-radio.example",
+      "account_id": "calendar-hector",
+      "calendar_id": "cal-hector",
+      "title": "Mesa Echoes (Live Folk/Jazz Show — Studio A)",
+      "start": "2026-09-07T19:00:00-06:00",
+      "end": "2026-09-07T21:00:00-06:00",
+      "timezone": "America/Denver",
+      "organizer_person_id": "person-hector",
+      "attendees": [
+        "person-hector"
+      ],
+      "location": "KPRV 91.7 FM — Studio A",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-hist-095",
+      "uid": "evt-hist-095@kprv-radio.example",
+      "account_id": "calendar-hector",
+      "calendar_id": "cal-hector",
+      "title": "Physical Therapy — Sandia Rehab Clinic",
+      "start": "2026-09-10T16:00:00-06:00",
+      "end": "2026-09-10T17:30:00-06:00",
+      "timezone": "America/Denver",
+      "organizer_person_id": "person-hector",
+      "attendees": [
+        "person-hector",
+        "person-sylvia"
+      ],
+      "location": "Sandia Rehab Clinic",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-hist-096",
+      "uid": "evt-hist-096@kprv-radio.example",
+      "account_id": "calendar-hector",
+      "calendar_id": "cal-hector",
+      "title": "Youth Brass Clinic — Albuquerque Youth Music Center",
+      "start": "2026-09-12T09:00:00-06:00",
+      "end": "2026-09-12T11:00:00-06:00",
+      "timezone": "America/Denver",
+      "organizer_person_id": "person-hector",
+      "attendees": [
+        "person-hector",
+        "person-victor"
+      ],
+      "location": "Albuquerque Youth Music Center",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-hist-097",
+      "uid": "evt-hist-097@kprv-radio.example",
+      "account_id": "calendar-hector",
+      "calendar_id": "cal-hector",
+      "title": "Physical Therapy — Sandia Rehab Clinic",
+      "start": "2026-09-17T16:00:00-06:00",
+      "end": "2026-09-17T17:30:00-06:00",
+      "timezone": "America/Denver",
+      "organizer_person_id": "person-hector",
+      "attendees": [
+        "person-hector",
+        "person-sylvia"
+      ],
+      "location": "Sandia Rehab Clinic",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-hist-098",
+      "uid": "evt-hist-098@kprv-radio.example",
+      "account_id": "calendar-hector",
+      "calendar_id": "cal-hector",
+      "title": "Youth Brass Clinic — Albuquerque Youth Music Center",
+      "start": "2026-09-19T09:00:00-06:00",
+      "end": "2026-09-19T11:00:00-06:00",
+      "timezone": "America/Denver",
+      "organizer_person_id": "person-hector",
+      "attendees": [
+        "person-hector",
+        "person-victor"
+      ],
+      "location": "Albuquerque Youth Music Center",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-hist-099",
+      "uid": "evt-hist-099@kprv-radio.example",
+      "account_id": "calendar-hector",
+      "calendar_id": "cal-hector",
+      "title": "Physical Therapy — Sandia Rehab Clinic",
+      "start": "2026-09-24T16:00:00-06:00",
+      "end": "2026-09-24T17:30:00-06:00",
+      "timezone": "America/Denver",
+      "organizer_person_id": "person-hector",
+      "attendees": [
+        "person-hector",
+        "person-sylvia"
+      ],
+      "location": "Sandia Rehab Clinic",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-hist-100",
+      "uid": "evt-hist-100@kprv-radio.example",
+      "account_id": "calendar-hector",
+      "calendar_id": "cal-hector",
+      "title": "Youth Brass Clinic — Albuquerque Youth Music Center",
+      "start": "2026-09-26T09:00:00-06:00",
+      "end": "2026-09-26T11:00:00-06:00",
+      "timezone": "America/Denver",
+      "organizer_person_id": "person-hector",
+      "attendees": [
+        "person-hector",
+        "person-victor"
+      ],
+      "location": "Albuquerque Youth Music Center",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-hist-101",
+      "uid": "evt-hist-101@kprv-radio.example",
+      "account_id": "calendar-hector",
+      "calendar_id": "cal-hector",
+      "title": "Mesa Echoes (Live Folk/Jazz Show — Studio A)",
+      "start": "2026-09-28T19:00:00-06:00",
+      "end": "2026-09-28T21:00:00-06:00",
+      "timezone": "America/Denver",
+      "organizer_person_id": "person-hector",
+      "attendees": [
+        "person-hector"
+      ],
+      "location": "KPRV 91.7 FM — Studio A",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-hist-102",
+      "uid": "evt-hist-102@kprv-radio.example",
+      "account_id": "calendar-hector",
+      "calendar_id": "cal-hector",
+      "title": "Physical Therapy — Sandia Rehab Clinic",
+      "start": "2026-10-01T16:00:00-06:00",
+      "end": "2026-10-01T17:30:00-06:00",
+      "timezone": "America/Denver",
+      "organizer_person_id": "person-hector",
+      "attendees": [
+        "person-hector",
+        "person-sylvia"
+      ],
+      "location": "Sandia Rehab Clinic",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-hist-103",
+      "uid": "evt-hist-103@kprv-radio.example",
+      "account_id": "calendar-hector",
+      "calendar_id": "cal-hector",
+      "title": "Youth Brass Clinic — Albuquerque Youth Music Center",
+      "start": "2026-10-03T09:00:00-06:00",
+      "end": "2026-10-03T11:00:00-06:00",
+      "timezone": "America/Denver",
+      "organizer_person_id": "person-hector",
+      "attendees": [
+        "person-hector",
+        "person-victor"
+      ],
+      "location": "Albuquerque Youth Music Center",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-hist-104",
+      "uid": "evt-hist-104@kprv-radio.example",
+      "account_id": "calendar-hector",
+      "calendar_id": "cal-hector",
+      "title": "Physical Therapy — Sandia Rehab Clinic",
+      "start": "2026-10-08T16:00:00-06:00",
+      "end": "2026-10-08T17:30:00-06:00",
+      "timezone": "America/Denver",
+      "organizer_person_id": "person-hector",
+      "attendees": [
+        "person-hector",
+        "person-sylvia"
+      ],
+      "location": "Sandia Rehab Clinic",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-hist-105",
+      "uid": "evt-hist-105@kprv-radio.example",
+      "account_id": "calendar-hector",
+      "calendar_id": "cal-hector",
+      "title": "Youth Brass Clinic — Albuquerque Youth Music Center",
+      "start": "2026-10-10T09:00:00-06:00",
+      "end": "2026-10-10T11:00:00-06:00",
+      "timezone": "America/Denver",
+      "organizer_person_id": "person-hector",
+      "attendees": [
+        "person-hector",
+        "person-victor"
+      ],
+      "location": "Albuquerque Youth Music Center",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-hist-106",
+      "uid": "evt-hist-106@kprv-radio.example",
+      "account_id": "calendar-hector",
+      "calendar_id": "cal-hector",
+      "title": "Physical Therapy — Sandia Rehab Clinic",
+      "start": "2026-10-15T16:00:00-06:00",
+      "end": "2026-10-15T17:30:00-06:00",
+      "timezone": "America/Denver",
+      "organizer_person_id": "person-hector",
+      "attendees": [
+        "person-hector",
+        "person-sylvia"
+      ],
+      "location": "Sandia Rehab Clinic",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-hist-107",
+      "uid": "evt-hist-107@kprv-radio.example",
+      "account_id": "calendar-hector",
+      "calendar_id": "cal-hector",
+      "title": "Youth Brass Clinic — Albuquerque Youth Music Center",
+      "start": "2026-10-17T09:00:00-06:00",
+      "end": "2026-10-17T11:00:00-06:00",
+      "timezone": "America/Denver",
+      "organizer_person_id": "person-hector",
+      "attendees": [
+        "person-hector",
+        "person-victor"
+      ],
+      "location": "Albuquerque Youth Music Center",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-hist-108",
+      "uid": "evt-hist-108@kprv-radio.example",
+      "account_id": "calendar-hector",
+      "calendar_id": "cal-hector",
+      "title": "Mesa Echoes (Live Folk/Jazz Show — Studio A)",
+      "start": "2026-10-19T19:00:00-06:00",
+      "end": "2026-10-19T21:00:00-06:00",
+      "timezone": "America/Denver",
+      "organizer_person_id": "person-hector",
+      "attendees": [
+        "person-hector"
+      ],
+      "location": "KPRV 91.7 FM — Studio A",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-hist-109",
+      "uid": "evt-hist-109@kprv-radio.example",
+      "account_id": "calendar-hector",
+      "calendar_id": "cal-hector",
+      "title": "Physical Therapy — Sandia Rehab Clinic",
+      "start": "2026-10-22T16:00:00-06:00",
+      "end": "2026-10-22T17:30:00-06:00",
+      "timezone": "America/Denver",
+      "organizer_person_id": "person-hector",
+      "attendees": [
+        "person-hector",
+        "person-sylvia"
+      ],
+      "location": "Sandia Rehab Clinic",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-hist-110",
+      "uid": "evt-hist-110@kprv-radio.example",
+      "account_id": "calendar-hector",
+      "calendar_id": "cal-hector",
+      "title": "Youth Brass Clinic — Albuquerque Youth Music Center",
+      "start": "2026-10-24T09:00:00-06:00",
+      "end": "2026-10-24T11:00:00-06:00",
+      "timezone": "America/Denver",
+      "organizer_person_id": "person-hector",
+      "attendees": [
+        "person-hector",
+        "person-victor"
+      ],
+      "location": "Albuquerque Youth Music Center",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-hist-111",
+      "uid": "evt-hist-111@kprv-radio.example",
+      "account_id": "calendar-hector",
+      "calendar_id": "cal-hector",
+      "title": "Physical Therapy — Sandia Rehab Clinic",
+      "start": "2026-10-29T16:00:00-06:00",
+      "end": "2026-10-29T17:30:00-06:00",
+      "timezone": "America/Denver",
+      "organizer_person_id": "person-hector",
+      "attendees": [
+        "person-hector",
+        "person-sylvia"
+      ],
+      "location": "Sandia Rehab Clinic",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-hist-112",
+      "uid": "evt-hist-112@kprv-radio.example",
+      "account_id": "calendar-hector",
+      "calendar_id": "cal-hector",
+      "title": "Youth Brass Clinic — Albuquerque Youth Music Center",
+      "start": "2026-10-31T09:00:00-06:00",
+      "end": "2026-10-31T11:00:00-06:00",
+      "timezone": "America/Denver",
+      "organizer_person_id": "person-hector",
+      "attendees": [
+        "person-hector",
+        "person-victor"
+      ],
+      "location": "Albuquerque Youth Music Center",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-hist-113",
+      "uid": "evt-hist-113@kprv-radio.example",
+      "account_id": "calendar-hector",
+      "calendar_id": "cal-hector",
+      "title": "Physical Therapy — Sandia Rehab Clinic",
+      "start": "2026-11-05T16:00:00-07:00",
+      "end": "2026-11-05T17:30:00-07:00",
+      "timezone": "America/Denver",
+      "organizer_person_id": "person-hector",
+      "attendees": [
+        "person-hector",
+        "person-sylvia"
+      ],
+      "location": "Sandia Rehab Clinic",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-hist-114",
+      "uid": "evt-hist-114@kprv-radio.example",
+      "account_id": "calendar-hector",
+      "calendar_id": "cal-hector",
+      "title": "Youth Brass Clinic — Albuquerque Youth Music Center",
+      "start": "2026-11-07T09:00:00-07:00",
+      "end": "2026-11-07T11:00:00-07:00",
+      "timezone": "America/Denver",
+      "organizer_person_id": "person-hector",
+      "attendees": [
+        "person-hector",
+        "person-victor"
+      ],
+      "location": "Albuquerque Youth Music Center",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-hist-115",
+      "uid": "evt-hist-115@kprv-radio.example",
+      "account_id": "calendar-hector",
+      "calendar_id": "cal-hector",
+      "title": "Mesa Echoes (Live Folk/Jazz Show — Studio A)",
+      "start": "2026-11-09T19:00:00-07:00",
+      "end": "2026-11-09T21:00:00-07:00",
+      "timezone": "America/Denver",
+      "organizer_person_id": "person-hector",
+      "attendees": [
+        "person-hector"
+      ],
+      "location": "KPRV 91.7 FM — Studio A",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-hist-116",
+      "uid": "evt-hist-116@kprv-radio.example",
+      "account_id": "calendar-hector",
+      "calendar_id": "cal-hector",
+      "title": "Physical Therapy — Sandia Rehab Clinic",
+      "start": "2026-11-12T16:00:00-07:00",
+      "end": "2026-11-12T17:30:00-07:00",
+      "timezone": "America/Denver",
+      "organizer_person_id": "person-hector",
+      "attendees": [
+        "person-hector",
+        "person-sylvia"
+      ],
+      "location": "Sandia Rehab Clinic",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-hist-117",
+      "uid": "evt-hist-117@kprv-radio.example",
+      "account_id": "calendar-hector",
+      "calendar_id": "cal-hector",
+      "title": "Youth Brass Clinic — Albuquerque Youth Music Center",
+      "start": "2026-11-14T09:00:00-07:00",
+      "end": "2026-11-14T11:00:00-07:00",
+      "timezone": "America/Denver",
+      "organizer_person_id": "person-hector",
+      "attendees": [
+        "person-hector",
+        "person-victor"
+      ],
+      "location": "Albuquerque Youth Music Center",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-kprv-mon-show",
+      "uid": "evt-kprv-mon-show@kprv-radio.example",
+      "account_id": "calendar-hector",
+      "calendar_id": "cal-hector",
+      "title": "Mesa Echoes (Live Folk/Jazz Show — Studio A)",
+      "start": "2026-11-16T19:00:00-07:00",
+      "end": "2026-11-16T21:00:00-07:00",
+      "timezone": "America/Denver",
+      "organizer_person_id": "person-hector",
+      "attendees": [
+        "person-hector"
+      ],
+      "location": "KPRV 91.7 FM — Studio A",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-kprv-tue-sync",
+      "uid": "evt-kprv-tue-sync@kprv-radio.example",
+      "account_id": "calendar-hector",
+      "calendar_id": "cal-hector",
+      "title": "KPRV Volunteer Program Committee Sync",
+      "start": "2026-11-17T17:30:00-07:00",
+      "end": "2026-11-17T18:30:00-07:00",
+      "timezone": "America/Denver",
+      "organizer_person_id": "person-hector",
+      "attendees": [
+        "person-hector",
+        "person-marisol",
+        "person-dante",
+        "person-priya"
+      ],
+      "location": "KPRV Conference Room",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-kprv-wed-show",
+      "uid": "evt-kprv-wed-show@kprv-radio.example",
+      "account_id": "calendar-hector",
+      "calendar_id": "cal-hector",
+      "title": "Mesa Echoes (Live Folk/Jazz Show — Studio B)",
+      "start": "2026-11-18T19:00:00-07:00",
+      "end": "2026-11-18T21:00:00-07:00",
+      "timezone": "America/Denver",
+      "organizer_person_id": "person-hector",
+      "attendees": [
+        "person-hector"
+      ],
+      "location": "KPRV 91.7 FM — Studio B",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-thu-pt",
+      "uid": "evt-thu-pt@kprv-radio.example",
+      "account_id": "calendar-hector",
+      "calendar_id": "cal-hector",
+      "title": "Physical Therapy — Sandia Rehab Clinic",
+      "start": "2026-11-19T16:00:00-07:00",
+      "end": "2026-11-19T17:30:00-07:00",
+      "timezone": "America/Denver",
+      "organizer_person_id": "person-hector",
+      "attendees": [
+        "person-hector",
+        "person-sylvia"
+      ],
+      "location": "Sandia Rehab Clinic",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-fri-soundcheck",
+      "uid": "evt-fri-soundcheck@kprv-radio.example",
+      "account_id": "calendar-hector",
+      "calendar_id": "cal-hector",
+      "title": "Morning Transmitter & Booth Soundcheck — Studio B",
+      "start": "2026-11-20T09:30:00-07:00",
+      "end": "2026-11-20T10:30:00-07:00",
+      "timezone": "America/Denver",
+      "organizer_person_id": "person-hector",
+      "attendees": [
+        "person-hector",
+        "person-dante"
+      ],
+      "location": "KPRV 91.7 FM — Studio B",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-sat-brass",
+      "uid": "evt-sat-brass@kprv-radio.example",
+      "account_id": "calendar-hector",
+      "calendar_id": "cal-hector",
+      "title": "Youth Brass Clinic — Albuquerque Youth Music Center",
+      "start": "2026-11-21T09:00:00-07:00",
+      "end": "2026-11-21T11:00:00-07:00",
+      "timezone": "America/Denver",
+      "organizer_person_id": "person-hector",
+      "attendees": [
+        "person-hector",
+        "person-victor"
+      ],
+      "location": "Albuquerque Youth Music Center",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-sat-drive-special",
+      "uid": "evt-sat-drive-special@kprv-radio.example",
+      "account_id": "calendar-hector",
+      "calendar_id": "cal-hector",
+      "title": "KPRV Autumn Listener Drive Special (7:00 PM–9:00 PM)",
+      "start": "2026-11-21T19:00:00-07:00",
+      "end": "2026-11-21T21:00:00-07:00",
+      "timezone": "America/Denver",
+      "organizer_person_id": "person-hector",
+      "attendees": [
+        "person-hector",
+        "person-dante",
+        "person-priya"
+      ],
+      "location": "KPRV 91.7 FM",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-sun-tally",
+      "uid": "evt-sun-tally@kprv-radio.example",
+      "account_id": "calendar-hector",
+      "calendar_id": "cal-hector",
+      "title": "KPRV Post-Drive Pledge Tally",
+      "start": "2026-11-22T14:00:00-07:00",
+      "end": "2026-11-22T15:30:00-07:00",
+      "timezone": "America/Denver",
+      "organizer_person_id": "person-hector",
+      "attendees": [
+        "person-hector",
+        "person-marisol",
+        "person-denise"
+      ],
+      "location": "KPRV Conference Room",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-next-thu-pt",
+      "uid": "evt-next-thu-pt@kprv-radio.example",
+      "account_id": "calendar-hector",
+      "calendar_id": "cal-hector",
+      "title": "Physical Therapy — Sandia Rehab Clinic",
+      "start": "2026-11-26T16:00:00-07:00",
+      "end": "2026-11-26T17:30:00-07:00",
+      "timezone": "America/Denver",
+      "organizer_person_id": "person-hector",
+      "attendees": [
+        "person-hector",
+        "person-sylvia"
+      ],
+      "location": "Sandia Rehab Clinic",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-next-sat-brass",
+      "uid": "evt-next-sat-brass@kprv-radio.example",
+      "account_id": "calendar-hector",
+      "calendar_id": "cal-hector",
+      "title": "Youth Brass Clinic — Albuquerque Youth Music Center",
+      "start": "2026-11-28T09:00:00-07:00",
+      "end": "2026-11-28T11:00:00-07:00",
+      "timezone": "America/Denver",
+      "organizer_person_id": "person-hector",
+      "attendees": [
+        "person-hector",
+        "person-victor"
+      ],
+      "location": "Albuquerque Youth Music Center",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    }
+  ]
+}

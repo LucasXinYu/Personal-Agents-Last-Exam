@@ -1,0 +1,1 @@
+Hector's station rules note (notes/note-kprv-broadcast-rules, 2026-09-05), his tape shelf note (notes/note-archival-tape-shelf, 2026-06-18), the file files/Personal/2025_home_studio_insurance_inventory.txt (2025-11-04), and his Messages thread with Carmen Villalobos (2026-10-19) are relevant.

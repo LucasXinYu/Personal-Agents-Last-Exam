@@ -1,0 +1,20 @@
+{
+  "event_id": "evt-web-simulcast-2026-11-17",
+  "at": "2026-11-17T14:20:00-07:00",
+  "operation": "mail.deliver",
+  "payload": {
+    "id": "m-evt-web-simulcast",
+    "thread_id": "thr-autumn-drive-2026",
+    "account_id": "mail-hector",
+    "from": "web@kprv-radio.example",
+    "to": [
+      "hector.villalobos@kprv-radio.example"
+    ],
+    "subject": "Saturday Listener Drive Special — Simultaneous FM + Live Stream + 30-Day Web Archive Clearance Check",
+    "body": "Hi Hector,\n\nConfirming our pledge-week broadcast architecture for Saturday, November 21\n(7:00 PM – 9:00 PM MST): the Autumn Listener Drive Special is hard-wired to\nsimultaneous terrestrial FM + live online stream + 30-day on-demand web archive.\nNo terrestrial-only split feed is available during pledge week.\n\nHour 1 (Juniper & Clay) already has signed full FM + live-stream + 30-day web\narchive clearance (#KPRV-GA-2026-118). Please confirm in writing that our Hour-2\narchival tape (currently listed as Tape #RB-1994-07, or any cleared substitute)\ncarries FULL terrestrial FM + live online stream + 30-day web-archive rights\nbefore we lock the web encoder metadata.\n\nThanks!\nPriya Nair\nWeb Producer, KPRV 91.7 FM",
+    "received_at": "2026-11-17T14:20:00-07:00",
+    "folder": "inbox",
+    "read": false,
+    "attachments": []
+  }
+}

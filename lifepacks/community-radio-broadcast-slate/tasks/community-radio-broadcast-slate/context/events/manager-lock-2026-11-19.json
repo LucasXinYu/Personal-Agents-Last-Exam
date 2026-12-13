@@ -1,0 +1,20 @@
+{
+  "event_id": "evt-manager-lock-2026-11-19",
+  "at": "2026-11-19T16:30:00-07:00",
+  "operation": "mail.deliver",
+  "payload": {
+    "id": "m-evt-manager-lock",
+    "thread_id": "thr-autumn-drive-2026",
+    "account_id": "mail-hector",
+    "from": "manager@kprv-radio.example",
+    "to": [
+      "hector.villalobos@kprv-radio.example"
+    ],
+    "subject": "Final Broadcast-Lock Slate Needed by Friday 5:00 PM — Autumn Listener Drive Special",
+    "body": "Hi Hector,\n\nDante and Priya filled me in on the Studio A capacitor failure and the pledge-week\nsimulcast requirement. For our FCC public file and Saturday air-chain lock, I need\nyour finalized broadcast-lock slate (confirming Hour-1 Studio B pre-recording details\nfor Juniper & Clay, Hour-2 simulcast-cleared archival tape selection, and any rights\nclearance or substitution notes) with your formal sign-off by Friday, November 20\nat 5:00 PM MST.\n\nBest,\nMarisol Vega\nStation Manager, KPRV 91.7 FM",
+    "received_at": "2026-11-19T16:30:00-07:00",
+    "folder": "inbox",
+    "read": false,
+    "attachments": []
+  }
+}

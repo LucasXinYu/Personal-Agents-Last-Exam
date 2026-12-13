@@ -1,0 +1,1034 @@
+{
+  "account_id": "files-hector",
+  "owner_person_id": "person-hector",
+  "files": [
+    {
+      "id": "folder-personal",
+      "account_id": "files-hector",
+      "created_at": "2025-01-04T09:00:00-07:00",
+      "updated_at": "2025-01-04T09:00:00-07:00",
+      "history": [
+        {
+          "at": "2025-01-04T09:00:00-07:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "Personal",
+      "parent_id": null,
+      "kind": "folder",
+      "trashed": false,
+      "versions": []
+    },
+    {
+      "id": "folder-station-ops",
+      "account_id": "files-hector",
+      "created_at": "2025-01-04T09:05:00-07:00",
+      "updated_at": "2025-01-04T09:05:00-07:00",
+      "history": [
+        {
+          "at": "2025-01-04T09:05:00-07:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "Station_Ops",
+      "parent_id": null,
+      "kind": "folder",
+      "trashed": false,
+      "versions": []
+    },
+    {
+      "id": "folder-music-catalog",
+      "account_id": "files-hector",
+      "created_at": "2025-01-04T09:10:00-07:00",
+      "updated_at": "2025-01-04T09:10:00-07:00",
+      "history": [
+        {
+          "at": "2025-01-04T09:10:00-07:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "Music_Catalog",
+      "parent_id": null,
+      "kind": "folder",
+      "trashed": false,
+      "versions": []
+    },
+    {
+      "id": "folder-community",
+      "account_id": "files-hector",
+      "created_at": "2025-01-04T09:15:00-07:00",
+      "updated_at": "2025-01-04T09:15:00-07:00",
+      "history": [
+        {
+          "at": "2025-01-04T09:15:00-07:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "Community",
+      "parent_id": null,
+      "kind": "folder",
+      "trashed": false,
+      "versions": []
+    },
+    {
+      "id": "file-2025_home_studio_insurance_inventory",
+      "account_id": "files-hector",
+      "created_at": "2025-11-04T15:20:00-07:00",
+      "updated_at": "2025-11-04T15:20:00-07:00",
+      "history": [
+        {
+          "at": "2025-11-04T15:20:00-07:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "2025_home_studio_insurance_inventory.txt",
+      "parent_id": "folder-personal",
+      "kind": "file",
+      "trashed": false,
+      "versions": [
+        {
+          "number": 1,
+          "asset_id": "2025_home_studio_insurance_inventory",
+          "at": "2025-11-04T15:20:00-07:00",
+          "source": "homeowners-property-schedule"
+        }
+      ]
+    },
+    {
+      "id": "file-2025_auto_policy_renewal",
+      "account_id": "files-hector",
+      "created_at": "2025-02-11T10:15:00-07:00",
+      "updated_at": "2025-02-11T10:15:00-07:00",
+      "history": [
+        {
+          "at": "2025-02-11T10:15:00-07:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "2025_auto_policy_renewal.txt",
+      "parent_id": "folder-personal",
+      "kind": "file",
+      "trashed": false,
+      "versions": [
+        {
+          "number": 1,
+          "asset_id": "2025_auto_policy_renewal",
+          "at": "2025-02-11T10:15:00-07:00",
+          "source": "personal-auto-docs"
+        }
+      ]
+    },
+    {
+      "id": "file-2025_adobe_roof_inspection",
+      "account_id": "files-hector",
+      "created_at": "2025-04-03T14:10:00-06:00",
+      "updated_at": "2025-04-03T14:10:00-06:00",
+      "history": [
+        {
+          "at": "2025-04-03T14:10:00-06:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "2025_adobe_roof_inspection.txt",
+      "parent_id": "folder-personal",
+      "kind": "file",
+      "trashed": false,
+      "versions": [
+        {
+          "number": 1,
+          "asset_id": "2025_adobe_roof_inspection",
+          "at": "2025-04-03T14:10:00-06:00",
+          "source": "home-maintenance"
+        }
+      ]
+    },
+    {
+      "id": "file-2025_property_tax_receipt_bernalillo",
+      "account_id": "files-hector",
+      "created_at": "2025-05-06T11:40:00-06:00",
+      "updated_at": "2025-05-06T11:40:00-06:00",
+      "history": [
+        {
+          "at": "2025-05-06T11:40:00-06:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "2025_property_tax_receipt_bernalillo.txt",
+      "parent_id": "folder-personal",
+      "kind": "file",
+      "trashed": false,
+      "versions": [
+        {
+          "number": 1,
+          "asset_id": "2025_property_tax_receipt_bernalillo",
+          "at": "2025-05-06T11:40:00-06:00",
+          "source": "county-tax-receipt"
+        }
+      ]
+    },
+    {
+      "id": "file-2025_swamp_cooler_service",
+      "account_id": "files-hector",
+      "created_at": "2025-05-22T16:05:00-06:00",
+      "updated_at": "2025-05-22T16:05:00-06:00",
+      "history": [
+        {
+          "at": "2025-05-22T16:05:00-06:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "2025_swamp_cooler_service.txt",
+      "parent_id": "folder-personal",
+      "kind": "file",
+      "trashed": false,
+      "versions": [
+        {
+          "number": 1,
+          "asset_id": "2025_swamp_cooler_service",
+          "at": "2025-05-22T16:05:00-06:00",
+          "source": "home-maintenance"
+        }
+      ]
+    },
+    {
+      "id": "file-2025_dentist_receipt_nob_hill",
+      "account_id": "files-hector",
+      "created_at": "2025-06-12T13:25:00-06:00",
+      "updated_at": "2025-06-12T13:25:00-06:00",
+      "history": [
+        {
+          "at": "2025-06-12T13:25:00-06:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "2025_dentist_receipt_nob_hill.txt",
+      "parent_id": "folder-personal",
+      "kind": "file",
+      "trashed": false,
+      "versions": [
+        {
+          "number": 1,
+          "asset_id": "2025_dentist_receipt_nob_hill",
+          "at": "2025-06-12T13:25:00-06:00",
+          "source": "medical-receipt"
+        }
+      ]
+    },
+    {
+      "id": "file-2025_guitar_luthier_invoice",
+      "account_id": "files-hector",
+      "created_at": "2025-08-19T15:30:00-06:00",
+      "updated_at": "2025-08-19T15:30:00-06:00",
+      "history": [
+        {
+          "at": "2025-08-19T15:30:00-06:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "2025_guitar_luthier_invoice.txt",
+      "parent_id": "folder-personal",
+      "kind": "file",
+      "trashed": false,
+      "versions": [
+        {
+          "number": 1,
+          "asset_id": "2025_guitar_luthier_invoice",
+          "at": "2025-08-19T15:30:00-06:00",
+          "source": "personal-receipt"
+        }
+      ]
+    },
+    {
+      "id": "file-2025_winter_heater_tuneup",
+      "account_id": "files-hector",
+      "created_at": "2025-10-14T10:45:00-06:00",
+      "updated_at": "2025-10-14T10:45:00-06:00",
+      "history": [
+        {
+          "at": "2025-10-14T10:45:00-06:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "2025_winter_heater_tuneup.txt",
+      "parent_id": "folder-personal",
+      "kind": "file",
+      "trashed": false,
+      "versions": [
+        {
+          "number": 1,
+          "asset_id": "2025_winter_heater_tuneup",
+          "at": "2025-10-14T10:45:00-06:00",
+          "source": "home-maintenance"
+        }
+      ]
+    },
+    {
+      "id": "file-2026_homeowners_policy_declarations",
+      "account_id": "files-hector",
+      "created_at": "2026-01-21T09:30:00-07:00",
+      "updated_at": "2026-01-21T09:30:00-07:00",
+      "history": [
+        {
+          "at": "2026-01-21T09:30:00-07:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "2026_homeowners_policy_declarations.txt",
+      "parent_id": "folder-personal",
+      "kind": "file",
+      "trashed": false,
+      "versions": [
+        {
+          "number": 1,
+          "asset_id": "2026_homeowners_policy_declarations",
+          "at": "2026-01-21T09:30:00-07:00",
+          "source": "homeowners-declarations"
+        }
+      ]
+    },
+    {
+      "id": "file-2026_water_heater_warranty",
+      "account_id": "files-hector",
+      "created_at": "2026-03-09T12:20:00-06:00",
+      "updated_at": "2026-03-09T12:20:00-06:00",
+      "history": [
+        {
+          "at": "2026-03-09T12:20:00-06:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "2026_water_heater_warranty.txt",
+      "parent_id": "folder-personal",
+      "kind": "file",
+      "trashed": false,
+      "versions": [
+        {
+          "number": 1,
+          "asset_id": "2026_water_heater_warranty",
+          "at": "2026-03-09T12:20:00-06:00",
+          "source": "appliance-warranty"
+        }
+      ]
+    },
+    {
+      "id": "file-2026_truck_registration_nm",
+      "account_id": "files-hector",
+      "created_at": "2026-04-24T11:10:00-06:00",
+      "updated_at": "2026-04-24T11:10:00-06:00",
+      "history": [
+        {
+          "at": "2026-04-24T11:10:00-06:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "2026_truck_registration_nm.txt",
+      "parent_id": "folder-personal",
+      "kind": "file",
+      "trashed": false,
+      "versions": [
+        {
+          "number": 1,
+          "asset_id": "2026_truck_registration_nm",
+          "at": "2026-04-24T11:10:00-06:00",
+          "source": "dmv-record"
+        }
+      ]
+    },
+    {
+      "id": "file-2026_mesa_verde_camping_permit",
+      "account_id": "files-hector",
+      "created_at": "2026-05-29T17:15:00-06:00",
+      "updated_at": "2026-05-29T17:15:00-06:00",
+      "history": [
+        {
+          "at": "2026-05-29T17:15:00-06:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "2026_mesa_verde_camping_permit.txt",
+      "parent_id": "folder-personal",
+      "kind": "file",
+      "trashed": false,
+      "versions": [
+        {
+          "number": 1,
+          "asset_id": "2026_mesa_verde_camping_permit",
+          "at": "2026-05-29T17:15:00-06:00",
+          "source": "travel-confirmation"
+        }
+      ]
+    },
+    {
+      "id": "file-2026_yard_xeriscape_quote",
+      "account_id": "files-hector",
+      "created_at": "2026-07-15T14:50:00-06:00",
+      "updated_at": "2026-07-15T14:50:00-06:00",
+      "history": [
+        {
+          "at": "2026-07-15T14:50:00-06:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "2026_yard_xeriscape_quote.txt",
+      "parent_id": "folder-personal",
+      "kind": "file",
+      "trashed": false,
+      "versions": [
+        {
+          "number": 1,
+          "asset_id": "2026_yard_xeriscape_quote",
+          "at": "2026-07-15T14:50:00-06:00",
+          "source": "home-estimate"
+        }
+      ]
+    },
+    {
+      "id": "file-2026_physical_therapy_intake",
+      "account_id": "files-hector",
+      "created_at": "2026-08-12T16:40:00-06:00",
+      "updated_at": "2026-08-12T16:40:00-06:00",
+      "history": [
+        {
+          "at": "2026-08-12T16:40:00-06:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "2026_physical_therapy_intake.txt",
+      "parent_id": "folder-personal",
+      "kind": "file",
+      "trashed": false,
+      "versions": [
+        {
+          "number": 1,
+          "asset_id": "2026_physical_therapy_intake",
+          "at": "2026-08-12T16:40:00-06:00",
+          "source": "medical-intake"
+        }
+      ]
+    },
+    {
+      "id": "file-kprv_volunteer_handbook_excerpt",
+      "account_id": "files-hector",
+      "created_at": "2025-01-19T11:00:00-07:00",
+      "updated_at": "2025-01-19T11:00:00-07:00",
+      "history": [
+        {
+          "at": "2025-01-19T11:00:00-07:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "kprv_volunteer_handbook_excerpt.txt",
+      "parent_id": "folder-station-ops",
+      "kind": "file",
+      "trashed": false,
+      "versions": [
+        {
+          "number": 1,
+          "asset_id": "kprv_volunteer_handbook_excerpt",
+          "at": "2025-01-19T11:00:00-07:00",
+          "source": "station-ops"
+        }
+      ]
+    },
+    {
+      "id": "file-studio_a_console_service_2025",
+      "account_id": "files-hector",
+      "created_at": "2025-03-27T15:10:00-06:00",
+      "updated_at": "2025-03-27T15:10:00-06:00",
+      "history": [
+        {
+          "at": "2025-03-27T15:10:00-06:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "studio_a_console_service_2025.txt",
+      "parent_id": "folder-station-ops",
+      "kind": "file",
+      "trashed": false,
+      "versions": [
+        {
+          "number": 1,
+          "asset_id": "studio_a_console_service_2025",
+          "at": "2025-03-27T15:10:00-06:00",
+          "source": "engineering-log"
+        }
+      ]
+    },
+    {
+      "id": "file-studio_b_patchbay_routing",
+      "account_id": "files-hector",
+      "created_at": "2025-07-09T13:30:00-06:00",
+      "updated_at": "2025-07-09T13:30:00-06:00",
+      "history": [
+        {
+          "at": "2025-07-09T13:30:00-06:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "studio_b_patchbay_routing.txt",
+      "parent_id": "folder-station-ops",
+      "kind": "file",
+      "trashed": false,
+      "versions": [
+        {
+          "number": 1,
+          "asset_id": "studio_b_patchbay_routing",
+          "at": "2025-07-09T13:30:00-06:00",
+          "source": "engineering-log"
+        }
+      ]
+    },
+    {
+      "id": "file-fcc_eas_quarterly_log_q3_2025",
+      "account_id": "files-hector",
+      "created_at": "2025-09-30T17:00:00-06:00",
+      "updated_at": "2025-09-30T17:00:00-06:00",
+      "history": [
+        {
+          "at": "2025-09-30T17:00:00-06:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "fcc_eas_quarterly_log_q3_2025.txt",
+      "parent_id": "folder-station-ops",
+      "kind": "file",
+      "trashed": false,
+      "versions": [
+        {
+          "number": 1,
+          "asset_id": "fcc_eas_quarterly_log_q3_2025",
+          "at": "2025-09-30T17:00:00-06:00",
+          "source": "fcc-compliance"
+        }
+      ]
+    },
+    {
+      "id": "file-spring_drive_postmortem_2026",
+      "account_id": "files-hector",
+      "created_at": "2026-04-18T12:00:00-06:00",
+      "updated_at": "2026-04-18T12:00:00-06:00",
+      "history": [
+        {
+          "at": "2026-04-18T12:00:00-06:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "spring_drive_postmortem_2026.txt",
+      "parent_id": "folder-station-ops",
+      "kind": "file",
+      "trashed": false,
+      "versions": [
+        {
+          "number": 1,
+          "asset_id": "spring_drive_postmortem_2026",
+          "at": "2026-04-18T12:00:00-06:00",
+          "source": "station-ops"
+        }
+      ]
+    },
+    {
+      "id": "file-underwriting_guidelines_2026",
+      "account_id": "files-hector",
+      "created_at": "2026-06-04T10:20:00-06:00",
+      "updated_at": "2026-06-04T10:20:00-06:00",
+      "history": [
+        {
+          "at": "2026-06-04T10:20:00-06:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "underwriting_guidelines_2026.txt",
+      "parent_id": "folder-station-ops",
+      "kind": "file",
+      "trashed": false,
+      "versions": [
+        {
+          "number": 1,
+          "asset_id": "underwriting_guidelines_2026",
+          "at": "2026-06-04T10:20:00-06:00",
+          "source": "fcc-compliance"
+        }
+      ]
+    },
+    {
+      "id": "file-simulcast_encoder_upgrade_2026",
+      "account_id": "files-hector",
+      "created_at": "2026-08-28T14:15:00-06:00",
+      "updated_at": "2026-08-28T14:15:00-06:00",
+      "history": [
+        {
+          "at": "2026-08-28T14:15:00-06:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "simulcast_encoder_upgrade_2026.txt",
+      "parent_id": "folder-station-ops",
+      "kind": "file",
+      "trashed": false,
+      "versions": [
+        {
+          "number": 1,
+          "asset_id": "simulcast_encoder_upgrade_2026",
+          "at": "2026-08-28T14:15:00-06:00",
+          "source": "web-engineering"
+        }
+      ]
+    },
+    {
+      "id": "file-fcc_eas_quarterly_log_q3_2026",
+      "account_id": "files-hector",
+      "created_at": "2026-10-02T16:30:00-06:00",
+      "updated_at": "2026-10-02T16:30:00-06:00",
+      "history": [
+        {
+          "at": "2026-10-02T16:30:00-06:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "fcc_eas_quarterly_log_q3_2026.txt",
+      "parent_id": "folder-station-ops",
+      "kind": "file",
+      "trashed": false,
+      "versions": [
+        {
+          "number": 1,
+          "asset_id": "fcc_eas_quarterly_log_q3_2026",
+          "at": "2026-10-02T16:30:00-06:00",
+          "source": "fcc-compliance"
+        }
+      ]
+    },
+    {
+      "id": "file-autumn_listener_drive_prelim_rundown",
+      "account_id": "files-hector",
+      "created_at": "2026-11-12T16:10:00-07:00",
+      "updated_at": "2026-11-12T16:10:00-07:00",
+      "history": [
+        {
+          "at": "2026-11-12T16:10:00-07:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "autumn_listener_drive_prelim_rundown.txt",
+      "parent_id": "folder-station-ops",
+      "kind": "file",
+      "trashed": false,
+      "versions": [
+        {
+          "number": 1,
+          "asset_id": "autumn_listener_drive_prelim_rundown",
+          "at": "2026-11-12T16:10:00-07:00",
+          "source": "programming-rundown"
+        }
+      ]
+    },
+    {
+      "id": "file-studio_b_ingest_checklist",
+      "account_id": "files-hector",
+      "created_at": "2026-10-25T11:30:00-06:00",
+      "updated_at": "2026-10-25T11:30:00-06:00",
+      "history": [
+        {
+          "at": "2026-10-25T11:30:00-06:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "studio_b_ingest_checklist.txt",
+      "parent_id": "folder-station-ops",
+      "kind": "file",
+      "trashed": false,
+      "versions": [
+        {
+          "number": 1,
+          "asset_id": "studio_b_ingest_checklist",
+          "at": "2026-10-25T11:30:00-06:00",
+          "source": "engineering-log"
+        }
+      ]
+    },
+    {
+      "id": "file-mesa_echoes_playlist_2025_03",
+      "account_id": "files-hector",
+      "created_at": "2025-03-14T21:30:00-06:00",
+      "updated_at": "2025-03-14T21:30:00-06:00",
+      "history": [
+        {
+          "at": "2025-03-14T21:30:00-06:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "mesa_echoes_playlist_2025_03.txt",
+      "parent_id": "folder-music-catalog",
+      "kind": "file",
+      "trashed": false,
+      "versions": [
+        {
+          "number": 1,
+          "asset_id": "mesa_echoes_playlist_2025_03",
+          "at": "2025-03-14T21:30:00-06:00",
+          "source": "show-playlist"
+        }
+      ]
+    },
+    {
+      "id": "file-mesa_echoes_playlist_2025_08",
+      "account_id": "files-hector",
+      "created_at": "2025-08-22T21:40:00-06:00",
+      "updated_at": "2025-08-22T21:40:00-06:00",
+      "history": [
+        {
+          "at": "2025-08-22T21:40:00-06:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "mesa_echoes_playlist_2025_08.txt",
+      "parent_id": "folder-music-catalog",
+      "kind": "file",
+      "trashed": false,
+      "versions": [
+        {
+          "number": 1,
+          "asset_id": "mesa_echoes_playlist_2025_08",
+          "at": "2025-08-22T21:40:00-06:00",
+          "source": "show-playlist"
+        }
+      ]
+    },
+    {
+      "id": "file-southwest_folk_festival_notes_2025",
+      "account_id": "files-hector",
+      "created_at": "2025-09-17T18:10:00-06:00",
+      "updated_at": "2025-09-17T18:10:00-06:00",
+      "history": [
+        {
+          "at": "2025-09-17T18:10:00-06:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "southwest_folk_festival_notes_2025.txt",
+      "parent_id": "folder-music-catalog",
+      "kind": "file",
+      "trashed": false,
+      "versions": [
+        {
+          "number": 1,
+          "asset_id": "southwest_folk_festival_notes_2025",
+          "at": "2025-09-17T18:10:00-06:00",
+          "source": "festival-notes"
+        }
+      ]
+    },
+    {
+      "id": "file-jazz_vinyl_acquisitions_2026_q1",
+      "account_id": "files-hector",
+      "created_at": "2026-02-18T13:00:00-07:00",
+      "updated_at": "2026-02-18T13:00:00-07:00",
+      "history": [
+        {
+          "at": "2026-02-18T13:00:00-07:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "jazz_vinyl_acquisitions_2026_q1.txt",
+      "parent_id": "folder-music-catalog",
+      "kind": "file",
+      "trashed": false,
+      "versions": [
+        {
+          "number": 1,
+          "asset_id": "jazz_vinyl_acquisitions_2026_q1",
+          "at": "2026-02-18T13:00:00-07:00",
+          "source": "music-library"
+        }
+      ]
+    },
+    {
+      "id": "file-high_desert_brass_liner_notes",
+      "account_id": "files-hector",
+      "created_at": "2026-06-20T15:45:00-06:00",
+      "updated_at": "2026-06-20T15:45:00-06:00",
+      "history": [
+        {
+          "at": "2026-06-20T15:45:00-06:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "high_desert_brass_liner_notes.txt",
+      "parent_id": "folder-music-catalog",
+      "kind": "file",
+      "trashed": false,
+      "versions": [
+        {
+          "number": 1,
+          "asset_id": "high_desert_brass_liner_notes",
+          "at": "2026-06-20T15:45:00-06:00",
+          "source": "archival-notes"
+        }
+      ]
+    },
+    {
+      "id": "file-taos_canyon_bluegrass_bio",
+      "account_id": "files-hector",
+      "created_at": "2026-07-29T14:00:00-06:00",
+      "updated_at": "2026-07-29T14:00:00-06:00",
+      "history": [
+        {
+          "at": "2026-07-29T14:00:00-06:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "taos_canyon_bluegrass_bio.txt",
+      "parent_id": "folder-music-catalog",
+      "kind": "file",
+      "trashed": false,
+      "versions": [
+        {
+          "number": 1,
+          "asset_id": "taos_canyon_bluegrass_bio",
+          "at": "2026-07-29T14:00:00-06:00",
+          "source": "artist-bio"
+        }
+      ]
+    },
+    {
+      "id": "file-abq_latin_jazz_sextet_bio",
+      "account_id": "files-hector",
+      "created_at": "2026-09-11T11:20:00-06:00",
+      "updated_at": "2026-09-11T11:20:00-06:00",
+      "history": [
+        {
+          "at": "2026-09-11T11:20:00-06:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "abq_latin_jazz_sextet_bio.txt",
+      "parent_id": "folder-music-catalog",
+      "kind": "file",
+      "trashed": false,
+      "versions": [
+        {
+          "number": 1,
+          "asset_id": "abq_latin_jazz_sextet_bio",
+          "at": "2026-09-11T11:20:00-06:00",
+          "source": "artist-bio"
+        }
+      ]
+    },
+    {
+      "id": "file-juniper_clay_press_kit_2026",
+      "account_id": "files-hector",
+      "created_at": "2026-11-02T10:30:00-07:00",
+      "updated_at": "2026-11-02T10:30:00-07:00",
+      "history": [
+        {
+          "at": "2026-11-02T10:30:00-07:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "juniper_clay_press_kit_2026.txt",
+      "parent_id": "folder-music-catalog",
+      "kind": "file",
+      "trashed": false,
+      "versions": [
+        {
+          "number": 1,
+          "asset_id": "juniper_clay_press_kit_2026",
+          "at": "2026-11-02T10:30:00-07:00",
+          "source": "artist-press-kit"
+        }
+      ]
+    },
+    {
+      "id": "file-mesa_echoes_playlist_2026_11",
+      "account_id": "files-hector",
+      "created_at": "2026-11-11T21:15:00-07:00",
+      "updated_at": "2026-11-11T21:15:00-07:00",
+      "history": [
+        {
+          "at": "2026-11-11T21:15:00-07:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "mesa_echoes_playlist_2026_11.txt",
+      "parent_id": "folder-music-catalog",
+      "kind": "file",
+      "trashed": false,
+      "versions": [
+        {
+          "number": 1,
+          "asset_id": "mesa_echoes_playlist_2026_11",
+          "at": "2026-11-11T21:15:00-07:00",
+          "source": "show-playlist"
+        }
+      ]
+    },
+    {
+      "id": "file-youth_brass_clinic_spring_2025",
+      "account_id": "files-hector",
+      "created_at": "2025-02-22T11:30:00-07:00",
+      "updated_at": "2025-02-22T11:30:00-07:00",
+      "history": [
+        {
+          "at": "2025-02-22T11:30:00-07:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "youth_brass_clinic_spring_2025.txt",
+      "parent_id": "folder-community",
+      "kind": "file",
+      "trashed": false,
+      "versions": [
+        {
+          "number": 1,
+          "asset_id": "youth_brass_clinic_spring_2025",
+          "at": "2025-02-22T11:30:00-07:00",
+          "source": "community-music"
+        }
+      ]
+    },
+    {
+      "id": "file-bosque_trail_cleanup_2025",
+      "account_id": "files-hector",
+      "created_at": "2025-04-26T12:15:00-06:00",
+      "updated_at": "2025-04-26T12:15:00-06:00",
+      "history": [
+        {
+          "at": "2025-04-26T12:15:00-06:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "bosque_trail_cleanup_2025.txt",
+      "parent_id": "folder-community",
+      "kind": "file",
+      "trashed": false,
+      "versions": [
+        {
+          "number": 1,
+          "asset_id": "bosque_trail_cleanup_2025",
+          "at": "2025-04-26T12:15:00-06:00",
+          "source": "community-volunteer"
+        }
+      ]
+    },
+    {
+      "id": "file-youth_brass_clinic_fall_2025",
+      "account_id": "files-hector",
+      "created_at": "2025-10-04T11:20:00-06:00",
+      "updated_at": "2025-10-04T11:20:00-06:00",
+      "history": [
+        {
+          "at": "2025-10-04T11:20:00-06:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "youth_brass_clinic_fall_2025.txt",
+      "parent_id": "folder-community",
+      "kind": "file",
+      "trashed": false,
+      "versions": [
+        {
+          "number": 1,
+          "asset_id": "youth_brass_clinic_fall_2025",
+          "at": "2025-10-04T11:20:00-06:00",
+          "source": "community-music"
+        }
+      ]
+    },
+    {
+      "id": "file-nob_hill_neighborhood_minutes_2026",
+      "account_id": "files-hector",
+      "created_at": "2026-03-19T19:45:00-06:00",
+      "updated_at": "2026-03-19T19:45:00-06:00",
+      "history": [
+        {
+          "at": "2026-03-19T19:45:00-06:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "nob_hill_neighborhood_minutes_2026.txt",
+      "parent_id": "folder-community",
+      "kind": "file",
+      "trashed": false,
+      "versions": [
+        {
+          "number": 1,
+          "asset_id": "nob_hill_neighborhood_minutes_2026",
+          "at": "2026-03-19T19:45:00-06:00",
+          "source": "neighborhood-notes"
+        }
+      ]
+    },
+    {
+      "id": "file-youth_brass_clinic_fall_2026",
+      "account_id": "files-hector",
+      "created_at": "2026-09-12T11:15:00-06:00",
+      "updated_at": "2026-09-12T11:15:00-06:00",
+      "history": [
+        {
+          "at": "2026-09-12T11:15:00-06:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "youth_brass_clinic_fall_2026.txt",
+      "parent_id": "folder-community",
+      "kind": "file",
+      "trashed": false,
+      "versions": [
+        {
+          "number": 1,
+          "asset_id": "youth_brass_clinic_fall_2026",
+          "at": "2026-09-12T11:15:00-06:00",
+          "source": "community-music"
+        }
+      ]
+    },
+    {
+      "id": "file-unm_keller_hall_parking_map",
+      "account_id": "files-hector",
+      "created_at": "2026-10-11T14:00:00-06:00",
+      "updated_at": "2026-10-11T14:00:00-06:00",
+      "history": [
+        {
+          "at": "2026-10-11T14:00:00-06:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "unm_keller_hall_parking_map.txt",
+      "parent_id": "folder-community",
+      "kind": "file",
+      "trashed": false,
+      "versions": [
+        {
+          "number": 1,
+          "asset_id": "unm_keller_hall_parking_map",
+          "at": "2026-10-11T14:00:00-06:00",
+          "source": "campus-info"
+        }
+      ]
+    },
+    {
+      "id": "file-abq_community_arts_calendar_nov2026",
+      "account_id": "files-hector",
+      "created_at": "2026-11-03T09:50:00-07:00",
+      "updated_at": "2026-11-03T09:50:00-07:00",
+      "history": [
+        {
+          "at": "2026-11-03T09:50:00-07:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "abq_community_arts_calendar_nov2026.txt",
+      "parent_id": "folder-community",
+      "kind": "file",
+      "trashed": false,
+      "versions": [
+        {
+          "number": 1,
+          "asset_id": "abq_community_arts_calendar_nov2026",
+          "at": "2026-11-03T09:50:00-07:00",
+          "source": "community-bulletin"
+        }
+      ]
+    }
+  ]
+}

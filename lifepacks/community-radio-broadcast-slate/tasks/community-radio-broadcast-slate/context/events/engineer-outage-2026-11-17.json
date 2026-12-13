@@ -1,0 +1,20 @@
+{
+  "event_id": "evt-engineer-outage-2026-11-17",
+  "at": "2026-11-17T09:40:00-07:00",
+  "operation": "mail.deliver",
+  "payload": {
+    "id": "m-evt-engineer-outage",
+    "thread_id": "thr-autumn-drive-2026",
+    "account_id": "mail-hector",
+    "from": "engineer@kprv-radio.example",
+    "to": [
+      "hector.villalobos@kprv-radio.example"
+    ],
+    "subject": "URGENT: Studio A Console Capacitor Bank Failure — Move Juniper & Clay to Studio B Pre-Record (Fri Nov 20)",
+    "body": "Hector,\n\nBad news on Studio A: the main mixing console failed a power-supply capacitor\nbank during overnight automation and is offline through Saturday morning while\nwe wait on replacement parts from Denver. Studio B's board and playout chain are\n100% healthy.\n\nThat means Juniper & Clay cannot perform live from Studio A on Saturday night —\nwe need to pre-record their Hour-1 set in Studio B on Friday, November 20.\nI have two clean 2-hour windows open in Studio B on Friday, November 20:\n  1. Friday, November 20, 2:30 PM – 4:30 PM MST (my preferred slot — I'll already\n     have mics patched in Studio B right before 2:30 PM)\n  2. Friday, November 20, 11:00 AM – 1:00 PM MST (alternative morning slot)\n\nPlease confirm which Friday Studio B slot works for you and coordinate directly\nwith Juniper & Clay so I can lock the studio sheet.\n\nDante Salazar\nChief Studio Engineer, KPRV 91.7 FM",
+    "received_at": "2026-11-17T09:40:00-07:00",
+    "folder": "inbox",
+    "read": false,
+    "attachments": []
+  }
+}

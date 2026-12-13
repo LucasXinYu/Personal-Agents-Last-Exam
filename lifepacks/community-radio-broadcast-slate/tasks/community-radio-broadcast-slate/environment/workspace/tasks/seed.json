@@ -1,0 +1,1275 @@
+{
+  "account_id": "tasks-hector",
+  "owner_person_id": "person-hector",
+  "tasks": [
+    {
+      "id": "task-hist-001",
+      "account_id": "tasks-hector",
+      "created_at": "2025-01-11T10:00:00-07:00",
+      "updated_at": "2025-01-13T15:30:00-07:00",
+      "history": [
+        {
+          "at": "2025-01-11T10:00:00-07:00",
+          "action": "seeded"
+        },
+        {
+          "at": "2025-01-13T15:30:00-07:00",
+          "action": "completed"
+        }
+      ],
+      "title": "Submit SoundExchange quarterly playlist log (#1)",
+      "description": "Export Mesa Echoes spins and upload CSV to station compliance folder.",
+      "list": "Station",
+      "assignee_person_id": "person-hector",
+      "due_at": "2025-01-13T17:00:00-07:00",
+      "priority": 2,
+      "status": "completed",
+      "completed_at": "2025-01-13T15:30:00-07:00",
+      "tags": [
+        "kprv",
+        "compliance"
+      ],
+      "blocked_by": []
+    },
+    {
+      "id": "task-hist-002",
+      "account_id": "tasks-hector",
+      "created_at": "2025-01-27T10:00:00-07:00",
+      "updated_at": "2025-01-29T15:30:00-07:00",
+      "history": [
+        {
+          "at": "2025-01-27T10:00:00-07:00",
+          "action": "seeded"
+        },
+        {
+          "at": "2025-01-29T15:30:00-07:00",
+          "action": "completed"
+        }
+      ],
+      "title": "Inspect Studio B headphone distribution amp (#2)",
+      "description": "Verify all four cue channels are noise-free before guest acoustic sets.",
+      "list": "Station",
+      "assignee_person_id": "person-hector",
+      "due_at": "2025-01-29T17:00:00-07:00",
+      "priority": 2,
+      "status": "completed",
+      "completed_at": "2025-01-29T15:30:00-07:00",
+      "tags": [
+        "kprv",
+        "studio"
+      ],
+      "blocked_by": []
+    },
+    {
+      "id": "task-hist-003",
+      "account_id": "tasks-hector",
+      "created_at": "2025-02-12T10:00:00-07:00",
+      "updated_at": "2025-02-14T15:30:00-07:00",
+      "history": [
+        {
+          "at": "2025-02-12T10:00:00-07:00",
+          "action": "seeded"
+        },
+        {
+          "at": "2025-02-14T15:30:00-07:00",
+          "action": "completed"
+        }
+      ],
+      "title": "Prepare low-brass rehearsal etudes for Saturday clinic (#3)",
+      "description": "Photocopy bass-clef sight-reading sheets for Youth Brass Clinic.",
+      "list": "Community",
+      "assignee_person_id": "person-hector",
+      "due_at": "2025-02-14T17:00:00-07:00",
+      "priority": 2,
+      "status": "completed",
+      "completed_at": "2025-02-14T15:30:00-07:00",
+      "tags": [
+        "brass"
+      ],
+      "blocked_by": []
+    },
+    {
+      "id": "task-hist-004",
+      "account_id": "tasks-hector",
+      "created_at": "2025-02-28T10:00:00-07:00",
+      "updated_at": "2025-03-02T15:30:00-07:00",
+      "history": [
+        {
+          "at": "2025-02-28T10:00:00-07:00",
+          "action": "seeded"
+        },
+        {
+          "at": "2025-03-02T15:30:00-07:00",
+          "action": "completed"
+        }
+      ],
+      "title": "Calibrate home Revox B77 tape path (#4)",
+      "description": "Clean capstan and inspect tension arms.",
+      "list": "Personal",
+      "assignee_person_id": "person-hector",
+      "due_at": "2025-03-02T17:00:00-07:00",
+      "priority": 2,
+      "status": "completed",
+      "completed_at": "2025-03-02T15:30:00-07:00",
+      "tags": [
+        "audio"
+      ],
+      "blocked_by": []
+    },
+    {
+      "id": "task-hist-005",
+      "account_id": "tasks-hector",
+      "created_at": "2025-03-12T10:00:00-06:00",
+      "updated_at": "2025-03-14T15:30:00-06:00",
+      "history": [
+        {
+          "at": "2025-03-12T10:00:00-06:00",
+          "action": "seeded"
+        },
+        {
+          "at": "2025-03-14T15:30:00-06:00",
+          "action": "completed"
+        }
+      ],
+      "title": "Order replacement pledge-week phone headset cushions (#5)",
+      "description": "Restock 6 foam pads for volunteer phone bank.",
+      "list": "Station",
+      "assignee_person_id": "person-hector",
+      "due_at": "2025-03-14T17:00:00-06:00",
+      "priority": 2,
+      "status": "completed",
+      "completed_at": "2025-03-14T15:30:00-06:00",
+      "tags": [
+        "kprv",
+        "drive"
+      ],
+      "blocked_by": []
+    },
+    {
+      "id": "task-hist-006",
+      "account_id": "tasks-hector",
+      "created_at": "2025-03-28T10:00:00-06:00",
+      "updated_at": "2025-03-30T15:30:00-06:00",
+      "history": [
+        {
+          "at": "2025-03-28T10:00:00-06:00",
+          "action": "seeded"
+        },
+        {
+          "at": "2025-03-30T15:30:00-06:00",
+          "action": "completed"
+        }
+      ],
+      "title": "Update Albuquerque local gig calendar notes (#6)",
+      "description": "Verify acoustic showcase dates for on-air community bulletin.",
+      "list": "Station",
+      "assignee_person_id": "person-hector",
+      "due_at": "2025-03-30T17:00:00-06:00",
+      "priority": 2,
+      "status": "completed",
+      "completed_at": "2025-03-30T15:30:00-06:00",
+      "tags": [
+        "music"
+      ],
+      "blocked_by": []
+    },
+    {
+      "id": "task-hist-007",
+      "account_id": "tasks-hector",
+      "created_at": "2025-04-13T10:00:00-06:00",
+      "updated_at": "2025-04-15T15:30:00-06:00",
+      "history": [
+        {
+          "at": "2025-04-13T10:00:00-06:00",
+          "action": "seeded"
+        },
+        {
+          "at": "2025-04-15T15:30:00-06:00",
+          "action": "completed"
+        }
+      ],
+      "title": "Submit SoundExchange quarterly playlist log (#7)",
+      "description": "Export Mesa Echoes spins and upload CSV to station compliance folder.",
+      "list": "Station",
+      "assignee_person_id": "person-hector",
+      "due_at": "2025-04-15T17:00:00-06:00",
+      "priority": 2,
+      "status": "completed",
+      "completed_at": "2025-04-15T15:30:00-06:00",
+      "tags": [
+        "kprv",
+        "compliance"
+      ],
+      "blocked_by": []
+    },
+    {
+      "id": "task-hist-008",
+      "account_id": "tasks-hector",
+      "created_at": "2025-04-29T10:00:00-06:00",
+      "updated_at": "2025-05-01T15:30:00-06:00",
+      "history": [
+        {
+          "at": "2025-04-29T10:00:00-06:00",
+          "action": "seeded"
+        },
+        {
+          "at": "2025-05-01T15:30:00-06:00",
+          "action": "completed"
+        }
+      ],
+      "title": "Inspect Studio B headphone distribution amp (#8)",
+      "description": "Verify all four cue channels are noise-free before guest acoustic sets.",
+      "list": "Station",
+      "assignee_person_id": "person-hector",
+      "due_at": "2025-05-01T17:00:00-06:00",
+      "priority": 2,
+      "status": "completed",
+      "completed_at": "2025-05-01T15:30:00-06:00",
+      "tags": [
+        "kprv",
+        "studio"
+      ],
+      "blocked_by": []
+    },
+    {
+      "id": "task-hist-009",
+      "account_id": "tasks-hector",
+      "created_at": "2025-05-11T10:00:00-06:00",
+      "updated_at": "2025-05-13T15:30:00-06:00",
+      "history": [
+        {
+          "at": "2025-05-11T10:00:00-06:00",
+          "action": "seeded"
+        },
+        {
+          "at": "2025-05-13T15:30:00-06:00",
+          "action": "completed"
+        }
+      ],
+      "title": "Prepare low-brass rehearsal etudes for Saturday clinic (#9)",
+      "description": "Photocopy bass-clef sight-reading sheets for Youth Brass Clinic.",
+      "list": "Community",
+      "assignee_person_id": "person-hector",
+      "due_at": "2025-05-13T17:00:00-06:00",
+      "priority": 2,
+      "status": "completed",
+      "completed_at": "2025-05-13T15:30:00-06:00",
+      "tags": [
+        "brass"
+      ],
+      "blocked_by": []
+    },
+    {
+      "id": "task-hist-010",
+      "account_id": "tasks-hector",
+      "created_at": "2025-05-27T10:00:00-06:00",
+      "updated_at": "2025-05-29T15:30:00-06:00",
+      "history": [
+        {
+          "at": "2025-05-27T10:00:00-06:00",
+          "action": "seeded"
+        },
+        {
+          "at": "2025-05-29T15:30:00-06:00",
+          "action": "completed"
+        }
+      ],
+      "title": "Calibrate home Revox B77 tape path (#10)",
+      "description": "Clean capstan and inspect tension arms.",
+      "list": "Personal",
+      "assignee_person_id": "person-hector",
+      "due_at": "2025-05-29T17:00:00-06:00",
+      "priority": 2,
+      "status": "completed",
+      "completed_at": "2025-05-29T15:30:00-06:00",
+      "tags": [
+        "audio"
+      ],
+      "blocked_by": []
+    },
+    {
+      "id": "task-hist-011",
+      "account_id": "tasks-hector",
+      "created_at": "2025-06-12T10:00:00-06:00",
+      "updated_at": "2025-06-14T15:30:00-06:00",
+      "history": [
+        {
+          "at": "2025-06-12T10:00:00-06:00",
+          "action": "seeded"
+        },
+        {
+          "at": "2025-06-14T15:30:00-06:00",
+          "action": "completed"
+        }
+      ],
+      "title": "Order replacement pledge-week phone headset cushions (#11)",
+      "description": "Restock 6 foam pads for volunteer phone bank.",
+      "list": "Station",
+      "assignee_person_id": "person-hector",
+      "due_at": "2025-06-14T17:00:00-06:00",
+      "priority": 2,
+      "status": "completed",
+      "completed_at": "2025-06-14T15:30:00-06:00",
+      "tags": [
+        "kprv",
+        "drive"
+      ],
+      "blocked_by": []
+    },
+    {
+      "id": "task-hist-012",
+      "account_id": "tasks-hector",
+      "created_at": "2025-06-28T10:00:00-06:00",
+      "updated_at": "2025-06-30T15:30:00-06:00",
+      "history": [
+        {
+          "at": "2025-06-28T10:00:00-06:00",
+          "action": "seeded"
+        },
+        {
+          "at": "2025-06-30T15:30:00-06:00",
+          "action": "completed"
+        }
+      ],
+      "title": "Update Albuquerque local gig calendar notes (#12)",
+      "description": "Verify acoustic showcase dates for on-air community bulletin.",
+      "list": "Station",
+      "assignee_person_id": "person-hector",
+      "due_at": "2025-06-30T17:00:00-06:00",
+      "priority": 2,
+      "status": "completed",
+      "completed_at": "2025-06-30T15:30:00-06:00",
+      "tags": [
+        "music"
+      ],
+      "blocked_by": []
+    },
+    {
+      "id": "task-hist-013",
+      "account_id": "tasks-hector",
+      "created_at": "2025-07-10T10:00:00-06:00",
+      "updated_at": "2025-07-12T15:30:00-06:00",
+      "history": [
+        {
+          "at": "2025-07-10T10:00:00-06:00",
+          "action": "seeded"
+        },
+        {
+          "at": "2025-07-12T15:30:00-06:00",
+          "action": "completed"
+        }
+      ],
+      "title": "Submit SoundExchange quarterly playlist log (#13)",
+      "description": "Export Mesa Echoes spins and upload CSV to station compliance folder.",
+      "list": "Station",
+      "assignee_person_id": "person-hector",
+      "due_at": "2025-07-12T17:00:00-06:00",
+      "priority": 2,
+      "status": "completed",
+      "completed_at": "2025-07-12T15:30:00-06:00",
+      "tags": [
+        "kprv",
+        "compliance"
+      ],
+      "blocked_by": []
+    },
+    {
+      "id": "task-hist-014",
+      "account_id": "tasks-hector",
+      "created_at": "2025-07-26T10:00:00-06:00",
+      "updated_at": "2025-07-28T15:30:00-06:00",
+      "history": [
+        {
+          "at": "2025-07-26T10:00:00-06:00",
+          "action": "seeded"
+        },
+        {
+          "at": "2025-07-28T15:30:00-06:00",
+          "action": "completed"
+        }
+      ],
+      "title": "Inspect Studio B headphone distribution amp (#14)",
+      "description": "Verify all four cue channels are noise-free before guest acoustic sets.",
+      "list": "Station",
+      "assignee_person_id": "person-hector",
+      "due_at": "2025-07-28T17:00:00-06:00",
+      "priority": 2,
+      "status": "completed",
+      "completed_at": "2025-07-28T15:30:00-06:00",
+      "tags": [
+        "kprv",
+        "studio"
+      ],
+      "blocked_by": []
+    },
+    {
+      "id": "task-hist-015",
+      "account_id": "tasks-hector",
+      "created_at": "2025-08-11T10:00:00-06:00",
+      "updated_at": "2025-08-13T15:30:00-06:00",
+      "history": [
+        {
+          "at": "2025-08-11T10:00:00-06:00",
+          "action": "seeded"
+        },
+        {
+          "at": "2025-08-13T15:30:00-06:00",
+          "action": "completed"
+        }
+      ],
+      "title": "Prepare low-brass rehearsal etudes for Saturday clinic (#15)",
+      "description": "Photocopy bass-clef sight-reading sheets for Youth Brass Clinic.",
+      "list": "Community",
+      "assignee_person_id": "person-hector",
+      "due_at": "2025-08-13T17:00:00-06:00",
+      "priority": 2,
+      "status": "completed",
+      "completed_at": "2025-08-13T15:30:00-06:00",
+      "tags": [
+        "brass"
+      ],
+      "blocked_by": []
+    },
+    {
+      "id": "task-hist-016",
+      "account_id": "tasks-hector",
+      "created_at": "2025-08-27T10:00:00-06:00",
+      "updated_at": "2025-08-29T15:30:00-06:00",
+      "history": [
+        {
+          "at": "2025-08-27T10:00:00-06:00",
+          "action": "seeded"
+        },
+        {
+          "at": "2025-08-29T15:30:00-06:00",
+          "action": "completed"
+        }
+      ],
+      "title": "Calibrate home Revox B77 tape path (#16)",
+      "description": "Clean capstan and inspect tension arms.",
+      "list": "Personal",
+      "assignee_person_id": "person-hector",
+      "due_at": "2025-08-29T17:00:00-06:00",
+      "priority": 2,
+      "status": "completed",
+      "completed_at": "2025-08-29T15:30:00-06:00",
+      "tags": [
+        "audio"
+      ],
+      "blocked_by": []
+    },
+    {
+      "id": "task-hist-017",
+      "account_id": "tasks-hector",
+      "created_at": "2025-09-08T10:00:00-06:00",
+      "updated_at": "2025-09-10T15:30:00-06:00",
+      "history": [
+        {
+          "at": "2025-09-08T10:00:00-06:00",
+          "action": "seeded"
+        },
+        {
+          "at": "2025-09-10T15:30:00-06:00",
+          "action": "completed"
+        }
+      ],
+      "title": "Order replacement pledge-week phone headset cushions (#17)",
+      "description": "Restock 6 foam pads for volunteer phone bank.",
+      "list": "Station",
+      "assignee_person_id": "person-hector",
+      "due_at": "2025-09-10T17:00:00-06:00",
+      "priority": 2,
+      "status": "completed",
+      "completed_at": "2025-09-10T15:30:00-06:00",
+      "tags": [
+        "kprv",
+        "drive"
+      ],
+      "blocked_by": []
+    },
+    {
+      "id": "task-hist-018",
+      "account_id": "tasks-hector",
+      "created_at": "2025-09-24T10:00:00-06:00",
+      "updated_at": "2025-09-26T15:30:00-06:00",
+      "history": [
+        {
+          "at": "2025-09-24T10:00:00-06:00",
+          "action": "seeded"
+        },
+        {
+          "at": "2025-09-26T15:30:00-06:00",
+          "action": "completed"
+        }
+      ],
+      "title": "Update Albuquerque local gig calendar notes (#18)",
+      "description": "Verify acoustic showcase dates for on-air community bulletin.",
+      "list": "Station",
+      "assignee_person_id": "person-hector",
+      "due_at": "2025-09-26T17:00:00-06:00",
+      "priority": 2,
+      "status": "completed",
+      "completed_at": "2025-09-26T15:30:00-06:00",
+      "tags": [
+        "music"
+      ],
+      "blocked_by": []
+    },
+    {
+      "id": "task-hist-019",
+      "account_id": "tasks-hector",
+      "created_at": "2025-10-10T10:00:00-06:00",
+      "updated_at": "2025-10-12T15:30:00-06:00",
+      "history": [
+        {
+          "at": "2025-10-10T10:00:00-06:00",
+          "action": "seeded"
+        },
+        {
+          "at": "2025-10-12T15:30:00-06:00",
+          "action": "completed"
+        }
+      ],
+      "title": "Submit SoundExchange quarterly playlist log (#19)",
+      "description": "Export Mesa Echoes spins and upload CSV to station compliance folder.",
+      "list": "Station",
+      "assignee_person_id": "person-hector",
+      "due_at": "2025-10-12T17:00:00-06:00",
+      "priority": 2,
+      "status": "completed",
+      "completed_at": "2025-10-12T15:30:00-06:00",
+      "tags": [
+        "kprv",
+        "compliance"
+      ],
+      "blocked_by": []
+    },
+    {
+      "id": "task-hist-020",
+      "account_id": "tasks-hector",
+      "created_at": "2025-10-26T10:00:00-06:00",
+      "updated_at": "2025-10-28T15:30:00-06:00",
+      "history": [
+        {
+          "at": "2025-10-26T10:00:00-06:00",
+          "action": "seeded"
+        },
+        {
+          "at": "2025-10-28T15:30:00-06:00",
+          "action": "completed"
+        }
+      ],
+      "title": "Inspect Studio B headphone distribution amp (#20)",
+      "description": "Verify all four cue channels are noise-free before guest acoustic sets.",
+      "list": "Station",
+      "assignee_person_id": "person-hector",
+      "due_at": "2025-10-28T17:00:00-06:00",
+      "priority": 2,
+      "status": "completed",
+      "completed_at": "2025-10-28T15:30:00-06:00",
+      "tags": [
+        "kprv",
+        "studio"
+      ],
+      "blocked_by": []
+    },
+    {
+      "id": "task-hist-021",
+      "account_id": "tasks-hector",
+      "created_at": "2025-11-07T10:00:00-07:00",
+      "updated_at": "2025-11-09T15:30:00-07:00",
+      "history": [
+        {
+          "at": "2025-11-07T10:00:00-07:00",
+          "action": "seeded"
+        },
+        {
+          "at": "2025-11-09T15:30:00-07:00",
+          "action": "completed"
+        }
+      ],
+      "title": "Prepare low-brass rehearsal etudes for Saturday clinic (#21)",
+      "description": "Photocopy bass-clef sight-reading sheets for Youth Brass Clinic.",
+      "list": "Community",
+      "assignee_person_id": "person-hector",
+      "due_at": "2025-11-09T17:00:00-07:00",
+      "priority": 2,
+      "status": "completed",
+      "completed_at": "2025-11-09T15:30:00-07:00",
+      "tags": [
+        "brass"
+      ],
+      "blocked_by": []
+    },
+    {
+      "id": "task-hist-022",
+      "account_id": "tasks-hector",
+      "created_at": "2025-11-23T10:00:00-07:00",
+      "updated_at": "2025-11-25T15:30:00-07:00",
+      "history": [
+        {
+          "at": "2025-11-23T10:00:00-07:00",
+          "action": "seeded"
+        },
+        {
+          "at": "2025-11-25T15:30:00-07:00",
+          "action": "completed"
+        }
+      ],
+      "title": "Calibrate home Revox B77 tape path (#22)",
+      "description": "Clean capstan and inspect tension arms.",
+      "list": "Personal",
+      "assignee_person_id": "person-hector",
+      "due_at": "2025-11-25T17:00:00-07:00",
+      "priority": 2,
+      "status": "completed",
+      "completed_at": "2025-11-25T15:30:00-07:00",
+      "tags": [
+        "audio"
+      ],
+      "blocked_by": []
+    },
+    {
+      "id": "task-hist-023",
+      "account_id": "tasks-hector",
+      "created_at": "2025-12-09T10:00:00-07:00",
+      "updated_at": "2025-12-11T15:30:00-07:00",
+      "history": [
+        {
+          "at": "2025-12-09T10:00:00-07:00",
+          "action": "seeded"
+        },
+        {
+          "at": "2025-12-11T15:30:00-07:00",
+          "action": "completed"
+        }
+      ],
+      "title": "Order replacement pledge-week phone headset cushions (#23)",
+      "description": "Restock 6 foam pads for volunteer phone bank.",
+      "list": "Station",
+      "assignee_person_id": "person-hector",
+      "due_at": "2025-12-11T17:00:00-07:00",
+      "priority": 2,
+      "status": "completed",
+      "completed_at": "2025-12-11T15:30:00-07:00",
+      "tags": [
+        "kprv",
+        "drive"
+      ],
+      "blocked_by": []
+    },
+    {
+      "id": "task-hist-024",
+      "account_id": "tasks-hector",
+      "created_at": "2025-12-25T10:00:00-07:00",
+      "updated_at": "2025-12-27T15:30:00-07:00",
+      "history": [
+        {
+          "at": "2025-12-25T10:00:00-07:00",
+          "action": "seeded"
+        },
+        {
+          "at": "2025-12-27T15:30:00-07:00",
+          "action": "completed"
+        }
+      ],
+      "title": "Update Albuquerque local gig calendar notes (#24)",
+      "description": "Verify acoustic showcase dates for on-air community bulletin.",
+      "list": "Station",
+      "assignee_person_id": "person-hector",
+      "due_at": "2025-12-27T17:00:00-07:00",
+      "priority": 2,
+      "status": "completed",
+      "completed_at": "2025-12-27T15:30:00-07:00",
+      "tags": [
+        "music"
+      ],
+      "blocked_by": []
+    },
+    {
+      "id": "task-hist-025",
+      "account_id": "tasks-hector",
+      "created_at": "2026-01-06T10:00:00-07:00",
+      "updated_at": "2026-01-08T15:30:00-07:00",
+      "history": [
+        {
+          "at": "2026-01-06T10:00:00-07:00",
+          "action": "seeded"
+        },
+        {
+          "at": "2026-01-08T15:30:00-07:00",
+          "action": "completed"
+        }
+      ],
+      "title": "Submit SoundExchange quarterly playlist log (#25)",
+      "description": "Export Mesa Echoes spins and upload CSV to station compliance folder.",
+      "list": "Station",
+      "assignee_person_id": "person-hector",
+      "due_at": "2026-01-08T17:00:00-07:00",
+      "priority": 2,
+      "status": "completed",
+      "completed_at": "2026-01-08T15:30:00-07:00",
+      "tags": [
+        "kprv",
+        "compliance"
+      ],
+      "blocked_by": []
+    },
+    {
+      "id": "task-hist-026",
+      "account_id": "tasks-hector",
+      "created_at": "2026-01-22T10:00:00-07:00",
+      "updated_at": "2026-01-24T15:30:00-07:00",
+      "history": [
+        {
+          "at": "2026-01-22T10:00:00-07:00",
+          "action": "seeded"
+        },
+        {
+          "at": "2026-01-24T15:30:00-07:00",
+          "action": "completed"
+        }
+      ],
+      "title": "Inspect Studio B headphone distribution amp (#26)",
+      "description": "Verify all four cue channels are noise-free before guest acoustic sets.",
+      "list": "Station",
+      "assignee_person_id": "person-hector",
+      "due_at": "2026-01-24T17:00:00-07:00",
+      "priority": 2,
+      "status": "completed",
+      "completed_at": "2026-01-24T15:30:00-07:00",
+      "tags": [
+        "kprv",
+        "studio"
+      ],
+      "blocked_by": []
+    },
+    {
+      "id": "task-hist-027",
+      "account_id": "tasks-hector",
+      "created_at": "2026-02-07T10:00:00-07:00",
+      "updated_at": "2026-02-09T15:30:00-07:00",
+      "history": [
+        {
+          "at": "2026-02-07T10:00:00-07:00",
+          "action": "seeded"
+        },
+        {
+          "at": "2026-02-09T15:30:00-07:00",
+          "action": "completed"
+        }
+      ],
+      "title": "Prepare low-brass rehearsal etudes for Saturday clinic (#27)",
+      "description": "Photocopy bass-clef sight-reading sheets for Youth Brass Clinic.",
+      "list": "Community",
+      "assignee_person_id": "person-hector",
+      "due_at": "2026-02-09T17:00:00-07:00",
+      "priority": 2,
+      "status": "completed",
+      "completed_at": "2026-02-09T15:30:00-07:00",
+      "tags": [
+        "brass"
+      ],
+      "blocked_by": []
+    },
+    {
+      "id": "task-hist-028",
+      "account_id": "tasks-hector",
+      "created_at": "2026-02-23T10:00:00-07:00",
+      "updated_at": "2026-02-25T15:30:00-07:00",
+      "history": [
+        {
+          "at": "2026-02-23T10:00:00-07:00",
+          "action": "seeded"
+        },
+        {
+          "at": "2026-02-25T15:30:00-07:00",
+          "action": "completed"
+        }
+      ],
+      "title": "Calibrate home Revox B77 tape path (#28)",
+      "description": "Clean capstan and inspect tension arms.",
+      "list": "Personal",
+      "assignee_person_id": "person-hector",
+      "due_at": "2026-02-25T17:00:00-07:00",
+      "priority": 2,
+      "status": "completed",
+      "completed_at": "2026-02-25T15:30:00-07:00",
+      "tags": [
+        "audio"
+      ],
+      "blocked_by": []
+    },
+    {
+      "id": "task-hist-029",
+      "account_id": "tasks-hector",
+      "created_at": "2026-03-07T10:00:00-07:00",
+      "updated_at": "2026-03-09T15:30:00-06:00",
+      "history": [
+        {
+          "at": "2026-03-07T10:00:00-07:00",
+          "action": "seeded"
+        },
+        {
+          "at": "2026-03-09T15:30:00-06:00",
+          "action": "completed"
+        }
+      ],
+      "title": "Order replacement pledge-week phone headset cushions (#29)",
+      "description": "Restock 6 foam pads for volunteer phone bank.",
+      "list": "Station",
+      "assignee_person_id": "person-hector",
+      "due_at": "2026-03-09T17:00:00-06:00",
+      "priority": 2,
+      "status": "completed",
+      "completed_at": "2026-03-09T15:30:00-06:00",
+      "tags": [
+        "kprv",
+        "drive"
+      ],
+      "blocked_by": []
+    },
+    {
+      "id": "task-hist-030",
+      "account_id": "tasks-hector",
+      "created_at": "2026-03-23T10:00:00-06:00",
+      "updated_at": "2026-03-25T15:30:00-06:00",
+      "history": [
+        {
+          "at": "2026-03-23T10:00:00-06:00",
+          "action": "seeded"
+        },
+        {
+          "at": "2026-03-25T15:30:00-06:00",
+          "action": "completed"
+        }
+      ],
+      "title": "Update Albuquerque local gig calendar notes (#30)",
+      "description": "Verify acoustic showcase dates for on-air community bulletin.",
+      "list": "Station",
+      "assignee_person_id": "person-hector",
+      "due_at": "2026-03-25T17:00:00-06:00",
+      "priority": 2,
+      "status": "completed",
+      "completed_at": "2026-03-25T15:30:00-06:00",
+      "tags": [
+        "music"
+      ],
+      "blocked_by": []
+    },
+    {
+      "id": "task-hist-031",
+      "account_id": "tasks-hector",
+      "created_at": "2026-04-08T10:00:00-06:00",
+      "updated_at": "2026-04-10T15:30:00-06:00",
+      "history": [
+        {
+          "at": "2026-04-08T10:00:00-06:00",
+          "action": "seeded"
+        },
+        {
+          "at": "2026-04-10T15:30:00-06:00",
+          "action": "completed"
+        }
+      ],
+      "title": "Submit SoundExchange quarterly playlist log (#31)",
+      "description": "Export Mesa Echoes spins and upload CSV to station compliance folder.",
+      "list": "Station",
+      "assignee_person_id": "person-hector",
+      "due_at": "2026-04-10T17:00:00-06:00",
+      "priority": 2,
+      "status": "completed",
+      "completed_at": "2026-04-10T15:30:00-06:00",
+      "tags": [
+        "kprv",
+        "compliance"
+      ],
+      "blocked_by": []
+    },
+    {
+      "id": "task-hist-032",
+      "account_id": "tasks-hector",
+      "created_at": "2026-04-24T10:00:00-06:00",
+      "updated_at": "2026-04-26T15:30:00-06:00",
+      "history": [
+        {
+          "at": "2026-04-24T10:00:00-06:00",
+          "action": "seeded"
+        },
+        {
+          "at": "2026-04-26T15:30:00-06:00",
+          "action": "completed"
+        }
+      ],
+      "title": "Inspect Studio B headphone distribution amp (#32)",
+      "description": "Verify all four cue channels are noise-free before guest acoustic sets.",
+      "list": "Station",
+      "assignee_person_id": "person-hector",
+      "due_at": "2026-04-26T17:00:00-06:00",
+      "priority": 2,
+      "status": "completed",
+      "completed_at": "2026-04-26T15:30:00-06:00",
+      "tags": [
+        "kprv",
+        "studio"
+      ],
+      "blocked_by": []
+    },
+    {
+      "id": "task-hist-033",
+      "account_id": "tasks-hector",
+      "created_at": "2026-05-06T10:00:00-06:00",
+      "updated_at": "2026-05-08T15:30:00-06:00",
+      "history": [
+        {
+          "at": "2026-05-06T10:00:00-06:00",
+          "action": "seeded"
+        },
+        {
+          "at": "2026-05-08T15:30:00-06:00",
+          "action": "completed"
+        }
+      ],
+      "title": "Prepare low-brass rehearsal etudes for Saturday clinic (#33)",
+      "description": "Photocopy bass-clef sight-reading sheets for Youth Brass Clinic.",
+      "list": "Community",
+      "assignee_person_id": "person-hector",
+      "due_at": "2026-05-08T17:00:00-06:00",
+      "priority": 2,
+      "status": "completed",
+      "completed_at": "2026-05-08T15:30:00-06:00",
+      "tags": [
+        "brass"
+      ],
+      "blocked_by": []
+    },
+    {
+      "id": "task-hist-034",
+      "account_id": "tasks-hector",
+      "created_at": "2026-05-22T10:00:00-06:00",
+      "updated_at": "2026-05-24T15:30:00-06:00",
+      "history": [
+        {
+          "at": "2026-05-22T10:00:00-06:00",
+          "action": "seeded"
+        },
+        {
+          "at": "2026-05-24T15:30:00-06:00",
+          "action": "completed"
+        }
+      ],
+      "title": "Calibrate home Revox B77 tape path (#34)",
+      "description": "Clean capstan and inspect tension arms.",
+      "list": "Personal",
+      "assignee_person_id": "person-hector",
+      "due_at": "2026-05-24T17:00:00-06:00",
+      "priority": 2,
+      "status": "completed",
+      "completed_at": "2026-05-24T15:30:00-06:00",
+      "tags": [
+        "audio"
+      ],
+      "blocked_by": []
+    },
+    {
+      "id": "task-hist-035",
+      "account_id": "tasks-hector",
+      "created_at": "2026-06-07T10:00:00-06:00",
+      "updated_at": "2026-06-09T15:30:00-06:00",
+      "history": [
+        {
+          "at": "2026-06-07T10:00:00-06:00",
+          "action": "seeded"
+        },
+        {
+          "at": "2026-06-09T15:30:00-06:00",
+          "action": "completed"
+        }
+      ],
+      "title": "Order replacement pledge-week phone headset cushions (#35)",
+      "description": "Restock 6 foam pads for volunteer phone bank.",
+      "list": "Station",
+      "assignee_person_id": "person-hector",
+      "due_at": "2026-06-09T17:00:00-06:00",
+      "priority": 2,
+      "status": "completed",
+      "completed_at": "2026-06-09T15:30:00-06:00",
+      "tags": [
+        "kprv",
+        "drive"
+      ],
+      "blocked_by": []
+    },
+    {
+      "id": "task-hist-036",
+      "account_id": "tasks-hector",
+      "created_at": "2026-06-23T10:00:00-06:00",
+      "updated_at": "2026-06-25T15:30:00-06:00",
+      "history": [
+        {
+          "at": "2026-06-23T10:00:00-06:00",
+          "action": "seeded"
+        },
+        {
+          "at": "2026-06-25T15:30:00-06:00",
+          "action": "completed"
+        }
+      ],
+      "title": "Update Albuquerque local gig calendar notes (#36)",
+      "description": "Verify acoustic showcase dates for on-air community bulletin.",
+      "list": "Station",
+      "assignee_person_id": "person-hector",
+      "due_at": "2026-06-25T17:00:00-06:00",
+      "priority": 2,
+      "status": "completed",
+      "completed_at": "2026-06-25T15:30:00-06:00",
+      "tags": [
+        "music"
+      ],
+      "blocked_by": []
+    },
+    {
+      "id": "task-hist-037",
+      "account_id": "tasks-hector",
+      "created_at": "2026-07-05T10:00:00-06:00",
+      "updated_at": "2026-07-07T15:30:00-06:00",
+      "history": [
+        {
+          "at": "2026-07-05T10:00:00-06:00",
+          "action": "seeded"
+        },
+        {
+          "at": "2026-07-07T15:30:00-06:00",
+          "action": "completed"
+        }
+      ],
+      "title": "Submit SoundExchange quarterly playlist log (#37)",
+      "description": "Export Mesa Echoes spins and upload CSV to station compliance folder.",
+      "list": "Station",
+      "assignee_person_id": "person-hector",
+      "due_at": "2026-07-07T17:00:00-06:00",
+      "priority": 2,
+      "status": "completed",
+      "completed_at": "2026-07-07T15:30:00-06:00",
+      "tags": [
+        "kprv",
+        "compliance"
+      ],
+      "blocked_by": []
+    },
+    {
+      "id": "task-hist-038",
+      "account_id": "tasks-hector",
+      "created_at": "2026-07-21T10:00:00-06:00",
+      "updated_at": "2026-07-23T15:30:00-06:00",
+      "history": [
+        {
+          "at": "2026-07-21T10:00:00-06:00",
+          "action": "seeded"
+        },
+        {
+          "at": "2026-07-23T15:30:00-06:00",
+          "action": "completed"
+        }
+      ],
+      "title": "Inspect Studio B headphone distribution amp (#38)",
+      "description": "Verify all four cue channels are noise-free before guest acoustic sets.",
+      "list": "Station",
+      "assignee_person_id": "person-hector",
+      "due_at": "2026-07-23T17:00:00-06:00",
+      "priority": 2,
+      "status": "completed",
+      "completed_at": "2026-07-23T15:30:00-06:00",
+      "tags": [
+        "kprv",
+        "studio"
+      ],
+      "blocked_by": []
+    },
+    {
+      "id": "task-hist-039",
+      "account_id": "tasks-hector",
+      "created_at": "2026-08-06T10:00:00-06:00",
+      "updated_at": "2026-08-08T15:30:00-06:00",
+      "history": [
+        {
+          "at": "2026-08-06T10:00:00-06:00",
+          "action": "seeded"
+        },
+        {
+          "at": "2026-08-08T15:30:00-06:00",
+          "action": "completed"
+        }
+      ],
+      "title": "Prepare low-brass rehearsal etudes for Saturday clinic (#39)",
+      "description": "Photocopy bass-clef sight-reading sheets for Youth Brass Clinic.",
+      "list": "Community",
+      "assignee_person_id": "person-hector",
+      "due_at": "2026-08-08T17:00:00-06:00",
+      "priority": 2,
+      "status": "completed",
+      "completed_at": "2026-08-08T15:30:00-06:00",
+      "tags": [
+        "brass"
+      ],
+      "blocked_by": []
+    },
+    {
+      "id": "task-hist-040",
+      "account_id": "tasks-hector",
+      "created_at": "2026-08-22T10:00:00-06:00",
+      "updated_at": "2026-08-24T15:30:00-06:00",
+      "history": [
+        {
+          "at": "2026-08-22T10:00:00-06:00",
+          "action": "seeded"
+        },
+        {
+          "at": "2026-08-24T15:30:00-06:00",
+          "action": "completed"
+        }
+      ],
+      "title": "Calibrate home Revox B77 tape path (#40)",
+      "description": "Clean capstan and inspect tension arms.",
+      "list": "Personal",
+      "assignee_person_id": "person-hector",
+      "due_at": "2026-08-24T17:00:00-06:00",
+      "priority": 2,
+      "status": "completed",
+      "completed_at": "2026-08-24T15:30:00-06:00",
+      "tags": [
+        "audio"
+      ],
+      "blocked_by": []
+    },
+    {
+      "id": "task-hist-041",
+      "account_id": "tasks-hector",
+      "created_at": "2026-09-03T10:00:00-06:00",
+      "updated_at": "2026-09-05T15:30:00-06:00",
+      "history": [
+        {
+          "at": "2026-09-03T10:00:00-06:00",
+          "action": "seeded"
+        },
+        {
+          "at": "2026-09-05T15:30:00-06:00",
+          "action": "completed"
+        }
+      ],
+      "title": "Order replacement pledge-week phone headset cushions (#41)",
+      "description": "Restock 6 foam pads for volunteer phone bank.",
+      "list": "Station",
+      "assignee_person_id": "person-hector",
+      "due_at": "2026-09-05T17:00:00-06:00",
+      "priority": 2,
+      "status": "completed",
+      "completed_at": "2026-09-05T15:30:00-06:00",
+      "tags": [
+        "kprv",
+        "drive"
+      ],
+      "blocked_by": []
+    },
+    {
+      "id": "task-hist-042",
+      "account_id": "tasks-hector",
+      "created_at": "2026-09-19T10:00:00-06:00",
+      "updated_at": "2026-09-21T15:30:00-06:00",
+      "history": [
+        {
+          "at": "2026-09-19T10:00:00-06:00",
+          "action": "seeded"
+        },
+        {
+          "at": "2026-09-21T15:30:00-06:00",
+          "action": "completed"
+        }
+      ],
+      "title": "Update Albuquerque local gig calendar notes (#42)",
+      "description": "Verify acoustic showcase dates for on-air community bulletin.",
+      "list": "Station",
+      "assignee_person_id": "person-hector",
+      "due_at": "2026-09-21T17:00:00-06:00",
+      "priority": 2,
+      "status": "completed",
+      "completed_at": "2026-09-21T15:30:00-06:00",
+      "tags": [
+        "music"
+      ],
+      "blocked_by": []
+    },
+    {
+      "id": "task-open-1",
+      "account_id": "tasks-hector",
+      "created_at": "2026-11-06T11:00:00-07:00",
+      "updated_at": "2026-11-06T11:00:00-07:00",
+      "history": [
+        {
+          "at": "2026-11-06T11:00:00-07:00",
+          "action": "seeded"
+        }
+      ],
+      "title": "Order new trombone slide grease for youth clinic",
+      "description": "Pick up three tubes before December recital week.",
+      "list": "Community",
+      "assignee_person_id": "person-hector",
+      "due_at": "2026-12-02T17:00:00-07:00",
+      "priority": 3,
+      "status": "todo",
+      "completed_at": null,
+      "tags": [
+        "brass"
+      ],
+      "blocked_by": []
+    },
+    {
+      "id": "task-open-2",
+      "account_id": "tasks-hector",
+      "created_at": "2026-11-09T14:20:00-07:00",
+      "updated_at": "2026-11-09T14:20:00-07:00",
+      "history": [
+        {
+          "at": "2026-11-09T14:20:00-07:00",
+          "action": "seeded"
+        }
+      ],
+      "title": "Review December volunteer holiday fill-in sheet",
+      "description": "Confirm overnight coverage for Christmas week.",
+      "list": "Station",
+      "assignee_person_id": "person-hector",
+      "due_at": "2026-12-05T17:00:00-07:00",
+      "priority": 3,
+      "status": "todo",
+      "completed_at": null,
+      "tags": [
+        "kprv"
+      ],
+      "blocked_by": []
+    },
+    {
+      "id": "task-open-3",
+      "account_id": "tasks-hector",
+      "created_at": "2026-11-13T16:00:00-07:00",
+      "updated_at": "2026-11-13T16:00:00-07:00",
+      "history": [
+        {
+          "at": "2026-11-13T16:00:00-07:00",
+          "action": "seeded"
+        }
+      ],
+      "title": "Replace porch motion-sensor bulb at home",
+      "description": "Buy warm-white LED PAR38 bulb on next hardware run.",
+      "list": "Personal",
+      "assignee_person_id": "person-hector",
+      "due_at": "2026-11-25T17:00:00-07:00",
+      "priority": 3,
+      "status": "todo",
+      "completed_at": null,
+      "tags": [
+        "home"
+      ],
+      "blocked_by": []
+    }
+  ]
+}

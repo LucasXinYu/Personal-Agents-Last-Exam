@@ -1,0 +1,141 @@
+{
+  "people": [
+    {
+      "person_id": "person-hector",
+      "name": "Hector Villalobos"
+    },
+    {
+      "person_id": "person-marisol",
+      "name": "Marisol Vega"
+    },
+    {
+      "person_id": "person-dante",
+      "name": "Dante Salazar"
+    },
+    {
+      "person_id": "person-priya",
+      "name": "Priya Nair"
+    },
+    {
+      "person_id": "person-duo",
+      "name": "Juniper & Clay (Paloma Rios & Mateo Cruz)"
+    },
+    {
+      "person_id": "person-blake",
+      "name": "Blake Halvorsen"
+    },
+    {
+      "person_id": "person-carmen",
+      "name": "Carmen Villalobos"
+    },
+    {
+      "person_id": "person-sofia",
+      "name": "Sofia Villalobos"
+    },
+    {
+      "person_id": "person-denise",
+      "name": "Denise Alvarez"
+    },
+    {
+      "person_id": "person-ray",
+      "name": "Ray Castellano"
+    },
+    {
+      "person_id": "person-sylvia",
+      "name": "Dr. Sylvia Ortiz"
+    },
+    {
+      "person_id": "person-victor",
+      "name": "Victor Montoya"
+    },
+    {
+      "person_id": "person-nora",
+      "name": "Nora Benitez"
+    }
+  ],
+  "accounts": [
+    {
+      "app_id": "mail",
+      "account_id": "mail-hector",
+      "owner_person_id": "person-hector"
+    },
+    {
+      "app_id": "calendar",
+      "account_id": "calendar-hector",
+      "owner_person_id": "person-hector"
+    },
+    {
+      "app_id": "notes",
+      "account_id": "notes-hector",
+      "owner_person_id": "person-hector"
+    },
+    {
+      "app_id": "files",
+      "account_id": "files-hector",
+      "owner_person_id": "person-hector"
+    },
+    {
+      "app_id": "messages",
+      "account_id": "messages-hector",
+      "owner_person_id": "person-hector"
+    },
+    {
+      "app_id": "tasks",
+      "account_id": "tasks-hector",
+      "owner_person_id": "person-hector"
+    },
+    {
+      "app_id": "contacts",
+      "account_id": "contacts-hector",
+      "owner_person_id": "person-hector"
+    }
+  ],
+  "objects": {
+    "files": [
+      "folder-personal",
+      "folder-station-ops",
+      "folder-music-catalog",
+      "folder-community",
+      "file-2025_home_studio_insurance_inventory",
+      "file-2025_auto_policy_renewal",
+      "file-2025_adobe_roof_inspection",
+      "file-2025_property_tax_receipt_bernalillo",
+      "file-2025_swamp_cooler_service",
+      "file-2025_dentist_receipt_nob_hill",
+      "file-2025_guitar_luthier_invoice",
+      "file-2025_winter_heater_tuneup",
+      "file-2026_homeowners_policy_declarations",
+      "file-2026_water_heater_warranty",
+      "file-2026_truck_registration_nm",
+      "file-2026_mesa_verde_camping_permit",
+      "file-2026_yard_xeriscape_quote",
+      "file-2026_physical_therapy_intake",
+      "file-kprv_volunteer_handbook_excerpt",
+      "file-studio_a_console_service_2025",
+      "file-studio_b_patchbay_routing",
+      "file-fcc_eas_quarterly_log_q3_2025",
+      "file-spring_drive_postmortem_2026",
+      "file-underwriting_guidelines_2026",
+      "file-simulcast_encoder_upgrade_2026",
+      "file-fcc_eas_quarterly_log_q3_2026",
+      "file-autumn_listener_drive_prelim_rundown",
+      "file-studio_b_ingest_checklist",
+      "file-mesa_echoes_playlist_2025_03",
+      "file-mesa_echoes_playlist_2025_08",
+      "file-southwest_folk_festival_notes_2025",
+      "file-jazz_vinyl_acquisitions_2026_q1",
+      "file-high_desert_brass_liner_notes",
+      "file-taos_canyon_bluegrass_bio",
+      "file-abq_latin_jazz_sextet_bio",
+      "file-juniper_clay_press_kit_2026",
+      "file-mesa_echoes_playlist_2026_11",
+      "file-youth_brass_clinic_spring_2025",
+      "file-bosque_trail_cleanup_2025",
+      "file-youth_brass_clinic_fall_2025",
+      "file-nob_hill_neighborhood_minutes_2026",
+      "file-youth_brass_clinic_fall_2026",
+      "file-unm_keller_hall_parking_map",
+      "file-abq_community_arts_calendar_nov2026"
+    ]
+  }
+}

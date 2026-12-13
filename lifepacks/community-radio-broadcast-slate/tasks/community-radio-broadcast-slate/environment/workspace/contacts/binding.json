@@ -1,0 +1,109 @@
+{
+  "people": [
+    {
+      "person_id": "person-hector",
+      "name": "Hector Villalobos"
+    },
+    {
+      "person_id": "person-marisol",
+      "name": "Marisol Vega"
+    },
+    {
+      "person_id": "person-dante",
+      "name": "Dante Salazar"
+    },
+    {
+      "person_id": "person-priya",
+      "name": "Priya Nair"
+    },
+    {
+      "person_id": "person-duo",
+      "name": "Juniper & Clay (Paloma Rios & Mateo Cruz)"
+    },
+    {
+      "person_id": "person-blake",
+      "name": "Blake Halvorsen"
+    },
+    {
+      "person_id": "person-carmen",
+      "name": "Carmen Villalobos"
+    },
+    {
+      "person_id": "person-sofia",
+      "name": "Sofia Villalobos"
+    },
+    {
+      "person_id": "person-denise",
+      "name": "Denise Alvarez"
+    },
+    {
+      "person_id": "person-ray",
+      "name": "Ray Castellano"
+    },
+    {
+      "person_id": "person-sylvia",
+      "name": "Dr. Sylvia Ortiz"
+    },
+    {
+      "person_id": "person-victor",
+      "name": "Victor Montoya"
+    },
+    {
+      "person_id": "person-nora",
+      "name": "Nora Benitez"
+    }
+  ],
+  "accounts": [
+    {
+      "app_id": "mail",
+      "account_id": "mail-hector",
+      "owner_person_id": "person-hector"
+    },
+    {
+      "app_id": "calendar",
+      "account_id": "calendar-hector",
+      "owner_person_id": "person-hector"
+    },
+    {
+      "app_id": "notes",
+      "account_id": "notes-hector",
+      "owner_person_id": "person-hector"
+    },
+    {
+      "app_id": "files",
+      "account_id": "files-hector",
+      "owner_person_id": "person-hector"
+    },
+    {
+      "app_id": "messages",
+      "account_id": "messages-hector",
+      "owner_person_id": "person-hector"
+    },
+    {
+      "app_id": "tasks",
+      "account_id": "tasks-hector",
+      "owner_person_id": "person-hector"
+    },
+    {
+      "app_id": "contacts",
+      "account_id": "contacts-hector",
+      "owner_person_id": "person-hector"
+    }
+  ],
+  "objects": {
+    "contacts": [
+      "contact-marisol",
+      "contact-dante",
+      "contact-priya",
+      "contact-duo",
+      "contact-blake",
+      "contact-carmen",
+      "contact-sofia",
+      "contact-denise",
+      "contact-ray",
+      "contact-sylvia",
+      "contact-victor",
+      "contact-nora"
+    ]
+  }
+}

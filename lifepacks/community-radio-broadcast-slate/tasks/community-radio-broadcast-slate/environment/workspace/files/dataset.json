@@ -1,0 +1,46 @@
+{
+  "schema_version": "pale.dataset.v1",
+  "dataset_id": "community-radio-broadcast-slate-files",
+  "version": "1.0.0",
+  "description": "Hand-authored synthetic community radio, music catalog, community, and personal records for the community-radio-broadcast-slate task.",
+  "record_source_ids": [
+    "authored"
+  ],
+  "sources": [
+    {
+      "source_id": "authored",
+      "kind": "synthetic",
+      "description": "Hand-authored fictional community radio and personal records for Hector Villalobos; no external collection or real PII.",
+      "uri": null,
+      "license": "MIT",
+      "usage": "permitted",
+      "collection": null,
+      "generation": {
+        "method": "deterministic-script",
+        "tool": "build-workspace.py",
+        "tool_version": "1.0.0",
+        "seed": 20261116,
+        "parameters": {
+          "file_count": 40
+        }
+      }
+    }
+  ],
+  "transformations": [
+    "None. All records and text assets are synthetically authored deterministically."
+  ],
+  "expected_counts": {
+    "records": 44,
+    "assets": 40
+  },
+  "quality_policy": {
+    "duplicate_records": "reject",
+    "duplicate_assets": "reject",
+    "missing_assets": "allow_declared"
+  },
+  "review": {
+    "status": "pending",
+    "reviewer": null,
+    "notes": "Automated checks do not replace human review."
+  }
+}

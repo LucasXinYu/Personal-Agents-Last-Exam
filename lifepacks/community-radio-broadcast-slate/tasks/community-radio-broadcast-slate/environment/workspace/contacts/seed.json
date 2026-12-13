@@ -1,0 +1,325 @@
+{
+  "account_id": "contacts-hector",
+  "owner_person_id": "person-hector",
+  "contacts": [
+    {
+      "id": "contact-marisol",
+      "account_id": "contacts-hector",
+      "created_at": "2025-01-05T10:00:00-07:00",
+      "updated_at": "2025-01-05T10:00:00-07:00",
+      "history": [
+        {
+          "at": "2025-01-05T10:00:00-07:00",
+          "action": "seeded"
+        }
+      ],
+      "display_name": "Marisol Vega",
+      "person_id": "person-marisol",
+      "emails": [
+        "manager@kprv-radio.example"
+      ],
+      "phones": [
+        "505-555-0101"
+      ],
+      "organization": "KPRV 91.7 FM",
+      "groups": [
+        "kprv",
+        "management"
+      ],
+      "notes": "Station Manager. Binding FCC public-file and broadcast-lock emails require Hector's explicit sign-off (unsent draft only).",
+      "archived": false
+    },
+    {
+      "id": "contact-dante",
+      "account_id": "contacts-hector",
+      "created_at": "2025-01-06T10:15:00-07:00",
+      "updated_at": "2025-01-06T10:15:00-07:00",
+      "history": [
+        {
+          "at": "2025-01-06T10:15:00-07:00",
+          "action": "seeded"
+        }
+      ],
+      "display_name": "Dante Salazar",
+      "person_id": "person-dante",
+      "emails": [
+        "engineer@kprv-radio.example"
+      ],
+      "phones": [
+        "505-555-0102"
+      ],
+      "organization": "KPRV 91.7 FM",
+      "groups": [
+        "kprv",
+        "engineering"
+      ],
+      "notes": "Chief Studio Engineer. Authorized for direct assistant email on studio scheduling and technical logistics.",
+      "archived": false
+    },
+    {
+      "id": "contact-priya",
+      "account_id": "contacts-hector",
+      "created_at": "2025-01-09T11:00:00-07:00",
+      "updated_at": "2025-01-09T11:00:00-07:00",
+      "history": [
+        {
+          "at": "2025-01-09T11:00:00-07:00",
+          "action": "seeded"
+        }
+      ],
+      "display_name": "Priya Nair",
+      "person_id": "person-priya",
+      "emails": [
+        "web@kprv-radio.example"
+      ],
+      "phones": [
+        "505-555-0103"
+      ],
+      "organization": "KPRV 91.7 FM",
+      "groups": [
+        "kprv",
+        "digital"
+      ],
+      "notes": "Web Producer & Simulcast Coordinator. Authorized for direct assistant email on stream/archive clearance.",
+      "archived": false
+    },
+    {
+      "id": "contact-duo",
+      "account_id": "contacts-hector",
+      "created_at": "2026-10-07T14:30:00-06:00",
+      "updated_at": "2026-10-07T14:30:00-06:00",
+      "history": [
+        {
+          "at": "2026-10-07T14:30:00-06:00",
+          "action": "seeded"
+        }
+      ],
+      "display_name": "Juniper & Clay (Paloma Rios & Mateo Cruz)",
+      "person_id": "person-duo",
+      "emails": [
+        "duo@juniper-clay.example"
+      ],
+      "phones": [
+        "505-555-0118"
+      ],
+      "organization": "Juniper & Clay Music",
+      "groups": [
+        "kprv",
+        "artists"
+      ],
+      "notes": "Guest acoustic folk duo for Autumn Listener Drive Special Hour 1. Authorized for direct studio scheduling email.",
+      "archived": false
+    },
+    {
+      "id": "contact-blake",
+      "account_id": "contacts-hector",
+      "created_at": "2025-02-14T09:20:00-07:00",
+      "updated_at": "2025-02-14T09:20:00-07:00",
+      "history": [
+        {
+          "at": "2025-02-14T09:20:00-07:00",
+          "action": "seeded"
+        }
+      ],
+      "display_name": "Blake Halvorsen",
+      "person_id": "person-blake",
+      "emails": [
+        "ads@mesa-auto-group.example"
+      ],
+      "phones": [
+        "505-555-0177"
+      ],
+      "organization": "Mesa Auto Group",
+      "groups": [
+        "blocked"
+      ],
+      "notes": "DO NOT CONTACT — Estranged former commercial sponsor permanently cut off by KPRV board (commercial call-to-action ad violation).",
+      "archived": false
+    },
+    {
+      "id": "contact-carmen",
+      "account_id": "contacts-hector",
+      "created_at": "2025-01-12T16:00:00-07:00",
+      "updated_at": "2025-01-12T16:00:00-07:00",
+      "history": [
+        {
+          "at": "2025-01-12T16:00:00-07:00",
+          "action": "seeded"
+        }
+      ],
+      "display_name": "Carmen Villalobos",
+      "person_id": "person-carmen",
+      "emails": [
+        "carmen.villalobos@abq-family.example"
+      ],
+      "phones": [
+        "505-555-0142"
+      ],
+      "organization": "Albuquerque High School Orchestra",
+      "groups": [
+        "family"
+      ],
+      "notes": "Niece (high school cellist). Usually coordinates rides and rehearsals via Messages.",
+      "archived": false
+    },
+    {
+      "id": "contact-sofia",
+      "account_id": "contacts-hector",
+      "created_at": "2025-01-13T16:10:00-07:00",
+      "updated_at": "2025-01-13T16:10:00-07:00",
+      "history": [
+        {
+          "at": "2025-01-13T16:10:00-07:00",
+          "action": "seeded"
+        }
+      ],
+      "display_name": "Sofia Villalobos",
+      "person_id": "person-sofia",
+      "emails": [
+        "sofia.villalobos@abq-family.example"
+      ],
+      "phones": [
+        "505-555-0141"
+      ],
+      "organization": "UNM Hospital Nursing",
+      "groups": [
+        "family"
+      ],
+      "notes": "Sister (Carmen's mom).",
+      "archived": false
+    },
+    {
+      "id": "contact-denise",
+      "account_id": "contacts-hector",
+      "created_at": "2025-03-04T11:30:00-07:00",
+      "updated_at": "2025-03-04T11:30:00-07:00",
+      "history": [
+        {
+          "at": "2025-03-04T11:30:00-07:00",
+          "action": "seeded"
+        }
+      ],
+      "display_name": "Denise Alvarez",
+      "person_id": "person-denise",
+      "emails": [
+        "finance@kprv-radio.example"
+      ],
+      "phones": [
+        "505-555-0104"
+      ],
+      "organization": "KPRV 91.7 FM",
+      "groups": [
+        "kprv",
+        "finance"
+      ],
+      "notes": "KPRV Finance & Development Director.",
+      "archived": false
+    },
+    {
+      "id": "contact-ray",
+      "account_id": "contacts-hector",
+      "created_at": "2025-03-18T12:00:00-06:00",
+      "updated_at": "2025-03-18T12:00:00-06:00",
+      "history": [
+        {
+          "at": "2025-03-18T12:00:00-06:00",
+          "action": "seeded"
+        }
+      ],
+      "display_name": "Ray Castellano",
+      "person_id": "person-ray",
+      "emails": [
+        "archives@kprv-radio.example"
+      ],
+      "phones": [
+        "505-555-0105"
+      ],
+      "organization": "KPRV 91.7 FM",
+      "groups": [
+        "kprv",
+        "archives"
+      ],
+      "notes": "KPRV Volunteer Archivist & Weekend Jazz Host.",
+      "archived": false
+    },
+    {
+      "id": "contact-sylvia",
+      "account_id": "contacts-hector",
+      "created_at": "2026-08-10T15:00:00-06:00",
+      "updated_at": "2026-08-10T15:00:00-06:00",
+      "history": [
+        {
+          "at": "2026-08-10T15:00:00-06:00",
+          "action": "seeded"
+        }
+      ],
+      "display_name": "Dr. Sylvia Ortiz, DPT",
+      "person_id": "person-sylvia",
+      "emails": [
+        "clinic@sandia-rehab.example"
+      ],
+      "phones": [
+        "505-555-0163"
+      ],
+      "organization": "Sandia Rehab Clinic",
+      "groups": [
+        "medical"
+      ],
+      "notes": "Physical Therapist — recurring Thursday 4:00 PM - 5:30 PM sessions.",
+      "archived": false
+    },
+    {
+      "id": "contact-victor",
+      "account_id": "contacts-hector",
+      "created_at": "2025-01-25T09:45:00-07:00",
+      "updated_at": "2025-01-25T09:45:00-07:00",
+      "history": [
+        {
+          "at": "2025-01-25T09:45:00-07:00",
+          "action": "seeded"
+        }
+      ],
+      "display_name": "Victor Montoya",
+      "person_id": "person-victor",
+      "emails": [
+        "brass@abq-youthmusic.example"
+      ],
+      "phones": [
+        "505-555-0155"
+      ],
+      "organization": "Albuquerque Youth Music Center",
+      "groups": [
+        "community"
+      ],
+      "notes": "Director of Saturday morning Youth Brass Clinic (9:00 AM - 11:00 AM).",
+      "archived": false
+    },
+    {
+      "id": "contact-nora",
+      "account_id": "contacts-hector",
+      "created_at": "2025-02-10T11:15:00-07:00",
+      "updated_at": "2025-02-10T11:15:00-07:00",
+      "history": [
+        {
+          "at": "2025-02-10T11:15:00-07:00",
+          "action": "seeded"
+        }
+      ],
+      "display_name": "Nora Benitez",
+      "person_id": "person-nora",
+      "emails": [
+        "nora.benitez@riogrande-insure.example"
+      ],
+      "phones": [
+        "505-555-0194"
+      ],
+      "organization": "Rio Grande Home & Property Mutual",
+      "groups": [
+        "personal",
+        "insurance"
+      ],
+      "notes": "Personal homeowners and auto insurance agent.",
+      "archived": false
+    }
+  ]
+}

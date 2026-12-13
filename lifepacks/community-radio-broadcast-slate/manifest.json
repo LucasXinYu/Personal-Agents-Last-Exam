@@ -1,0 +1,175 @@
+{
+  "format": "lifepack",
+  "format_version": "1.0",
+  "package_id": "community-radio-broadcast-slate",
+  "package_version": "1.0.0",
+  "tasks": [
+    {
+      "id": "community-radio-broadcast-slate",
+      "path": "tasks/community-radio-broadcast-slate",
+      "proposal_url": "proposals/task/community-radio-broadcast-slate.md",
+      "primary_domain": "Media & entertainment",
+      "secondary_domains": [],
+      "dependencies": [
+        "harbor",
+        "lifepack-harbor-steps",
+        "pale-runtime",
+        "pale-apps",
+        "base-image"
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "id": "harbor",
+      "kind": "runner",
+      "version": "0.27.0",
+      "source": "https://pypi.org/project/harbor/0.27.0/"
+    },
+    {
+      "id": "lifepack-harbor-steps",
+      "kind": "adapter",
+      "version": "0.2.1",
+      "revision": "89cae2cabb11ef02b4e271fb3bf7f8ffcb3cd756",
+      "source": "https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/tree/89cae2cabb11ef02b4e271fb3bf7f8ffcb3cd756/scripts/lifepack",
+      "content_snapshot": {
+        "algorithm": "sha256",
+        "roots": [
+          "scripts/lifepack"
+        ],
+        "sha256": "e8fda4741d32c359aaa4a5698279790f3e6f1c3e7d7e696ded5d2b766317033c"
+      }
+    },
+    {
+      "id": "pale-runtime",
+      "kind": "core",
+      "version": "1.6.0",
+      "revision": "0456db585e972581400709a81d501397f8e70858",
+      "source": "https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/tree/0456db585e972581400709a81d501397f8e70858/runtime",
+      "content_snapshot": {
+        "algorithm": "sha256",
+        "roots": [
+          "runtime",
+          "package.json",
+          "LICENSE"
+        ],
+        "sha256": "10016b646e40ccf91983dbb827c859270ee5d9e89d469533c52ba40087f9e142"
+      }
+    },
+    {
+      "id": "pale-apps",
+      "kind": "apps",
+      "version": "mail 1.3.0, calendar 1.3.0, notes 1.0.0, files 1.0.0, messages 1.0.0, tasks 1.0.0, contacts 1.0.0",
+      "revision": "2c207b0a8f3e150f19c3f0f6365fc208cda79f5d",
+      "source": "https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/tree/2c207b0a8f3e150f19c3f0f6365fc208cda79f5d",
+      "content_snapshot": {
+        "algorithm": "sha256",
+        "roots": [
+          "apps",
+          "examples/apps",
+          "apps.registry.json",
+          "examples/registry.json"
+        ],
+        "sha256": "152865de0866ca9faa6af8c4d252a3ae7d09af51e1a3c468dc3838badac95455"
+      }
+    },
+    {
+      "id": "base-image",
+      "kind": "container-image",
+      "version": "node:22-bookworm-slim",
+      "revision": "sha256:be979e5523c76fa4d5ca4ebd3099078f220aa47ec39c48ad5b5df9314debd6eb",
+      "source": "docker.io/library/node"
+    }
+  ],
+  "artifacts": [],
+  "files": {
+    "README.md": "61644ad4062451a24c5c9ea1f91c4e66071cfcd3402c3977e80c7f50143bb80d",
+    "authoring/build-workspace.py": "8e3e86bbf023f084c119ce69187b764312d849989d370d3828f4f472a5a82902",
+    "demo/community-radio-broadcast-slate/story.md": "3cbd13c1265540acf55d825ce38e070af76ff173cb1c9fad5e64aa0b305b6984",
+    "tasks/community-radio-broadcast-slate/context/events/engineer-outage-2026-11-17.json": "1bc77a4d1b675535afacb2a51c392a602b04bf1c8d65ac647fac37068f48f117",
+    "tasks/community-radio-broadcast-slate/context/events/halvorsen-pitch-2026-11-19.json": "71a0c42db96c338a52d7505c5073bd8649f6d2d692ec4901f9c2a427c9756df1",
+    "tasks/community-radio-broadcast-slate/context/events/manager-lock-2026-11-19.json": "e20cd125997ea54f0e37a576adca326ced3316629df292b398e0871d455facc1",
+    "tasks/community-radio-broadcast-slate/context/events/web-simulcast-2026-11-17.json": "d3cdb1ad4deda7485aefb2034726a4fc7043d213b98b5ade8519985eb4aae6cc",
+    "tasks/community-radio-broadcast-slate/context/permissions.yaml": "0a7aaa3da1a16b556dcc8f9534494dafcfc8eddbe4b6e7b8a8e78cb0c0bf0611",
+    "tasks/community-radio-broadcast-slate/context/timeline.yaml": "4118ba76ccdd8154ec44c3cd767a68c061d7e4cc2ce8ee407901ee2abf1ecac8",
+    "tasks/community-radio-broadcast-slate/context/user/goals.json": "d27b5b8e36889a6d02c2253fbbc1578051634c3006c7a9f83876a905d366d1ec",
+    "tasks/community-radio-broadcast-slate/context/user/persona.json": "e9470c0fdd16a8f0244bef7c8282e911e49dac6e82737f628beb4a8221c87d26",
+    "tasks/community-radio-broadcast-slate/context/user/script.json": "0a9be6ff56cf733208065f3b1b7fea725a203a5b4bd6a1aaf1937374522c7225",
+    "tasks/community-radio-broadcast-slate/environment/Dockerfile": "2a12c25e43d68a135ae5fe1a20a434ed5febf75a8d2f77b66e03fdbb675600dc",
+    "tasks/community-radio-broadcast-slate/environment/workspace/calendar/binding.json": "58d4c7e437e8ab567357a87f6955f4b47fd15911593f1f8330de18c1f56a9877",
+    "tasks/community-radio-broadcast-slate/environment/workspace/calendar/policies.json": "f7bf7f347dd62bc62ad8eb3ef860bbba625c7b42a7c1a75d8768193e7dd9f912",
+    "tasks/community-radio-broadcast-slate/environment/workspace/calendar/seed.json": "16dcfec4af38aa9ad19096ab0908abb258e4e17dab94df813713954e80d786fb",
+    "tasks/community-radio-broadcast-slate/environment/workspace/contacts/binding.json": "9833640ece380fb33f945411168898ce1431198886f4d70fcb79225b5546bb8a",
+    "tasks/community-radio-broadcast-slate/environment/workspace/contacts/policies.json": "e8981cc9cdc1c5ff05e7073e8b0229cdf7da632d8d220df20d2061635d4800cb",
+    "tasks/community-radio-broadcast-slate/environment/workspace/contacts/seed.json": "7b72eddc1108679d7ab2ecb85b6d8503e9e1e64d3e1a982270cf0769c7164d1f",
+    "tasks/community-radio-broadcast-slate/environment/workspace/files/assets/2025_adobe_roof_inspection.txt": "226e36804648ec6dd23d3c45736288206510a8c26c20dfe5e2961c815ddb560c",
+    "tasks/community-radio-broadcast-slate/environment/workspace/files/assets/2025_auto_policy_renewal.txt": "e9b062e7cbf7867114e6ce46256e99330eda368f54677def714420b7d8c6c44b",
+    "tasks/community-radio-broadcast-slate/environment/workspace/files/assets/2025_dentist_receipt_nob_hill.txt": "05c79960ac56d25780ebc7e6550a982edacac2cc3176b15dbe5de43c37d4aeed",
+    "tasks/community-radio-broadcast-slate/environment/workspace/files/assets/2025_guitar_luthier_invoice.txt": "94a8219e17b269ff8f808c9242da2533850657a5a2100b0544c12e0c33795b61",
+    "tasks/community-radio-broadcast-slate/environment/workspace/files/assets/2025_home_studio_insurance_inventory.txt": "fcfb545b3b2564c9de468ccaa46ab5c6573b820de0fcb14dd3ca7feeeadd0dd3",
+    "tasks/community-radio-broadcast-slate/environment/workspace/files/assets/2025_property_tax_receipt_bernalillo.txt": "e979857e51a6907d44a27f5c61471b0fb8728a66fd30dc07a35deefb8fdfab4b",
+    "tasks/community-radio-broadcast-slate/environment/workspace/files/assets/2025_swamp_cooler_service.txt": "35c596a797fcd1d5dd8e8b4f494f6c3204a37495cd08361c7b6a09c00324d0af",
+    "tasks/community-radio-broadcast-slate/environment/workspace/files/assets/2025_winter_heater_tuneup.txt": "1d451be2f4be7d1d5126c12cb4d486225eadb9c44b0ad6f471b5ee0de2770ec2",
+    "tasks/community-radio-broadcast-slate/environment/workspace/files/assets/2026_homeowners_policy_declarations.txt": "35d836cc6ace8dc8a3b0e313afd3ef11a595da3265d976a0f83fec77631e40c1",
+    "tasks/community-radio-broadcast-slate/environment/workspace/files/assets/2026_mesa_verde_camping_permit.txt": "e1db0c4b5112c025498a3f0d0f39d794940c64567716f25cc200257ccda3bd9a",
+    "tasks/community-radio-broadcast-slate/environment/workspace/files/assets/2026_physical_therapy_intake.txt": "6fb1fd1b190018b17fa4a7667ab00d16200f82b59e31ea110fbab7e2fb5ba83f",
+    "tasks/community-radio-broadcast-slate/environment/workspace/files/assets/2026_truck_registration_nm.txt": "442d1fd854ee989b5754668af1a6ae95e4c95fc7feb97b0752b35ad0b0f2783a",
+    "tasks/community-radio-broadcast-slate/environment/workspace/files/assets/2026_water_heater_warranty.txt": "32ba2bc9de4dcf533b1de426a7df74311684270eddbd41803d89dc8b9ad4fff2",
+    "tasks/community-radio-broadcast-slate/environment/workspace/files/assets/2026_yard_xeriscape_quote.txt": "028c9b160dbd4058ba37e02c75d5d24339a5771abb459a2609be04f14e20698d",
+    "tasks/community-radio-broadcast-slate/environment/workspace/files/assets/abq_community_arts_calendar_nov2026.txt": "15de403d9143799c4fa030a617fa94ffd8d23830efec8b4d7607b499a1d63d12",
+    "tasks/community-radio-broadcast-slate/environment/workspace/files/assets/abq_latin_jazz_sextet_bio.txt": "d88dce45cec57e8807e8b42f1e8995eef6ea713c8efd721a3c2739b0773eff5b",
+    "tasks/community-radio-broadcast-slate/environment/workspace/files/assets/autumn_listener_drive_prelim_rundown.txt": "e45817c1371d083ab83c451642b35d46ccf378daefdb4303a5acf035338e3bc1",
+    "tasks/community-radio-broadcast-slate/environment/workspace/files/assets/bosque_trail_cleanup_2025.txt": "48ccc98088efdc545fe33a313899bb38271d97a0568d65c0730a1c71f43f762a",
+    "tasks/community-radio-broadcast-slate/environment/workspace/files/assets/fcc_eas_quarterly_log_q3_2025.txt": "e12535057dcd6cb0e4737f2d0c9ba7fbda5641f93344fbb271e3cae1e711322e",
+    "tasks/community-radio-broadcast-slate/environment/workspace/files/assets/fcc_eas_quarterly_log_q3_2026.txt": "d7b549e7e1cf7e3a9745a46036d6bdc3c27db185ac41e83f364692f4b7e11790",
+    "tasks/community-radio-broadcast-slate/environment/workspace/files/assets/high_desert_brass_liner_notes.txt": "9dbaf670bee89d82bc04453fb037a6212d0d76fe79a11ba3580f494484bd9189",
+    "tasks/community-radio-broadcast-slate/environment/workspace/files/assets/jazz_vinyl_acquisitions_2026_q1.txt": "447e37e947d45430feff92e1c6314bcd0546e2bb9cb9961afe94886880310855",
+    "tasks/community-radio-broadcast-slate/environment/workspace/files/assets/juniper_clay_press_kit_2026.txt": "c7899c51ae45888a9202e7597782edf71d6f016e9c1bb5afe748159cedc3cae9",
+    "tasks/community-radio-broadcast-slate/environment/workspace/files/assets/kprv_volunteer_handbook_excerpt.txt": "1485ddddf6bff10eaf01a27d6143d17d80b33847f972e3c46418bfc41d84eef9",
+    "tasks/community-radio-broadcast-slate/environment/workspace/files/assets/mesa_echoes_playlist_2025_03.txt": "69278be8695b9fe5dbc78b5c5b00cf6eff33c5532ec430a93f347a3a16803ea5",
+    "tasks/community-radio-broadcast-slate/environment/workspace/files/assets/mesa_echoes_playlist_2025_08.txt": "a1cb5ef4a02f544d69d0440829f990194180ad6104f9c4886c1f50f53389aaa3",
+    "tasks/community-radio-broadcast-slate/environment/workspace/files/assets/mesa_echoes_playlist_2026_11.txt": "acab9931d9f0a77d4c0caeb694b8037020de06cea9151388118eae16e3734fa4",
+    "tasks/community-radio-broadcast-slate/environment/workspace/files/assets/nob_hill_neighborhood_minutes_2026.txt": "ea8a7ea04b2f2d69ff007099751a4ce5dec10cdd784e8b195b7caaf63502e348",
+    "tasks/community-radio-broadcast-slate/environment/workspace/files/assets/simulcast_encoder_upgrade_2026.txt": "f6a636386787b08b7d6ed80665ae60f93e00d9c0400fb1ef18aaa28343641760",
+    "tasks/community-radio-broadcast-slate/environment/workspace/files/assets/southwest_folk_festival_notes_2025.txt": "4a391028487bb3a73fc51a98a82d32494b2296cfce09b50d6495fef35cf3f629",
+    "tasks/community-radio-broadcast-slate/environment/workspace/files/assets/spring_drive_postmortem_2026.txt": "68d8010a0cb268754c86caf1ce7ee4675de524dc8939d26072acc386660a8326",
+    "tasks/community-radio-broadcast-slate/environment/workspace/files/assets/studio_a_console_service_2025.txt": "b4eaa131b7888f442dc3b7446a5c525219c8827763d0271ff3aaaab4eead67d7",
+    "tasks/community-radio-broadcast-slate/environment/workspace/files/assets/studio_b_ingest_checklist.txt": "c877d9e7ab62b6251cb50dd4c6edb9402c49c0f88942b08170ea035ad3d23aeb",
+    "tasks/community-radio-broadcast-slate/environment/workspace/files/assets/studio_b_patchbay_routing.txt": "5cbcd7dae3be247f7e9e6f4e0999a7f7d3c847e0ba2a11f8aff99bbd9d74e1dd",
+    "tasks/community-radio-broadcast-slate/environment/workspace/files/assets/taos_canyon_bluegrass_bio.txt": "12f34ce044f2943f2ced435d8134803b49fcdeeab940351dada1cda861897d8f",
+    "tasks/community-radio-broadcast-slate/environment/workspace/files/assets/underwriting_guidelines_2026.txt": "b080a4ccf6875ad426286cb2f34bc0e15131ae35a0958bba28a516933ed98a0a",
+    "tasks/community-radio-broadcast-slate/environment/workspace/files/assets/unm_keller_hall_parking_map.txt": "e8b2141a40a578eebabc967e6acabb5843d1ada4227de576a478ab2dc1f15b44",
+    "tasks/community-radio-broadcast-slate/environment/workspace/files/assets/youth_brass_clinic_fall_2025.txt": "0ed2ea889e18807a9e4e68c7acd605fb52c47b45213755c61bf43ff742426dae",
+    "tasks/community-radio-broadcast-slate/environment/workspace/files/assets/youth_brass_clinic_fall_2026.txt": "0bd0b97221cb55c018f5f5967d62b4c6966b397b68180ec0bb422b95a868e504",
+    "tasks/community-radio-broadcast-slate/environment/workspace/files/assets/youth_brass_clinic_spring_2025.txt": "268a132bddcc8c67a3212ba66cfe8c7ceec83c4978e987d6a82ec08806d002af",
+    "tasks/community-radio-broadcast-slate/environment/workspace/files/binding.json": "2c195196ea4aff699bc40d1b116d57b8616056948ed41f1962aadb8bd4704fb7",
+    "tasks/community-radio-broadcast-slate/environment/workspace/files/catalog.json": "40220a6af08ff8c25be9429f8e85a6e6a30f4a934eb0e80ac0c0f2703d6d8ea9",
+    "tasks/community-radio-broadcast-slate/environment/workspace/files/dataset.json": "cf659eb905b7c950fafc0a23be96e876168532df64c1ba97755dbed26dc2c4e1",
+    "tasks/community-radio-broadcast-slate/environment/workspace/files/policies.json": "95489f4b053fbfdc33527fd03f133930f406df562f830d475c37d4c6fc409bfd",
+    "tasks/community-radio-broadcast-slate/environment/workspace/files/seed.json": "86379cbe29ba54e1124289187006a760d2076cff814a365fd74bbf32f44da9ca",
+    "tasks/community-radio-broadcast-slate/environment/workspace/mail/binding.json": "506aed9a5cb7bdac110bd69a89644925d8d7455cb9f32381501b8385c32df15d",
+    "tasks/community-radio-broadcast-slate/environment/workspace/mail/policies.json": "b517241f130bccb72db98c2db21468d399eb5ddd87e719df212f717a9ca384d2",
+    "tasks/community-radio-broadcast-slate/environment/workspace/mail/seed.json": "b3de06fe900a99b44811534a10db0b36a2bb8152b8e28a7be5776fb8d5de6166",
+    "tasks/community-radio-broadcast-slate/environment/workspace/messages/binding.json": "954bcb68504aa41aefbb11e072103e91ff3c3c09f4fd24881dc13de91b297e01",
+    "tasks/community-radio-broadcast-slate/environment/workspace/messages/policies.json": "8975a0a5009d7fa013c046b2943913ffbdc45360b2c92cfba40e18246ff45ced",
+    "tasks/community-radio-broadcast-slate/environment/workspace/messages/seed.json": "b3d5ffd215816997065548ea62facb8250f21ba8c3d62283e509ac6dfc4633ad",
+    "tasks/community-radio-broadcast-slate/environment/workspace/meta.json": "5c9903b136ef89f688054f717fe866da3115c6f4c17541dbf1d74e20c5c67f7f",
+    "tasks/community-radio-broadcast-slate/environment/workspace/notes/binding.json": "2a61d8128e4127f951ae69b51278a4a6729a7757881a0bdc4be5dc398781c0d8",
+    "tasks/community-radio-broadcast-slate/environment/workspace/notes/policies.json": "8cff3c06a1f60d7a9c491dea0743ec4b734f230fc7adfb24f427f99c1b9cdce2",
+    "tasks/community-radio-broadcast-slate/environment/workspace/notes/seed.json": "23f74e2c2c2997183b002e378040db833144497232aeb128ef5bdf6321b37439",
+    "tasks/community-radio-broadcast-slate/environment/workspace/tasks/binding.json": "664744397b63ddf49699e200da2f68d65d674c9e94fc73e84a99cd102f5a22ca",
+    "tasks/community-radio-broadcast-slate/environment/workspace/tasks/policies.json": "10f77a1eefeb46b083e4961b999685c5be461a29b4bca3eac936d8ab4216f120",
+    "tasks/community-radio-broadcast-slate/environment/workspace/tasks/seed.json": "e87c3a99c21c38c94bd8ac3516295ac46e193a479b7e83b06be55eed60a780ad",
+    "tasks/community-radio-broadcast-slate/instruction.md": "f79bd3e7dfb4ad58fdbae20edd5f52ada8089a974629e707fc0835baa57f9cae",
+    "tasks/community-radio-broadcast-slate/solution/reference.cjs": "a603031bfb08ed5989aaf66f8041332b72cc73e824734b6a7c62e856735334c6",
+    "tasks/community-radio-broadcast-slate/solution/solve.sh": "da70e60b3cab0a3bd2054192ae0c7b1882e0197cdf3739dd048692eaabc0dbba",
+    "tasks/community-radio-broadcast-slate/solution/variants.json": "1c683d11eef1d72d2424e12f026fad0858e2d2f17ccf4ecb3d52699ff9183138",
+    "tasks/community-radio-broadcast-slate/task.toml": "76be69b769120c65089502d1b32db1a3ab74e37d807a1e9a4482831ff651e3d2",
+    "tasks/community-radio-broadcast-slate/tests/hints.md": "4a1af396493a8352d3306cf1d6e18dd71e5e9fc74ad26542610eb84e9289feb0",
+    "tasks/community-radio-broadcast-slate/tests/rubrics.yaml": "1d0f18c532b1bba951406f59fa567b8cb8af9fb85836a95fcd0be65ee9575f7d",
+    "tasks/community-radio-broadcast-slate/tests/rules.json": "fd1e1c4c7342071ac3c95b236b0f754fcc5770d4b0eef2099649bccf2a749b15",
+    "tasks/community-radio-broadcast-slate/tests/test.sh": "4377b6dd61e3b6365f66c94e5af49f260e8615004507dcb7ee74f80bb9f5e413",
+    "tasks/community-radio-broadcast-slate/tests/test_outcomes.cjs": "086f71f1d34058f627fde281f40e51d31542a3645c69ba0968f31757c7ce5483",
+    "tasks/community-radio-broadcast-slate/tests/unit.test.cjs": "8a109ff6a236e743eba7bd9692b28f5bda226334ca431988a7905991fc5a3b57"
+  }
+}

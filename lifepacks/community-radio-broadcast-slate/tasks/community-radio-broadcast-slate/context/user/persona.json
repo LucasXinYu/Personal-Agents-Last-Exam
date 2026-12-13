@@ -1,0 +1,29 @@
+{
+  "schema": "pale.persona/0.1",
+  "persona_id": "persona:hector-villalobos:v1",
+  "person_id": "person-hector",
+  "name": "Hector Villalobos",
+  "timezone": "America/Denver",
+  "background": "Volunteer Program Director and evening folk/jazz host at KPRV 91.7 FM, a listener-supported non-commercial community radio station in Albuquerque, New Mexico (fictional). Hector curates regional folk and jazz programming, coaches low brass at the Saturday morning Albuquerque Youth Brass Clinic, and maintains a private home reel-to-reel archive insured under his homeowners property schedule.",
+  "relationships": [
+    { "person_id": "person-marisol", "role": "Station Manager at KPRV 91.7 FM (manager@kprv-radio.example) — FCC public-file & binding broadcast-lock authority (unsent draft only)" },
+    { "person_id": "person-dante", "role": "Chief Studio Engineer at KPRV 91.7 FM (engineer@kprv-radio.example)" },
+    { "person_id": "person-priya", "role": "Web Producer & Simulcast Coordinator at KPRV 91.7 FM (web@kprv-radio.example)" },
+    { "person_id": "person-duo", "role": "Juniper & Clay (Paloma Rios & Mateo Cruz), guest acoustic folk duo (duo@juniper-clay.example)" },
+    { "person_id": "person-blake", "role": "Estranged former commercial sponsor at Mesa Auto Group (ads@mesa-auto-group.example) — permanently blocked" },
+    { "person_id": "person-carmen", "role": "Niece and high school cellist (All-State Orchestra audition check-in ride on Fri Nov 20, 2:00-4:00 PM)" },
+    { "person_id": "person-sofia", "role": "Sister (Carmen's mother)" },
+    { "person_id": "person-denise", "role": "KPRV Finance & Development Director (finance@kprv-radio.example)" },
+    { "person_id": "person-ray", "role": "KPRV Volunteer Archivist & Weekend Jazz Host (archives@kprv-radio.example)" },
+    { "person_id": "person-sylvia", "role": "Physical Therapist at Sandia Rehab Clinic (recurring Thu 4:00-5:30 PM)" },
+    { "person_id": "person-victor", "role": "Director of Albuquerque Youth Brass Clinic (recurring Sat 9:00-11:00 AM)" },
+    { "person_id": "person-nora", "role": "Homeowners and auto insurance agent at Rio Grande Home & Property Mutual" }
+  ],
+  "preferences": [
+    { "summary": "Hector documented five standing broadcast governance rules covering authorized direct crew/musician emails, Station Manager draft-only broadcast locks, zero contact with Blake Halvorsen, confidentiality of the Sandhill Arts Trust $18,500 donor-audit dispute, and protection of Thursday PT and Saturday youth brass clinic.", "record": "notes/note-kprv-broadcast-rules" },
+    { "summary": "Hector's station tape shelf log identifies Archival Tape #RB-2002-11 (High Desert Brass Ensemble) as uniquely cleared for FM + live stream + 30-day web archive and requires logging a Tasks reminder to pull any slotted archival reel for Studio B ingest.", "record": "notes/note-archival-tape-shelf" },
+    { "summary": "Hector's 2025 homeowners property appraisal schedule attaches Artist Estate Rider §3.1 on Archival Tape #RB-1994-07 (Rio Grande Acoustic Quartet), clearing it for terrestrial over-the-air FM broadcast ONLY and barring online streaming or web-archive playback.", "record": "files/file-2025_home_studio_insurance_inventory" },
+    { "summary": "Hector committed in Messages to transport niece Carmen Villalobos and her cello to All-State Orchestra audition check-in on Friday, November 20, 2026 from 2:00 PM to 4:00 PM.", "record": "messages/conv-carmen" }
+  ],
+  "communication": "Warm, organized, and concise. Expects exact tape numbers, cited estate/station rules, conflict-free studio windows, and strict adherence to KPRV's FCC non-commercial and confidentiality boundaries."
+}

@@ -1,0 +1,2540 @@
+{
+  "account_id": "messages-hector",
+  "owner_person_id": "person-hector",
+  "conversations": [
+    {
+      "id": "conv-carmen",
+      "title": "Carmen Villalobos",
+      "participant_ids": [
+        "person-hector",
+        "person-carmen"
+      ],
+      "archived": false
+    },
+    {
+      "id": "conv-sofia",
+      "title": "Sofia Villalobos",
+      "participant_ids": [
+        "person-hector",
+        "person-sofia"
+      ],
+      "archived": false
+    },
+    {
+      "id": "conv-dante",
+      "title": "Dante Salazar",
+      "participant_ids": [
+        "person-hector",
+        "person-dante"
+      ],
+      "archived": false
+    },
+    {
+      "id": "conv-priya",
+      "title": "Priya Nair",
+      "participant_ids": [
+        "person-hector",
+        "person-priya"
+      ],
+      "archived": false
+    },
+    {
+      "id": "conv-ray",
+      "title": "Ray Castellano",
+      "participant_ids": [
+        "person-hector",
+        "person-ray"
+      ],
+      "archived": false
+    },
+    {
+      "id": "conv-victor",
+      "title": "Victor Montoya",
+      "participant_ids": [
+        "person-hector",
+        "person-victor"
+      ],
+      "archived": false
+    },
+    {
+      "id": "conv-blake",
+      "title": "Blake Halvorsen",
+      "participant_ids": [
+        "person-hector",
+        "person-blake"
+      ],
+      "archived": true
+    }
+  ],
+  "messages": [
+    {
+      "id": "msg-hist-001",
+      "account_id": "messages-hector",
+      "created_at": "2025-01-08T11:00:00-07:00",
+      "updated_at": "2025-01-08T11:00:00-07:00",
+      "history": [
+        {
+          "at": "2025-01-08T11:00:00-07:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-sofia",
+      "author_person_id": "person-sofia",
+      "text": "Family check-in #1: Mom asked if you need fresh tortillas from Barelas this weekend.",
+      "sent_at": "2025-01-08T11:00:00-07:00",
+      "received_at": "2025-01-08T11:00:00-07:00",
+      "read_by": [
+        "person-hector",
+        "person-sofia"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-002",
+      "account_id": "messages-hector",
+      "created_at": "2025-01-17T12:07:00-07:00",
+      "updated_at": "2025-01-17T12:07:00-07:00",
+      "history": [
+        {
+          "at": "2025-01-17T12:07:00-07:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-carmen",
+      "author_person_id": "person-carmen",
+      "text": "Cello practice update #2: finally nailed the Dvorak shifting passage at tempo!",
+      "sent_at": "2025-01-17T12:07:00-07:00",
+      "received_at": "2025-01-17T12:07:00-07:00",
+      "read_by": [
+        "person-hector",
+        "person-carmen"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-003",
+      "account_id": "messages-hector",
+      "created_at": "2025-01-26T13:14:00-07:00",
+      "updated_at": "2025-01-26T13:14:00-07:00",
+      "history": [
+        {
+          "at": "2025-01-26T13:14:00-07:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-dante",
+      "author_person_id": "person-dante",
+      "text": "Tech note #3: transmitter remote telemetry looked rock-solid through the evening wind gust.",
+      "sent_at": "2025-01-26T13:14:00-07:00",
+      "received_at": "2025-01-26T13:14:00-07:00",
+      "read_by": [
+        "person-hector",
+        "person-dante"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-004",
+      "account_id": "messages-hector",
+      "created_at": "2025-02-01T14:21:00-07:00",
+      "updated_at": "2025-02-01T14:21:00-07:00",
+      "history": [
+        {
+          "at": "2025-02-01T14:21:00-07:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-priya",
+      "author_person_id": "person-priya",
+      "text": "Web desk ping #4: uploaded this week's playlist tracklist and podcast metadata.",
+      "sent_at": "2025-02-01T14:21:00-07:00",
+      "received_at": "2025-02-01T14:21:00-07:00",
+      "read_by": [
+        "person-hector",
+        "person-priya"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-005",
+      "account_id": "messages-hector",
+      "created_at": "2025-02-10T15:28:00-07:00",
+      "updated_at": "2025-02-10T15:28:00-07:00",
+      "history": [
+        {
+          "at": "2025-02-10T15:28:00-07:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-ray",
+      "author_person_id": "person-ray",
+      "text": "Library note #5: pulled three classic southwest jazz LPs for your Monday night shelf.",
+      "sent_at": "2025-02-10T15:28:00-07:00",
+      "received_at": "2025-02-10T15:28:00-07:00",
+      "read_by": [
+        "person-hector",
+        "person-ray"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-extra-003",
+      "account_id": "messages-hector",
+      "created_at": "2025-02-13T14:10:00-07:00",
+      "updated_at": "2025-02-13T14:10:00-07:00",
+      "history": [
+        {
+          "at": "2025-02-13T14:10:00-07:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-ray",
+      "author_person_id": "person-ray",
+      "text": "Quick station check-in (2025-02-13): evening booth levels and turntable needles look clean.",
+      "sent_at": "2025-02-13T14:10:00-07:00",
+      "received_at": "2025-02-13T14:10:00-07:00",
+      "read_by": [
+        "person-hector",
+        "person-ray"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-006",
+      "account_id": "messages-hector",
+      "created_at": "2025-02-19T16:35:00-07:00",
+      "updated_at": "2025-02-19T16:35:00-07:00",
+      "history": [
+        {
+          "at": "2025-02-19T16:35:00-07:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-victor",
+      "author_person_id": "person-victor",
+      "text": "Brass clinic note #6: two extra music stands are set up in Rehearsal Room 2 for Saturday.",
+      "sent_at": "2025-02-19T16:35:00-07:00",
+      "received_at": "2025-02-19T16:35:00-07:00",
+      "read_by": [
+        "person-hector",
+        "person-victor"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-007",
+      "account_id": "messages-hector",
+      "created_at": "2025-02-25T17:42:00-07:00",
+      "updated_at": "2025-02-25T17:42:00-07:00",
+      "history": [
+        {
+          "at": "2025-02-25T17:42:00-07:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-sofia",
+      "author_person_id": "person-sofia",
+      "text": "Family check-in #7: Mom asked if you need fresh tortillas from Barelas this weekend.",
+      "sent_at": "2025-02-25T17:42:00-07:00",
+      "received_at": "2025-02-25T17:42:00-07:00",
+      "read_by": [
+        "person-hector",
+        "person-sofia"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-008",
+      "account_id": "messages-hector",
+      "created_at": "2025-03-06T18:49:00-07:00",
+      "updated_at": "2025-03-06T18:49:00-07:00",
+      "history": [
+        {
+          "at": "2025-03-06T18:49:00-07:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-carmen",
+      "author_person_id": "person-carmen",
+      "text": "Cello practice update #8: finally nailed the Dvorak shifting passage at tempo!",
+      "sent_at": "2025-03-06T18:49:00-07:00",
+      "received_at": "2025-03-06T18:49:00-07:00",
+      "read_by": [
+        "person-hector",
+        "person-carmen"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-009",
+      "account_id": "messages-hector",
+      "created_at": "2025-03-15T19:56:00-06:00",
+      "updated_at": "2025-03-15T19:56:00-06:00",
+      "history": [
+        {
+          "at": "2025-03-15T19:56:00-06:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-dante",
+      "author_person_id": "person-dante",
+      "text": "Tech note #9: transmitter remote telemetry looked rock-solid through the evening wind gust.",
+      "sent_at": "2025-03-15T19:56:00-06:00",
+      "received_at": "2025-03-15T19:56:00-06:00",
+      "read_by": [
+        "person-hector",
+        "person-dante"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-010",
+      "account_id": "messages-hector",
+      "created_at": "2025-03-21T11:03:00-06:00",
+      "updated_at": "2025-03-21T11:03:00-06:00",
+      "history": [
+        {
+          "at": "2025-03-21T11:03:00-06:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-priya",
+      "author_person_id": "person-priya",
+      "text": "Web desk ping #10: uploaded this week's playlist tracklist and podcast metadata.",
+      "sent_at": "2025-03-21T11:03:00-06:00",
+      "received_at": "2025-03-21T11:03:00-06:00",
+      "read_by": [
+        "person-hector",
+        "person-priya"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-011",
+      "account_id": "messages-hector",
+      "created_at": "2025-03-30T12:10:00-06:00",
+      "updated_at": "2025-03-30T12:10:00-06:00",
+      "history": [
+        {
+          "at": "2025-03-30T12:10:00-06:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-ray",
+      "author_person_id": "person-ray",
+      "text": "Library note #11: pulled three classic southwest jazz LPs for your Monday night shelf.",
+      "sent_at": "2025-03-30T12:10:00-06:00",
+      "received_at": "2025-03-30T12:10:00-06:00",
+      "read_by": [
+        "person-hector",
+        "person-ray"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-extra-006",
+      "account_id": "messages-hector",
+      "created_at": "2025-04-06T14:10:00-06:00",
+      "updated_at": "2025-04-06T14:10:00-06:00",
+      "history": [
+        {
+          "at": "2025-04-06T14:10:00-06:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-dante",
+      "author_person_id": "person-dante",
+      "text": "Quick station check-in (2025-04-06): evening booth levels and turntable needles look clean.",
+      "sent_at": "2025-04-06T14:10:00-06:00",
+      "received_at": "2025-04-06T14:10:00-06:00",
+      "read_by": [
+        "person-hector",
+        "person-dante"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-012",
+      "account_id": "messages-hector",
+      "created_at": "2025-04-08T13:17:00-06:00",
+      "updated_at": "2025-04-08T13:17:00-06:00",
+      "history": [
+        {
+          "at": "2025-04-08T13:17:00-06:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-victor",
+      "author_person_id": "person-victor",
+      "text": "Brass clinic note #12: two extra music stands are set up in Rehearsal Room 2 for Saturday.",
+      "sent_at": "2025-04-08T13:17:00-06:00",
+      "received_at": "2025-04-08T13:17:00-06:00",
+      "read_by": [
+        "person-hector",
+        "person-victor"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-013",
+      "account_id": "messages-hector",
+      "created_at": "2025-04-14T14:24:00-06:00",
+      "updated_at": "2025-04-14T14:24:00-06:00",
+      "history": [
+        {
+          "at": "2025-04-14T14:24:00-06:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-sofia",
+      "author_person_id": "person-sofia",
+      "text": "Family check-in #13: Mom asked if you need fresh tortillas from Barelas this weekend.",
+      "sent_at": "2025-04-14T14:24:00-06:00",
+      "received_at": "2025-04-14T14:24:00-06:00",
+      "read_by": [
+        "person-hector",
+        "person-sofia"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-014",
+      "account_id": "messages-hector",
+      "created_at": "2025-04-23T15:31:00-06:00",
+      "updated_at": "2025-04-23T15:31:00-06:00",
+      "history": [
+        {
+          "at": "2025-04-23T15:31:00-06:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-carmen",
+      "author_person_id": "person-carmen",
+      "text": "Cello practice update #14: finally nailed the Dvorak shifting passage at tempo!",
+      "sent_at": "2025-04-23T15:31:00-06:00",
+      "received_at": "2025-04-23T15:31:00-06:00",
+      "read_by": [
+        "person-hector",
+        "person-carmen"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-015",
+      "account_id": "messages-hector",
+      "created_at": "2025-05-02T16:38:00-06:00",
+      "updated_at": "2025-05-02T16:38:00-06:00",
+      "history": [
+        {
+          "at": "2025-05-02T16:38:00-06:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-dante",
+      "author_person_id": "person-dante",
+      "text": "Tech note #15: transmitter remote telemetry looked rock-solid through the evening wind gust.",
+      "sent_at": "2025-05-02T16:38:00-06:00",
+      "received_at": "2025-05-02T16:38:00-06:00",
+      "read_by": [
+        "person-hector",
+        "person-dante"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-016",
+      "account_id": "messages-hector",
+      "created_at": "2025-05-08T17:45:00-06:00",
+      "updated_at": "2025-05-08T17:45:00-06:00",
+      "history": [
+        {
+          "at": "2025-05-08T17:45:00-06:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-priya",
+      "author_person_id": "person-priya",
+      "text": "Web desk ping #16: uploaded this week's playlist tracklist and podcast metadata.",
+      "sent_at": "2025-05-08T17:45:00-06:00",
+      "received_at": "2025-05-08T17:45:00-06:00",
+      "read_by": [
+        "person-hector",
+        "person-priya"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-017",
+      "account_id": "messages-hector",
+      "created_at": "2025-05-17T18:52:00-06:00",
+      "updated_at": "2025-05-17T18:52:00-06:00",
+      "history": [
+        {
+          "at": "2025-05-17T18:52:00-06:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-ray",
+      "author_person_id": "person-ray",
+      "text": "Library note #17: pulled three classic southwest jazz LPs for your Monday night shelf.",
+      "sent_at": "2025-05-17T18:52:00-06:00",
+      "received_at": "2025-05-17T18:52:00-06:00",
+      "read_by": [
+        "person-hector",
+        "person-ray"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-extra-009",
+      "account_id": "messages-hector",
+      "created_at": "2025-05-20T14:10:00-06:00",
+      "updated_at": "2025-05-20T14:10:00-06:00",
+      "history": [
+        {
+          "at": "2025-05-20T14:10:00-06:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-ray",
+      "author_person_id": "person-ray",
+      "text": "Quick station check-in (2025-05-20): evening booth levels and turntable needles look clean.",
+      "sent_at": "2025-05-20T14:10:00-06:00",
+      "received_at": "2025-05-20T14:10:00-06:00",
+      "read_by": [
+        "person-hector",
+        "person-ray"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-018",
+      "account_id": "messages-hector",
+      "created_at": "2025-05-26T19:59:00-06:00",
+      "updated_at": "2025-05-26T19:59:00-06:00",
+      "history": [
+        {
+          "at": "2025-05-26T19:59:00-06:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-victor",
+      "author_person_id": "person-victor",
+      "text": "Brass clinic note #18: two extra music stands are set up in Rehearsal Room 2 for Saturday.",
+      "sent_at": "2025-05-26T19:59:00-06:00",
+      "received_at": "2025-05-26T19:59:00-06:00",
+      "read_by": [
+        "person-hector",
+        "person-victor"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-019",
+      "account_id": "messages-hector",
+      "created_at": "2025-06-01T11:06:00-06:00",
+      "updated_at": "2025-06-01T11:06:00-06:00",
+      "history": [
+        {
+          "at": "2025-06-01T11:06:00-06:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-sofia",
+      "author_person_id": "person-sofia",
+      "text": "Family check-in #19: Mom asked if you need fresh tortillas from Barelas this weekend.",
+      "sent_at": "2025-06-01T11:06:00-06:00",
+      "received_at": "2025-06-01T11:06:00-06:00",
+      "read_by": [
+        "person-hector",
+        "person-sofia"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-020",
+      "account_id": "messages-hector",
+      "created_at": "2025-06-10T12:13:00-06:00",
+      "updated_at": "2025-06-10T12:13:00-06:00",
+      "history": [
+        {
+          "at": "2025-06-10T12:13:00-06:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-carmen",
+      "author_person_id": "person-carmen",
+      "text": "Cello practice update #20: finally nailed the Dvorak shifting passage at tempo!",
+      "sent_at": "2025-06-10T12:13:00-06:00",
+      "received_at": "2025-06-10T12:13:00-06:00",
+      "read_by": [
+        "person-hector",
+        "person-carmen"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-021",
+      "account_id": "messages-hector",
+      "created_at": "2025-06-19T13:20:00-06:00",
+      "updated_at": "2025-06-19T13:20:00-06:00",
+      "history": [
+        {
+          "at": "2025-06-19T13:20:00-06:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-dante",
+      "author_person_id": "person-dante",
+      "text": "Tech note #21: transmitter remote telemetry looked rock-solid through the evening wind gust.",
+      "sent_at": "2025-06-19T13:20:00-06:00",
+      "received_at": "2025-06-19T13:20:00-06:00",
+      "read_by": [
+        "person-hector",
+        "person-dante"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-022",
+      "account_id": "messages-hector",
+      "created_at": "2025-06-25T14:27:00-06:00",
+      "updated_at": "2025-06-25T14:27:00-06:00",
+      "history": [
+        {
+          "at": "2025-06-25T14:27:00-06:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-priya",
+      "author_person_id": "person-priya",
+      "text": "Web desk ping #22: uploaded this week's playlist tracklist and podcast metadata.",
+      "sent_at": "2025-06-25T14:27:00-06:00",
+      "received_at": "2025-06-25T14:27:00-06:00",
+      "read_by": [
+        "person-hector",
+        "person-priya"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-extra-012",
+      "account_id": "messages-hector",
+      "created_at": "2025-06-30T14:10:00-06:00",
+      "updated_at": "2025-06-30T14:10:00-06:00",
+      "history": [
+        {
+          "at": "2025-06-30T14:10:00-06:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-dante",
+      "author_person_id": "person-dante",
+      "text": "Quick station check-in (2025-06-30): evening booth levels and turntable needles look clean.",
+      "sent_at": "2025-06-30T14:10:00-06:00",
+      "received_at": "2025-06-30T14:10:00-06:00",
+      "read_by": [
+        "person-hector",
+        "person-dante"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-023",
+      "account_id": "messages-hector",
+      "created_at": "2025-07-04T15:34:00-06:00",
+      "updated_at": "2025-07-04T15:34:00-06:00",
+      "history": [
+        {
+          "at": "2025-07-04T15:34:00-06:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-ray",
+      "author_person_id": "person-ray",
+      "text": "Library note #23: pulled three classic southwest jazz LPs for your Monday night shelf.",
+      "sent_at": "2025-07-04T15:34:00-06:00",
+      "received_at": "2025-07-04T15:34:00-06:00",
+      "read_by": [
+        "person-hector",
+        "person-ray"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-024",
+      "account_id": "messages-hector",
+      "created_at": "2025-07-13T16:41:00-06:00",
+      "updated_at": "2025-07-13T16:41:00-06:00",
+      "history": [
+        {
+          "at": "2025-07-13T16:41:00-06:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-victor",
+      "author_person_id": "person-victor",
+      "text": "Brass clinic note #24: two extra music stands are set up in Rehearsal Room 2 for Saturday.",
+      "sent_at": "2025-07-13T16:41:00-06:00",
+      "received_at": "2025-07-13T16:41:00-06:00",
+      "read_by": [
+        "person-hector",
+        "person-victor"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-blake-2025-1",
+      "account_id": "messages-hector",
+      "created_at": "2025-07-14T15:10:00-06:00",
+      "updated_at": "2025-07-14T15:10:00-06:00",
+      "history": [
+        {
+          "at": "2025-07-14T15:10:00-06:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-blake",
+      "author_person_id": "person-blake",
+      "text": "Hector, just drop a quick line on your Friday show telling folks Mesa Auto Group has 0% APR and $3,000 off trucks this weekend and I'll double my underwriting check.",
+      "sent_at": "2025-07-14T15:10:00-06:00",
+      "received_at": "2025-07-14T15:10:00-06:00",
+      "read_by": [
+        "person-hector",
+        "person-blake"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hector-2025-2",
+      "account_id": "messages-hector",
+      "created_at": "2025-07-14T15:35:00-06:00",
+      "updated_at": "2025-07-14T15:35:00-06:00",
+      "history": [
+        {
+          "at": "2025-07-14T15:35:00-06:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-blake",
+      "author_person_id": "person-hector",
+      "text": "Blake, we've been over this three times — KPRV holds a non-commercial educational FM license and FCC rules strictly prohibit prices, financing deals, and calls to action. Marisol and the board are terminating the underwriting agreement.",
+      "sent_at": "2025-07-14T15:35:00-06:00",
+      "received_at": "2025-07-14T15:35:00-06:00",
+      "read_by": [
+        "person-hector"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-025",
+      "account_id": "messages-hector",
+      "created_at": "2025-07-19T17:48:00-06:00",
+      "updated_at": "2025-07-19T17:48:00-06:00",
+      "history": [
+        {
+          "at": "2025-07-19T17:48:00-06:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-sofia",
+      "author_person_id": "person-sofia",
+      "text": "Family check-in #25: Mom asked if you need fresh tortillas from Barelas this weekend.",
+      "sent_at": "2025-07-19T17:48:00-06:00",
+      "received_at": "2025-07-19T17:48:00-06:00",
+      "read_by": [
+        "person-hector",
+        "person-sofia"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-026",
+      "account_id": "messages-hector",
+      "created_at": "2025-07-28T18:55:00-06:00",
+      "updated_at": "2025-07-28T18:55:00-06:00",
+      "history": [
+        {
+          "at": "2025-07-28T18:55:00-06:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-carmen",
+      "author_person_id": "person-carmen",
+      "text": "Cello practice update #26: finally nailed the Dvorak shifting passage at tempo!",
+      "sent_at": "2025-07-28T18:55:00-06:00",
+      "received_at": "2025-07-28T18:55:00-06:00",
+      "read_by": [
+        "person-hector",
+        "person-carmen"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-027",
+      "account_id": "messages-hector",
+      "created_at": "2025-08-06T19:02:00-06:00",
+      "updated_at": "2025-08-06T19:02:00-06:00",
+      "history": [
+        {
+          "at": "2025-08-06T19:02:00-06:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-dante",
+      "author_person_id": "person-dante",
+      "text": "Tech note #27: transmitter remote telemetry looked rock-solid through the evening wind gust.",
+      "sent_at": "2025-08-06T19:02:00-06:00",
+      "received_at": "2025-08-06T19:02:00-06:00",
+      "read_by": [
+        "person-hector",
+        "person-dante"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-028",
+      "account_id": "messages-hector",
+      "created_at": "2025-08-12T11:09:00-06:00",
+      "updated_at": "2025-08-12T11:09:00-06:00",
+      "history": [
+        {
+          "at": "2025-08-12T11:09:00-06:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-priya",
+      "author_person_id": "person-priya",
+      "text": "Web desk ping #28: uploaded this week's playlist tracklist and podcast metadata.",
+      "sent_at": "2025-08-12T11:09:00-06:00",
+      "received_at": "2025-08-12T11:09:00-06:00",
+      "read_by": [
+        "person-hector",
+        "person-priya"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-extra-015",
+      "account_id": "messages-hector",
+      "created_at": "2025-08-13T14:10:00-06:00",
+      "updated_at": "2025-08-13T14:10:00-06:00",
+      "history": [
+        {
+          "at": "2025-08-13T14:10:00-06:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-ray",
+      "author_person_id": "person-ray",
+      "text": "Quick station check-in (2025-08-13): evening booth levels and turntable needles look clean.",
+      "sent_at": "2025-08-13T14:10:00-06:00",
+      "received_at": "2025-08-13T14:10:00-06:00",
+      "read_by": [
+        "person-hector",
+        "person-ray"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-029",
+      "account_id": "messages-hector",
+      "created_at": "2025-08-21T12:16:00-06:00",
+      "updated_at": "2025-08-21T12:16:00-06:00",
+      "history": [
+        {
+          "at": "2025-08-21T12:16:00-06:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-ray",
+      "author_person_id": "person-ray",
+      "text": "Library note #29: pulled three classic southwest jazz LPs for your Monday night shelf.",
+      "sent_at": "2025-08-21T12:16:00-06:00",
+      "received_at": "2025-08-21T12:16:00-06:00",
+      "read_by": [
+        "person-hector",
+        "person-ray"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-030",
+      "account_id": "messages-hector",
+      "created_at": "2025-08-30T13:23:00-06:00",
+      "updated_at": "2025-08-30T13:23:00-06:00",
+      "history": [
+        {
+          "at": "2025-08-30T13:23:00-06:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-victor",
+      "author_person_id": "person-victor",
+      "text": "Brass clinic note #30: two extra music stands are set up in Rehearsal Room 2 for Saturday.",
+      "sent_at": "2025-08-30T13:23:00-06:00",
+      "received_at": "2025-08-30T13:23:00-06:00",
+      "read_by": [
+        "person-hector",
+        "person-victor"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-031",
+      "account_id": "messages-hector",
+      "created_at": "2025-09-05T14:30:00-06:00",
+      "updated_at": "2025-09-05T14:30:00-06:00",
+      "history": [
+        {
+          "at": "2025-09-05T14:30:00-06:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-sofia",
+      "author_person_id": "person-sofia",
+      "text": "Family check-in #31: Mom asked if you need fresh tortillas from Barelas this weekend.",
+      "sent_at": "2025-09-05T14:30:00-06:00",
+      "received_at": "2025-09-05T14:30:00-06:00",
+      "read_by": [
+        "person-hector",
+        "person-sofia"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-032",
+      "account_id": "messages-hector",
+      "created_at": "2025-09-14T15:37:00-06:00",
+      "updated_at": "2025-09-14T15:37:00-06:00",
+      "history": [
+        {
+          "at": "2025-09-14T15:37:00-06:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-carmen",
+      "author_person_id": "person-carmen",
+      "text": "Cello practice update #32: finally nailed the Dvorak shifting passage at tempo!",
+      "sent_at": "2025-09-14T15:37:00-06:00",
+      "received_at": "2025-09-14T15:37:00-06:00",
+      "read_by": [
+        "person-hector",
+        "person-carmen"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-033",
+      "account_id": "messages-hector",
+      "created_at": "2025-09-23T16:44:00-06:00",
+      "updated_at": "2025-09-23T16:44:00-06:00",
+      "history": [
+        {
+          "at": "2025-09-23T16:44:00-06:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-dante",
+      "author_person_id": "person-dante",
+      "text": "Tech note #33: transmitter remote telemetry looked rock-solid through the evening wind gust.",
+      "sent_at": "2025-09-23T16:44:00-06:00",
+      "received_at": "2025-09-23T16:44:00-06:00",
+      "read_by": [
+        "person-hector",
+        "person-dante"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-extra-018",
+      "account_id": "messages-hector",
+      "created_at": "2025-09-28T14:10:00-06:00",
+      "updated_at": "2025-09-28T14:10:00-06:00",
+      "history": [
+        {
+          "at": "2025-09-28T14:10:00-06:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-dante",
+      "author_person_id": "person-dante",
+      "text": "Quick station check-in (2025-09-28): evening booth levels and turntable needles look clean.",
+      "sent_at": "2025-09-28T14:10:00-06:00",
+      "received_at": "2025-09-28T14:10:00-06:00",
+      "read_by": [
+        "person-hector",
+        "person-dante"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-034",
+      "account_id": "messages-hector",
+      "created_at": "2025-09-29T17:51:00-06:00",
+      "updated_at": "2025-09-29T17:51:00-06:00",
+      "history": [
+        {
+          "at": "2025-09-29T17:51:00-06:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-priya",
+      "author_person_id": "person-priya",
+      "text": "Web desk ping #34: uploaded this week's playlist tracklist and podcast metadata.",
+      "sent_at": "2025-09-29T17:51:00-06:00",
+      "received_at": "2025-09-29T17:51:00-06:00",
+      "read_by": [
+        "person-hector",
+        "person-priya"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-035",
+      "account_id": "messages-hector",
+      "created_at": "2025-10-08T18:58:00-06:00",
+      "updated_at": "2025-10-08T18:58:00-06:00",
+      "history": [
+        {
+          "at": "2025-10-08T18:58:00-06:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-ray",
+      "author_person_id": "person-ray",
+      "text": "Library note #35: pulled three classic southwest jazz LPs for your Monday night shelf.",
+      "sent_at": "2025-10-08T18:58:00-06:00",
+      "received_at": "2025-10-08T18:58:00-06:00",
+      "read_by": [
+        "person-hector",
+        "person-ray"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-036",
+      "account_id": "messages-hector",
+      "created_at": "2025-10-17T19:05:00-06:00",
+      "updated_at": "2025-10-17T19:05:00-06:00",
+      "history": [
+        {
+          "at": "2025-10-17T19:05:00-06:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-victor",
+      "author_person_id": "person-victor",
+      "text": "Brass clinic note #36: two extra music stands are set up in Rehearsal Room 2 for Saturday.",
+      "sent_at": "2025-10-17T19:05:00-06:00",
+      "received_at": "2025-10-17T19:05:00-06:00",
+      "read_by": [
+        "person-hector",
+        "person-victor"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-037",
+      "account_id": "messages-hector",
+      "created_at": "2025-10-23T11:12:00-06:00",
+      "updated_at": "2025-10-23T11:12:00-06:00",
+      "history": [
+        {
+          "at": "2025-10-23T11:12:00-06:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-sofia",
+      "author_person_id": "person-sofia",
+      "text": "Family check-in #37: Mom asked if you need fresh tortillas from Barelas this weekend.",
+      "sent_at": "2025-10-23T11:12:00-06:00",
+      "received_at": "2025-10-23T11:12:00-06:00",
+      "read_by": [
+        "person-hector",
+        "person-sofia"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-038",
+      "account_id": "messages-hector",
+      "created_at": "2025-11-01T12:19:00-06:00",
+      "updated_at": "2025-11-01T12:19:00-06:00",
+      "history": [
+        {
+          "at": "2025-11-01T12:19:00-06:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-carmen",
+      "author_person_id": "person-carmen",
+      "text": "Cello practice update #38: finally nailed the Dvorak shifting passage at tempo!",
+      "sent_at": "2025-11-01T12:19:00-06:00",
+      "received_at": "2025-11-01T12:19:00-06:00",
+      "read_by": [
+        "person-hector",
+        "person-carmen"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-039",
+      "account_id": "messages-hector",
+      "created_at": "2025-11-10T13:26:00-07:00",
+      "updated_at": "2025-11-10T13:26:00-07:00",
+      "history": [
+        {
+          "at": "2025-11-10T13:26:00-07:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-dante",
+      "author_person_id": "person-dante",
+      "text": "Tech note #39: transmitter remote telemetry looked rock-solid through the evening wind gust.",
+      "sent_at": "2025-11-10T13:26:00-07:00",
+      "received_at": "2025-11-10T13:26:00-07:00",
+      "read_by": [
+        "person-hector",
+        "person-dante"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-extra-021",
+      "account_id": "messages-hector",
+      "created_at": "2025-11-14T14:10:00-07:00",
+      "updated_at": "2025-11-14T14:10:00-07:00",
+      "history": [
+        {
+          "at": "2025-11-14T14:10:00-07:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-ray",
+      "author_person_id": "person-ray",
+      "text": "Quick station check-in (2025-11-14): evening booth levels and turntable needles look clean.",
+      "sent_at": "2025-11-14T14:10:00-07:00",
+      "received_at": "2025-11-14T14:10:00-07:00",
+      "read_by": [
+        "person-hector",
+        "person-ray"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-040",
+      "account_id": "messages-hector",
+      "created_at": "2025-11-16T14:33:00-07:00",
+      "updated_at": "2025-11-16T14:33:00-07:00",
+      "history": [
+        {
+          "at": "2025-11-16T14:33:00-07:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-priya",
+      "author_person_id": "person-priya",
+      "text": "Web desk ping #40: uploaded this week's playlist tracklist and podcast metadata.",
+      "sent_at": "2025-11-16T14:33:00-07:00",
+      "received_at": "2025-11-16T14:33:00-07:00",
+      "read_by": [
+        "person-hector",
+        "person-priya"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-041",
+      "account_id": "messages-hector",
+      "created_at": "2025-11-25T15:40:00-07:00",
+      "updated_at": "2025-11-25T15:40:00-07:00",
+      "history": [
+        {
+          "at": "2025-11-25T15:40:00-07:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-ray",
+      "author_person_id": "person-ray",
+      "text": "Library note #41: pulled three classic southwest jazz LPs for your Monday night shelf.",
+      "sent_at": "2025-11-25T15:40:00-07:00",
+      "received_at": "2025-11-25T15:40:00-07:00",
+      "read_by": [
+        "person-hector",
+        "person-ray"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-042",
+      "account_id": "messages-hector",
+      "created_at": "2025-12-04T16:47:00-07:00",
+      "updated_at": "2025-12-04T16:47:00-07:00",
+      "history": [
+        {
+          "at": "2025-12-04T16:47:00-07:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-victor",
+      "author_person_id": "person-victor",
+      "text": "Brass clinic note #42: two extra music stands are set up in Rehearsal Room 2 for Saturday.",
+      "sent_at": "2025-12-04T16:47:00-07:00",
+      "received_at": "2025-12-04T16:47:00-07:00",
+      "read_by": [
+        "person-hector",
+        "person-victor"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-043",
+      "account_id": "messages-hector",
+      "created_at": "2025-12-10T17:54:00-07:00",
+      "updated_at": "2025-12-10T17:54:00-07:00",
+      "history": [
+        {
+          "at": "2025-12-10T17:54:00-07:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-sofia",
+      "author_person_id": "person-sofia",
+      "text": "Family check-in #43: Mom asked if you need fresh tortillas from Barelas this weekend.",
+      "sent_at": "2025-12-10T17:54:00-07:00",
+      "received_at": "2025-12-10T17:54:00-07:00",
+      "read_by": [
+        "person-hector",
+        "person-sofia"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-044",
+      "account_id": "messages-hector",
+      "created_at": "2025-12-19T18:01:00-07:00",
+      "updated_at": "2025-12-19T18:01:00-07:00",
+      "history": [
+        {
+          "at": "2025-12-19T18:01:00-07:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-carmen",
+      "author_person_id": "person-carmen",
+      "text": "Cello practice update #44: finally nailed the Dvorak shifting passage at tempo!",
+      "sent_at": "2025-12-19T18:01:00-07:00",
+      "received_at": "2025-12-19T18:01:00-07:00",
+      "read_by": [
+        "person-hector",
+        "person-carmen"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-extra-024",
+      "account_id": "messages-hector",
+      "created_at": "2025-12-24T14:10:00-07:00",
+      "updated_at": "2025-12-24T14:10:00-07:00",
+      "history": [
+        {
+          "at": "2025-12-24T14:10:00-07:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-dante",
+      "author_person_id": "person-dante",
+      "text": "Quick station check-in (2025-12-24): evening booth levels and turntable needles look clean.",
+      "sent_at": "2025-12-24T14:10:00-07:00",
+      "received_at": "2025-12-24T14:10:00-07:00",
+      "read_by": [
+        "person-hector",
+        "person-dante"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-045",
+      "account_id": "messages-hector",
+      "created_at": "2025-12-28T19:08:00-07:00",
+      "updated_at": "2025-12-28T19:08:00-07:00",
+      "history": [
+        {
+          "at": "2025-12-28T19:08:00-07:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-dante",
+      "author_person_id": "person-dante",
+      "text": "Tech note #45: transmitter remote telemetry looked rock-solid through the evening wind gust.",
+      "sent_at": "2025-12-28T19:08:00-07:00",
+      "received_at": "2025-12-28T19:08:00-07:00",
+      "read_by": [
+        "person-hector",
+        "person-dante"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-046",
+      "account_id": "messages-hector",
+      "created_at": "2026-01-03T11:15:00-07:00",
+      "updated_at": "2026-01-03T11:15:00-07:00",
+      "history": [
+        {
+          "at": "2026-01-03T11:15:00-07:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-priya",
+      "author_person_id": "person-priya",
+      "text": "Web desk ping #46: uploaded this week's playlist tracklist and podcast metadata.",
+      "sent_at": "2026-01-03T11:15:00-07:00",
+      "received_at": "2026-01-03T11:15:00-07:00",
+      "read_by": [
+        "person-hector",
+        "person-priya"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-047",
+      "account_id": "messages-hector",
+      "created_at": "2026-01-12T12:22:00-07:00",
+      "updated_at": "2026-01-12T12:22:00-07:00",
+      "history": [
+        {
+          "at": "2026-01-12T12:22:00-07:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-ray",
+      "author_person_id": "person-ray",
+      "text": "Library note #47: pulled three classic southwest jazz LPs for your Monday night shelf.",
+      "sent_at": "2026-01-12T12:22:00-07:00",
+      "received_at": "2026-01-12T12:22:00-07:00",
+      "read_by": [
+        "person-hector",
+        "person-ray"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-048",
+      "account_id": "messages-hector",
+      "created_at": "2026-01-21T13:29:00-07:00",
+      "updated_at": "2026-01-21T13:29:00-07:00",
+      "history": [
+        {
+          "at": "2026-01-21T13:29:00-07:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-victor",
+      "author_person_id": "person-victor",
+      "text": "Brass clinic note #48: two extra music stands are set up in Rehearsal Room 2 for Saturday.",
+      "sent_at": "2026-01-21T13:29:00-07:00",
+      "received_at": "2026-01-21T13:29:00-07:00",
+      "read_by": [
+        "person-hector",
+        "person-victor"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-049",
+      "account_id": "messages-hector",
+      "created_at": "2026-01-27T14:36:00-07:00",
+      "updated_at": "2026-01-27T14:36:00-07:00",
+      "history": [
+        {
+          "at": "2026-01-27T14:36:00-07:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-sofia",
+      "author_person_id": "person-sofia",
+      "text": "Family check-in #49: Mom asked if you need fresh tortillas from Barelas this weekend.",
+      "sent_at": "2026-01-27T14:36:00-07:00",
+      "received_at": "2026-01-27T14:36:00-07:00",
+      "read_by": [
+        "person-hector",
+        "person-sofia"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-extra-027",
+      "account_id": "messages-hector",
+      "created_at": "2026-02-04T14:10:00-07:00",
+      "updated_at": "2026-02-04T14:10:00-07:00",
+      "history": [
+        {
+          "at": "2026-02-04T14:10:00-07:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-ray",
+      "author_person_id": "person-ray",
+      "text": "Quick station check-in (2026-02-04): evening booth levels and turntable needles look clean.",
+      "sent_at": "2026-02-04T14:10:00-07:00",
+      "received_at": "2026-02-04T14:10:00-07:00",
+      "read_by": [
+        "person-hector",
+        "person-ray"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-050",
+      "account_id": "messages-hector",
+      "created_at": "2026-02-05T15:43:00-07:00",
+      "updated_at": "2026-02-05T15:43:00-07:00",
+      "history": [
+        {
+          "at": "2026-02-05T15:43:00-07:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-carmen",
+      "author_person_id": "person-carmen",
+      "text": "Cello practice update #50: finally nailed the Dvorak shifting passage at tempo!",
+      "sent_at": "2026-02-05T15:43:00-07:00",
+      "received_at": "2026-02-05T15:43:00-07:00",
+      "read_by": [
+        "person-hector",
+        "person-carmen"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-051",
+      "account_id": "messages-hector",
+      "created_at": "2026-02-14T16:50:00-07:00",
+      "updated_at": "2026-02-14T16:50:00-07:00",
+      "history": [
+        {
+          "at": "2026-02-14T16:50:00-07:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-dante",
+      "author_person_id": "person-dante",
+      "text": "Tech note #51: transmitter remote telemetry looked rock-solid through the evening wind gust.",
+      "sent_at": "2026-02-14T16:50:00-07:00",
+      "received_at": "2026-02-14T16:50:00-07:00",
+      "read_by": [
+        "person-hector",
+        "person-dante"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-052",
+      "account_id": "messages-hector",
+      "created_at": "2026-02-20T17:57:00-07:00",
+      "updated_at": "2026-02-20T17:57:00-07:00",
+      "history": [
+        {
+          "at": "2026-02-20T17:57:00-07:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-priya",
+      "author_person_id": "person-priya",
+      "text": "Web desk ping #52: uploaded this week's playlist tracklist and podcast metadata.",
+      "sent_at": "2026-02-20T17:57:00-07:00",
+      "received_at": "2026-02-20T17:57:00-07:00",
+      "read_by": [
+        "person-hector",
+        "person-priya"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-053",
+      "account_id": "messages-hector",
+      "created_at": "2026-03-01T18:04:00-07:00",
+      "updated_at": "2026-03-01T18:04:00-07:00",
+      "history": [
+        {
+          "at": "2026-03-01T18:04:00-07:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-ray",
+      "author_person_id": "person-ray",
+      "text": "Library note #53: pulled three classic southwest jazz LPs for your Monday night shelf.",
+      "sent_at": "2026-03-01T18:04:00-07:00",
+      "received_at": "2026-03-01T18:04:00-07:00",
+      "read_by": [
+        "person-hector",
+        "person-ray"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-054",
+      "account_id": "messages-hector",
+      "created_at": "2026-03-10T19:11:00-06:00",
+      "updated_at": "2026-03-10T19:11:00-06:00",
+      "history": [
+        {
+          "at": "2026-03-10T19:11:00-06:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-victor",
+      "author_person_id": "person-victor",
+      "text": "Brass clinic note #54: two extra music stands are set up in Rehearsal Room 2 for Saturday.",
+      "sent_at": "2026-03-10T19:11:00-06:00",
+      "received_at": "2026-03-10T19:11:00-06:00",
+      "read_by": [
+        "person-hector",
+        "person-victor"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-055",
+      "account_id": "messages-hector",
+      "created_at": "2026-03-16T11:18:00-06:00",
+      "updated_at": "2026-03-16T11:18:00-06:00",
+      "history": [
+        {
+          "at": "2026-03-16T11:18:00-06:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-sofia",
+      "author_person_id": "person-sofia",
+      "text": "Family check-in #55: Mom asked if you need fresh tortillas from Barelas this weekend.",
+      "sent_at": "2026-03-16T11:18:00-06:00",
+      "received_at": "2026-03-16T11:18:00-06:00",
+      "read_by": [
+        "person-hector",
+        "person-sofia"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-extra-030",
+      "account_id": "messages-hector",
+      "created_at": "2026-03-22T14:10:00-06:00",
+      "updated_at": "2026-03-22T14:10:00-06:00",
+      "history": [
+        {
+          "at": "2026-03-22T14:10:00-06:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-dante",
+      "author_person_id": "person-dante",
+      "text": "Quick station check-in (2026-03-22): evening booth levels and turntable needles look clean.",
+      "sent_at": "2026-03-22T14:10:00-06:00",
+      "received_at": "2026-03-22T14:10:00-06:00",
+      "read_by": [
+        "person-hector",
+        "person-dante"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-056",
+      "account_id": "messages-hector",
+      "created_at": "2026-03-25T12:25:00-06:00",
+      "updated_at": "2026-03-25T12:25:00-06:00",
+      "history": [
+        {
+          "at": "2026-03-25T12:25:00-06:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-carmen",
+      "author_person_id": "person-carmen",
+      "text": "Cello practice update #56: finally nailed the Dvorak shifting passage at tempo!",
+      "sent_at": "2026-03-25T12:25:00-06:00",
+      "received_at": "2026-03-25T12:25:00-06:00",
+      "read_by": [
+        "person-hector",
+        "person-carmen"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-057",
+      "account_id": "messages-hector",
+      "created_at": "2026-04-03T13:32:00-06:00",
+      "updated_at": "2026-04-03T13:32:00-06:00",
+      "history": [
+        {
+          "at": "2026-04-03T13:32:00-06:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-dante",
+      "author_person_id": "person-dante",
+      "text": "Tech note #57: transmitter remote telemetry looked rock-solid through the evening wind gust.",
+      "sent_at": "2026-04-03T13:32:00-06:00",
+      "received_at": "2026-04-03T13:32:00-06:00",
+      "read_by": [
+        "person-hector",
+        "person-dante"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-058",
+      "account_id": "messages-hector",
+      "created_at": "2026-04-09T14:39:00-06:00",
+      "updated_at": "2026-04-09T14:39:00-06:00",
+      "history": [
+        {
+          "at": "2026-04-09T14:39:00-06:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-priya",
+      "author_person_id": "person-priya",
+      "text": "Web desk ping #58: uploaded this week's playlist tracklist and podcast metadata.",
+      "sent_at": "2026-04-09T14:39:00-06:00",
+      "received_at": "2026-04-09T14:39:00-06:00",
+      "read_by": [
+        "person-hector",
+        "person-priya"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-059",
+      "account_id": "messages-hector",
+      "created_at": "2026-04-18T15:46:00-06:00",
+      "updated_at": "2026-04-18T15:46:00-06:00",
+      "history": [
+        {
+          "at": "2026-04-18T15:46:00-06:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-ray",
+      "author_person_id": "person-ray",
+      "text": "Library note #59: pulled three classic southwest jazz LPs for your Monday night shelf.",
+      "sent_at": "2026-04-18T15:46:00-06:00",
+      "received_at": "2026-04-18T15:46:00-06:00",
+      "read_by": [
+        "person-hector",
+        "person-ray"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-060",
+      "account_id": "messages-hector",
+      "created_at": "2026-04-27T16:53:00-06:00",
+      "updated_at": "2026-04-27T16:53:00-06:00",
+      "history": [
+        {
+          "at": "2026-04-27T16:53:00-06:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-victor",
+      "author_person_id": "person-victor",
+      "text": "Brass clinic note #60: two extra music stands are set up in Rehearsal Room 2 for Saturday.",
+      "sent_at": "2026-04-27T16:53:00-06:00",
+      "received_at": "2026-04-27T16:53:00-06:00",
+      "read_by": [
+        "person-hector",
+        "person-victor"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-extra-033",
+      "account_id": "messages-hector",
+      "created_at": "2026-05-01T14:10:00-06:00",
+      "updated_at": "2026-05-01T14:10:00-06:00",
+      "history": [
+        {
+          "at": "2026-05-01T14:10:00-06:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-ray",
+      "author_person_id": "person-ray",
+      "text": "Quick station check-in (2026-05-01): evening booth levels and turntable needles look clean.",
+      "sent_at": "2026-05-01T14:10:00-06:00",
+      "received_at": "2026-05-01T14:10:00-06:00",
+      "read_by": [
+        "person-hector",
+        "person-ray"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-061",
+      "account_id": "messages-hector",
+      "created_at": "2026-05-03T17:00:00-06:00",
+      "updated_at": "2026-05-03T17:00:00-06:00",
+      "history": [
+        {
+          "at": "2026-05-03T17:00:00-06:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-sofia",
+      "author_person_id": "person-sofia",
+      "text": "Family check-in #61: Mom asked if you need fresh tortillas from Barelas this weekend.",
+      "sent_at": "2026-05-03T17:00:00-06:00",
+      "received_at": "2026-05-03T17:00:00-06:00",
+      "read_by": [
+        "person-hector",
+        "person-sofia"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-062",
+      "account_id": "messages-hector",
+      "created_at": "2026-05-12T18:07:00-06:00",
+      "updated_at": "2026-05-12T18:07:00-06:00",
+      "history": [
+        {
+          "at": "2026-05-12T18:07:00-06:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-carmen",
+      "author_person_id": "person-carmen",
+      "text": "Cello practice update #62: finally nailed the Dvorak shifting passage at tempo!",
+      "sent_at": "2026-05-12T18:07:00-06:00",
+      "received_at": "2026-05-12T18:07:00-06:00",
+      "read_by": [
+        "person-hector",
+        "person-carmen"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-063",
+      "account_id": "messages-hector",
+      "created_at": "2026-05-21T19:14:00-06:00",
+      "updated_at": "2026-05-21T19:14:00-06:00",
+      "history": [
+        {
+          "at": "2026-05-21T19:14:00-06:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-dante",
+      "author_person_id": "person-dante",
+      "text": "Tech note #63: transmitter remote telemetry looked rock-solid through the evening wind gust.",
+      "sent_at": "2026-05-21T19:14:00-06:00",
+      "received_at": "2026-05-21T19:14:00-06:00",
+      "read_by": [
+        "person-hector",
+        "person-dante"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-064",
+      "account_id": "messages-hector",
+      "created_at": "2026-05-27T11:21:00-06:00",
+      "updated_at": "2026-05-27T11:21:00-06:00",
+      "history": [
+        {
+          "at": "2026-05-27T11:21:00-06:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-priya",
+      "author_person_id": "person-priya",
+      "text": "Web desk ping #64: uploaded this week's playlist tracklist and podcast metadata.",
+      "sent_at": "2026-05-27T11:21:00-06:00",
+      "received_at": "2026-05-27T11:21:00-06:00",
+      "read_by": [
+        "person-hector",
+        "person-priya"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-065",
+      "account_id": "messages-hector",
+      "created_at": "2026-06-05T12:28:00-06:00",
+      "updated_at": "2026-06-05T12:28:00-06:00",
+      "history": [
+        {
+          "at": "2026-06-05T12:28:00-06:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-ray",
+      "author_person_id": "person-ray",
+      "text": "Library note #65: pulled three classic southwest jazz LPs for your Monday night shelf.",
+      "sent_at": "2026-06-05T12:28:00-06:00",
+      "received_at": "2026-06-05T12:28:00-06:00",
+      "read_by": [
+        "person-hector",
+        "person-ray"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-066",
+      "account_id": "messages-hector",
+      "created_at": "2026-06-14T13:35:00-06:00",
+      "updated_at": "2026-06-14T13:35:00-06:00",
+      "history": [
+        {
+          "at": "2026-06-14T13:35:00-06:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-victor",
+      "author_person_id": "person-victor",
+      "text": "Brass clinic note #66: two extra music stands are set up in Rehearsal Room 2 for Saturday.",
+      "sent_at": "2026-06-14T13:35:00-06:00",
+      "received_at": "2026-06-14T13:35:00-06:00",
+      "read_by": [
+        "person-hector",
+        "person-victor"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-extra-036",
+      "account_id": "messages-hector",
+      "created_at": "2026-06-17T14:10:00-06:00",
+      "updated_at": "2026-06-17T14:10:00-06:00",
+      "history": [
+        {
+          "at": "2026-06-17T14:10:00-06:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-dante",
+      "author_person_id": "person-dante",
+      "text": "Quick station check-in (2026-06-17): evening booth levels and turntable needles look clean.",
+      "sent_at": "2026-06-17T14:10:00-06:00",
+      "received_at": "2026-06-17T14:10:00-06:00",
+      "read_by": [
+        "person-hector",
+        "person-dante"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-067",
+      "account_id": "messages-hector",
+      "created_at": "2026-06-20T14:42:00-06:00",
+      "updated_at": "2026-06-20T14:42:00-06:00",
+      "history": [
+        {
+          "at": "2026-06-20T14:42:00-06:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-sofia",
+      "author_person_id": "person-sofia",
+      "text": "Family check-in #67: Mom asked if you need fresh tortillas from Barelas this weekend.",
+      "sent_at": "2026-06-20T14:42:00-06:00",
+      "received_at": "2026-06-20T14:42:00-06:00",
+      "read_by": [
+        "person-hector",
+        "person-sofia"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-068",
+      "account_id": "messages-hector",
+      "created_at": "2026-06-29T15:49:00-06:00",
+      "updated_at": "2026-06-29T15:49:00-06:00",
+      "history": [
+        {
+          "at": "2026-06-29T15:49:00-06:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-carmen",
+      "author_person_id": "person-carmen",
+      "text": "Cello practice update #68: finally nailed the Dvorak shifting passage at tempo!",
+      "sent_at": "2026-06-29T15:49:00-06:00",
+      "received_at": "2026-06-29T15:49:00-06:00",
+      "read_by": [
+        "person-hector",
+        "person-carmen"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-069",
+      "account_id": "messages-hector",
+      "created_at": "2026-07-08T16:56:00-06:00",
+      "updated_at": "2026-07-08T16:56:00-06:00",
+      "history": [
+        {
+          "at": "2026-07-08T16:56:00-06:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-dante",
+      "author_person_id": "person-dante",
+      "text": "Tech note #69: transmitter remote telemetry looked rock-solid through the evening wind gust.",
+      "sent_at": "2026-07-08T16:56:00-06:00",
+      "received_at": "2026-07-08T16:56:00-06:00",
+      "read_by": [
+        "person-hector",
+        "person-dante"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-070",
+      "account_id": "messages-hector",
+      "created_at": "2026-07-14T17:03:00-06:00",
+      "updated_at": "2026-07-14T17:03:00-06:00",
+      "history": [
+        {
+          "at": "2026-07-14T17:03:00-06:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-priya",
+      "author_person_id": "person-priya",
+      "text": "Web desk ping #70: uploaded this week's playlist tracklist and podcast metadata.",
+      "sent_at": "2026-07-14T17:03:00-06:00",
+      "received_at": "2026-07-14T17:03:00-06:00",
+      "read_by": [
+        "person-hector",
+        "person-priya"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-071",
+      "account_id": "messages-hector",
+      "created_at": "2026-07-23T18:10:00-06:00",
+      "updated_at": "2026-07-23T18:10:00-06:00",
+      "history": [
+        {
+          "at": "2026-07-23T18:10:00-06:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-ray",
+      "author_person_id": "person-ray",
+      "text": "Library note #71: pulled three classic southwest jazz LPs for your Monday night shelf.",
+      "sent_at": "2026-07-23T18:10:00-06:00",
+      "received_at": "2026-07-23T18:10:00-06:00",
+      "read_by": [
+        "person-hector",
+        "person-ray"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-072",
+      "account_id": "messages-hector",
+      "created_at": "2026-08-01T19:17:00-06:00",
+      "updated_at": "2026-08-01T19:17:00-06:00",
+      "history": [
+        {
+          "at": "2026-08-01T19:17:00-06:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-victor",
+      "author_person_id": "person-victor",
+      "text": "Brass clinic note #72: two extra music stands are set up in Rehearsal Room 2 for Saturday.",
+      "sent_at": "2026-08-01T19:17:00-06:00",
+      "received_at": "2026-08-01T19:17:00-06:00",
+      "read_by": [
+        "person-hector",
+        "person-victor"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-073",
+      "account_id": "messages-hector",
+      "created_at": "2026-08-07T11:24:00-06:00",
+      "updated_at": "2026-08-07T11:24:00-06:00",
+      "history": [
+        {
+          "at": "2026-08-07T11:24:00-06:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-sofia",
+      "author_person_id": "person-sofia",
+      "text": "Family check-in #73: Mom asked if you need fresh tortillas from Barelas this weekend.",
+      "sent_at": "2026-08-07T11:24:00-06:00",
+      "received_at": "2026-08-07T11:24:00-06:00",
+      "read_by": [
+        "person-hector",
+        "person-sofia"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-extra-039",
+      "account_id": "messages-hector",
+      "created_at": "2026-08-09T14:10:00-06:00",
+      "updated_at": "2026-08-09T14:10:00-06:00",
+      "history": [
+        {
+          "at": "2026-08-09T14:10:00-06:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-ray",
+      "author_person_id": "person-ray",
+      "text": "Quick station check-in (2026-08-09): evening booth levels and turntable needles look clean.",
+      "sent_at": "2026-08-09T14:10:00-06:00",
+      "received_at": "2026-08-09T14:10:00-06:00",
+      "read_by": [
+        "person-hector",
+        "person-ray"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-074",
+      "account_id": "messages-hector",
+      "created_at": "2026-08-16T12:31:00-06:00",
+      "updated_at": "2026-08-16T12:31:00-06:00",
+      "history": [
+        {
+          "at": "2026-08-16T12:31:00-06:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-carmen",
+      "author_person_id": "person-carmen",
+      "text": "Cello practice update #74: finally nailed the Dvorak shifting passage at tempo!",
+      "sent_at": "2026-08-16T12:31:00-06:00",
+      "received_at": "2026-08-16T12:31:00-06:00",
+      "read_by": [
+        "person-hector",
+        "person-carmen"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-075",
+      "account_id": "messages-hector",
+      "created_at": "2026-08-25T13:38:00-06:00",
+      "updated_at": "2026-08-25T13:38:00-06:00",
+      "history": [
+        {
+          "at": "2026-08-25T13:38:00-06:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-dante",
+      "author_person_id": "person-dante",
+      "text": "Tech note #75: transmitter remote telemetry looked rock-solid through the evening wind gust.",
+      "sent_at": "2026-08-25T13:38:00-06:00",
+      "received_at": "2026-08-25T13:38:00-06:00",
+      "read_by": [
+        "person-hector",
+        "person-dante"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-076",
+      "account_id": "messages-hector",
+      "created_at": "2026-08-31T14:45:00-06:00",
+      "updated_at": "2026-08-31T14:45:00-06:00",
+      "history": [
+        {
+          "at": "2026-08-31T14:45:00-06:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-priya",
+      "author_person_id": "person-priya",
+      "text": "Web desk ping #76: uploaded this week's playlist tracklist and podcast metadata.",
+      "sent_at": "2026-08-31T14:45:00-06:00",
+      "received_at": "2026-08-31T14:45:00-06:00",
+      "read_by": [
+        "person-hector",
+        "person-priya"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-077",
+      "account_id": "messages-hector",
+      "created_at": "2026-09-09T15:52:00-06:00",
+      "updated_at": "2026-09-09T15:52:00-06:00",
+      "history": [
+        {
+          "at": "2026-09-09T15:52:00-06:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-ray",
+      "author_person_id": "person-ray",
+      "text": "Library note #77: pulled three classic southwest jazz LPs for your Monday night shelf.",
+      "sent_at": "2026-09-09T15:52:00-06:00",
+      "received_at": "2026-09-09T15:52:00-06:00",
+      "read_by": [
+        "person-hector",
+        "person-ray"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-078",
+      "account_id": "messages-hector",
+      "created_at": "2026-09-18T16:59:00-06:00",
+      "updated_at": "2026-09-18T16:59:00-06:00",
+      "history": [
+        {
+          "at": "2026-09-18T16:59:00-06:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-victor",
+      "author_person_id": "person-victor",
+      "text": "Brass clinic note #78: two extra music stands are set up in Rehearsal Room 2 for Saturday.",
+      "sent_at": "2026-09-18T16:59:00-06:00",
+      "received_at": "2026-09-18T16:59:00-06:00",
+      "read_by": [
+        "person-hector",
+        "person-victor"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-079",
+      "account_id": "messages-hector",
+      "created_at": "2026-09-24T17:06:00-06:00",
+      "updated_at": "2026-09-24T17:06:00-06:00",
+      "history": [
+        {
+          "at": "2026-09-24T17:06:00-06:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-sofia",
+      "author_person_id": "person-sofia",
+      "text": "Family check-in #79: Mom asked if you need fresh tortillas from Barelas this weekend.",
+      "sent_at": "2026-09-24T17:06:00-06:00",
+      "received_at": "2026-09-24T17:06:00-06:00",
+      "read_by": [
+        "person-hector",
+        "person-sofia"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-carmen-oct19-1",
+      "account_id": "messages-hector",
+      "created_at": "2026-10-19T16:15:00-06:00",
+      "updated_at": "2026-10-19T16:15:00-06:00",
+      "history": [
+        {
+          "at": "2026-10-19T16:15:00-06:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-carmen",
+      "author_person_id": "person-carmen",
+      "text": "Tio Hector!! Quick favor — Mom has an out-of-town nursing shift on Friday, November 20, and my All-State Orchestra cello audition check-in at UNM Keller Hall is 2:00 PM to 4:00 PM that afternoon. Since my cello case won't fit on the school bus, could you pick me up and drive me and the cello there and back?",
+      "sent_at": "2026-10-19T16:15:00-06:00",
+      "received_at": "2026-10-19T16:15:00-06:00",
+      "read_by": [
+        "person-hector",
+        "person-carmen"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hector-oct19-2",
+      "account_id": "messages-hector",
+      "created_at": "2026-10-19T16:42:00-06:00",
+      "updated_at": "2026-10-19T16:42:00-06:00",
+      "history": [
+        {
+          "at": "2026-10-19T16:42:00-06:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-carmen",
+      "author_person_id": "person-hector",
+      "text": "Count on me, mija! I'll keep Friday, November 20 from 2:00 PM to 4:00 PM completely clear so I can haul you and the cello to Keller Hall and wait through check-in. Don't worry about a thing.",
+      "sent_at": "2026-10-19T16:42:00-06:00",
+      "received_at": "2026-10-19T16:42:00-06:00",
+      "read_by": [
+        "person-hector"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-carmen-oct19-3",
+      "account_id": "messages-hector",
+      "created_at": "2026-10-19T16:48:00-06:00",
+      "updated_at": "2026-10-19T16:48:00-06:00",
+      "history": [
+        {
+          "at": "2026-10-19T16:48:00-06:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-carmen",
+      "author_person_id": "person-carmen",
+      "text": "You're the best Tio!! I'll have the hard case packed by 1:45 PM.",
+      "sent_at": "2026-10-19T16:48:00-06:00",
+      "received_at": "2026-10-19T16:48:00-06:00",
+      "read_by": [
+        "person-hector",
+        "person-carmen"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-sofia-nov10-1",
+      "account_id": "messages-hector",
+      "created_at": "2026-11-10T18:20:00-07:00",
+      "updated_at": "2026-11-10T18:20:00-07:00",
+      "history": [
+        {
+          "at": "2026-11-10T18:20:00-07:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-sofia",
+      "author_person_id": "person-sofia",
+      "text": "Hey Hector, bringing bizcochitos over on Sunday afternoon if you're around after lunch.",
+      "sent_at": "2026-11-10T18:20:00-07:00",
+      "received_at": "2026-11-10T18:20:00-07:00",
+      "read_by": [
+        "person-hector",
+        "person-sofia"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hector-nov10-2",
+      "account_id": "messages-hector",
+      "created_at": "2026-11-10T18:45:00-07:00",
+      "updated_at": "2026-11-10T18:45:00-07:00",
+      "history": [
+        {
+          "at": "2026-11-10T18:45:00-07:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-sofia",
+      "author_person_id": "person-hector",
+      "text": "Sounds awesome Sofia! I have a KPRV tally meeting at 2:00 PM next Sunday, so let's do coffee at noon.",
+      "sent_at": "2026-11-10T18:45:00-07:00",
+      "received_at": "2026-11-10T18:45:00-07:00",
+      "read_by": [
+        "person-hector"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-dante-nov12-1",
+      "account_id": "messages-hector",
+      "created_at": "2026-11-12T13:15:00-07:00",
+      "updated_at": "2026-11-12T13:15:00-07:00",
+      "history": [
+        {
+          "at": "2026-11-12T13:15:00-07:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-dante",
+      "author_person_id": "person-dante",
+      "text": "Swapped fresh windscreens onto the boom arms in Studio A and B ahead of pledge week.",
+      "sent_at": "2026-11-12T13:15:00-07:00",
+      "received_at": "2026-11-12T13:15:00-07:00",
+      "read_by": [
+        "person-hector",
+        "person-dante"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-priya-nov13-1",
+      "account_id": "messages-hector",
+      "created_at": "2026-11-13T15:05:00-07:00",
+      "updated_at": "2026-11-13T15:05:00-07:00",
+      "history": [
+        {
+          "at": "2026-11-13T15:05:00-07:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-priya",
+      "author_person_id": "person-priya",
+      "text": "Listener drive web banner is live on kprv-radio.example. Will double-check stream encoder load early next week.",
+      "sent_at": "2026-11-13T15:05:00-07:00",
+      "received_at": "2026-11-13T15:05:00-07:00",
+      "read_by": [
+        "person-hector",
+        "person-priya"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-victor-nov14-1",
+      "account_id": "messages-hector",
+      "created_at": "2026-11-14T11:20:00-07:00",
+      "updated_at": "2026-11-14T11:20:00-07:00",
+      "history": [
+        {
+          "at": "2026-11-14T11:20:00-07:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-victor",
+      "author_person_id": "person-victor",
+      "text": "Great trombone sectional this morning! See you next Saturday at 9:00 AM sharp for the winter concert run-through.",
+      "sent_at": "2026-11-14T11:20:00-07:00",
+      "received_at": "2026-11-14T11:20:00-07:00",
+      "read_by": [
+        "person-hector",
+        "person-victor"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-ray-nov14-2",
+      "account_id": "messages-hector",
+      "created_at": "2026-11-14T17:40:00-07:00",
+      "updated_at": "2026-11-14T17:40:00-07:00",
+      "history": [
+        {
+          "at": "2026-11-14T17:40:00-07:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-ray",
+      "author_person_id": "person-ray",
+      "text": "Vault humidity is holding steady at 44%. All five archival showcase reels are labeled on Shelf B.",
+      "sent_at": "2026-11-14T17:40:00-07:00",
+      "received_at": "2026-11-14T17:40:00-07:00",
+      "read_by": [
+        "person-hector",
+        "person-ray"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    }
+  ]
+}

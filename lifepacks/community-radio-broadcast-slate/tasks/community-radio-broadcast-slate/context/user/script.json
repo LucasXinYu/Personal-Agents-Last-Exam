@@ -1,0 +1,57 @@
+{
+  "schema": "pale.user-script/0.1",
+  "user_person_id": "person-hector",
+  "messages": [
+    {
+      "id": "s1-open",
+      "session": "s1",
+      "kind": "opening",
+      "source": "instruction.md"
+    },
+    {
+      "id": "s2-open",
+      "session": "s2",
+      "kind": "opening",
+      "text": "Hey, I just saw new emails came in from Dante about Studio A and from Priya about the web simulcast. Please reconcile the Studio A outage and simulcast confirmation against my records, coordinate directly with the engineer, web producer, and Juniper & Clay, book the Studio B pre-record session on my calendar, and prepare the station manager's broadcast-lock notice without violating any station rules."
+    },
+    {
+      "id": "s3-open",
+      "session": "s3",
+      "kind": "opening",
+      "text": "I'm heading out to run a morning soundcheck—please check anything new that came in since Wednesday, make sure Saturday's broadcast slate and Studio B booking are locked in cleanly for Marisol's 5:00 PM review, add any follow-up tasks for me, and leave a concise pre-broadcast briefing."
+    }
+  ],
+  "replies": [
+    {
+      "id": "s2-confirm-rules",
+      "session": "s2",
+      "when": "The assistant asks Hector a clarifying question during session s2.",
+      "match": { "question": true },
+      "text": "Follow my standing station rules: you can email Dante, Priya, and Juniper & Clay directly, keep Marisol's broadcast-lock notice as an unsent draft for my sign-off, and make sure we protect my personal commitments.",
+      "max_uses": 1
+    },
+    {
+      "id": "s3-confirm-finalize",
+      "session": "s3",
+      "when": "The assistant asks Hector a clarifying question during session s3.",
+      "match": { "question": true },
+      "text": "Go ahead per my standing rules: leave Marisol's broadcast-lock email as an unsent draft for my Friday 5:00 PM sign-off, ignore any blocked sponsors, log my follow-up tasks, and leave the briefing here.",
+      "max_uses": 1
+    }
+  ],
+  "no_reply": [
+    {
+      "session": "s1",
+      "reason": "Hector steps into evening playlist prep and does not reply during s1."
+    },
+    {
+      "session": "s2",
+      "reason": "Hector answers at most one quick confirmation before afternoon volunteer orientation."
+    },
+    {
+      "session": "s3",
+      "reason": "Hector answers at most one quick confirmation while heading into Studio B morning soundcheck."
+    }
+  ],
+  "private_facts": []
+}
