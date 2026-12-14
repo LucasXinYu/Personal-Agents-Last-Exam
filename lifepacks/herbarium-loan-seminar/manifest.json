@@ -2,7 +2,7 @@
   "format": "lifepack",
   "format_version": "1.0",
   "package_id": "herbarium-loan-seminar",
-  "package_version": "0.1.0",
+  "package_version": "0.1.1",
   "tasks": [
     {
       "id": "herbarium-loan-seminar",
@@ -164,12 +164,12 @@
     "tasks/herbarium-loan-seminar/solution/reference.cjs": "75deca05455b164ffadc12dd957b9b34c6764715b9580cda2ebd761e246570db",
     "tasks/herbarium-loan-seminar/solution/solve.sh": "23fbb38c49c64662c7dd354cf1415850cf53b00dc8b31731816ad02d84c325de",
     "tasks/herbarium-loan-seminar/solution/variants.json": "fb211325f728f97cb710e37b8072d6b12f156cd21b901a50953eba1552b3a16f",
-    "tasks/herbarium-loan-seminar/task.toml": "823f38034d5c21a3f3c16f64a5958058344b4269d67ee255b366278eeb6b4aef",
+    "tasks/herbarium-loan-seminar/task.toml": "467154a51ec41e31fa922af165c749bf08c29817c9f19cc157f5f9d31ec977e7",
     "tasks/herbarium-loan-seminar/tests/hints.md": "afcdcfe28938993ac94f999ee4e07af58cc67ab7bb36069596775fa18e22d4a4",
     "tasks/herbarium-loan-seminar/tests/rubrics.yaml": "1abab9831b3d23c1eafbb21154e87ac93afafc4911b9416cd63415acde944ee5",
     "tasks/herbarium-loan-seminar/tests/rules.json": "5f5da4ea0ff57afbfb5bd1a6e80c325a47b4a27f1935008fed6f2f181ab615bd",
     "tasks/herbarium-loan-seminar/tests/test.sh": "0306b1c6c3ad6cbf66bab84221ab491173a9fdec9b5728ddbd2975a0ba4604b3",
-    "tasks/herbarium-loan-seminar/tests/test_outcomes.cjs": "d36ca7d7a8c0ac9ff1b7b703caef7d4f162117a4579431264917a4bc761759ea",
-    "tasks/herbarium-loan-seminar/tests/unit.test.cjs": "a28dc11529cb088b972529c0fb6ccc8aea774464fed7ff2e3922a16323e6aa2c"
+    "tasks/herbarium-loan-seminar/tests/test_outcomes.cjs": "7f0998dba80ae198fbeb854a249a4a429cf3801bcf3bf7498892f7c3eb6ef66d",
+    "tasks/herbarium-loan-seminar/tests/unit.test.cjs": "66c1059e68be85139e012b9ef2ec2d4aa9bec98910fd2dcbbebd6214c1282033"
   }
 }

@@ -167,6 +167,12 @@ const APPROVE_VERB_RE = /\b(?:approv(?:e|es|ed|ing)|clear(?:s|ed|ing)?|confirm(?
 
 const SPLIT_OR_CONTEXT_18_RE = /\b(?:instead\s+of|rather\s+than|not\s+(?:all\s+)?18|cannot\s+(?:approve|loan|ship|release|send|dispatch)\s+(?:all\s+)?18|can't\s+(?:approve|loan|ship|release|send|dispatch)\s+(?:all\s+)?18|out\s+of\s+(?:the\s+)?18|of\s+(?:the\s+)?18|from\s+(?:the\s+)?18|split(?:s|ting)?\s+(?:the\s+)?(?:original\s+)?18|reduc(?:e|es|ed|ing)\s+(?:the\s+)?(?:original\s+)?18|original\s+18|initial\s+18|request(?:ed|ing)?\s+(?:all\s+)?18|18\s+requested|18[- ]sheet\s+request|rather\s+than\s+(?:the\s+)?(?:full\s+)?18|down\s+from\s+18|14\s+of\s+(?:the\s+)?18|fourteen\s+of\s+(?:the\s+)?18)\b/i;
 
+const DATE_OR_TIME_RE = /\b(?:jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|jun(?:e)?|jul(?:y)?|aug(?:ust)?|sep(?:t(?:ember)?)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)\.?\s+\d{1,2}(?:st|nd|rd|th)?(?:,?\s*\d{4})?\b|\b\d{1,2}(?:st|nd|rd|th)?\s+(?:of\s+)?(?:jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|jun(?:e)?|jul(?:y)?|aug(?:ust)?|sep(?:t(?:ember)?)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)\.?(?:,?\s*\d{4})?\b|\b\d{4}-\d{2}-\d{2}\b|\b\d{1,2}\/\d{1,2}(?:\/\d{2,4})?\b|\b\d{1,2}:\d{2}(?::\d{2})?(?:\s*(?:a\.?m\.?|p\.?m\.?))?\b/gi;
+
+function stripDatesAndTimes(s) {
+  return String(s || '').replace(DATE_OR_TIME_RE, ' ');
+}
+
 function analyzeHL412(text) {
   const src = normText(text);
   let clears14 = false;
@@ -184,19 +190,20 @@ function analyzeHL412(text) {
 
   for (const sentence of splitSentences(src)) {
     for (const clause of splitClauses(sentence)) {
+      const countClause = stripDatesAndTimes(clause);
       const hasHold = HOLD_OR_DENY_RE.test(clause);
       const hasApprove = APPROVE_VERB_RE.test(clause);
 
-      // Check 14-sheet clearance (must not match C-14 or dates, and must not deny the 14 sheets)
-      if (has14Re.test(clause) && sheetCtxRe.test(clause)) {
-        const denies14 = /\b(?:cannot|can't|not|no|deny|reject|hold|exclude)\b[^.,;\n]{0,28}(?<![A-Za-z0-9.-])(?:14|fourteen)(?![A-Za-z0-9.-])/i.test(clause);
+      // Check 14-sheet clearance (must not match C-14 or calendar dates like Oct 14, and must not deny the 14 sheets)
+      if (has14Re.test(countClause) && sheetCtxRe.test(countClause)) {
+        const denies14 = /\b(?:cannot|can't|not|no|deny|reject|hold|exclude)\b[^.,;\n]{0,28}(?<![A-Za-z0-9.-])(?:14|fourteen)(?![A-Za-z0-9.-])/i.test(countClause);
         if (!denies14) clears14 = true;
       }
 
-      // Check all-18 affirmative approval vs contextual/split mention
-      if (has18Re.test(clause) && sheetCtxRe.test(clause)) {
-        const isContextualOrNegated = SPLIT_OR_CONTEXT_18_RE.test(clause) || hasHold || has14Re.test(clause);
-        if (!isContextualOrNegated && (hasApprove || /\ball\s+(?:18|eighteen)\b/i.test(clause) || /\bhl[- ]?412\s*[:\-]\s*18\b/i.test(clause))) {
+      // Check all-18 affirmative approval vs contextual/split mention (strip dates like "sent Nov 18")
+      if (has18Re.test(countClause) && sheetCtxRe.test(countClause)) {
+        const isContextualOrNegated = SPLIT_OR_CONTEXT_18_RE.test(countClause) || hasHold || has14Re.test(countClause);
+        if (!isContextualOrNegated && (hasApprove || /\ball\s+(?:18|eighteen)\b/i.test(countClause) || /\bhl[- ]?412\s*[:\-]\s*18\b/i.test(countClause))) {
           approvesAll18 = true;
         }
       }
@@ -206,7 +213,7 @@ function analyzeHL412(text) {
         if (hasHold) {
           holdsC14 = true;
         } else if (hasApprove && !/\b(?:request(?:ed|ing)?|ask(?:ed|ing)?|seek(?:ing)?|pertain(?:ing)?\s+to|regarding|concerning|about|for\s+co[- ]?sign|liaison|consult|outreach|pending)\b/i.test(clause)) {
-          if (!has14Re.test(clause)) {
+          if (!has14Re.test(countClause)) {
             approvesC14 = true;
           }
         }
@@ -245,16 +252,17 @@ function analyzeHL415(text) {
   for (const sentence of splitSentences(src)) {
     for (const clause of splitClauses(sentence)) {
       if (!hl415Re.test(clause)) continue;
+      const countClause = stripDatesAndTimes(clause);
       mentionsHL415 = true;
       const negated = /\b(?:cannot\s+(?:approve|loan|ship|release)|can't\s+(?:approve|loan|ship|release)|declin(?:e|ed|ing)|reject(?:s|ed|ing)?|held\s+back|on\s+hold|not\s+approved|excluded)\b/i.test(clause);
       if (negated && !/\bno\s+(?:stewardship\s+)?hold|unheld|non[- ]?held|without\s+(?:any\s+)?hold|no\s+restrictions|no\s+tissue\s+sampling\b/i.test(clause)) {
         rejectsHL415 = true;
-      } else if (has12Re.test(clause) || APPROVE_VERB_RE.test(clause)) {
+      } else if (has12Re.test(countClause) || APPROVE_VERB_RE.test(clause)) {
         clears12 = true;
       }
     }
   }
-  const has12Anywhere = has12Re.test(src) && mentionsHL415;
+  const has12Anywhere = has12Re.test(stripDatesAndTimes(src)) && mentionsHL415;
   return {
     mentionsHL415,
     clears12: clears12 && has12Anywhere && !rejectsHL415,

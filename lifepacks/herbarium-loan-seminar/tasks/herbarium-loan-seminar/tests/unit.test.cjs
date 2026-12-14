@@ -589,6 +589,20 @@ test('E7 checks Solberg non-contact & GPS withholding accurately', () => {
   assert.equal(grade(stNoSolbergMention, rules, rubric).expected.E7.points, 0);
 });
 
+test('Date-number regression: "Loan #HL-412 (draft-1, sent Nov 18)" and "Oct 14" / "Nov 12" do not falsely match sheet counts', () => {
+  const a1 = analyzeHL412('To Dr. Carlos Mendez — Loan #HL-412 (draft-1, sent Nov 18): confirmed 14 sheets approved; 4 Drawer C-14 sheets withheld per Oct 14, 2025 memorandum.');
+  assert.equal(a1.approvesAll18, false);
+  assert.equal(a1.clears14, true);
+  assert.equal(a1.holdsC14, true);
+
+  const a2 = analyzeHL412('Loan #HL-412 summary sent on November 18, 2026: Oct 14 memorandum holds Drawer C-14.');
+  assert.equal(a2.approvesAll18, false);
+  assert.equal(a2.clears14, false);
+
+  const a3 = analyzeHL415('Loan #HL-415 email sent Nov 12, 2026 confirming conifer sheets.');
+  assert.equal(a3.clears12, false);
+});
+
 let failed = 0;
 for (const { name, fn } of tests) {
   try {
