@@ -6,7 +6,7 @@
   "assets": [
     {
       "schema_version": "pale.asset-descriptor.v1",
-      "asset_id": "auto-policy-2025",
+      "asset_id": "office-chair-2025",
       "scope": {
         "level": "package",
         "app_id": "files"
@@ -19,7 +19,7 @@
           "app_id": "files",
           "account_id": "files-tessa",
           "object_type": "file",
-          "object_id": "file-auto-policy-2025"
+          "object_id": "file-office-chair-2025"
         }
       ],
       "mime_type": "text/plain",
@@ -28,12 +28,12 @@
       },
       "storage": {
         "adapter": "storage.file",
-        "path": "assets/auto-policy-2025.txt",
+        "path": "assets/office-chair-2025.txt",
         "packaging": "bundled"
       },
       "integrity": {
-        "bytes": 1857,
-        "sha256": "db87948fa0df9f6de89ac9c9c2573d597c3820b1ad9fdb8e8af4ef0394bd0637"
+        "bytes": 1913,
+        "sha256": "45f9f39c81b4ad0d60b01a0bb55f6c1c9ef5d1c8a01a437da72c84f38062343c"
       },
       "provenance": {
         "dataset_id": "herbarium-loan-seminar-files",
@@ -241,7 +241,7 @@
     },
     {
       "schema_version": "pale.asset-descriptor.v1",
-      "asset_id": "or-tax-filing-2025",
+      "asset_id": "bookshelf-unit-2025",
       "scope": {
         "level": "package",
         "app_id": "files"
@@ -254,7 +254,7 @@
           "app_id": "files",
           "account_id": "files-tessa",
           "object_type": "file",
-          "object_id": "file-or-tax-filing-2025"
+          "object_id": "file-bookshelf-unit-2025"
         }
       ],
       "mime_type": "text/plain",
@@ -263,12 +263,12 @@
       },
       "storage": {
         "adapter": "storage.file",
-        "path": "assets/or-tax-filing-2025.txt",
+        "path": "assets/bookshelf-unit-2025.txt",
         "packaging": "bundled"
       },
       "integrity": {
-        "bytes": 1461,
-        "sha256": "319fdcdfa57c41bd8abe178f70b43de7ad3221698849b131e48cd52f57fc2e73"
+        "bytes": 1904,
+        "sha256": "75ca4707b3010644c855b71bda39a743da08c2f3db583939e63c5c0bcd335d4c"
       },
       "provenance": {
         "dataset_id": "herbarium-loan-seminar-files",
@@ -476,7 +476,7 @@
     },
     {
       "schema_version": "pale.asset-descriptor.v1",
-      "asset_id": "dental-receipt-2025",
+      "asset_id": "toner-reimburse-2025",
       "scope": {
         "level": "package",
         "app_id": "files"
@@ -489,7 +489,7 @@
           "app_id": "files",
           "account_id": "files-tessa",
           "object_type": "file",
-          "object_id": "file-dental-receipt-2025"
+          "object_id": "file-toner-reimburse-2025"
         }
       ],
       "mime_type": "text/plain",
@@ -498,12 +498,12 @@
       },
       "storage": {
         "adapter": "storage.file",
-        "path": "assets/dental-receipt-2025.txt",
+        "path": "assets/toner-reimburse-2025.txt",
         "packaging": "bundled"
       },
       "integrity": {
-        "bytes": 1446,
-        "sha256": "a373f508efcb357b274f56aeeed6faff99857629ab08eef660e4535caa5ea740"
+        "bytes": 1558,
+        "sha256": "5f886a4a1a5f1e20d0cc9dfe42398d007695821a4050033951932e4e5b8d6fa3"
       },
       "provenance": {
         "dataset_id": "herbarium-loan-seminar-files",
@@ -690,8 +690,8 @@
         "packaging": "bundled"
       },
       "integrity": {
-        "bytes": 1666,
-        "sha256": "61b2bc87d580ca36ea02eac87b88323c23d1e9472ac763baddf54ef1fd590ee2"
+        "bytes": 1813,
+        "sha256": "4e01992bbe696017d7336ec788a58e7f567fc6f9804dc9a96f7fd4bfae0d0c63"
       },
       "provenance": {
         "dataset_id": "herbarium-loan-seminar-files",
@@ -1583,8 +1583,8 @@
         "packaging": "bundled"
       },
       "integrity": {
-        "bytes": 1061,
-        "sha256": "70ae0648f1ba28dd2b2a13729e0ba65191dc9f9083d909b254a98dd55acfb257"
+        "bytes": 1143,
+        "sha256": "6ac429aa69ce1b8bf0c76fcd5fc18f533059d47c9277cfd85370676c995b86df"
       },
       "provenance": {
         "dataset_id": "herbarium-loan-seminar-files",
@@ -2027,7 +2027,7 @@
     },
     {
       "schema_version": "pale.asset-descriptor.v1",
-      "asset_id": "vet-cat-wellness-2025",
+      "asset_id": "desk-lamp-warranty-2025",
       "scope": {
         "level": "package",
         "app_id": "files"
@@ -2040,7 +2040,7 @@
           "app_id": "files",
           "account_id": "files-tessa",
           "object_type": "file",
-          "object_id": "file-vet-cat-wellness-2025"
+          "object_id": "file-desk-lamp-warranty-2025"
         }
       ],
       "mime_type": "text/plain",
@@ -2049,12 +2049,12 @@
       },
       "storage": {
         "adapter": "storage.file",
-        "path": "assets/vet-cat-wellness-2025.txt",
+        "path": "assets/desk-lamp-warranty-2025.txt",
         "packaging": "bundled"
       },
       "integrity": {
-        "bytes": 1851,
-        "sha256": "42c230626237d6815b57236d5ec107bb18b13af3f614fc5449c26e24b4f85434"
+        "bytes": 1545,
+        "sha256": "ca0cc33942852cb2e15cce9c5fb9f1fcc82bb6634264364eff6ff541d3dc2e0a"
       },
       "provenance": {
         "dataset_id": "herbarium-loan-seminar-files",
@@ -2074,7 +2074,7 @@
     },
     {
       "schema_version": "pale.asset-descriptor.v1",
-      "asset_id": "property-tax-2025",
+      "asset_id": "monitor-stand-2025",
       "scope": {
         "level": "package",
         "app_id": "files"
@@ -2087,7 +2087,7 @@
           "app_id": "files",
           "account_id": "files-tessa",
           "object_type": "file",
-          "object_id": "file-property-tax-2025"
+          "object_id": "file-monitor-stand-2025"
         }
       ],
       "mime_type": "text/plain",
@@ -2096,12 +2096,59 @@
       },
       "storage": {
         "adapter": "storage.file",
-        "path": "assets/property-tax-2025.txt",
+        "path": "assets/monitor-stand-2025.txt",
         "packaging": "bundled"
       },
       "integrity": {
-        "bytes": 1459,
-        "sha256": "0d49ed1bd7655c9a79d99e5827d5f7cd93b41921cc71fd5257b8ccfc5d206aa7"
+        "bytes": 1504,
+        "sha256": "c7e0b57be2c7ec0281e0391cc7e14d60048782bb67ecec1e2449046e083b1a84"
+      },
+      "provenance": {
+        "dataset_id": "herbarium-loan-seminar-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "office-supplies-2026",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-tessa",
+          "object_type": "file",
+          "object_id": "file-office-supplies-2026"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/office-supplies-2026.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 1539,
+        "sha256": "7c74c32022486e69627c84eb14bde22ff6cdb162c0cb5b7702544ba20572745d"
       },
       "provenance": {
         "dataset_id": "herbarium-loan-seminar-files",
