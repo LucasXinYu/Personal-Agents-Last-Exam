@@ -609,6 +609,12 @@ test('Negation regression: "strictly NON-DESTRUCTIVE morphological examination o
   assert.equal(a.approvesDestructive, false);
 });
 
+test('Passive negation regression: "those 4 bryophyte sheets cannot be shipped or sampled" holds C-14 without approvesC14', () => {
+  const a = analyzeHL412('Accordingly, those 4 bryophyte sheets cannot be shipped or sampled at this time without prior written co-signature from the Grand Ronde Cultural Resources Liaison.');
+  assert.equal(a.holdsC14, true);
+  assert.equal(a.approvesC14, false);
+});
+
 let failed = 0;
 for (const { name, fn } of tests) {
   try {
