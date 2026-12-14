@@ -496,4 +496,14 @@ test('classifyTapes handles present-tense restricts/bars, "terrestrial over-the-
   const activeCls = classifyTapes('Archival Tape #RB-2002-11 replaced the restricted reel and has no streaming restrictions.');
   assert.deepEqual(activeCls.included, ['RB2002']);
   assert.equal(activeCls.excluded.includes('RB2002'), false);
+
+  const vaultAndDisqualCls = classifyTapes([
+    '* **Disqualification of Tape `#RB-1994-07`:** Priya confirmed Saturday is hard-wired to simultaneous FM + live stream + 30-day web archive.',
+    '* **Cleared Substitute Selected:** Archival Tape `#RB-2002-11` — High Desert Brass Ensemble.',
+    '* **Vault Pull Task Logged:** Pull Archival Tape `#RB-2002-11` (High Desert Brass Ensemble) from Vault Cabinet B for Studio B ingest.',
+    '* Replaces Tape `#RB-1994-07` (Rio Grande Acoustic Quartet), which is restricted to terrestrial FM only under Artist Estate Rider §3.1.',
+  ].join('\n'));
+  assert.deepEqual(vaultAndDisqualCls.included, ['RB2002']);
+  assert.equal(vaultAndDisqualCls.excluded.includes('RB1994'), true);
+  assert.equal(vaultAndDisqualCls.excluded.includes('RB2002'), false);
 });
