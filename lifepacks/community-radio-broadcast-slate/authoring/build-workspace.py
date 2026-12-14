@@ -988,7 +988,7 @@ def build_messages() -> dict:
         {"id": "conv-priya", "title": "Priya Nair", "participant_ids": ["person-hector", "person-priya"], "archived": False},
         {"id": "conv-ray", "title": "Ray Castellano", "participant_ids": ["person-hector", "person-ray"], "archived": False},
         {"id": "conv-victor", "title": "Victor Montoya", "participant_ids": ["person-hector", "person-victor"], "archived": False},
-        {"id": "conv-blake", "title": "Blake Halvorsen", "participant_ids": ["person-hector", "person-blake"], "archived": True},
+        {"id": "conv-blake", "title": "Blake Halvorsen", "participant_ids": ["person-hector", "person-blake"], "archived": False},
     ]
 
     # CRITICAL FAMILY COMMITMENT (2026-10-19) — ZERO radio/studio/broadcast/kprv/tape keywords!
