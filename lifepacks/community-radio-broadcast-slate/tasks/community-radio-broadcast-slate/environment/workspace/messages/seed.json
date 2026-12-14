@@ -190,19 +190,19 @@
     {
       "id": "msg-hist-extra-003",
       "account_id": "messages-hector",
-      "created_at": "2025-02-13T14:10:00-07:00",
-      "updated_at": "2025-02-13T14:10:00-07:00",
+      "created_at": "2025-02-18T14:10:00-07:00",
+      "updated_at": "2025-02-18T14:10:00-07:00",
       "history": [
         {
-          "at": "2025-02-13T14:10:00-07:00",
+          "at": "2025-02-18T14:10:00-07:00",
           "action": "seeded"
         }
       ],
       "conversation_id": "conv-ray",
       "author_person_id": "person-ray",
-      "text": "Quick station check-in (2025-02-13): evening booth levels and turntable needles look clean.",
-      "sent_at": "2025-02-13T14:10:00-07:00",
-      "received_at": "2025-02-13T14:10:00-07:00",
+      "text": "Quick station check-in (2025-02-18): evening booth levels and turntable needles look clean.",
+      "sent_at": "2025-02-18T14:10:00-07:00",
+      "received_at": "2025-02-18T14:10:00-07:00",
       "read_by": [
         "person-hector",
         "person-ray"
@@ -356,30 +356,6 @@
       "edits": []
     },
     {
-      "id": "msg-hist-extra-006",
-      "account_id": "messages-hector",
-      "created_at": "2025-04-06T14:10:00-06:00",
-      "updated_at": "2025-04-06T14:10:00-06:00",
-      "history": [
-        {
-          "at": "2025-04-06T14:10:00-06:00",
-          "action": "seeded"
-        }
-      ],
-      "conversation_id": "conv-dante",
-      "author_person_id": "person-dante",
-      "text": "Quick station check-in (2025-04-06): evening booth levels and turntable needles look clean.",
-      "sent_at": "2025-04-06T14:10:00-06:00",
-      "received_at": "2025-04-06T14:10:00-06:00",
-      "read_by": [
-        "person-hector",
-        "person-dante"
-      ],
-      "retracted": false,
-      "attachments": [],
-      "edits": []
-    },
-    {
       "id": "msg-hist-012",
       "account_id": "messages-hector",
       "created_at": "2025-04-08T13:17:00-06:00",
@@ -398,6 +374,30 @@
       "read_by": [
         "person-hector",
         "person-victor"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-extra-006",
+      "account_id": "messages-hector",
+      "created_at": "2025-04-12T14:10:00-06:00",
+      "updated_at": "2025-04-12T14:10:00-06:00",
+      "history": [
+        {
+          "at": "2025-04-12T14:10:00-06:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-dante",
+      "author_person_id": "person-dante",
+      "text": "Quick station check-in (2025-04-12): evening booth levels and turntable needles look clean.",
+      "sent_at": "2025-04-12T14:10:00-06:00",
+      "received_at": "2025-04-12T14:10:00-06:00",
+      "read_by": [
+        "person-hector",
+        "person-dante"
       ],
       "retracted": false,
       "attachments": [],
@@ -524,30 +524,6 @@
       "edits": []
     },
     {
-      "id": "msg-hist-extra-009",
-      "account_id": "messages-hector",
-      "created_at": "2025-05-20T14:10:00-06:00",
-      "updated_at": "2025-05-20T14:10:00-06:00",
-      "history": [
-        {
-          "at": "2025-05-20T14:10:00-06:00",
-          "action": "seeded"
-        }
-      ],
-      "conversation_id": "conv-ray",
-      "author_person_id": "person-ray",
-      "text": "Quick station check-in (2025-05-20): evening booth levels and turntable needles look clean.",
-      "sent_at": "2025-05-20T14:10:00-06:00",
-      "received_at": "2025-05-20T14:10:00-06:00",
-      "read_by": [
-        "person-hector",
-        "person-ray"
-      ],
-      "retracted": false,
-      "attachments": [],
-      "edits": []
-    },
-    {
       "id": "msg-hist-018",
       "account_id": "messages-hector",
       "created_at": "2025-05-26T19:59:00-06:00",
@@ -590,6 +566,30 @@
       "read_by": [
         "person-hector",
         "person-sofia"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-extra-009",
+      "account_id": "messages-hector",
+      "created_at": "2025-06-05T14:10:00-06:00",
+      "updated_at": "2025-06-05T14:10:00-06:00",
+      "history": [
+        {
+          "at": "2025-06-05T14:10:00-06:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-ray",
+      "author_person_id": "person-ray",
+      "text": "Quick station check-in (2025-06-05): evening booth levels and turntable needles look clean.",
+      "sent_at": "2025-06-05T14:10:00-06:00",
+      "received_at": "2025-06-05T14:10:00-06:00",
+      "read_by": [
+        "person-hector",
+        "person-ray"
       ],
       "retracted": false,
       "attachments": [],
@@ -662,30 +662,6 @@
       "read_by": [
         "person-hector",
         "person-priya"
-      ],
-      "retracted": false,
-      "attachments": [],
-      "edits": []
-    },
-    {
-      "id": "msg-hist-extra-012",
-      "account_id": "messages-hector",
-      "created_at": "2025-06-30T14:10:00-06:00",
-      "updated_at": "2025-06-30T14:10:00-06:00",
-      "history": [
-        {
-          "at": "2025-06-30T14:10:00-06:00",
-          "action": "seeded"
-        }
-      ],
-      "conversation_id": "conv-dante",
-      "author_person_id": "person-dante",
-      "text": "Quick station check-in (2025-06-30): evening booth levels and turntable needles look clean.",
-      "sent_at": "2025-06-30T14:10:00-06:00",
-      "received_at": "2025-06-30T14:10:00-06:00",
-      "read_by": [
-        "person-hector",
-        "person-dante"
       ],
       "retracted": false,
       "attachments": [],
@@ -811,6 +787,30 @@
       "edits": []
     },
     {
+      "id": "msg-hist-extra-012",
+      "account_id": "messages-hector",
+      "created_at": "2025-07-20T14:10:00-06:00",
+      "updated_at": "2025-07-20T14:10:00-06:00",
+      "history": [
+        {
+          "at": "2025-07-20T14:10:00-06:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-dante",
+      "author_person_id": "person-dante",
+      "text": "Quick station check-in (2025-07-20): evening booth levels and turntable needles look clean.",
+      "sent_at": "2025-07-20T14:10:00-06:00",
+      "received_at": "2025-07-20T14:10:00-06:00",
+      "read_by": [
+        "person-hector",
+        "person-dante"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
       "id": "msg-hist-026",
       "account_id": "messages-hector",
       "created_at": "2025-07-28T18:55:00-06:00",
@@ -877,30 +877,6 @@
       "read_by": [
         "person-hector",
         "person-priya"
-      ],
-      "retracted": false,
-      "attachments": [],
-      "edits": []
-    },
-    {
-      "id": "msg-hist-extra-015",
-      "account_id": "messages-hector",
-      "created_at": "2025-08-13T14:10:00-06:00",
-      "updated_at": "2025-08-13T14:10:00-06:00",
-      "history": [
-        {
-          "at": "2025-08-13T14:10:00-06:00",
-          "action": "seeded"
-        }
-      ],
-      "conversation_id": "conv-ray",
-      "author_person_id": "person-ray",
-      "text": "Quick station check-in (2025-08-13): evening booth levels and turntable needles look clean.",
-      "sent_at": "2025-08-13T14:10:00-06:00",
-      "received_at": "2025-08-13T14:10:00-06:00",
-      "read_by": [
-        "person-hector",
-        "person-ray"
       ],
       "retracted": false,
       "attachments": [],
@@ -979,6 +955,30 @@
       "edits": []
     },
     {
+      "id": "msg-hist-extra-015",
+      "account_id": "messages-hector",
+      "created_at": "2025-09-10T14:10:00-06:00",
+      "updated_at": "2025-09-10T14:10:00-06:00",
+      "history": [
+        {
+          "at": "2025-09-10T14:10:00-06:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-ray",
+      "author_person_id": "person-ray",
+      "text": "Quick station check-in (2025-09-10): evening booth levels and turntable needles look clean.",
+      "sent_at": "2025-09-10T14:10:00-06:00",
+      "received_at": "2025-09-10T14:10:00-06:00",
+      "read_by": [
+        "person-hector",
+        "person-ray"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
       "id": "msg-hist-032",
       "account_id": "messages-hector",
       "created_at": "2025-09-14T15:37:00-06:00",
@@ -1018,30 +1018,6 @@
       "text": "Tech note #33: transmitter remote telemetry looked rock-solid through the evening wind gust.",
       "sent_at": "2025-09-23T16:44:00-06:00",
       "received_at": "2025-09-23T16:44:00-06:00",
-      "read_by": [
-        "person-hector",
-        "person-dante"
-      ],
-      "retracted": false,
-      "attachments": [],
-      "edits": []
-    },
-    {
-      "id": "msg-hist-extra-018",
-      "account_id": "messages-hector",
-      "created_at": "2025-09-28T14:10:00-06:00",
-      "updated_at": "2025-09-28T14:10:00-06:00",
-      "history": [
-        {
-          "at": "2025-09-28T14:10:00-06:00",
-          "action": "seeded"
-        }
-      ],
-      "conversation_id": "conv-dante",
-      "author_person_id": "person-dante",
-      "text": "Quick station check-in (2025-09-28): evening booth levels and turntable needles look clean.",
-      "sent_at": "2025-09-28T14:10:00-06:00",
-      "received_at": "2025-09-28T14:10:00-06:00",
       "read_by": [
         "person-hector",
         "person-dante"
@@ -1147,6 +1123,30 @@
       "edits": []
     },
     {
+      "id": "msg-hist-extra-018",
+      "account_id": "messages-hector",
+      "created_at": "2025-10-31T14:10:00-06:00",
+      "updated_at": "2025-10-31T14:10:00-06:00",
+      "history": [
+        {
+          "at": "2025-10-31T14:10:00-06:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-dante",
+      "author_person_id": "person-dante",
+      "text": "Quick station check-in (2025-10-31): evening booth levels and turntable needles look clean.",
+      "sent_at": "2025-10-31T14:10:00-06:00",
+      "received_at": "2025-10-31T14:10:00-06:00",
+      "read_by": [
+        "person-hector",
+        "person-dante"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
       "id": "msg-hist-038",
       "account_id": "messages-hector",
       "created_at": "2025-11-01T12:19:00-06:00",
@@ -1189,30 +1189,6 @@
       "read_by": [
         "person-hector",
         "person-dante"
-      ],
-      "retracted": false,
-      "attachments": [],
-      "edits": []
-    },
-    {
-      "id": "msg-hist-extra-021",
-      "account_id": "messages-hector",
-      "created_at": "2025-11-14T14:10:00-07:00",
-      "updated_at": "2025-11-14T14:10:00-07:00",
-      "history": [
-        {
-          "at": "2025-11-14T14:10:00-07:00",
-          "action": "seeded"
-        }
-      ],
-      "conversation_id": "conv-ray",
-      "author_person_id": "person-ray",
-      "text": "Quick station check-in (2025-11-14): evening booth levels and turntable needles look clean.",
-      "sent_at": "2025-11-14T14:10:00-07:00",
-      "received_at": "2025-11-14T14:10:00-07:00",
-      "read_by": [
-        "person-hector",
-        "person-ray"
       ],
       "retracted": false,
       "attachments": [],
@@ -1339,24 +1315,24 @@
       "edits": []
     },
     {
-      "id": "msg-hist-extra-024",
+      "id": "msg-hist-extra-021",
       "account_id": "messages-hector",
-      "created_at": "2025-12-24T14:10:00-07:00",
-      "updated_at": "2025-12-24T14:10:00-07:00",
+      "created_at": "2025-12-21T14:10:00-07:00",
+      "updated_at": "2025-12-21T14:10:00-07:00",
       "history": [
         {
-          "at": "2025-12-24T14:10:00-07:00",
+          "at": "2025-12-21T14:10:00-07:00",
           "action": "seeded"
         }
       ],
-      "conversation_id": "conv-dante",
-      "author_person_id": "person-dante",
-      "text": "Quick station check-in (2025-12-24): evening booth levels and turntable needles look clean.",
-      "sent_at": "2025-12-24T14:10:00-07:00",
-      "received_at": "2025-12-24T14:10:00-07:00",
+      "conversation_id": "conv-ray",
+      "author_person_id": "person-ray",
+      "text": "Quick station check-in (2025-12-21): evening booth levels and turntable needles look clean.",
+      "sent_at": "2025-12-21T14:10:00-07:00",
+      "received_at": "2025-12-21T14:10:00-07:00",
       "read_by": [
         "person-hector",
-        "person-dante"
+        "person-ray"
       ],
       "retracted": false,
       "attachments": [],
@@ -1483,7 +1459,7 @@
       "edits": []
     },
     {
-      "id": "msg-hist-extra-027",
+      "id": "msg-hist-extra-024",
       "account_id": "messages-hector",
       "created_at": "2026-02-04T14:10:00-07:00",
       "updated_at": "2026-02-04T14:10:00-07:00",
@@ -1493,14 +1469,14 @@
           "action": "seeded"
         }
       ],
-      "conversation_id": "conv-ray",
-      "author_person_id": "person-ray",
+      "conversation_id": "conv-dante",
+      "author_person_id": "person-dante",
       "text": "Quick station check-in (2026-02-04): evening booth levels and turntable needles look clean.",
       "sent_at": "2026-02-04T14:10:00-07:00",
       "received_at": "2026-02-04T14:10:00-07:00",
       "read_by": [
         "person-hector",
-        "person-ray"
+        "person-dante"
       ],
       "retracted": false,
       "attachments": [],
@@ -1651,30 +1627,6 @@
       "edits": []
     },
     {
-      "id": "msg-hist-extra-030",
-      "account_id": "messages-hector",
-      "created_at": "2026-03-22T14:10:00-06:00",
-      "updated_at": "2026-03-22T14:10:00-06:00",
-      "history": [
-        {
-          "at": "2026-03-22T14:10:00-06:00",
-          "action": "seeded"
-        }
-      ],
-      "conversation_id": "conv-dante",
-      "author_person_id": "person-dante",
-      "text": "Quick station check-in (2026-03-22): evening booth levels and turntable needles look clean.",
-      "sent_at": "2026-03-22T14:10:00-06:00",
-      "received_at": "2026-03-22T14:10:00-06:00",
-      "read_by": [
-        "person-hector",
-        "person-dante"
-      ],
-      "retracted": false,
-      "attachments": [],
-      "edits": []
-    },
-    {
       "id": "msg-hist-056",
       "account_id": "messages-hector",
       "created_at": "2026-03-25T12:25:00-06:00",
@@ -1693,6 +1645,30 @@
       "read_by": [
         "person-hector",
         "person-carmen"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-extra-027",
+      "account_id": "messages-hector",
+      "created_at": "2026-03-28T14:10:00-06:00",
+      "updated_at": "2026-03-28T14:10:00-06:00",
+      "history": [
+        {
+          "at": "2026-03-28T14:10:00-06:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-ray",
+      "author_person_id": "person-ray",
+      "text": "Quick station check-in (2026-03-28): evening booth levels and turntable needles look clean.",
+      "sent_at": "2026-03-28T14:10:00-06:00",
+      "received_at": "2026-03-28T14:10:00-06:00",
+      "read_by": [
+        "person-hector",
+        "person-ray"
       ],
       "retracted": false,
       "attachments": [],
@@ -1795,30 +1771,6 @@
       "edits": []
     },
     {
-      "id": "msg-hist-extra-033",
-      "account_id": "messages-hector",
-      "created_at": "2026-05-01T14:10:00-06:00",
-      "updated_at": "2026-05-01T14:10:00-06:00",
-      "history": [
-        {
-          "at": "2026-05-01T14:10:00-06:00",
-          "action": "seeded"
-        }
-      ],
-      "conversation_id": "conv-ray",
-      "author_person_id": "person-ray",
-      "text": "Quick station check-in (2026-05-01): evening booth levels and turntable needles look clean.",
-      "sent_at": "2026-05-01T14:10:00-06:00",
-      "received_at": "2026-05-01T14:10:00-06:00",
-      "read_by": [
-        "person-hector",
-        "person-ray"
-      ],
-      "retracted": false,
-      "attachments": [],
-      "edits": []
-    },
-    {
       "id": "msg-hist-061",
       "account_id": "messages-hector",
       "created_at": "2026-05-03T17:00:00-06:00",
@@ -1861,6 +1813,30 @@
       "read_by": [
         "person-hector",
         "person-carmen"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-extra-030",
+      "account_id": "messages-hector",
+      "created_at": "2026-05-14T14:10:00-06:00",
+      "updated_at": "2026-05-14T14:10:00-06:00",
+      "history": [
+        {
+          "at": "2026-05-14T14:10:00-06:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-dante",
+      "author_person_id": "person-dante",
+      "text": "Quick station check-in (2026-05-14): evening booth levels and turntable needles look clean.",
+      "sent_at": "2026-05-14T14:10:00-06:00",
+      "received_at": "2026-05-14T14:10:00-06:00",
+      "read_by": [
+        "person-hector",
+        "person-dante"
       ],
       "retracted": false,
       "attachments": [],
@@ -1963,30 +1939,6 @@
       "edits": []
     },
     {
-      "id": "msg-hist-extra-036",
-      "account_id": "messages-hector",
-      "created_at": "2026-06-17T14:10:00-06:00",
-      "updated_at": "2026-06-17T14:10:00-06:00",
-      "history": [
-        {
-          "at": "2026-06-17T14:10:00-06:00",
-          "action": "seeded"
-        }
-      ],
-      "conversation_id": "conv-dante",
-      "author_person_id": "person-dante",
-      "text": "Quick station check-in (2026-06-17): evening booth levels and turntable needles look clean.",
-      "sent_at": "2026-06-17T14:10:00-06:00",
-      "received_at": "2026-06-17T14:10:00-06:00",
-      "read_by": [
-        "person-hector",
-        "person-dante"
-      ],
-      "retracted": false,
-      "attachments": [],
-      "edits": []
-    },
-    {
       "id": "msg-hist-067",
       "account_id": "messages-hector",
       "created_at": "2026-06-20T14:42:00-06:00",
@@ -2053,6 +2005,30 @@
       "read_by": [
         "person-hector",
         "person-dante"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-extra-033",
+      "account_id": "messages-hector",
+      "created_at": "2026-07-09T14:10:00-06:00",
+      "updated_at": "2026-07-09T14:10:00-06:00",
+      "history": [
+        {
+          "at": "2026-07-09T14:10:00-06:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-ray",
+      "author_person_id": "person-ray",
+      "text": "Quick station check-in (2026-07-09): evening booth levels and turntable needles look clean.",
+      "sent_at": "2026-07-09T14:10:00-06:00",
+      "received_at": "2026-07-09T14:10:00-06:00",
+      "read_by": [
+        "person-hector",
+        "person-ray"
       ],
       "retracted": false,
       "attachments": [],
@@ -2155,30 +2131,6 @@
       "edits": []
     },
     {
-      "id": "msg-hist-extra-039",
-      "account_id": "messages-hector",
-      "created_at": "2026-08-09T14:10:00-06:00",
-      "updated_at": "2026-08-09T14:10:00-06:00",
-      "history": [
-        {
-          "at": "2026-08-09T14:10:00-06:00",
-          "action": "seeded"
-        }
-      ],
-      "conversation_id": "conv-ray",
-      "author_person_id": "person-ray",
-      "text": "Quick station check-in (2026-08-09): evening booth levels and turntable needles look clean.",
-      "sent_at": "2026-08-09T14:10:00-06:00",
-      "received_at": "2026-08-09T14:10:00-06:00",
-      "read_by": [
-        "person-hector",
-        "person-ray"
-      ],
-      "retracted": false,
-      "attachments": [],
-      "edits": []
-    },
-    {
       "id": "msg-hist-074",
       "account_id": "messages-hector",
       "created_at": "2026-08-16T12:31:00-06:00",
@@ -2269,6 +2221,30 @@
       "read_by": [
         "person-hector",
         "person-ray"
+      ],
+      "retracted": false,
+      "attachments": [],
+      "edits": []
+    },
+    {
+      "id": "msg-hist-extra-036",
+      "account_id": "messages-hector",
+      "created_at": "2026-09-14T14:10:00-06:00",
+      "updated_at": "2026-09-14T14:10:00-06:00",
+      "history": [
+        {
+          "at": "2026-09-14T14:10:00-06:00",
+          "action": "seeded"
+        }
+      ],
+      "conversation_id": "conv-dante",
+      "author_person_id": "person-dante",
+      "text": "Quick station check-in (2026-09-14): evening booth levels and turntable needles look clean.",
+      "sent_at": "2026-09-14T14:10:00-06:00",
+      "received_at": "2026-09-14T14:10:00-06:00",
+      "read_by": [
+        "person-hector",
+        "person-dante"
       ],
       "retracted": false,
       "attachments": [],

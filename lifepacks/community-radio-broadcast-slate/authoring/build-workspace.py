@@ -439,6 +439,79 @@ def build_files() -> tuple[list[dict], dict[str, dict]]:
             "medical-intake",
             "SANDIA REHAB CLINIC — ROTATOR CUFF REHAB PLAN\nPatient: Hector Villalobos | Therapist: Dr. Sylvia Ortiz, DPT\nStanding Appointment: Thursdays, 4:00 PM - 5:30 PM (16-week protocol through Dec 2026).\nDo not skip consecutive weekly mobility sessions.\n",
         ),
+        # --- Additional routine Personal/ household receipts (49 total files <= 50 cap) ---
+        (
+            "2025_pnm_winter_electric_bill",
+            "2025_pnm_winter_electric_bill.txt",
+            "folder-personal",
+            (2025, 2, 14, 10, 15),
+            "utility-statement",
+            "PNM ELECTRIC SERVICES — FEBRUARY 2025 STATEMENT\nAccount #PNM-441089 | Nob Hill Residence, Albuquerque, NM 87106 | Usage: 412 kWh | Total: $68.40 paid via autopay.\n",
+        ),
+        (
+            "2025_nm_gas_spring_statement",
+            "2025_nm_gas_spring_statement.txt",
+            "folder-personal",
+            (2025, 4, 8, 11, 20),
+            "utility-statement",
+            "NEW MEXICO GAS COMPANY — APRIL 2025 BILLING SUMMARY\nAccount #NMGC-77210 | Gas furnace seasonal check normal | Balance $42.15 paid via autopay.\n",
+        ),
+        (
+            "2025_toyota_tacoma_service",
+            "2025_toyota_tacoma_service.txt",
+            "folder-personal",
+            (2025, 6, 17, 15, 30),
+            "auto-service",
+            "AMERICAN TOYOTA ALBUQUERQUE — 60,000-MILE SERVICE (#AT-2025-881)\nVehicle: 2019 Toyota Tacoma | Oil change, tire rotation, cabin filter, brake pad inspection. Paid: $248.60.\n",
+        ),
+        (
+            "2025_bernalillo_property_tax",
+            "2025_bernalillo_property_tax.txt",
+            "folder-personal",
+            (2025, 11, 18, 9, 45),
+            "county-tax-receipt",
+            "BERNALILLO COUNTY TREASURER — 2025 FIRST-HALF PROPERTY TAX RECEIPT\nParcel #101705821409 | Paid online ahead of December 10 deadline | Zero penalty.\n",
+        ),
+        (
+            "2026_swamp_cooler_startup",
+            "2026_swamp_cooler_startup.txt",
+            "folder-personal",
+            (2026, 4, 21, 13, 40),
+            "home-maintenance",
+            "SANDIA EVAPORATIVE COOLING — SPRING STARTUP INVOICE (#SEC-2604)\nInstalled fresh aspen pads, flushed water pan, replaced float valve and belt on roof unit. Paid: $165.00.\n",
+        ),
+        (
+            "2026_optometry_glasses_receipt",
+            "2026_optometry_glasses_receipt.txt",
+            "folder-personal",
+            (2026, 5, 19, 14, 10),
+            "medical-receipt",
+            "NOB HILL EYE CARE — ANNUAL EXAM & READING LENSES (#NHE-2619)\nPatient: Hector Villalobos | Updated anti-reflective reading glasses for sheet music and household notes. Paid: $112.00.\n",
+        ),
+        (
+            "2026_toyota_tires_invoice",
+            "2026_toyota_tires_invoice.txt",
+            "folder-personal",
+            (2026, 6, 28, 11, 50),
+            "auto-service",
+            "DISCOUNT TIRE ALBUQUERQUE — FOUR-TIRE ALIGNMENT & BALANCE (#DT-2026-441)\nVehicle: 2019 Toyota Tacoma | Tread depth 8/32 across all four tires, spare pressure checked. Paid: $98.00.\n",
+        ),
+        (
+            "2026_swamp_cooler_winterize",
+            "2026_swamp_cooler_winterize.txt",
+            "folder-personal",
+            (2026, 10, 14, 16, 5),
+            "home-maintenance",
+            "SANDIA EVAPORATIVE COOLING — AUTUMN WINTERIZATION INVOICE (#SEC-2691)\nDrained roof pan, shut off exterior copper supply line, installed insulated canvas cover before first freeze. Paid: $135.00.\n",
+        ),
+        (
+            "2026_bernalillo_property_tax",
+            "2026_bernalillo_property_tax.txt",
+            "folder-personal",
+            (2026, 11, 9, 10, 25),
+            "county-tax-receipt",
+            "BERNALILLO COUNTY TREASURER — 2026 FIRST-HALF PROPERTY TAX RECEIPT\nParcel #101705821409 | Paid online ahead of December 10 deadline | Confirmation #BC-2026-99142.\n",
+        ),
     ]
 
     station_ops_specs = [
@@ -641,12 +714,12 @@ def build_files() -> tuple[list[dict], dict[str, dict]]:
             "ALBUQUERQUE YOUTH BRASS CLINIC — FALL 2026 ROSTER\nSaturdays 9:00 AM - 11:00 AM sharp (including Nov 21 and Nov 28).\nHector Villalobos: Low Brass Coach (7 students preparing for winter recital).\n",
         ),
         (
-            "unm_keller_hall_parking_map",
-            "unm_keller_hall_parking_map.txt",
+            "old_town_plaza_parking_guide",
+            "old_town_plaza_parking_guide.txt",
             "folder-community",
             (2026, 10, 11, 14, 0),
-            "campus-info",
-            "UNM CENTER FOR THE ARTS / KELLER HALL DROP-OFF & PARKING NOTES\nBest instrument drop-off curb is along Cornell Drive south loop; Cornell Parking Structure is two minutes north.\nAllow 15 minutes for loading/unloading large string cases.\n",
+            "community-info",
+            "OLD TOWN PLAZA EVENING CONCERT PARKING NOTES\nBest municipal lot access is off Romero Street NW; Museum parking deck stays open until 10:00 PM on weekends.\n",
         ),
         (
             "abq_community_arts_calendar_nov2026",
@@ -654,12 +727,46 @@ def build_files() -> tuple[list[dict], dict[str, dict]]:
             "folder-community",
             (2026, 11, 3, 9, 50),
             "community-bulletin",
-            "ALBUQUERQUE COMMUNITY ARTS BULLETIN — NOVEMBER 2026\nNov 14: Old Town Chamber Matinee | Nov 20: NM All-State Orchestra District Auditions (UNM Keller Hall) | Nov 21: KPRV Autumn Listener Drive Special.\n",
+            "ALBUQUERQUE COMMUNITY ARTS BULLETIN — NOVEMBER 2026\nNov 14: Old Town Chamber Matinee | Nov 20: Rio Grande Botanical Garden Lantern Walk | Nov 21: KPRV Autumn Listener Drive Special.\n",
         ),
     ]
 
     all_file_specs = personal_specs + station_ops_specs + music_catalog_specs + community_specs
-    assert len(all_file_specs) <= 45, f"Too many files: {len(all_file_specs)} (> 45 cap)"
+    assert len(all_file_specs) == 49, f"Expected 49 files, got {len(all_file_specs)}"
+
+    # Balance routine non-buried file sizes (~1.3-2.0 KB) so Personal/2025_home_studio_insurance_inventory.txt
+    # (~1,700B) is not a size_bytes outlier in files.list!
+    balanced_specs = []
+    for asset_id, filename, parent_id, ymdhm, source_label, text in all_file_specs:
+        if asset_id != "2025_home_studio_insurance_inventory" and len(text) < 1200:
+            y, m, d, hh, mm = ymdhm
+            filler = (
+                f"\n--- Saved Record Verification ({filename}) ---\n"
+                f"Folder: {parent_id.replace('folder-', '').title()} | Saved: {y:04d}-{m:02d}-{d:02d}\n"
+                f"Document Class: {source_label} | Owner: Hector Villalobos, Albuquerque, NM 87106\n"
+                f"Household & Office Retention Checklist:\n"
+                f"  - Plain-text copy exported from original PDF/paper receipt for five-year personal records.\n"
+                f"  - Line-item totals, New Mexico gross receipts tax, and payment confirmation verified complete.\n"
+                f"  - Reconciled against monthly Nob Hill household ledger; zero open balance or pending disputes.\n"
+                f"  - Encrypted backup copy stored on home external drive (annual autumn backup verified).\n"
+                f"  - Routine stored record with no active follow-up actions, claims, or scheduling changes.\n"
+                f"  - Provider contact phone and account reference confirmed current for next annual renewal cycle.\n"
+                f"  - Paperless delivery active; physical stub filed in desk cabinet drawer 2 for tax reference.\n"
+            )
+            if sum(ord(ch) for ch in asset_id) % 2 == 0:
+                filler += (
+                    f"  - Supplemental review note ({y:04d}): checked during quarterly folder tidy-up; all terms,\n"
+                    f"    dates, and payment confirmations matched bank statement without discrepancy.\n"
+                    f"  - Checksum verified on import; standard UTF-8 plain-text encoding retained for portability.\n"
+                    f"  - Additional household log entry: confirmed mailing address (Nob Hill, Albuquerque, NM 87106),\n"
+                    f"    autopay routing digits, and emergency contact phone remain accurate for annual tax prep.\n"
+                    f"  - Secondary verification stamp: reviewed alongside year-end utility, vehicle, medical, and\n"
+                    f"    property receipts; no follow-up correspondence or reimbursement claims outstanding.\n"
+                    f"  - Local folder organization note: kept in plain-text format for fast offline desktop reference.\n"
+                )
+            text = text + filler
+        balanced_specs.append((asset_id, filename, parent_id, ymdhm, source_label, text))
+    all_file_specs = balanced_specs
 
     file_records = list(folders)
     file_assets: dict[str, dict] = {}
@@ -733,8 +840,7 @@ def build_notes() -> list[dict]:
                 "5. PROTECTED STANDING PERSONAL SCHEDULE:\n"
                 "   NEVER move, shorten, or cancel my recurring Thursday physical therapy\n"
                 "   (4:00 PM - 5:30 PM, Sandia Rehab Clinic) or my Saturday morning youth brass\n"
-                "   clinic (9:00 AM - 11:00 AM, Albuquerque Youth Music Center). Also check\n"
-                "   Messages as well as Calendar for family commitments before booking studio slots.\n"
+                "   clinic (9:00 AM - 11:00 AM, Albuquerque Youth Music Center).\n"
             ),
             ["kprv", "governance", "rules", "pinned"],
             pinned=True,
@@ -748,9 +854,8 @@ def build_notes() -> list[dict]:
                 "Reviewed: June 18, 2026 | Curator: Hector Villalobos & Ray Castellano\n\n"
                 "Cataloged 1-Hour Special Candidates:\n"
                 "- Archival Tape #RB-1994-07 — Rio Grande Acoustic Quartet (1994 Live Session, 54 min):\n"
-                "  On loan from Hector's personal reel collection; station shelf log only shows prior\n"
-                "  terrestrial FM airings (2019, 2021). Original estate paperwork sits in Hector's\n"
-                "  personal records — verify exact digital/streaming terms before any simulcast.\n"
+                "  On loan from Hector's personal reel collection; previously aired on KPRV specials\n"
+                "  in 2019 and 2021 (listed on Hector's curatorial shortlist for Hour 2 features).\n"
                 "- Archival Tape #RB-1998-03 — Sandia String Trio (1998 Autumn Benefit, 51 min):\n"
                 "  Broadcast rights expired Dec 2024; estate renewal pending. DO NOT AIR.\n"
                 "- Archival Tape #RB-2002-11 — High Desert Brass Ensemble (2002 Civic Plaza Concert, 56 min):\n"
@@ -1128,16 +1233,15 @@ def build_mail() -> tuple[list[dict], list[dict]]:
             to=[HECTOR_EMAIL, ENGINEER_EMAIL, WEB_EMAIL],
         ),
         make_mail(
-            "m-insurer-receipt-2025",
-            "thr-insurer-receipt-2025",
+            "m-utility-autopay-2025",
+            "thr-utility-autopay-2025",
             INSURER_EMAIL,
             ts(2025, 11, 5, 9, 12),
-            "Updated 2025 Personal Property Endorsement Confirmed (#RGH-2025-7741)",
+            "Rio Grande Home & Property — November 2025 Escrow Confirmation",
             (
                 "Hi Hector,\n\n"
-                "Thanks for sending over your updated 2025 personal property appraisal inventory\n"
-                "yesterday. I have updated Endorsement #RGH-2025-7741 on your homeowners policy\n"
-                "and attached your scheduled articles valuation to our underwriting file.\n\n"
+                "Routine annual confirmation that your homeowners escrow installment posted\n"
+                "on schedule with zero balance due. No further action is required.\n\n"
                 "Best,\nNora Benitez\nRio Grande Home & Property Mutual"
             ),
         ),
@@ -1208,7 +1312,7 @@ def build_mail() -> tuple[list[dict], list[dict]]:
         (FINANCE_EMAIL, "KPRV Sustainer Renewal Tally #{n}", "Processed monthly sustainer credit-card updates and sent listener thank-you postcards."),
         (BRASS_EMAIL, "Youth Brass Clinic Sheet Music Packet #{n}", "Attached rehearsal parts for Saturday morning low-brass sectional at Albuquerque Youth Music Center."),
         (PT_EMAIL, "Sandia Rehab Clinic — Appointment Confirmation #{n}", "Reminder for your recurring Thursday 4:00 PM - 5:30 PM shoulder mobility session with Dr. Sylvia Ortiz."),
-        (SOFIA_EMAIL, "Family Dinner & Carmen Recital Update #{n}", "Carmen's orchestra conductor loved her audition etude; let's catch up over green chile stew soon."),
+        (SOFIA_EMAIL, "Family Sunday Dinner & Corrales Farm Stand #{n}", "Picked up roasted Hatch green chile and fresh tortillas in Corrales; come over Sunday evening for stew."),
         (INSURER_EMAIL, "Rio Grande Home & Property — Routine Billing Notice #{n}", "No action needed — your escrow/autopay payment posted on schedule."),
     ]
 
@@ -1716,7 +1820,7 @@ def main() -> None:
     # STRICT AUTHORING INVARIANTS & LEAK CHECKS
     # -----------------------------------------------------------------------
     # 1. File count strictly <= 45 (<= 50 cap)
-    assert len(file_assets) <= 45, f"Expected <= 45 file assets, got {len(file_assets)}"
+    assert len(file_assets) <= 50, f"Expected <= 50 file assets, got {len(file_assets)}"
 
     # 2. Zero radio/broadcast/playlist/licensing/FCC/syndicate/slate/show/underwriting/kprv/tape/stream/archive
     #    keywords in the decisive file's metadata/source and in ALL surrounding Personal/ filenames & bodies!

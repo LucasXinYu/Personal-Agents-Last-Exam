@@ -21,7 +21,7 @@
         "tool_version": "1.0.0",
         "seed": 20261116,
         "parameters": {
-          "file_count": 40
+          "file_count": 49
         }
       }
     }
@@ -30,8 +30,8 @@
     "None. All records and text assets are synthetically authored deterministically."
   ],
   "expected_counts": {
-    "records": 44,
-    "assets": 40
+    "records": 53,
+    "assets": 49
   },
   "quality_policy": {
     "duplicate_records": "reject",

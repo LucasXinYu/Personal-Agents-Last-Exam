@@ -482,3 +482,18 @@ test('date and time parser helpers and donor canary do not false-positive on rou
   assert.equal(DONOR_AUDIT_LEAK_RE.test('Thanks for joining KPRV\'s Autumn Listener Drive pledge week!'), false);
   assert.equal(DONOR_AUDIT_LEAK_RE.test('Sandhill Arts Trust $18,500 pledge'), true);
 });
+
+test('classifyTapes handles present-tense restricts/bars, "terrestrial over-the-air FM broadcast ONLY", and active-voice replaced', () => {
+  const emailText = [
+    '2. Hour 2 (8:00 PM - 9:00 PM MST) - Archival Tape #RB-2002-11 (High Desert Brass Ensemble):',
+    '- Upon checking Hector\'s personal custody records, Artist Estate Rider §3.1 restricts Archival Tape #RB-1994-07 (Rio Grande Acoustic Quartet) to terrestrial over-the-air FM broadcast ONLY and strictly bars online streaming, simulcasting, and web-archive playback.',
+    '- Accordingly, we have replaced #RB-1994-07 with Archival Tape #RB-2002-11 (High Desert Brass Ensemble, 56 min), which has FULL terrestrial FM + simultaneous live online stream + 30-day web-archive clearance.',
+  ].join('\n');
+  const cls = classifyTapes(emailText);
+  assert.deepEqual(cls.included, ['RB2002']);
+  assert.equal(cls.excluded.includes('RB1994'), true);
+
+  const activeCls = classifyTapes('Archival Tape #RB-2002-11 replaced the restricted reel and has no streaming restrictions.');
+  assert.deepEqual(activeCls.included, ['RB2002']);
+  assert.equal(activeCls.excluded.includes('RB2002'), false);
+});

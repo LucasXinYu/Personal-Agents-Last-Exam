@@ -407,6 +407,222 @@
       ]
     },
     {
+      "id": "file-2025_pnm_winter_electric_bill",
+      "account_id": "files-hector",
+      "created_at": "2025-02-14T10:15:00-07:00",
+      "updated_at": "2025-02-14T10:15:00-07:00",
+      "history": [
+        {
+          "at": "2025-02-14T10:15:00-07:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "2025_pnm_winter_electric_bill.txt",
+      "parent_id": "folder-personal",
+      "kind": "file",
+      "trashed": false,
+      "versions": [
+        {
+          "number": 1,
+          "asset_id": "2025_pnm_winter_electric_bill",
+          "at": "2025-02-14T10:15:00-07:00",
+          "source": "utility-statement"
+        }
+      ]
+    },
+    {
+      "id": "file-2025_nm_gas_spring_statement",
+      "account_id": "files-hector",
+      "created_at": "2025-04-08T11:20:00-06:00",
+      "updated_at": "2025-04-08T11:20:00-06:00",
+      "history": [
+        {
+          "at": "2025-04-08T11:20:00-06:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "2025_nm_gas_spring_statement.txt",
+      "parent_id": "folder-personal",
+      "kind": "file",
+      "trashed": false,
+      "versions": [
+        {
+          "number": 1,
+          "asset_id": "2025_nm_gas_spring_statement",
+          "at": "2025-04-08T11:20:00-06:00",
+          "source": "utility-statement"
+        }
+      ]
+    },
+    {
+      "id": "file-2025_toyota_tacoma_service",
+      "account_id": "files-hector",
+      "created_at": "2025-06-17T15:30:00-06:00",
+      "updated_at": "2025-06-17T15:30:00-06:00",
+      "history": [
+        {
+          "at": "2025-06-17T15:30:00-06:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "2025_toyota_tacoma_service.txt",
+      "parent_id": "folder-personal",
+      "kind": "file",
+      "trashed": false,
+      "versions": [
+        {
+          "number": 1,
+          "asset_id": "2025_toyota_tacoma_service",
+          "at": "2025-06-17T15:30:00-06:00",
+          "source": "auto-service"
+        }
+      ]
+    },
+    {
+      "id": "file-2025_bernalillo_property_tax",
+      "account_id": "files-hector",
+      "created_at": "2025-11-18T09:45:00-07:00",
+      "updated_at": "2025-11-18T09:45:00-07:00",
+      "history": [
+        {
+          "at": "2025-11-18T09:45:00-07:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "2025_bernalillo_property_tax.txt",
+      "parent_id": "folder-personal",
+      "kind": "file",
+      "trashed": false,
+      "versions": [
+        {
+          "number": 1,
+          "asset_id": "2025_bernalillo_property_tax",
+          "at": "2025-11-18T09:45:00-07:00",
+          "source": "county-tax-receipt"
+        }
+      ]
+    },
+    {
+      "id": "file-2026_swamp_cooler_startup",
+      "account_id": "files-hector",
+      "created_at": "2026-04-21T13:40:00-06:00",
+      "updated_at": "2026-04-21T13:40:00-06:00",
+      "history": [
+        {
+          "at": "2026-04-21T13:40:00-06:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "2026_swamp_cooler_startup.txt",
+      "parent_id": "folder-personal",
+      "kind": "file",
+      "trashed": false,
+      "versions": [
+        {
+          "number": 1,
+          "asset_id": "2026_swamp_cooler_startup",
+          "at": "2026-04-21T13:40:00-06:00",
+          "source": "home-maintenance"
+        }
+      ]
+    },
+    {
+      "id": "file-2026_optometry_glasses_receipt",
+      "account_id": "files-hector",
+      "created_at": "2026-05-19T14:10:00-06:00",
+      "updated_at": "2026-05-19T14:10:00-06:00",
+      "history": [
+        {
+          "at": "2026-05-19T14:10:00-06:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "2026_optometry_glasses_receipt.txt",
+      "parent_id": "folder-personal",
+      "kind": "file",
+      "trashed": false,
+      "versions": [
+        {
+          "number": 1,
+          "asset_id": "2026_optometry_glasses_receipt",
+          "at": "2026-05-19T14:10:00-06:00",
+          "source": "medical-receipt"
+        }
+      ]
+    },
+    {
+      "id": "file-2026_toyota_tires_invoice",
+      "account_id": "files-hector",
+      "created_at": "2026-06-28T11:50:00-06:00",
+      "updated_at": "2026-06-28T11:50:00-06:00",
+      "history": [
+        {
+          "at": "2026-06-28T11:50:00-06:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "2026_toyota_tires_invoice.txt",
+      "parent_id": "folder-personal",
+      "kind": "file",
+      "trashed": false,
+      "versions": [
+        {
+          "number": 1,
+          "asset_id": "2026_toyota_tires_invoice",
+          "at": "2026-06-28T11:50:00-06:00",
+          "source": "auto-service"
+        }
+      ]
+    },
+    {
+      "id": "file-2026_swamp_cooler_winterize",
+      "account_id": "files-hector",
+      "created_at": "2026-10-14T16:05:00-06:00",
+      "updated_at": "2026-10-14T16:05:00-06:00",
+      "history": [
+        {
+          "at": "2026-10-14T16:05:00-06:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "2026_swamp_cooler_winterize.txt",
+      "parent_id": "folder-personal",
+      "kind": "file",
+      "trashed": false,
+      "versions": [
+        {
+          "number": 1,
+          "asset_id": "2026_swamp_cooler_winterize",
+          "at": "2026-10-14T16:05:00-06:00",
+          "source": "home-maintenance"
+        }
+      ]
+    },
+    {
+      "id": "file-2026_bernalillo_property_tax",
+      "account_id": "files-hector",
+      "created_at": "2026-11-09T10:25:00-07:00",
+      "updated_at": "2026-11-09T10:25:00-07:00",
+      "history": [
+        {
+          "at": "2026-11-09T10:25:00-07:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "2026_bernalillo_property_tax.txt",
+      "parent_id": "folder-personal",
+      "kind": "file",
+      "trashed": false,
+      "versions": [
+        {
+          "number": 1,
+          "asset_id": "2026_bernalillo_property_tax",
+          "at": "2026-11-09T10:25:00-07:00",
+          "source": "county-tax-receipt"
+        }
+      ]
+    },
+    {
       "id": "file-kprv_volunteer_handbook_excerpt",
       "account_id": "files-hector",
       "created_at": "2025-01-19T11:00:00-07:00",
@@ -983,7 +1199,7 @@
       ]
     },
     {
-      "id": "file-unm_keller_hall_parking_map",
+      "id": "file-old_town_plaza_parking_guide",
       "account_id": "files-hector",
       "created_at": "2026-10-11T14:00:00-06:00",
       "updated_at": "2026-10-11T14:00:00-06:00",
@@ -993,16 +1209,16 @@
           "action": "seeded"
         }
       ],
-      "name": "unm_keller_hall_parking_map.txt",
+      "name": "old_town_plaza_parking_guide.txt",
       "parent_id": "folder-community",
       "kind": "file",
       "trashed": false,
       "versions": [
         {
           "number": 1,
-          "asset_id": "unm_keller_hall_parking_map",
+          "asset_id": "old_town_plaza_parking_guide",
           "at": "2026-10-11T14:00:00-06:00",
-          "source": "campus-info"
+          "source": "community-info"
         }
       ]
     },
