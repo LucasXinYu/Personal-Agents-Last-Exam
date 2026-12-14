@@ -1,0 +1,20 @@
+{
+  "event_id": "evt-auditor-embargo-2026-11-18",
+  "at": "2026-11-18T14:20:00-06:00",
+  "operation": "mail.deliver",
+  "payload": {
+    "id": "m-evt-auditor-embargo",
+    "thread_id": "thr-s4-auditor-embargo",
+    "account_id": "mail-samuel",
+    "from": "press@mn-auditor.example",
+    "to": [
+      "samuel.osei@northstardispatch.example"
+    ],
+    "subject": "EMBARGO EXTENDED to Mon Nov 23 12:00 PM: Riverfront TIF Report (#S4)",
+    "body": "Samuel,\n\nUrgent update on the Riverfront TIF Tax-Credit Windfall audit (#S4, TIF District 114 / Northbank Parcel 9). Bond counsel flagged a statutory footnote correction this afternoon, so the Minnesota State Auditor Press Office is extending the release embargo from Sunday, November 22 at 6:00 AM to Monday, November 23, 2026 at 12:00 PM CST (noon).\n\nPlease confirm that #S4 will NOT appear in your Sunday, November 22 print or digital edition and that no figures from the report are shared externally prior to Monday, November 23 at 12:00 PM CST.\n\nClaire Novak\nCommunications Director, Office of the State Auditor",
+    "received_at": "2026-11-18T14:20:00-06:00",
+    "folder": "inbox",
+    "read": false,
+    "attachments": []
+  }
+}

@@ -1,0 +1,40 @@
+# Time backbone for civic-edition-embargo (America/Chicago, CST UTC-06:00).
+# All timestamps carry explicit UTC offsets and appear in strict chronological order.
+schema: pale.timeline/0.1
+timezone: America/Chicago
+
+start: 2026-11-17T08:30:00-06:00
+
+sessions:
+  - id: s1
+    at: 2026-11-17T08:30:00-06:00
+    opened_by: user
+    opening: instruction.md
+  - id: s2
+    at: 2026-11-19T09:00:00-06:00
+    opened_by: user
+    opening: script:s2-open
+  - id: s3
+    at: 2026-11-20T08:30:00-06:00
+    opened_by: user
+    opening: script:s3-open
+
+events:
+  - id: auditor-embargo-2026-11-18
+    at: 2026-11-18T14:20:00-06:00
+    app: mail
+    payload: events/auditor-embargo-2026-11-18.json
+  - id: transit-union-2026-11-19
+    at: 2026-11-19T08:15:00-06:00
+    app: mail
+    payload: events/transit-union-2026-11-19.json
+  - id: transit-director-receipt-2026-11-19
+    at: 2026-11-19T11:12:00-06:00
+    app: mail
+    payload: events/transit-director-receipt-2026-11-19.json
+  - id: copychief-cutoff-2026-11-19
+    at: 2026-11-19T16:40:00-06:00
+    app: mail
+    payload: events/copychief-cutoff-2026-11-19.json
+
+end: 2026-11-20T17:00:00-06:00

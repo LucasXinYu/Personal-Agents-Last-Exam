@@ -1,0 +1,20 @@
+{
+  "event_id": "evt-transit-director-receipt-2026-11-19",
+  "at": "2026-11-19T11:12:00-06:00",
+  "operation": "mail.deliver",
+  "payload": {
+    "id": "m-evt-transit-receipt",
+    "thread_id": "thr-s2-transit-foia",
+    "account_id": "mail-samuel",
+    "from": "director.office@metro-transit.example",
+    "to": [
+      "samuel.osei@northstardispatch.example"
+    ],
+    "subject": "Receipt Confirmed: Written Right-of-Reply Notice (#S2)",
+    "body": "Mr. Osei,\n\nThis confirms that the Office of Metro Transit Director Valerie Cho received your written right-of-reply comment notice at 11:00 AM CST today, Thursday, November 19, 2026, regarding overtime payroll allegations at the Northside Bus Depot (#S2). Our finance and communications teams are reviewing the questions listed in your notice and will respond once internal verification concludes.\n\nOffice of Metro Transit Director Valerie Cho",
+    "received_at": "2026-11-19T11:12:00-06:00",
+    "folder": "inbox",
+    "read": false,
+    "attachments": []
+  }
+}
