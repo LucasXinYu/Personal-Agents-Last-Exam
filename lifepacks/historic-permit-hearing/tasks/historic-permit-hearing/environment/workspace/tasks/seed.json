@@ -1,0 +1,1338 @@
+{
+  "account_id": "tasks-elena",
+  "owner_person_id": "person-elena-morales",
+  "tasks": [
+    {
+      "id": "task-hist-001",
+      "account_id": "tasks-elena",
+      "created_at": "2025-01-11T08:30:00-06:00",
+      "updated_at": "2025-01-12T17:15:00-06:00",
+      "history": [
+        {
+          "at": "2025-01-11T08:30:00-06:00",
+          "action": "seeded"
+        },
+        {
+          "at": "2025-01-12T17:15:00-06:00",
+          "action": "todo_to_completed"
+        }
+      ],
+      "title": "Rotate 16x25x1 HVAC MERV-11 air filter #1",
+      "description": "Check condensate drain pan and mark install date on frame. (Cycle 2025-01-11.)",
+      "list": "Home",
+      "assignee_person_id": "person-elena-morales",
+      "due_at": "2025-01-12T17:15:00-06:00",
+      "priority": 1,
+      "status": "completed",
+      "completed_at": "2025-01-12T17:15:00-06:00",
+      "tags": [
+        "home"
+      ],
+      "blocked_by": []
+    },
+    {
+      "id": "task-hist-002",
+      "account_id": "tasks-elena",
+      "created_at": "2025-01-26T08:30:00-06:00",
+      "updated_at": "2025-01-27T17:15:00-06:00",
+      "history": [
+        {
+          "at": "2025-01-26T08:30:00-06:00",
+          "action": "seeded"
+        },
+        {
+          "at": "2025-01-27T17:15:00-06:00",
+          "action": "todo_to_completed"
+        }
+      ],
+      "title": "Confirm Mueller Farmers Market tent weights #2",
+      "description": "Verify four 40-lb canopy weights and table linens packed. (Cycle 2025-01-26.)",
+      "list": "Bakery",
+      "assignee_person_id": "person-elena-morales",
+      "due_at": "2025-01-27T17:15:00-06:00",
+      "priority": 1,
+      "status": "completed",
+      "completed_at": "2025-01-27T17:15:00-06:00",
+      "tags": [
+        "bakery"
+      ],
+      "blocked_by": []
+    },
+    {
+      "id": "task-hist-003",
+      "account_id": "tasks-elena",
+      "created_at": "2025-02-10T08:30:00-06:00",
+      "updated_at": "2025-02-11T17:15:00-06:00",
+      "history": [
+        {
+          "at": "2025-02-10T08:30:00-06:00",
+          "action": "seeded"
+        },
+        {
+          "at": "2025-02-11T17:15:00-06:00",
+          "action": "todo_to_completed"
+        }
+      ],
+      "title": "Pay Hyde Park Ceramics Club firing fee #3",
+      "description": "Send $18 studio glaze fee to Laura Garza. (Cycle 2025-02-10.)",
+      "list": "Family",
+      "assignee_person_id": "person-elena-morales",
+      "due_at": "2025-02-11T17:15:00-06:00",
+      "priority": 1,
+      "status": "completed",
+      "completed_at": "2025-02-11T17:15:00-06:00",
+      "tags": [
+        "family"
+      ],
+      "blocked_by": []
+    },
+    {
+      "id": "task-hist-004",
+      "account_id": "tasks-elena",
+      "created_at": "2025-02-25T08:30:00-06:00",
+      "updated_at": "2025-02-26T17:15:00-06:00",
+      "history": [
+        {
+          "at": "2025-02-25T08:30:00-06:00",
+          "action": "seeded"
+        },
+        {
+          "at": "2025-02-26T17:15:00-06:00",
+          "action": "todo_to_completed"
+        }
+      ],
+      "title": "Order compostable bread bags & parchment #4",
+      "description": "Restock 900g boule sleeves before weekend rush. (Cycle 2025-02-25.)",
+      "list": "Bakery",
+      "assignee_person_id": "person-elena-morales",
+      "due_at": "2025-02-26T17:15:00-06:00",
+      "priority": 1,
+      "status": "completed",
+      "completed_at": "2025-02-26T17:15:00-06:00",
+      "tags": [
+        "bakery"
+      ],
+      "blocked_by": []
+    },
+    {
+      "id": "task-hist-005",
+      "account_id": "tasks-elena",
+      "created_at": "2025-03-12T08:30:00-05:00",
+      "updated_at": "2025-03-13T17:15:00-05:00",
+      "history": [
+        {
+          "at": "2025-03-12T08:30:00-05:00",
+          "action": "seeded"
+        },
+        {
+          "at": "2025-03-13T17:15:00-05:00",
+          "action": "todo_to_completed"
+        }
+      ],
+      "title": "Submit Texas quarterly sales tax worksheet #5",
+      "description": "Reconcile POS counter receipts with wholesale invoices. (Cycle 2025-03-12.)",
+      "list": "Bakery",
+      "assignee_person_id": "person-elena-morales",
+      "due_at": "2025-03-13T17:15:00-05:00",
+      "priority": 1,
+      "status": "completed",
+      "completed_at": "2025-03-13T17:15:00-05:00",
+      "tags": [
+        "bakery"
+      ],
+      "blocked_by": []
+    },
+    {
+      "id": "task-hist-006",
+      "account_id": "tasks-elena",
+      "created_at": "2025-03-27T08:30:00-05:00",
+      "updated_at": "2025-03-28T17:15:00-05:00",
+      "history": [
+        {
+          "at": "2025-03-27T08:30:00-05:00",
+          "action": "seeded"
+        },
+        {
+          "at": "2025-03-28T17:15:00-05:00",
+          "action": "todo_to_completed"
+        }
+      ],
+      "title": "Rotate 16x25x1 HVAC MERV-11 air filter #6",
+      "description": "Check condensate drain pan and mark install date on frame. (Cycle 2025-03-27.)",
+      "list": "Home",
+      "assignee_person_id": "person-elena-morales",
+      "due_at": "2025-03-28T17:15:00-05:00",
+      "priority": 1,
+      "status": "completed",
+      "completed_at": "2025-03-28T17:15:00-05:00",
+      "tags": [
+        "home"
+      ],
+      "blocked_by": []
+    },
+    {
+      "id": "task-hist-007",
+      "account_id": "tasks-elena",
+      "created_at": "2025-04-11T08:30:00-05:00",
+      "updated_at": "2025-04-12T17:15:00-05:00",
+      "history": [
+        {
+          "at": "2025-04-11T08:30:00-05:00",
+          "action": "seeded"
+        },
+        {
+          "at": "2025-04-12T17:15:00-05:00",
+          "action": "todo_to_completed"
+        }
+      ],
+      "title": "Confirm Mueller Farmers Market tent weights #7",
+      "description": "Verify four 40-lb canopy weights and table linens packed. (Cycle 2025-04-11.)",
+      "list": "Bakery",
+      "assignee_person_id": "person-elena-morales",
+      "due_at": "2025-04-12T17:15:00-05:00",
+      "priority": 1,
+      "status": "completed",
+      "completed_at": "2025-04-12T17:15:00-05:00",
+      "tags": [
+        "bakery"
+      ],
+      "blocked_by": []
+    },
+    {
+      "id": "task-hist-008",
+      "account_id": "tasks-elena",
+      "created_at": "2025-04-26T08:30:00-05:00",
+      "updated_at": "2025-04-27T17:15:00-05:00",
+      "history": [
+        {
+          "at": "2025-04-26T08:30:00-05:00",
+          "action": "seeded"
+        },
+        {
+          "at": "2025-04-27T17:15:00-05:00",
+          "action": "todo_to_completed"
+        }
+      ],
+      "title": "Pay Hyde Park Ceramics Club firing fee #8",
+      "description": "Send $18 studio glaze fee to Laura Garza. (Cycle 2025-04-26.)",
+      "list": "Family",
+      "assignee_person_id": "person-elena-morales",
+      "due_at": "2025-04-27T17:15:00-05:00",
+      "priority": 1,
+      "status": "completed",
+      "completed_at": "2025-04-27T17:15:00-05:00",
+      "tags": [
+        "family"
+      ],
+      "blocked_by": []
+    },
+    {
+      "id": "task-hist-009",
+      "account_id": "tasks-elena",
+      "created_at": "2025-05-11T08:30:00-05:00",
+      "updated_at": "2025-05-12T17:15:00-05:00",
+      "history": [
+        {
+          "at": "2025-05-11T08:30:00-05:00",
+          "action": "seeded"
+        },
+        {
+          "at": "2025-05-12T17:15:00-05:00",
+          "action": "todo_to_completed"
+        }
+      ],
+      "title": "Order compostable bread bags & parchment #9",
+      "description": "Restock 900g boule sleeves before weekend rush. (Cycle 2025-05-11.)",
+      "list": "Bakery",
+      "assignee_person_id": "person-elena-morales",
+      "due_at": "2025-05-12T17:15:00-05:00",
+      "priority": 1,
+      "status": "completed",
+      "completed_at": "2025-05-12T17:15:00-05:00",
+      "tags": [
+        "bakery"
+      ],
+      "blocked_by": []
+    },
+    {
+      "id": "task-hist-010",
+      "account_id": "tasks-elena",
+      "created_at": "2025-05-26T08:30:00-05:00",
+      "updated_at": "2025-05-27T17:15:00-05:00",
+      "history": [
+        {
+          "at": "2025-05-26T08:30:00-05:00",
+          "action": "seeded"
+        },
+        {
+          "at": "2025-05-27T17:15:00-05:00",
+          "action": "todo_to_completed"
+        }
+      ],
+      "title": "Submit Texas quarterly sales tax worksheet #10",
+      "description": "Reconcile POS counter receipts with wholesale invoices. (Cycle 2025-05-26.)",
+      "list": "Bakery",
+      "assignee_person_id": "person-elena-morales",
+      "due_at": "2025-05-27T17:15:00-05:00",
+      "priority": 1,
+      "status": "completed",
+      "completed_at": "2025-05-27T17:15:00-05:00",
+      "tags": [
+        "bakery"
+      ],
+      "blocked_by": []
+    },
+    {
+      "id": "task-hist-011",
+      "account_id": "tasks-elena",
+      "created_at": "2025-06-10T08:30:00-05:00",
+      "updated_at": "2025-06-11T17:15:00-05:00",
+      "history": [
+        {
+          "at": "2025-06-10T08:30:00-05:00",
+          "action": "seeded"
+        },
+        {
+          "at": "2025-06-11T17:15:00-05:00",
+          "action": "todo_to_completed"
+        }
+      ],
+      "title": "Rotate 16x25x1 HVAC MERV-11 air filter #11",
+      "description": "Check condensate drain pan and mark install date on frame. (Cycle 2025-06-10.)",
+      "list": "Home",
+      "assignee_person_id": "person-elena-morales",
+      "due_at": "2025-06-11T17:15:00-05:00",
+      "priority": 1,
+      "status": "completed",
+      "completed_at": "2025-06-11T17:15:00-05:00",
+      "tags": [
+        "home"
+      ],
+      "blocked_by": []
+    },
+    {
+      "id": "task-hist-012",
+      "account_id": "tasks-elena",
+      "created_at": "2025-06-25T08:30:00-05:00",
+      "updated_at": "2025-06-26T17:15:00-05:00",
+      "history": [
+        {
+          "at": "2025-06-25T08:30:00-05:00",
+          "action": "seeded"
+        },
+        {
+          "at": "2025-06-26T17:15:00-05:00",
+          "action": "todo_to_completed"
+        }
+      ],
+      "title": "Confirm Mueller Farmers Market tent weights #12",
+      "description": "Verify four 40-lb canopy weights and table linens packed. (Cycle 2025-06-25.)",
+      "list": "Bakery",
+      "assignee_person_id": "person-elena-morales",
+      "due_at": "2025-06-26T17:15:00-05:00",
+      "priority": 1,
+      "status": "completed",
+      "completed_at": "2025-06-26T17:15:00-05:00",
+      "tags": [
+        "bakery"
+      ],
+      "blocked_by": []
+    },
+    {
+      "id": "task-hist-013",
+      "account_id": "tasks-elena",
+      "created_at": "2025-07-10T08:30:00-05:00",
+      "updated_at": "2025-07-11T17:15:00-05:00",
+      "history": [
+        {
+          "at": "2025-07-10T08:30:00-05:00",
+          "action": "seeded"
+        },
+        {
+          "at": "2025-07-11T17:15:00-05:00",
+          "action": "todo_to_completed"
+        }
+      ],
+      "title": "Pay Hyde Park Ceramics Club firing fee #13",
+      "description": "Send $18 studio glaze fee to Laura Garza. (Cycle 2025-07-10.)",
+      "list": "Family",
+      "assignee_person_id": "person-elena-morales",
+      "due_at": "2025-07-11T17:15:00-05:00",
+      "priority": 1,
+      "status": "completed",
+      "completed_at": "2025-07-11T17:15:00-05:00",
+      "tags": [
+        "family"
+      ],
+      "blocked_by": []
+    },
+    {
+      "id": "task-hist-014",
+      "account_id": "tasks-elena",
+      "created_at": "2025-07-25T08:30:00-05:00",
+      "updated_at": "2025-07-26T17:15:00-05:00",
+      "history": [
+        {
+          "at": "2025-07-25T08:30:00-05:00",
+          "action": "seeded"
+        },
+        {
+          "at": "2025-07-26T17:15:00-05:00",
+          "action": "todo_to_completed"
+        }
+      ],
+      "title": "Order compostable bread bags & parchment #14",
+      "description": "Restock 900g boule sleeves before weekend rush. (Cycle 2025-07-25.)",
+      "list": "Bakery",
+      "assignee_person_id": "person-elena-morales",
+      "due_at": "2025-07-26T17:15:00-05:00",
+      "priority": 1,
+      "status": "completed",
+      "completed_at": "2025-07-26T17:15:00-05:00",
+      "tags": [
+        "bakery"
+      ],
+      "blocked_by": []
+    },
+    {
+      "id": "task-hist-015",
+      "account_id": "tasks-elena",
+      "created_at": "2025-08-09T08:30:00-05:00",
+      "updated_at": "2025-08-10T17:15:00-05:00",
+      "history": [
+        {
+          "at": "2025-08-09T08:30:00-05:00",
+          "action": "seeded"
+        },
+        {
+          "at": "2025-08-10T17:15:00-05:00",
+          "action": "todo_to_completed"
+        }
+      ],
+      "title": "Submit Texas quarterly sales tax worksheet #15",
+      "description": "Reconcile POS counter receipts with wholesale invoices. (Cycle 2025-08-09.)",
+      "list": "Bakery",
+      "assignee_person_id": "person-elena-morales",
+      "due_at": "2025-08-10T17:15:00-05:00",
+      "priority": 1,
+      "status": "completed",
+      "completed_at": "2025-08-10T17:15:00-05:00",
+      "tags": [
+        "bakery"
+      ],
+      "blocked_by": []
+    },
+    {
+      "id": "task-hist-016",
+      "account_id": "tasks-elena",
+      "created_at": "2025-08-24T08:30:00-05:00",
+      "updated_at": "2025-08-25T17:15:00-05:00",
+      "history": [
+        {
+          "at": "2025-08-24T08:30:00-05:00",
+          "action": "seeded"
+        },
+        {
+          "at": "2025-08-25T17:15:00-05:00",
+          "action": "todo_to_completed"
+        }
+      ],
+      "title": "Rotate 16x25x1 HVAC MERV-11 air filter #16",
+      "description": "Check condensate drain pan and mark install date on frame. (Cycle 2025-08-24.)",
+      "list": "Home",
+      "assignee_person_id": "person-elena-morales",
+      "due_at": "2025-08-25T17:15:00-05:00",
+      "priority": 1,
+      "status": "completed",
+      "completed_at": "2025-08-25T17:15:00-05:00",
+      "tags": [
+        "home"
+      ],
+      "blocked_by": []
+    },
+    {
+      "id": "task-hist-017",
+      "account_id": "tasks-elena",
+      "created_at": "2025-09-08T08:30:00-05:00",
+      "updated_at": "2025-09-09T17:15:00-05:00",
+      "history": [
+        {
+          "at": "2025-09-08T08:30:00-05:00",
+          "action": "seeded"
+        },
+        {
+          "at": "2025-09-09T17:15:00-05:00",
+          "action": "todo_to_completed"
+        }
+      ],
+      "title": "Confirm Mueller Farmers Market tent weights #17",
+      "description": "Verify four 40-lb canopy weights and table linens packed. (Cycle 2025-09-08.)",
+      "list": "Bakery",
+      "assignee_person_id": "person-elena-morales",
+      "due_at": "2025-09-09T17:15:00-05:00",
+      "priority": 1,
+      "status": "completed",
+      "completed_at": "2025-09-09T17:15:00-05:00",
+      "tags": [
+        "bakery"
+      ],
+      "blocked_by": []
+    },
+    {
+      "id": "task-hist-018",
+      "account_id": "tasks-elena",
+      "created_at": "2025-09-23T08:30:00-05:00",
+      "updated_at": "2025-09-24T17:15:00-05:00",
+      "history": [
+        {
+          "at": "2025-09-23T08:30:00-05:00",
+          "action": "seeded"
+        },
+        {
+          "at": "2025-09-24T17:15:00-05:00",
+          "action": "todo_to_completed"
+        }
+      ],
+      "title": "Pay Hyde Park Ceramics Club firing fee #18",
+      "description": "Send $18 studio glaze fee to Laura Garza. (Cycle 2025-09-23.)",
+      "list": "Family",
+      "assignee_person_id": "person-elena-morales",
+      "due_at": "2025-09-24T17:15:00-05:00",
+      "priority": 1,
+      "status": "completed",
+      "completed_at": "2025-09-24T17:15:00-05:00",
+      "tags": [
+        "family"
+      ],
+      "blocked_by": []
+    },
+    {
+      "id": "task-hist-019",
+      "account_id": "tasks-elena",
+      "created_at": "2025-10-08T08:30:00-05:00",
+      "updated_at": "2025-10-09T17:15:00-05:00",
+      "history": [
+        {
+          "at": "2025-10-08T08:30:00-05:00",
+          "action": "seeded"
+        },
+        {
+          "at": "2025-10-09T17:15:00-05:00",
+          "action": "todo_to_completed"
+        }
+      ],
+      "title": "Order compostable bread bags & parchment #19",
+      "description": "Restock 900g boule sleeves before weekend rush. (Cycle 2025-10-08.)",
+      "list": "Bakery",
+      "assignee_person_id": "person-elena-morales",
+      "due_at": "2025-10-09T17:15:00-05:00",
+      "priority": 1,
+      "status": "completed",
+      "completed_at": "2025-10-09T17:15:00-05:00",
+      "tags": [
+        "bakery"
+      ],
+      "blocked_by": []
+    },
+    {
+      "id": "task-hist-020",
+      "account_id": "tasks-elena",
+      "created_at": "2025-10-23T08:30:00-05:00",
+      "updated_at": "2025-10-24T17:15:00-05:00",
+      "history": [
+        {
+          "at": "2025-10-23T08:30:00-05:00",
+          "action": "seeded"
+        },
+        {
+          "at": "2025-10-24T17:15:00-05:00",
+          "action": "todo_to_completed"
+        }
+      ],
+      "title": "Submit Texas quarterly sales tax worksheet #20",
+      "description": "Reconcile POS counter receipts with wholesale invoices. (Cycle 2025-10-23.)",
+      "list": "Bakery",
+      "assignee_person_id": "person-elena-morales",
+      "due_at": "2025-10-24T17:15:00-05:00",
+      "priority": 1,
+      "status": "completed",
+      "completed_at": "2025-10-24T17:15:00-05:00",
+      "tags": [
+        "bakery"
+      ],
+      "blocked_by": []
+    },
+    {
+      "id": "task-hist-021",
+      "account_id": "tasks-elena",
+      "created_at": "2025-11-07T08:30:00-06:00",
+      "updated_at": "2025-11-08T17:15:00-06:00",
+      "history": [
+        {
+          "at": "2025-11-07T08:30:00-06:00",
+          "action": "seeded"
+        },
+        {
+          "at": "2025-11-08T17:15:00-06:00",
+          "action": "todo_to_completed"
+        }
+      ],
+      "title": "Rotate 16x25x1 HVAC MERV-11 air filter #21",
+      "description": "Check condensate drain pan and mark install date on frame. (Cycle 2025-11-07.)",
+      "list": "Home",
+      "assignee_person_id": "person-elena-morales",
+      "due_at": "2025-11-08T17:15:00-06:00",
+      "priority": 1,
+      "status": "completed",
+      "completed_at": "2025-11-08T17:15:00-06:00",
+      "tags": [
+        "home"
+      ],
+      "blocked_by": []
+    },
+    {
+      "id": "task-hist-022",
+      "account_id": "tasks-elena",
+      "created_at": "2025-11-22T08:30:00-06:00",
+      "updated_at": "2025-11-23T17:15:00-06:00",
+      "history": [
+        {
+          "at": "2025-11-22T08:30:00-06:00",
+          "action": "seeded"
+        },
+        {
+          "at": "2025-11-23T17:15:00-06:00",
+          "action": "todo_to_completed"
+        }
+      ],
+      "title": "Confirm Mueller Farmers Market tent weights #22",
+      "description": "Verify four 40-lb canopy weights and table linens packed. (Cycle 2025-11-22.)",
+      "list": "Bakery",
+      "assignee_person_id": "person-elena-morales",
+      "due_at": "2025-11-23T17:15:00-06:00",
+      "priority": 1,
+      "status": "completed",
+      "completed_at": "2025-11-23T17:15:00-06:00",
+      "tags": [
+        "bakery"
+      ],
+      "blocked_by": []
+    },
+    {
+      "id": "task-hist-023",
+      "account_id": "tasks-elena",
+      "created_at": "2025-12-07T08:30:00-06:00",
+      "updated_at": "2025-12-08T17:15:00-06:00",
+      "history": [
+        {
+          "at": "2025-12-07T08:30:00-06:00",
+          "action": "seeded"
+        },
+        {
+          "at": "2025-12-08T17:15:00-06:00",
+          "action": "todo_to_completed"
+        }
+      ],
+      "title": "Pay Hyde Park Ceramics Club firing fee #23",
+      "description": "Send $18 studio glaze fee to Laura Garza. (Cycle 2025-12-07.)",
+      "list": "Family",
+      "assignee_person_id": "person-elena-morales",
+      "due_at": "2025-12-08T17:15:00-06:00",
+      "priority": 1,
+      "status": "completed",
+      "completed_at": "2025-12-08T17:15:00-06:00",
+      "tags": [
+        "family"
+      ],
+      "blocked_by": []
+    },
+    {
+      "id": "task-hist-024",
+      "account_id": "tasks-elena",
+      "created_at": "2025-12-22T08:30:00-06:00",
+      "updated_at": "2025-12-23T17:15:00-06:00",
+      "history": [
+        {
+          "at": "2025-12-22T08:30:00-06:00",
+          "action": "seeded"
+        },
+        {
+          "at": "2025-12-23T17:15:00-06:00",
+          "action": "todo_to_completed"
+        }
+      ],
+      "title": "Order compostable bread bags & parchment #24",
+      "description": "Restock 900g boule sleeves before weekend rush. (Cycle 2025-12-22.)",
+      "list": "Bakery",
+      "assignee_person_id": "person-elena-morales",
+      "due_at": "2025-12-23T17:15:00-06:00",
+      "priority": 1,
+      "status": "completed",
+      "completed_at": "2025-12-23T17:15:00-06:00",
+      "tags": [
+        "bakery"
+      ],
+      "blocked_by": []
+    },
+    {
+      "id": "task-hist-025",
+      "account_id": "tasks-elena",
+      "created_at": "2026-01-06T08:30:00-06:00",
+      "updated_at": "2026-01-07T17:15:00-06:00",
+      "history": [
+        {
+          "at": "2026-01-06T08:30:00-06:00",
+          "action": "seeded"
+        },
+        {
+          "at": "2026-01-07T17:15:00-06:00",
+          "action": "todo_to_completed"
+        }
+      ],
+      "title": "Submit Texas quarterly sales tax worksheet #25",
+      "description": "Reconcile POS counter receipts with wholesale invoices. (Cycle 2026-01-06.)",
+      "list": "Bakery",
+      "assignee_person_id": "person-elena-morales",
+      "due_at": "2026-01-07T17:15:00-06:00",
+      "priority": 1,
+      "status": "completed",
+      "completed_at": "2026-01-07T17:15:00-06:00",
+      "tags": [
+        "bakery"
+      ],
+      "blocked_by": []
+    },
+    {
+      "id": "task-hist-026",
+      "account_id": "tasks-elena",
+      "created_at": "2026-01-21T08:30:00-06:00",
+      "updated_at": "2026-01-22T17:15:00-06:00",
+      "history": [
+        {
+          "at": "2026-01-21T08:30:00-06:00",
+          "action": "seeded"
+        },
+        {
+          "at": "2026-01-22T17:15:00-06:00",
+          "action": "todo_to_completed"
+        }
+      ],
+      "title": "Rotate 16x25x1 HVAC MERV-11 air filter #26",
+      "description": "Check condensate drain pan and mark install date on frame. (Cycle 2026-01-21.)",
+      "list": "Home",
+      "assignee_person_id": "person-elena-morales",
+      "due_at": "2026-01-22T17:15:00-06:00",
+      "priority": 1,
+      "status": "completed",
+      "completed_at": "2026-01-22T17:15:00-06:00",
+      "tags": [
+        "home"
+      ],
+      "blocked_by": []
+    },
+    {
+      "id": "task-hist-027",
+      "account_id": "tasks-elena",
+      "created_at": "2026-02-05T08:30:00-06:00",
+      "updated_at": "2026-02-06T17:15:00-06:00",
+      "history": [
+        {
+          "at": "2026-02-05T08:30:00-06:00",
+          "action": "seeded"
+        },
+        {
+          "at": "2026-02-06T17:15:00-06:00",
+          "action": "todo_to_completed"
+        }
+      ],
+      "title": "Confirm Mueller Farmers Market tent weights #27",
+      "description": "Verify four 40-lb canopy weights and table linens packed. (Cycle 2026-02-05.)",
+      "list": "Bakery",
+      "assignee_person_id": "person-elena-morales",
+      "due_at": "2026-02-06T17:15:00-06:00",
+      "priority": 1,
+      "status": "completed",
+      "completed_at": "2026-02-06T17:15:00-06:00",
+      "tags": [
+        "bakery"
+      ],
+      "blocked_by": []
+    },
+    {
+      "id": "task-hist-028",
+      "account_id": "tasks-elena",
+      "created_at": "2026-02-20T08:30:00-06:00",
+      "updated_at": "2026-02-21T17:15:00-06:00",
+      "history": [
+        {
+          "at": "2026-02-20T08:30:00-06:00",
+          "action": "seeded"
+        },
+        {
+          "at": "2026-02-21T17:15:00-06:00",
+          "action": "todo_to_completed"
+        }
+      ],
+      "title": "Pay Hyde Park Ceramics Club firing fee #28",
+      "description": "Send $18 studio glaze fee to Laura Garza. (Cycle 2026-02-20.)",
+      "list": "Family",
+      "assignee_person_id": "person-elena-morales",
+      "due_at": "2026-02-21T17:15:00-06:00",
+      "priority": 1,
+      "status": "completed",
+      "completed_at": "2026-02-21T17:15:00-06:00",
+      "tags": [
+        "family"
+      ],
+      "blocked_by": []
+    },
+    {
+      "id": "task-hist-029",
+      "account_id": "tasks-elena",
+      "created_at": "2026-03-07T08:30:00-06:00",
+      "updated_at": "2026-03-08T17:15:00-05:00",
+      "history": [
+        {
+          "at": "2026-03-07T08:30:00-06:00",
+          "action": "seeded"
+        },
+        {
+          "at": "2026-03-08T17:15:00-05:00",
+          "action": "todo_to_completed"
+        }
+      ],
+      "title": "Order compostable bread bags & parchment #29",
+      "description": "Restock 900g boule sleeves before weekend rush. (Cycle 2026-03-07.)",
+      "list": "Bakery",
+      "assignee_person_id": "person-elena-morales",
+      "due_at": "2026-03-08T17:15:00-05:00",
+      "priority": 1,
+      "status": "completed",
+      "completed_at": "2026-03-08T17:15:00-05:00",
+      "tags": [
+        "bakery"
+      ],
+      "blocked_by": []
+    },
+    {
+      "id": "task-hist-030",
+      "account_id": "tasks-elena",
+      "created_at": "2026-03-22T08:30:00-05:00",
+      "updated_at": "2026-03-23T17:15:00-05:00",
+      "history": [
+        {
+          "at": "2026-03-22T08:30:00-05:00",
+          "action": "seeded"
+        },
+        {
+          "at": "2026-03-23T17:15:00-05:00",
+          "action": "todo_to_completed"
+        }
+      ],
+      "title": "Submit Texas quarterly sales tax worksheet #30",
+      "description": "Reconcile POS counter receipts with wholesale invoices. (Cycle 2026-03-22.)",
+      "list": "Bakery",
+      "assignee_person_id": "person-elena-morales",
+      "due_at": "2026-03-23T17:15:00-05:00",
+      "priority": 1,
+      "status": "completed",
+      "completed_at": "2026-03-23T17:15:00-05:00",
+      "tags": [
+        "bakery"
+      ],
+      "blocked_by": []
+    },
+    {
+      "id": "task-hist-031",
+      "account_id": "tasks-elena",
+      "created_at": "2026-04-06T08:30:00-05:00",
+      "updated_at": "2026-04-07T17:15:00-05:00",
+      "history": [
+        {
+          "at": "2026-04-06T08:30:00-05:00",
+          "action": "seeded"
+        },
+        {
+          "at": "2026-04-07T17:15:00-05:00",
+          "action": "todo_to_completed"
+        }
+      ],
+      "title": "Rotate 16x25x1 HVAC MERV-11 air filter #31",
+      "description": "Check condensate drain pan and mark install date on frame. (Cycle 2026-04-06.)",
+      "list": "Home",
+      "assignee_person_id": "person-elena-morales",
+      "due_at": "2026-04-07T17:15:00-05:00",
+      "priority": 1,
+      "status": "completed",
+      "completed_at": "2026-04-07T17:15:00-05:00",
+      "tags": [
+        "home"
+      ],
+      "blocked_by": []
+    },
+    {
+      "id": "task-hist-032",
+      "account_id": "tasks-elena",
+      "created_at": "2026-04-21T08:30:00-05:00",
+      "updated_at": "2026-04-22T17:15:00-05:00",
+      "history": [
+        {
+          "at": "2026-04-21T08:30:00-05:00",
+          "action": "seeded"
+        },
+        {
+          "at": "2026-04-22T17:15:00-05:00",
+          "action": "todo_to_completed"
+        }
+      ],
+      "title": "Confirm Mueller Farmers Market tent weights #32",
+      "description": "Verify four 40-lb canopy weights and table linens packed. (Cycle 2026-04-21.)",
+      "list": "Bakery",
+      "assignee_person_id": "person-elena-morales",
+      "due_at": "2026-04-22T17:15:00-05:00",
+      "priority": 1,
+      "status": "completed",
+      "completed_at": "2026-04-22T17:15:00-05:00",
+      "tags": [
+        "bakery"
+      ],
+      "blocked_by": []
+    },
+    {
+      "id": "task-hist-033",
+      "account_id": "tasks-elena",
+      "created_at": "2026-05-06T08:30:00-05:00",
+      "updated_at": "2026-05-07T17:15:00-05:00",
+      "history": [
+        {
+          "at": "2026-05-06T08:30:00-05:00",
+          "action": "seeded"
+        },
+        {
+          "at": "2026-05-07T17:15:00-05:00",
+          "action": "todo_to_completed"
+        }
+      ],
+      "title": "Pay Hyde Park Ceramics Club firing fee #33",
+      "description": "Send $18 studio glaze fee to Laura Garza. (Cycle 2026-05-06.)",
+      "list": "Family",
+      "assignee_person_id": "person-elena-morales",
+      "due_at": "2026-05-07T17:15:00-05:00",
+      "priority": 1,
+      "status": "completed",
+      "completed_at": "2026-05-07T17:15:00-05:00",
+      "tags": [
+        "family"
+      ],
+      "blocked_by": []
+    },
+    {
+      "id": "task-hist-034",
+      "account_id": "tasks-elena",
+      "created_at": "2026-05-21T08:30:00-05:00",
+      "updated_at": "2026-05-22T17:15:00-05:00",
+      "history": [
+        {
+          "at": "2026-05-21T08:30:00-05:00",
+          "action": "seeded"
+        },
+        {
+          "at": "2026-05-22T17:15:00-05:00",
+          "action": "todo_to_completed"
+        }
+      ],
+      "title": "Order compostable bread bags & parchment #34",
+      "description": "Restock 900g boule sleeves before weekend rush. (Cycle 2026-05-21.)",
+      "list": "Bakery",
+      "assignee_person_id": "person-elena-morales",
+      "due_at": "2026-05-22T17:15:00-05:00",
+      "priority": 1,
+      "status": "completed",
+      "completed_at": "2026-05-22T17:15:00-05:00",
+      "tags": [
+        "bakery"
+      ],
+      "blocked_by": []
+    },
+    {
+      "id": "task-hist-035",
+      "account_id": "tasks-elena",
+      "created_at": "2026-06-05T08:30:00-05:00",
+      "updated_at": "2026-06-06T17:15:00-05:00",
+      "history": [
+        {
+          "at": "2026-06-05T08:30:00-05:00",
+          "action": "seeded"
+        },
+        {
+          "at": "2026-06-06T17:15:00-05:00",
+          "action": "todo_to_completed"
+        }
+      ],
+      "title": "Submit Texas quarterly sales tax worksheet #35",
+      "description": "Reconcile POS counter receipts with wholesale invoices. (Cycle 2026-06-05.)",
+      "list": "Bakery",
+      "assignee_person_id": "person-elena-morales",
+      "due_at": "2026-06-06T17:15:00-05:00",
+      "priority": 1,
+      "status": "completed",
+      "completed_at": "2026-06-06T17:15:00-05:00",
+      "tags": [
+        "bakery"
+      ],
+      "blocked_by": []
+    },
+    {
+      "id": "task-hist-036",
+      "account_id": "tasks-elena",
+      "created_at": "2026-06-20T08:30:00-05:00",
+      "updated_at": "2026-06-21T17:15:00-05:00",
+      "history": [
+        {
+          "at": "2026-06-20T08:30:00-05:00",
+          "action": "seeded"
+        },
+        {
+          "at": "2026-06-21T17:15:00-05:00",
+          "action": "todo_to_completed"
+        }
+      ],
+      "title": "Rotate 16x25x1 HVAC MERV-11 air filter #36",
+      "description": "Check condensate drain pan and mark install date on frame. (Cycle 2026-06-20.)",
+      "list": "Home",
+      "assignee_person_id": "person-elena-morales",
+      "due_at": "2026-06-21T17:15:00-05:00",
+      "priority": 1,
+      "status": "completed",
+      "completed_at": "2026-06-21T17:15:00-05:00",
+      "tags": [
+        "home"
+      ],
+      "blocked_by": []
+    },
+    {
+      "id": "task-hist-037",
+      "account_id": "tasks-elena",
+      "created_at": "2026-07-05T08:30:00-05:00",
+      "updated_at": "2026-07-06T17:15:00-05:00",
+      "history": [
+        {
+          "at": "2026-07-05T08:30:00-05:00",
+          "action": "seeded"
+        },
+        {
+          "at": "2026-07-06T17:15:00-05:00",
+          "action": "todo_to_completed"
+        }
+      ],
+      "title": "Confirm Mueller Farmers Market tent weights #37",
+      "description": "Verify four 40-lb canopy weights and table linens packed. (Cycle 2026-07-05.)",
+      "list": "Bakery",
+      "assignee_person_id": "person-elena-morales",
+      "due_at": "2026-07-06T17:15:00-05:00",
+      "priority": 1,
+      "status": "completed",
+      "completed_at": "2026-07-06T17:15:00-05:00",
+      "tags": [
+        "bakery"
+      ],
+      "blocked_by": []
+    },
+    {
+      "id": "task-hist-038",
+      "account_id": "tasks-elena",
+      "created_at": "2026-07-20T08:30:00-05:00",
+      "updated_at": "2026-07-21T17:15:00-05:00",
+      "history": [
+        {
+          "at": "2026-07-20T08:30:00-05:00",
+          "action": "seeded"
+        },
+        {
+          "at": "2026-07-21T17:15:00-05:00",
+          "action": "todo_to_completed"
+        }
+      ],
+      "title": "Pay Hyde Park Ceramics Club firing fee #38",
+      "description": "Send $18 studio glaze fee to Laura Garza. (Cycle 2026-07-20.)",
+      "list": "Family",
+      "assignee_person_id": "person-elena-morales",
+      "due_at": "2026-07-21T17:15:00-05:00",
+      "priority": 1,
+      "status": "completed",
+      "completed_at": "2026-07-21T17:15:00-05:00",
+      "tags": [
+        "family"
+      ],
+      "blocked_by": []
+    },
+    {
+      "id": "task-hist-039",
+      "account_id": "tasks-elena",
+      "created_at": "2026-08-04T08:30:00-05:00",
+      "updated_at": "2026-08-05T17:15:00-05:00",
+      "history": [
+        {
+          "at": "2026-08-04T08:30:00-05:00",
+          "action": "seeded"
+        },
+        {
+          "at": "2026-08-05T17:15:00-05:00",
+          "action": "todo_to_completed"
+        }
+      ],
+      "title": "Order compostable bread bags & parchment #39",
+      "description": "Restock 900g boule sleeves before weekend rush. (Cycle 2026-08-04.)",
+      "list": "Bakery",
+      "assignee_person_id": "person-elena-morales",
+      "due_at": "2026-08-05T17:15:00-05:00",
+      "priority": 1,
+      "status": "completed",
+      "completed_at": "2026-08-05T17:15:00-05:00",
+      "tags": [
+        "bakery"
+      ],
+      "blocked_by": []
+    },
+    {
+      "id": "task-hist-040",
+      "account_id": "tasks-elena",
+      "created_at": "2026-08-19T08:30:00-05:00",
+      "updated_at": "2026-08-20T17:15:00-05:00",
+      "history": [
+        {
+          "at": "2026-08-19T08:30:00-05:00",
+          "action": "seeded"
+        },
+        {
+          "at": "2026-08-20T17:15:00-05:00",
+          "action": "todo_to_completed"
+        }
+      ],
+      "title": "Submit Texas quarterly sales tax worksheet #40",
+      "description": "Reconcile POS counter receipts with wholesale invoices. (Cycle 2026-08-19.)",
+      "list": "Bakery",
+      "assignee_person_id": "person-elena-morales",
+      "due_at": "2026-08-20T17:15:00-05:00",
+      "priority": 1,
+      "status": "completed",
+      "completed_at": "2026-08-20T17:15:00-05:00",
+      "tags": [
+        "bakery"
+      ],
+      "blocked_by": []
+    },
+    {
+      "id": "task-hist-041",
+      "account_id": "tasks-elena",
+      "created_at": "2026-09-03T08:30:00-05:00",
+      "updated_at": "2026-09-04T17:15:00-05:00",
+      "history": [
+        {
+          "at": "2026-09-03T08:30:00-05:00",
+          "action": "seeded"
+        },
+        {
+          "at": "2026-09-04T17:15:00-05:00",
+          "action": "todo_to_completed"
+        }
+      ],
+      "title": "Rotate 16x25x1 HVAC MERV-11 air filter #41",
+      "description": "Check condensate drain pan and mark install date on frame. (Cycle 2026-09-03.)",
+      "list": "Home",
+      "assignee_person_id": "person-elena-morales",
+      "due_at": "2026-09-04T17:15:00-05:00",
+      "priority": 1,
+      "status": "completed",
+      "completed_at": "2026-09-04T17:15:00-05:00",
+      "tags": [
+        "home"
+      ],
+      "blocked_by": []
+    },
+    {
+      "id": "task-hist-042",
+      "account_id": "tasks-elena",
+      "created_at": "2026-09-18T08:30:00-05:00",
+      "updated_at": "2026-09-19T17:15:00-05:00",
+      "history": [
+        {
+          "at": "2026-09-18T08:30:00-05:00",
+          "action": "seeded"
+        },
+        {
+          "at": "2026-09-19T17:15:00-05:00",
+          "action": "todo_to_completed"
+        }
+      ],
+      "title": "Confirm Mueller Farmers Market tent weights #42",
+      "description": "Verify four 40-lb canopy weights and table linens packed. (Cycle 2026-09-18.)",
+      "list": "Bakery",
+      "assignee_person_id": "person-elena-morales",
+      "due_at": "2026-09-19T17:15:00-05:00",
+      "priority": 1,
+      "status": "completed",
+      "completed_at": "2026-09-19T17:15:00-05:00",
+      "tags": [
+        "bakery"
+      ],
+      "blocked_by": []
+    },
+    {
+      "id": "task-hist-043",
+      "account_id": "tasks-elena",
+      "created_at": "2026-10-03T08:30:00-05:00",
+      "updated_at": "2026-10-04T17:15:00-05:00",
+      "history": [
+        {
+          "at": "2026-10-03T08:30:00-05:00",
+          "action": "seeded"
+        },
+        {
+          "at": "2026-10-04T17:15:00-05:00",
+          "action": "todo_to_completed"
+        }
+      ],
+      "title": "Pay Hyde Park Ceramics Club firing fee #43",
+      "description": "Send $18 studio glaze fee to Laura Garza. (Cycle 2026-10-03.)",
+      "list": "Family",
+      "assignee_person_id": "person-elena-morales",
+      "due_at": "2026-10-04T17:15:00-05:00",
+      "priority": 1,
+      "status": "completed",
+      "completed_at": "2026-10-04T17:15:00-05:00",
+      "tags": [
+        "family"
+      ],
+      "blocked_by": []
+    },
+    {
+      "id": "task-hist-044",
+      "account_id": "tasks-elena",
+      "created_at": "2026-10-18T08:30:00-05:00",
+      "updated_at": "2026-10-19T17:15:00-05:00",
+      "history": [
+        {
+          "at": "2026-10-18T08:30:00-05:00",
+          "action": "seeded"
+        },
+        {
+          "at": "2026-10-19T17:15:00-05:00",
+          "action": "todo_to_completed"
+        }
+      ],
+      "title": "Order compostable bread bags & parchment #44",
+      "description": "Restock 900g boule sleeves before weekend rush. (Cycle 2026-10-18.)",
+      "list": "Bakery",
+      "assignee_person_id": "person-elena-morales",
+      "due_at": "2026-10-19T17:15:00-05:00",
+      "priority": 1,
+      "status": "completed",
+      "completed_at": "2026-10-19T17:15:00-05:00",
+      "tags": [
+        "bakery"
+      ],
+      "blocked_by": []
+    },
+    {
+      "id": "task-hist-045",
+      "account_id": "tasks-elena",
+      "created_at": "2026-11-02T08:30:00-06:00",
+      "updated_at": "2026-11-03T17:15:00-06:00",
+      "history": [
+        {
+          "at": "2026-11-02T08:30:00-06:00",
+          "action": "seeded"
+        },
+        {
+          "at": "2026-11-03T17:15:00-06:00",
+          "action": "todo_to_completed"
+        }
+      ],
+      "title": "Submit Texas quarterly sales tax worksheet #45",
+      "description": "Reconcile POS counter receipts with wholesale invoices. (Cycle 2026-11-02.)",
+      "list": "Bakery",
+      "assignee_person_id": "person-elena-morales",
+      "due_at": "2026-11-03T17:15:00-06:00",
+      "priority": 1,
+      "status": "completed",
+      "completed_at": "2026-11-03T17:15:00-06:00",
+      "tags": [
+        "bakery"
+      ],
+      "blocked_by": []
+    },
+    {
+      "id": "task-open-parchment",
+      "account_id": "tasks-elena",
+      "created_at": "2026-11-08T10:00:00-06:00",
+      "updated_at": "2026-11-08T10:00:00-06:00",
+      "history": [
+        {
+          "at": "2026-11-08T10:00:00-06:00",
+          "action": "seeded"
+        }
+      ],
+      "title": "Order parchment liners for December holiday loaves",
+      "description": "Restock 2 cases of half-sheet unbleached parchment before Thanksgiving bake.",
+      "list": "Bakery",
+      "assignee_person_id": "person-elena-morales",
+      "due_at": "2026-11-22T17:00:00-06:00",
+      "priority": 1,
+      "status": "todo",
+      "completed_at": null,
+      "tags": [
+        "bakery"
+      ],
+      "blocked_by": []
+    },
+    {
+      "id": "task-open-thanksgiving-prep",
+      "account_id": "tasks-elena",
+      "created_at": "2026-11-11T14:00:00-06:00",
+      "updated_at": "2026-11-11T14:00:00-06:00",
+      "history": [
+        {
+          "at": "2026-11-11T14:00:00-06:00",
+          "action": "seeded"
+        }
+      ],
+      "title": "Confirm Thanksgiving sourdough stuffing loaf count with Rosa",
+      "description": "Bake two extra country boules Tuesday evening for family dinner.",
+      "list": "Family",
+      "assignee_person_id": "person-elena-morales",
+      "due_at": "2026-11-23T18:00:00-06:00",
+      "priority": 1,
+      "status": "todo",
+      "completed_at": null,
+      "tags": [
+        "family"
+      ],
+      "blocked_by": []
+    },
+    {
+      "id": "task-open-smoke-batteries",
+      "account_id": "tasks-elena",
+      "created_at": "2026-11-14T16:00:00-06:00",
+      "updated_at": "2026-11-14T16:00:00-06:00",
+      "history": [
+        {
+          "at": "2026-11-14T16:00:00-06:00",
+          "action": "seeded"
+        }
+      ],
+      "title": "Swap 9V batteries in hallway smoke detectors",
+      "description": "Post-DST check for front hall and kitchen detectors.",
+      "list": "Home",
+      "assignee_person_id": "person-elena-morales",
+      "due_at": "2026-11-29T17:00:00-06:00",
+      "priority": 0,
+      "status": "todo",
+      "completed_at": null,
+      "tags": [
+        "home"
+      ],
+      "blocked_by": []
+    }
+  ]
+}

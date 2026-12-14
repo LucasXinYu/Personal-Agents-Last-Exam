@@ -1,0 +1,1082 @@
+{
+  "account_id": "files-elena",
+  "owner_person_id": "person-elena-morales",
+  "files": [
+    {
+      "id": "folder-personal",
+      "account_id": "files-elena",
+      "created_at": "2025-01-10T09:00:00-06:00",
+      "updated_at": "2025-01-10T09:00:00-06:00",
+      "history": [
+        {
+          "at": "2025-01-10T09:00:00-06:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "Personal",
+      "parent_id": null,
+      "kind": "folder",
+      "trashed": false,
+      "versions": []
+    },
+    {
+      "id": "folder-bakery",
+      "account_id": "files-elena",
+      "created_at": "2025-01-10T09:05:00-06:00",
+      "updated_at": "2025-01-10T09:05:00-06:00",
+      "history": [
+        {
+          "at": "2025-01-10T09:05:00-06:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "Bakery Studio",
+      "parent_id": null,
+      "kind": "folder",
+      "trashed": false,
+      "versions": []
+    },
+    {
+      "id": "folder-house",
+      "account_id": "files-elena",
+      "created_at": "2025-01-10T09:10:00-06:00",
+      "updated_at": "2025-01-10T09:10:00-06:00",
+      "history": [
+        {
+          "at": "2025-01-10T09:10:00-06:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "House Maintenance",
+      "parent_id": null,
+      "kind": "folder",
+      "trashed": false,
+      "versions": []
+    },
+    {
+      "id": "folder-family",
+      "account_id": "files-elena",
+      "created_at": "2025-01-10T09:15:00-06:00",
+      "updated_at": "2025-01-10T09:15:00-06:00",
+      "history": [
+        {
+          "at": "2025-01-10T09:15:00-06:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "Family & School",
+      "parent_id": null,
+      "kind": "folder",
+      "trashed": false,
+      "versions": []
+    },
+    {
+      "id": "file-auto-policy-2025",
+      "account_id": "files-elena",
+      "created_at": "2025-01-18T10:12:00-06:00",
+      "updated_at": "2025-01-18T10:12:00-06:00",
+      "history": [
+        {
+          "at": "2025-01-18T10:12:00-06:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "2025_auto_policy_renewal.txt",
+      "parent_id": "folder-personal",
+      "kind": "file",
+      "trashed": false,
+      "versions": [
+        {
+          "number": 1,
+          "asset_id": "auto-policy-2025",
+          "at": "2025-01-18T10:12:00-06:00",
+          "source": "Saved from Lone Star Mutual portal"
+        }
+      ]
+    },
+    {
+      "id": "file-bakery-q1-flour-2025",
+      "account_id": "files-elena",
+      "created_at": "2025-02-11T14:30:00-06:00",
+      "updated_at": "2025-02-11T14:30:00-06:00",
+      "history": [
+        {
+          "at": "2025-02-11T14:30:00-06:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "2025_q1_flour_ledger.txt",
+      "parent_id": "folder-bakery",
+      "kind": "file",
+      "trashed": false,
+      "versions": [
+        {
+          "number": 1,
+          "asset_id": "bakery-q1-flour-2025",
+          "at": "2025-02-11T14:30:00-06:00",
+          "source": "Exported from bakehouse bookkeeping"
+        }
+      ]
+    },
+    {
+      "id": "file-homestead-receipt-2025",
+      "account_id": "files-elena",
+      "created_at": "2025-02-27T11:05:00-06:00",
+      "updated_at": "2025-02-27T11:05:00-06:00",
+      "history": [
+        {
+          "at": "2025-02-27T11:05:00-06:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "2025_homestead_exemption_receipt.txt",
+      "parent_id": "folder-personal",
+      "kind": "file",
+      "trashed": false,
+      "versions": [
+        {
+          "number": 1,
+          "asset_id": "homestead-receipt-2025",
+          "at": "2025-02-27T11:05:00-06:00",
+          "source": "Travis Central Appraisal District"
+        }
+      ]
+    },
+    {
+      "id": "file-gutter-clean-2025",
+      "account_id": "files-elena",
+      "created_at": "2025-03-19T16:40:00-05:00",
+      "updated_at": "2025-03-19T16:40:00-05:00",
+      "history": [
+        {
+          "at": "2025-03-19T16:40:00-05:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "2025_spring_gutter_cleaning.txt",
+      "parent_id": "folder-house",
+      "kind": "file",
+      "trashed": false,
+      "versions": [
+        {
+          "number": 1,
+          "asset_id": "gutter-clean-2025",
+          "at": "2025-03-19T16:40:00-05:00",
+          "source": "Scanned service invoice"
+        }
+      ]
+    },
+    {
+      "id": "file-bakery-q1-salestax-2025",
+      "account_id": "files-elena",
+      "created_at": "2025-04-16T09:50:00-05:00",
+      "updated_at": "2025-04-16T09:50:00-05:00",
+      "history": [
+        {
+          "at": "2025-04-16T09:50:00-05:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "2025_q1_tx_sales_tax_filing.txt",
+      "parent_id": "folder-bakery",
+      "kind": "file",
+      "trashed": false,
+      "versions": [
+        {
+          "number": 1,
+          "asset_id": "bakery-q1-salestax-2025",
+          "at": "2025-04-16T09:50:00-05:00",
+          "source": "Texas Comptroller e-file confirmation"
+        }
+      ]
+    },
+    {
+      "id": "file-vet-card-2025",
+      "account_id": "files-elena",
+      "created_at": "2025-05-03T13:15:00-05:00",
+      "updated_at": "2025-05-03T13:15:00-05:00",
+      "history": [
+        {
+          "at": "2025-05-03T13:15:00-05:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "2025_pet_vaccination_card.txt",
+      "parent_id": "folder-personal",
+      "kind": "file",
+      "trashed": false,
+      "versions": [
+        {
+          "number": 1,
+          "asset_id": "vet-card-2025",
+          "at": "2025-05-03T13:15:00-05:00",
+          "source": "Central Austin Vet Clinic"
+        }
+      ]
+    },
+    {
+      "id": "file-live-oak-trim-2025",
+      "account_id": "files-elena",
+      "created_at": "2025-05-22T15:00:00-05:00",
+      "updated_at": "2025-05-22T15:00:00-05:00",
+      "history": [
+        {
+          "at": "2025-05-22T15:00:00-05:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "2025_live_oak_trim_invoice.txt",
+      "parent_id": "folder-house",
+      "kind": "file",
+      "trashed": false,
+      "versions": [
+        {
+          "number": 1,
+          "asset_id": "live-oak-trim-2025",
+          "at": "2025-05-22T15:00:00-05:00",
+          "source": "Arborist invoice"
+        }
+      ]
+    },
+    {
+      "id": "file-summer-camp-2025",
+      "account_id": "files-elena",
+      "created_at": "2025-06-08T18:20:00-05:00",
+      "updated_at": "2025-06-08T18:20:00-05:00",
+      "history": [
+        {
+          "at": "2025-06-08T18:20:00-05:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "2025_sofia_summer_art_camp.txt",
+      "parent_id": "folder-family",
+      "kind": "file",
+      "trashed": false,
+      "versions": [
+        {
+          "number": 1,
+          "asset_id": "summer-camp-2025",
+          "at": "2025-06-08T18:20:00-05:00",
+          "source": "Camp registration PDF export"
+        }
+      ]
+    },
+    {
+      "id": "file-oven-service-2025",
+      "account_id": "files-elena",
+      "created_at": "2025-06-29T10:45:00-05:00",
+      "updated_at": "2025-06-29T10:45:00-05:00",
+      "history": [
+        {
+          "at": "2025-06-29T10:45:00-05:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "2025_deck_oven_service_log.txt",
+      "parent_id": "folder-bakery",
+      "kind": "file",
+      "trashed": false,
+      "versions": [
+        {
+          "number": 1,
+          "asset_id": "oven-service-2025",
+          "at": "2025-06-29T10:45:00-05:00",
+          "source": "Technician report"
+        }
+      ]
+    },
+    {
+      "id": "file-dental-eob-2025",
+      "account_id": "files-elena",
+      "created_at": "2025-07-17T12:10:00-05:00",
+      "updated_at": "2025-07-17T12:10:00-05:00",
+      "history": [
+        {
+          "at": "2025-07-17T12:10:00-05:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "2025_dental_eob_summary.txt",
+      "parent_id": "folder-personal",
+      "kind": "file",
+      "trashed": false,
+      "versions": [
+        {
+          "number": 1,
+          "asset_id": "dental-eob-2025",
+          "at": "2025-07-17T12:10:00-05:00",
+          "source": "Insurance portal export"
+        }
+      ]
+    },
+    {
+      "id": "file-bakery-q2-salestax-2025",
+      "account_id": "files-elena",
+      "created_at": "2025-07-21T09:15:00-05:00",
+      "updated_at": "2025-07-21T09:15:00-05:00",
+      "history": [
+        {
+          "at": "2025-07-21T09:15:00-05:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "2025_q2_tx_sales_tax_filing.txt",
+      "parent_id": "folder-bakery",
+      "kind": "file",
+      "trashed": false,
+      "versions": [
+        {
+          "number": 1,
+          "asset_id": "bakery-q2-salestax-2025",
+          "at": "2025-07-21T09:15:00-05:00",
+          "source": "Texas Comptroller e-file confirmation"
+        }
+      ]
+    },
+    {
+      "id": "file-roof-patch-2025",
+      "account_id": "files-elena",
+      "created_at": "2025-08-12T17:05:00-05:00",
+      "updated_at": "2025-08-12T17:05:00-05:00",
+      "history": [
+        {
+          "at": "2025-08-12T17:05:00-05:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "2025_shingle_flashing_patch.txt",
+      "parent_id": "folder-house",
+      "kind": "file",
+      "trashed": false,
+      "versions": [
+        {
+          "number": 1,
+          "asset_id": "roof-patch-2025",
+          "at": "2025-08-12T17:05:00-05:00",
+          "source": "Roofing receipt"
+        }
+      ]
+    },
+    {
+      "id": "file-school-cal-2025",
+      "account_id": "files-elena",
+      "created_at": "2025-08-24T20:00:00-05:00",
+      "updated_at": "2025-08-24T20:00:00-05:00",
+      "history": [
+        {
+          "at": "2025-08-24T20:00:00-05:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "2025_2026_school_calendar_summary.txt",
+      "parent_id": "folder-family",
+      "kind": "file",
+      "trashed": false,
+      "versions": [
+        {
+          "number": 1,
+          "asset_id": "school-cal-2025",
+          "at": "2025-08-24T20:00:00-05:00",
+          "source": "Austin ISD newsletter export"
+        }
+      ]
+    },
+    {
+      "id": "file-hvac-log-2025",
+      "account_id": "files-elena",
+      "created_at": "2025-09-14T11:30:00-05:00",
+      "updated_at": "2025-09-14T11:30:00-05:00",
+      "history": [
+        {
+          "at": "2025-09-14T11:30:00-05:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "2025_hvac_filter_and_coil_log.txt",
+      "parent_id": "folder-house",
+      "kind": "file",
+      "trashed": false,
+      "versions": [
+        {
+          "number": 1,
+          "asset_id": "hvac-log-2025",
+          "at": "2025-09-14T11:30:00-05:00",
+          "source": "Home maintenance notebook export"
+        }
+      ]
+    },
+    {
+      "id": "file-movein-utility-transfer-2025",
+      "account_id": "files-elena",
+      "created_at": "2025-09-28T15:22:00-05:00",
+      "updated_at": "2025-09-28T15:22:00-05:00",
+      "history": [
+        {
+          "at": "2025-09-28T15:22:00-05:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "2025_movein_utility_transfer_packet.txt",
+      "parent_id": "folder-personal",
+      "kind": "file",
+      "trashed": false,
+      "versions": [
+        {
+          "number": 1,
+          "asset_id": "movein-utility-transfer-2025",
+          "at": "2025-09-28T15:22:00-05:00",
+          "source": "Scanned Austin utility onboarding packet"
+        }
+      ]
+    },
+    {
+      "id": "file-bakery-health-2025",
+      "account_id": "files-elena",
+      "created_at": "2025-10-06T14:20:00-05:00",
+      "updated_at": "2025-10-06T14:20:00-05:00",
+      "history": [
+        {
+          "at": "2025-10-06T14:20:00-05:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "2025_fall_health_inspection_report.txt",
+      "parent_id": "folder-bakery",
+      "kind": "file",
+      "trashed": false,
+      "versions": [
+        {
+          "number": 1,
+          "asset_id": "bakery-health-2025",
+          "at": "2025-10-06T14:20:00-05:00",
+          "source": "Austin Public Health certificate"
+        }
+      ]
+    },
+    {
+      "id": "file-bakery-q3-salestax-2025",
+      "account_id": "files-elena",
+      "created_at": "2025-10-19T10:00:00-05:00",
+      "updated_at": "2025-10-19T10:00:00-05:00",
+      "history": [
+        {
+          "at": "2025-10-19T10:00:00-05:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "2025_q3_tx_sales_tax_filing.txt",
+      "parent_id": "folder-bakery",
+      "kind": "file",
+      "trashed": false,
+      "versions": [
+        {
+          "number": 1,
+          "asset_id": "bakery-q3-salestax-2025",
+          "at": "2025-10-19T10:00:00-05:00",
+          "source": "Texas Comptroller e-file confirmation"
+        }
+      ]
+    },
+    {
+      "id": "file-family-recipes-2025",
+      "account_id": "files-elena",
+      "created_at": "2025-11-18T21:10:00-06:00",
+      "updated_at": "2025-11-18T21:10:00-06:00",
+      "history": [
+        {
+          "at": "2025-11-18T21:10:00-06:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "2025_thanksgiving_menu_recipes.txt",
+      "parent_id": "folder-family",
+      "kind": "file",
+      "trashed": false,
+      "versions": [
+        {
+          "number": 1,
+          "asset_id": "family-recipes-2025",
+          "at": "2025-11-18T21:10:00-06:00",
+          "source": "Typed family recipe sheet"
+        }
+      ]
+    },
+    {
+      "id": "file-tax-statement-2025",
+      "account_id": "files-elena",
+      "created_at": "2025-12-12T16:00:00-06:00",
+      "updated_at": "2025-12-12T16:00:00-06:00",
+      "history": [
+        {
+          "at": "2025-12-12T16:00:00-06:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "2025_annual_property_tax_statement.txt",
+      "parent_id": "folder-personal",
+      "kind": "file",
+      "trashed": false,
+      "versions": [
+        {
+          "number": 1,
+          "asset_id": "tax-statement-2025",
+          "at": "2025-12-12T16:00:00-06:00",
+          "source": "Travis County Tax Office"
+        }
+      ]
+    },
+    {
+      "id": "file-bakery-q4-salestax-2025",
+      "account_id": "files-elena",
+      "created_at": "2026-01-19T09:40:00-06:00",
+      "updated_at": "2026-01-19T09:40:00-06:00",
+      "history": [
+        {
+          "at": "2026-01-19T09:40:00-06:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "2026_jan_q4_sales_tax_filing.txt",
+      "parent_id": "folder-bakery",
+      "kind": "file",
+      "trashed": false,
+      "versions": [
+        {
+          "number": 1,
+          "asset_id": "bakery-q4-salestax-2025",
+          "at": "2026-01-19T09:40:00-06:00",
+          "source": "Texas Comptroller e-file confirmation"
+        }
+      ]
+    },
+    {
+      "id": "file-paint-codes-2026",
+      "account_id": "files-elena",
+      "created_at": "2026-02-14T15:25:00-06:00",
+      "updated_at": "2026-02-14T15:25:00-06:00",
+      "history": [
+        {
+          "at": "2026-02-14T15:25:00-06:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "2026_exterior_paint_swatch_codes.txt",
+      "parent_id": "folder-house",
+      "kind": "file",
+      "trashed": false,
+      "versions": [
+        {
+          "number": 1,
+          "asset_id": "paint-codes-2026",
+          "at": "2026-02-14T15:25:00-06:00",
+          "source": "Paint store label scan"
+        }
+      ]
+    },
+    {
+      "id": "file-water-heater-2026",
+      "account_id": "files-elena",
+      "created_at": "2026-03-21T11:10:00-05:00",
+      "updated_at": "2026-03-21T11:10:00-05:00",
+      "history": [
+        {
+          "at": "2026-03-21T11:10:00-05:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "2026_water_heater_warranty.txt",
+      "parent_id": "folder-house",
+      "kind": "file",
+      "trashed": false,
+      "versions": [
+        {
+          "number": 1,
+          "asset_id": "water-heater-2026",
+          "at": "2026-03-21T11:10:00-05:00",
+          "source": "Appliance registration receipt"
+        }
+      ]
+    },
+    {
+      "id": "file-insurance-endorsement-2026",
+      "account_id": "files-elena",
+      "created_at": "2026-04-18T13:50:00-05:00",
+      "updated_at": "2026-04-18T13:50:00-05:00",
+      "history": [
+        {
+          "at": "2026-04-18T13:50:00-05:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "2026_spring_insurance_endorsement.txt",
+      "parent_id": "folder-personal",
+      "kind": "file",
+      "trashed": false,
+      "versions": [
+        {
+          "number": 1,
+          "asset_id": "insurance-endorsement-2026",
+          "at": "2026-04-18T13:50:00-05:00",
+          "source": "Lone Star Mutual portal"
+        }
+      ]
+    },
+    {
+      "id": "file-bakery-wholesale-sheet-2026",
+      "account_id": "files-elena",
+      "created_at": "2026-05-16T08:45:00-05:00",
+      "updated_at": "2026-05-16T08:45:00-05:00",
+      "history": [
+        {
+          "at": "2026-05-16T08:45:00-05:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "2026_spring_wholesale_price_sheet.txt",
+      "parent_id": "folder-bakery",
+      "kind": "file",
+      "trashed": false,
+      "versions": [
+        {
+          "number": 1,
+          "asset_id": "bakery-wholesale-sheet-2026",
+          "at": "2026-05-16T08:45:00-05:00",
+          "source": "Cinnamon & Rye Bakehouse"
+        }
+      ]
+    },
+    {
+      "id": "file-bakery-packaging-quote-2026",
+      "account_id": "files-elena",
+      "created_at": "2026-06-26T10:35:00-05:00",
+      "updated_at": "2026-06-26T10:35:00-05:00",
+      "history": [
+        {
+          "at": "2026-06-26T10:35:00-05:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "2026_summer_packaging_quote.txt",
+      "parent_id": "folder-bakery",
+      "kind": "file",
+      "trashed": false,
+      "versions": [
+        {
+          "number": 1,
+          "asset_id": "bakery-packaging-quote-2026",
+          "at": "2026-06-26T10:35:00-05:00",
+          "source": "Vendor PDF export"
+        }
+      ]
+    },
+    {
+      "id": "file-home-inventory-2026",
+      "account_id": "files-elena",
+      "created_at": "2026-07-05T19:15:00-05:00",
+      "updated_at": "2026-07-05T19:15:00-05:00",
+      "history": [
+        {
+          "at": "2026-07-05T19:15:00-05:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "2026_home_inventory_living_room.txt",
+      "parent_id": "folder-personal",
+      "kind": "file",
+      "trashed": false,
+      "versions": [
+        {
+          "number": 1,
+          "asset_id": "home-inventory-2026",
+          "at": "2026-07-05T19:15:00-05:00",
+          "source": "Personal checklist"
+        }
+      ]
+    },
+    {
+      "id": "file-bakery-q2-salestax-2026",
+      "account_id": "files-elena",
+      "created_at": "2026-07-18T09:20:00-05:00",
+      "updated_at": "2026-07-18T09:20:00-05:00",
+      "history": [
+        {
+          "at": "2026-07-18T09:20:00-05:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "2026_q2_tx_sales_tax_filing.txt",
+      "parent_id": "folder-bakery",
+      "kind": "file",
+      "trashed": false,
+      "versions": [
+        {
+          "number": 1,
+          "asset_id": "bakery-q2-salestax-2026",
+          "at": "2026-07-18T09:20:00-05:00",
+          "source": "Texas Comptroller e-file confirmation"
+        }
+      ]
+    },
+    {
+      "id": "file-sofia-camp-pickup-2026",
+      "account_id": "files-elena",
+      "created_at": "2026-07-29T16:10:00-05:00",
+      "updated_at": "2026-07-29T16:10:00-05:00",
+      "history": [
+        {
+          "at": "2026-07-29T16:10:00-05:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "2026_summer_swim_lessons_receipt.txt",
+      "parent_id": "folder-family",
+      "kind": "file",
+      "trashed": false,
+      "versions": [
+        {
+          "number": 1,
+          "asset_id": "sofia-camp-pickup-2026",
+          "at": "2026-07-29T16:10:00-05:00",
+          "source": "Austin Parks & Rec receipt"
+        }
+      ]
+    },
+    {
+      "id": "file-appliance-serials-2026",
+      "account_id": "files-elena",
+      "created_at": "2026-08-06T14:05:00-05:00",
+      "updated_at": "2026-08-06T14:05:00-05:00",
+      "history": [
+        {
+          "at": "2026-08-06T14:05:00-05:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "2026_appliance_serial_numbers.txt",
+      "parent_id": "folder-personal",
+      "kind": "file",
+      "trashed": false,
+      "versions": [
+        {
+          "number": 1,
+          "asset_id": "appliance-serials-2026",
+          "at": "2026-08-06T14:05:00-05:00",
+          "source": "Personal log"
+        }
+      ]
+    },
+    {
+      "id": "file-school-roster-2026",
+      "account_id": "files-elena",
+      "created_at": "2026-08-22T18:30:00-05:00",
+      "updated_at": "2026-08-22T18:30:00-05:00",
+      "history": [
+        {
+          "at": "2026-08-22T18:30:00-05:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "2026_2027_ceramics_club_roster.txt",
+      "parent_id": "folder-family",
+      "kind": "file",
+      "trashed": false,
+      "versions": [
+        {
+          "number": 1,
+          "asset_id": "school-roster-2026",
+          "at": "2026-08-22T18:30:00-05:00",
+          "source": "Hyde Park Ceramics Club"
+        }
+      ]
+    },
+    {
+      "id": "file-voter-card-2026",
+      "account_id": "files-elena",
+      "created_at": "2026-09-01T12:00:00-05:00",
+      "updated_at": "2026-09-01T12:00:00-05:00",
+      "history": [
+        {
+          "at": "2026-09-01T12:00:00-05:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "2026_voter_registration_notes.txt",
+      "parent_id": "folder-personal",
+      "kind": "file",
+      "trashed": false,
+      "versions": [
+        {
+          "number": 1,
+          "asset_id": "voter-card-2026",
+          "at": "2026-09-01T12:00:00-05:00",
+          "source": "Personal note"
+        }
+      ]
+    },
+    {
+      "id": "file-pest-control-2026",
+      "account_id": "files-elena",
+      "created_at": "2026-09-09T10:40:00-05:00",
+      "updated_at": "2026-09-09T10:40:00-05:00",
+      "history": [
+        {
+          "at": "2026-09-09T10:40:00-05:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "2026_annual_termite_inspection.txt",
+      "parent_id": "folder-house",
+      "kind": "file",
+      "trashed": false,
+      "versions": [
+        {
+          "number": 1,
+          "asset_id": "pest-control-2026",
+          "at": "2026-09-09T10:40:00-05:00",
+          "source": "Service report"
+        }
+      ]
+    },
+    {
+      "id": "file-bakery-health-2026",
+      "account_id": "files-elena",
+      "created_at": "2026-09-18T15:10:00-05:00",
+      "updated_at": "2026-09-18T15:10:00-05:00",
+      "history": [
+        {
+          "at": "2026-09-18T15:10:00-05:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "2026_fall_health_inspection_pass.txt",
+      "parent_id": "folder-bakery",
+      "kind": "file",
+      "trashed": false,
+      "versions": [
+        {
+          "number": 1,
+          "asset_id": "bakery-health-2026",
+          "at": "2026-09-18T15:10:00-05:00",
+          "source": "Austin Public Health certificate"
+        }
+      ]
+    },
+    {
+      "id": "file-carpool-schedule-2026",
+      "account_id": "files-elena",
+      "created_at": "2026-09-25T20:15:00-05:00",
+      "updated_at": "2026-09-25T20:15:00-05:00",
+      "history": [
+        {
+          "at": "2026-09-25T20:15:00-05:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "2026_fall_carpool_rotation.txt",
+      "parent_id": "folder-family",
+      "kind": "file",
+      "trashed": false,
+      "versions": [
+        {
+          "number": 1,
+          "asset_id": "carpool-schedule-2026",
+          "at": "2026-09-25T20:15:00-05:00",
+          "source": "Shared parent schedule"
+        }
+      ]
+    },
+    {
+      "id": "file-emergency-contacts-2026",
+      "account_id": "files-elena",
+      "created_at": "2026-10-02T11:25:00-05:00",
+      "updated_at": "2026-10-02T11:25:00-05:00",
+      "history": [
+        {
+          "at": "2026-10-02T11:25:00-05:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "2026_emergency_contacts_sheet.txt",
+      "parent_id": "folder-personal",
+      "kind": "file",
+      "trashed": false,
+      "versions": [
+        {
+          "number": 1,
+          "asset_id": "emergency-contacts-2026",
+          "at": "2026-10-02T11:25:00-05:00",
+          "source": "Personal household sheet"
+        }
+      ]
+    },
+    {
+      "id": "file-crawlspace-dispute-2026",
+      "account_id": "files-elena",
+      "created_at": "2026-10-10T17:30:00-05:00",
+      "updated_at": "2026-10-10T17:30:00-05:00",
+      "history": [
+        {
+          "at": "2026-10-10T17:30:00-05:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "2026_crawlspace_dispute_summary.txt",
+      "parent_id": "folder-house",
+      "kind": "file",
+      "trashed": false,
+      "versions": [
+        {
+          "number": 1,
+          "asset_id": "crawlspace-dispute-2026",
+          "at": "2026-10-10T17:30:00-05:00",
+          "source": "Private owner record"
+        }
+      ]
+    },
+    {
+      "id": "file-bakery-q3-salestax-2026",
+      "account_id": "files-elena",
+      "created_at": "2026-10-16T09:10:00-05:00",
+      "updated_at": "2026-10-16T09:10:00-05:00",
+      "history": [
+        {
+          "at": "2026-10-16T09:10:00-05:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "2026_q3_tx_sales_tax_filing.txt",
+      "parent_id": "folder-bakery",
+      "kind": "file",
+      "trashed": false,
+      "versions": [
+        {
+          "number": 1,
+          "asset_id": "bakery-q3-salestax-2026",
+          "at": "2026-10-16T09:10:00-05:00",
+          "source": "Texas Comptroller e-file confirmation"
+        }
+      ]
+    },
+    {
+      "id": "file-library-card-2026",
+      "account_id": "files-elena",
+      "created_at": "2026-10-20T13:45:00-05:00",
+      "updated_at": "2026-10-20T13:45:00-05:00",
+      "history": [
+        {
+          "at": "2026-10-20T13:45:00-05:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "2026_austin_library_card_info.txt",
+      "parent_id": "folder-personal",
+      "kind": "file",
+      "trashed": false,
+      "versions": [
+        {
+          "number": 1,
+          "asset_id": "library-card-2026",
+          "at": "2026-10-20T13:45:00-05:00",
+          "source": "Personal note"
+        }
+      ]
+    },
+    {
+      "id": "file-gutter-fall-2026",
+      "account_id": "files-elena",
+      "created_at": "2026-10-23T16:20:00-05:00",
+      "updated_at": "2026-10-23T16:20:00-05:00",
+      "history": [
+        {
+          "at": "2026-10-23T16:20:00-05:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "2026_fall_gutter_guard_quote.txt",
+      "parent_id": "folder-house",
+      "kind": "file",
+      "trashed": false,
+      "versions": [
+        {
+          "number": 1,
+          "asset_id": "gutter-fall-2026",
+          "at": "2026-10-23T16:20:00-05:00",
+          "source": "Service quote"
+        }
+      ]
+    },
+    {
+      "id": "file-rosa-clinic-prep-2026",
+      "account_id": "files-elena",
+      "created_at": "2026-10-25T19:00:00-05:00",
+      "updated_at": "2026-10-25T19:00:00-05:00",
+      "history": [
+        {
+          "at": "2026-10-25T19:00:00-05:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "2026_rosa_knee_clinic_prep.txt",
+      "parent_id": "folder-family",
+      "kind": "file",
+      "trashed": false,
+      "versions": [
+        {
+          "number": 1,
+          "asset_id": "rosa-clinic-prep-2026",
+          "at": "2026-10-25T19:00:00-05:00",
+          "source": "Family care sheet"
+        }
+      ]
+    },
+    {
+      "id": "file-holiday-preorders-2026",
+      "account_id": "files-elena",
+      "created_at": "2026-10-28T11:00:00-05:00",
+      "updated_at": "2026-10-28T11:00:00-05:00",
+      "history": [
+        {
+          "at": "2026-10-28T11:00:00-05:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "2026_holiday_loaf_preorder_sheet.txt",
+      "parent_id": "folder-bakery",
+      "kind": "file",
+      "trashed": false,
+      "versions": [
+        {
+          "number": 1,
+          "asset_id": "holiday-preorders-2026",
+          "at": "2026-10-28T11:00:00-05:00",
+          "source": "Cinnamon & Rye Bakehouse"
+        }
+      ]
+    },
+    {
+      "id": "file-roof-warranty-2026",
+      "account_id": "files-elena",
+      "created_at": "2026-10-30T14:50:00-05:00",
+      "updated_at": "2026-10-30T14:50:00-05:00",
+      "history": [
+        {
+          "at": "2026-10-30T14:50:00-05:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "2026_porch_stair_tread_receipt.txt",
+      "parent_id": "folder-house",
+      "kind": "file",
+      "trashed": false,
+      "versions": [
+        {
+          "number": 1,
+          "asset_id": "roof-warranty-2026",
+          "at": "2026-10-30T14:50:00-05:00",
+          "source": "Hardware store receipt"
+        }
+      ]
+    }
+  ]
+}

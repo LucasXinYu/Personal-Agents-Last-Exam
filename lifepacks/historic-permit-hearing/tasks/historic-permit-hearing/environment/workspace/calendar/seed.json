@@ -1,0 +1,2690 @@
+{
+  "account_id": "calendar-elena",
+  "owner_person_id": "person-elena-morales",
+  "calendar_id": "cal-elena",
+  "timezone": "America/Chicago",
+  "events": [
+    {
+      "id": "evt-past-arch-walk",
+      "uid": "evt-past-arch-walk@hyde-bakehouse.example",
+      "account_id": "calendar-elena",
+      "calendar_id": "cal-elena",
+      "title": "Front porch walk-through with Marcus Chen",
+      "start": "2026-10-21T14:00:00-05:00",
+      "end": "2026-10-21T15:00:00-05:00",
+      "timezone": "America/Chicago",
+      "organizer_person_id": "person-elena-morales",
+      "attendees": [
+        "person-elena-morales"
+      ],
+      "location": "4318 Cedar Bend Ln, Austin",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-past-eng-walk",
+      "uid": "evt-past-eng-walk@hyde-bakehouse.example",
+      "account_id": "calendar-elena",
+      "calendar_id": "cal-elena",
+      "title": "Porch sill beam inspection with Tomas Reyes",
+      "start": "2026-10-25T11:00:00-05:00",
+      "end": "2026-10-25T12:00:00-05:00",
+      "timezone": "America/Chicago",
+      "organizer_person_id": "person-elena-morales",
+      "attendees": [
+        "person-elena-morales"
+      ],
+      "location": "4318 Cedar Bend Ln, Austin",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-past-001",
+      "uid": "evt-past-001@hyde-bakehouse.example",
+      "account_id": "calendar-elena",
+      "calendar_id": "cal-elena",
+      "title": "Saturday neighborhood bake counter service",
+      "start": "2025-01-04T08:00:00-06:00",
+      "end": "2025-01-04T12:00:00-06:00",
+      "timezone": "America/Chicago",
+      "organizer_person_id": "person-elena-morales",
+      "attendees": [
+        "person-elena-morales"
+      ],
+      "location": "2904 Maplewood Ave, Austin",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-past-002",
+      "uid": "evt-past-002@hyde-bakehouse.example",
+      "account_id": "calendar-elena",
+      "calendar_id": "cal-elena",
+      "title": "Barton Springs Coffee wholesale loaf drop-off",
+      "start": "2025-01-09T08:00:00-06:00",
+      "end": "2025-01-09T09:30:00-06:00",
+      "timezone": "America/Chicago",
+      "organizer_person_id": "person-elena-morales",
+      "attendees": [
+        "person-elena-morales"
+      ],
+      "location": "Barton Springs Coffee Roasters",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-past-003",
+      "uid": "evt-past-003@hyde-bakehouse.example",
+      "account_id": "calendar-elena",
+      "calendar_id": "cal-elena",
+      "title": "Hill Country Flour & Grain delivery — Maplewood kitchen",
+      "start": "2025-01-14T10:00:00-06:00",
+      "end": "2025-01-14T12:00:00-06:00",
+      "timezone": "America/Chicago",
+      "organizer_person_id": "person-elena-morales",
+      "attendees": [
+        "person-elena-morales"
+      ],
+      "location": "2904 Maplewood Ave, Austin",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-past-004",
+      "uid": "evt-past-004@hyde-bakehouse.example",
+      "account_id": "calendar-elena",
+      "calendar_id": "cal-elena",
+      "title": "Mueller Farmers Market sourdough stall",
+      "start": "2025-01-19T07:30:00-06:00",
+      "end": "2025-01-19T12:30:00-06:00",
+      "timezone": "America/Chicago",
+      "organizer_person_id": "person-elena-morales",
+      "attendees": [
+        "person-elena-morales"
+      ],
+      "location": "Mueller Hangar East",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-past-005",
+      "uid": "evt-past-005@hyde-bakehouse.example",
+      "account_id": "calendar-elena",
+      "calendar_id": "cal-elena",
+      "title": "Bakehouse weekend dough mix & pastry prep",
+      "start": "2025-01-24T13:30:00-06:00",
+      "end": "2025-01-24T15:00:00-06:00",
+      "timezone": "America/Chicago",
+      "organizer_person_id": "person-elena-morales",
+      "attendees": [
+        "person-elena-morales"
+      ],
+      "location": "2904 Maplewood Ave, Austin",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-past-006",
+      "uid": "evt-past-006@hyde-bakehouse.example",
+      "account_id": "calendar-elena",
+      "calendar_id": "cal-elena",
+      "title": "Hyde Park PTA & school volunteer check-in",
+      "start": "2025-01-29T18:00:00-06:00",
+      "end": "2025-01-29T19:15:00-06:00",
+      "timezone": "America/Chicago",
+      "organizer_person_id": "person-elena-morales",
+      "attendees": [
+        "person-elena-morales"
+      ],
+      "location": "Hyde Park Elementary Library",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-past-007",
+      "uid": "evt-past-007@hyde-bakehouse.example",
+      "account_id": "calendar-elena",
+      "calendar_id": "cal-elena",
+      "title": "Bakehouse starter & weekly prep review with Nadia",
+      "start": "2025-02-03T13:00:00-06:00",
+      "end": "2025-02-03T14:00:00-06:00",
+      "timezone": "America/Chicago",
+      "organizer_person_id": "person-elena-morales",
+      "attendees": [
+        "person-elena-morales"
+      ],
+      "location": "2904 Maplewood Ave, Austin",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-past-008",
+      "uid": "evt-past-008@hyde-bakehouse.example",
+      "account_id": "calendar-elena",
+      "calendar_id": "cal-elena",
+      "title": "Saturday neighborhood bake counter service",
+      "start": "2025-02-08T08:00:00-06:00",
+      "end": "2025-02-08T12:00:00-06:00",
+      "timezone": "America/Chicago",
+      "organizer_person_id": "person-elena-morales",
+      "attendees": [
+        "person-elena-morales"
+      ],
+      "location": "2904 Maplewood Ave, Austin",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-past-009",
+      "uid": "evt-past-009@hyde-bakehouse.example",
+      "account_id": "calendar-elena",
+      "calendar_id": "cal-elena",
+      "title": "Barton Springs Coffee wholesale loaf drop-off",
+      "start": "2025-02-13T08:00:00-06:00",
+      "end": "2025-02-13T09:30:00-06:00",
+      "timezone": "America/Chicago",
+      "organizer_person_id": "person-elena-morales",
+      "attendees": [
+        "person-elena-morales"
+      ],
+      "location": "Barton Springs Coffee Roasters",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-past-010",
+      "uid": "evt-past-010@hyde-bakehouse.example",
+      "account_id": "calendar-elena",
+      "calendar_id": "cal-elena",
+      "title": "Hill Country Flour & Grain delivery — Maplewood kitchen",
+      "start": "2025-02-18T10:00:00-06:00",
+      "end": "2025-02-18T12:00:00-06:00",
+      "timezone": "America/Chicago",
+      "organizer_person_id": "person-elena-morales",
+      "attendees": [
+        "person-elena-morales"
+      ],
+      "location": "2904 Maplewood Ave, Austin",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-past-011",
+      "uid": "evt-past-011@hyde-bakehouse.example",
+      "account_id": "calendar-elena",
+      "calendar_id": "cal-elena",
+      "title": "Mueller Farmers Market sourdough stall",
+      "start": "2025-02-23T07:30:00-06:00",
+      "end": "2025-02-23T12:30:00-06:00",
+      "timezone": "America/Chicago",
+      "organizer_person_id": "person-elena-morales",
+      "attendees": [
+        "person-elena-morales"
+      ],
+      "location": "Mueller Hangar East",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-past-012",
+      "uid": "evt-past-012@hyde-bakehouse.example",
+      "account_id": "calendar-elena",
+      "calendar_id": "cal-elena",
+      "title": "Bakehouse weekend dough mix & pastry prep",
+      "start": "2025-02-28T13:30:00-06:00",
+      "end": "2025-02-28T15:00:00-06:00",
+      "timezone": "America/Chicago",
+      "organizer_person_id": "person-elena-morales",
+      "attendees": [
+        "person-elena-morales"
+      ],
+      "location": "2904 Maplewood Ave, Austin",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-past-013",
+      "uid": "evt-past-013@hyde-bakehouse.example",
+      "account_id": "calendar-elena",
+      "calendar_id": "cal-elena",
+      "title": "Hyde Park PTA & school volunteer check-in",
+      "start": "2025-03-05T18:00:00-06:00",
+      "end": "2025-03-05T19:15:00-06:00",
+      "timezone": "America/Chicago",
+      "organizer_person_id": "person-elena-morales",
+      "attendees": [
+        "person-elena-morales"
+      ],
+      "location": "Hyde Park Elementary Library",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-past-014",
+      "uid": "evt-past-014@hyde-bakehouse.example",
+      "account_id": "calendar-elena",
+      "calendar_id": "cal-elena",
+      "title": "Bakehouse starter & weekly prep review with Nadia",
+      "start": "2025-03-10T13:00:00-05:00",
+      "end": "2025-03-10T14:00:00-05:00",
+      "timezone": "America/Chicago",
+      "organizer_person_id": "person-elena-morales",
+      "attendees": [
+        "person-elena-morales"
+      ],
+      "location": "2904 Maplewood Ave, Austin",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-past-015",
+      "uid": "evt-past-015@hyde-bakehouse.example",
+      "account_id": "calendar-elena",
+      "calendar_id": "cal-elena",
+      "title": "Saturday neighborhood bake counter service",
+      "start": "2025-03-15T08:00:00-05:00",
+      "end": "2025-03-15T12:00:00-05:00",
+      "timezone": "America/Chicago",
+      "organizer_person_id": "person-elena-morales",
+      "attendees": [
+        "person-elena-morales"
+      ],
+      "location": "2904 Maplewood Ave, Austin",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-past-016",
+      "uid": "evt-past-016@hyde-bakehouse.example",
+      "account_id": "calendar-elena",
+      "calendar_id": "cal-elena",
+      "title": "Barton Springs Coffee wholesale loaf drop-off",
+      "start": "2025-03-20T08:00:00-05:00",
+      "end": "2025-03-20T09:30:00-05:00",
+      "timezone": "America/Chicago",
+      "organizer_person_id": "person-elena-morales",
+      "attendees": [
+        "person-elena-morales"
+      ],
+      "location": "Barton Springs Coffee Roasters",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-past-017",
+      "uid": "evt-past-017@hyde-bakehouse.example",
+      "account_id": "calendar-elena",
+      "calendar_id": "cal-elena",
+      "title": "Hill Country Flour & Grain delivery — Maplewood kitchen",
+      "start": "2025-03-25T10:00:00-05:00",
+      "end": "2025-03-25T12:00:00-05:00",
+      "timezone": "America/Chicago",
+      "organizer_person_id": "person-elena-morales",
+      "attendees": [
+        "person-elena-morales"
+      ],
+      "location": "2904 Maplewood Ave, Austin",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-past-018",
+      "uid": "evt-past-018@hyde-bakehouse.example",
+      "account_id": "calendar-elena",
+      "calendar_id": "cal-elena",
+      "title": "Mueller Farmers Market sourdough stall",
+      "start": "2025-03-30T07:30:00-05:00",
+      "end": "2025-03-30T12:30:00-05:00",
+      "timezone": "America/Chicago",
+      "organizer_person_id": "person-elena-morales",
+      "attendees": [
+        "person-elena-morales"
+      ],
+      "location": "Mueller Hangar East",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-past-019",
+      "uid": "evt-past-019@hyde-bakehouse.example",
+      "account_id": "calendar-elena",
+      "calendar_id": "cal-elena",
+      "title": "Bakehouse weekend dough mix & pastry prep",
+      "start": "2025-04-04T13:30:00-05:00",
+      "end": "2025-04-04T15:00:00-05:00",
+      "timezone": "America/Chicago",
+      "organizer_person_id": "person-elena-morales",
+      "attendees": [
+        "person-elena-morales"
+      ],
+      "location": "2904 Maplewood Ave, Austin",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-past-020",
+      "uid": "evt-past-020@hyde-bakehouse.example",
+      "account_id": "calendar-elena",
+      "calendar_id": "cal-elena",
+      "title": "Hyde Park PTA & school volunteer check-in",
+      "start": "2025-04-09T18:00:00-05:00",
+      "end": "2025-04-09T19:15:00-05:00",
+      "timezone": "America/Chicago",
+      "organizer_person_id": "person-elena-morales",
+      "attendees": [
+        "person-elena-morales"
+      ],
+      "location": "Hyde Park Elementary Library",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-past-021",
+      "uid": "evt-past-021@hyde-bakehouse.example",
+      "account_id": "calendar-elena",
+      "calendar_id": "cal-elena",
+      "title": "Bakehouse starter & weekly prep review with Nadia",
+      "start": "2025-04-14T13:00:00-05:00",
+      "end": "2025-04-14T14:00:00-05:00",
+      "timezone": "America/Chicago",
+      "organizer_person_id": "person-elena-morales",
+      "attendees": [
+        "person-elena-morales"
+      ],
+      "location": "2904 Maplewood Ave, Austin",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-past-022",
+      "uid": "evt-past-022@hyde-bakehouse.example",
+      "account_id": "calendar-elena",
+      "calendar_id": "cal-elena",
+      "title": "Saturday neighborhood bake counter service",
+      "start": "2025-04-19T08:00:00-05:00",
+      "end": "2025-04-19T12:00:00-05:00",
+      "timezone": "America/Chicago",
+      "organizer_person_id": "person-elena-morales",
+      "attendees": [
+        "person-elena-morales"
+      ],
+      "location": "2904 Maplewood Ave, Austin",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-past-023",
+      "uid": "evt-past-023@hyde-bakehouse.example",
+      "account_id": "calendar-elena",
+      "calendar_id": "cal-elena",
+      "title": "Barton Springs Coffee wholesale loaf drop-off",
+      "start": "2025-04-24T08:00:00-05:00",
+      "end": "2025-04-24T09:30:00-05:00",
+      "timezone": "America/Chicago",
+      "organizer_person_id": "person-elena-morales",
+      "attendees": [
+        "person-elena-morales"
+      ],
+      "location": "Barton Springs Coffee Roasters",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-past-024",
+      "uid": "evt-past-024@hyde-bakehouse.example",
+      "account_id": "calendar-elena",
+      "calendar_id": "cal-elena",
+      "title": "Hill Country Flour & Grain delivery — Maplewood kitchen",
+      "start": "2025-04-29T10:00:00-05:00",
+      "end": "2025-04-29T12:00:00-05:00",
+      "timezone": "America/Chicago",
+      "organizer_person_id": "person-elena-morales",
+      "attendees": [
+        "person-elena-morales"
+      ],
+      "location": "2904 Maplewood Ave, Austin",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-past-025",
+      "uid": "evt-past-025@hyde-bakehouse.example",
+      "account_id": "calendar-elena",
+      "calendar_id": "cal-elena",
+      "title": "Mueller Farmers Market sourdough stall",
+      "start": "2025-05-04T07:30:00-05:00",
+      "end": "2025-05-04T12:30:00-05:00",
+      "timezone": "America/Chicago",
+      "organizer_person_id": "person-elena-morales",
+      "attendees": [
+        "person-elena-morales"
+      ],
+      "location": "Mueller Hangar East",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-past-026",
+      "uid": "evt-past-026@hyde-bakehouse.example",
+      "account_id": "calendar-elena",
+      "calendar_id": "cal-elena",
+      "title": "Bakehouse weekend dough mix & pastry prep",
+      "start": "2025-05-09T13:30:00-05:00",
+      "end": "2025-05-09T15:00:00-05:00",
+      "timezone": "America/Chicago",
+      "organizer_person_id": "person-elena-morales",
+      "attendees": [
+        "person-elena-morales"
+      ],
+      "location": "2904 Maplewood Ave, Austin",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-past-027",
+      "uid": "evt-past-027@hyde-bakehouse.example",
+      "account_id": "calendar-elena",
+      "calendar_id": "cal-elena",
+      "title": "Hyde Park PTA & school volunteer check-in",
+      "start": "2025-05-14T18:00:00-05:00",
+      "end": "2025-05-14T19:15:00-05:00",
+      "timezone": "America/Chicago",
+      "organizer_person_id": "person-elena-morales",
+      "attendees": [
+        "person-elena-morales"
+      ],
+      "location": "Hyde Park Elementary Library",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-past-028",
+      "uid": "evt-past-028@hyde-bakehouse.example",
+      "account_id": "calendar-elena",
+      "calendar_id": "cal-elena",
+      "title": "Bakehouse starter & weekly prep review with Nadia",
+      "start": "2025-05-19T13:00:00-05:00",
+      "end": "2025-05-19T14:00:00-05:00",
+      "timezone": "America/Chicago",
+      "organizer_person_id": "person-elena-morales",
+      "attendees": [
+        "person-elena-morales"
+      ],
+      "location": "2904 Maplewood Ave, Austin",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-past-029",
+      "uid": "evt-past-029@hyde-bakehouse.example",
+      "account_id": "calendar-elena",
+      "calendar_id": "cal-elena",
+      "title": "Saturday neighborhood bake counter service",
+      "start": "2025-05-24T08:00:00-05:00",
+      "end": "2025-05-24T12:00:00-05:00",
+      "timezone": "America/Chicago",
+      "organizer_person_id": "person-elena-morales",
+      "attendees": [
+        "person-elena-morales"
+      ],
+      "location": "2904 Maplewood Ave, Austin",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-past-030",
+      "uid": "evt-past-030@hyde-bakehouse.example",
+      "account_id": "calendar-elena",
+      "calendar_id": "cal-elena",
+      "title": "Barton Springs Coffee wholesale loaf drop-off",
+      "start": "2025-05-29T08:00:00-05:00",
+      "end": "2025-05-29T09:30:00-05:00",
+      "timezone": "America/Chicago",
+      "organizer_person_id": "person-elena-morales",
+      "attendees": [
+        "person-elena-morales"
+      ],
+      "location": "Barton Springs Coffee Roasters",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-past-031",
+      "uid": "evt-past-031@hyde-bakehouse.example",
+      "account_id": "calendar-elena",
+      "calendar_id": "cal-elena",
+      "title": "Hill Country Flour & Grain delivery — Maplewood kitchen",
+      "start": "2025-06-03T10:00:00-05:00",
+      "end": "2025-06-03T12:00:00-05:00",
+      "timezone": "America/Chicago",
+      "organizer_person_id": "person-elena-morales",
+      "attendees": [
+        "person-elena-morales"
+      ],
+      "location": "2904 Maplewood Ave, Austin",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-past-032",
+      "uid": "evt-past-032@hyde-bakehouse.example",
+      "account_id": "calendar-elena",
+      "calendar_id": "cal-elena",
+      "title": "Mueller Farmers Market sourdough stall",
+      "start": "2025-06-08T07:30:00-05:00",
+      "end": "2025-06-08T12:30:00-05:00",
+      "timezone": "America/Chicago",
+      "organizer_person_id": "person-elena-morales",
+      "attendees": [
+        "person-elena-morales"
+      ],
+      "location": "Mueller Hangar East",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-past-033",
+      "uid": "evt-past-033@hyde-bakehouse.example",
+      "account_id": "calendar-elena",
+      "calendar_id": "cal-elena",
+      "title": "Bakehouse weekend dough mix & pastry prep",
+      "start": "2025-06-13T13:30:00-05:00",
+      "end": "2025-06-13T15:00:00-05:00",
+      "timezone": "America/Chicago",
+      "organizer_person_id": "person-elena-morales",
+      "attendees": [
+        "person-elena-morales"
+      ],
+      "location": "2904 Maplewood Ave, Austin",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-past-034",
+      "uid": "evt-past-034@hyde-bakehouse.example",
+      "account_id": "calendar-elena",
+      "calendar_id": "cal-elena",
+      "title": "Hyde Park PTA & school volunteer check-in",
+      "start": "2025-06-18T18:00:00-05:00",
+      "end": "2025-06-18T19:15:00-05:00",
+      "timezone": "America/Chicago",
+      "organizer_person_id": "person-elena-morales",
+      "attendees": [
+        "person-elena-morales"
+      ],
+      "location": "Hyde Park Elementary Library",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-past-035",
+      "uid": "evt-past-035@hyde-bakehouse.example",
+      "account_id": "calendar-elena",
+      "calendar_id": "cal-elena",
+      "title": "Bakehouse starter & weekly prep review with Nadia",
+      "start": "2025-06-23T13:00:00-05:00",
+      "end": "2025-06-23T14:00:00-05:00",
+      "timezone": "America/Chicago",
+      "organizer_person_id": "person-elena-morales",
+      "attendees": [
+        "person-elena-morales"
+      ],
+      "location": "2904 Maplewood Ave, Austin",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-past-036",
+      "uid": "evt-past-036@hyde-bakehouse.example",
+      "account_id": "calendar-elena",
+      "calendar_id": "cal-elena",
+      "title": "Saturday neighborhood bake counter service",
+      "start": "2025-06-28T08:00:00-05:00",
+      "end": "2025-06-28T12:00:00-05:00",
+      "timezone": "America/Chicago",
+      "organizer_person_id": "person-elena-morales",
+      "attendees": [
+        "person-elena-morales"
+      ],
+      "location": "2904 Maplewood Ave, Austin",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-past-037",
+      "uid": "evt-past-037@hyde-bakehouse.example",
+      "account_id": "calendar-elena",
+      "calendar_id": "cal-elena",
+      "title": "Barton Springs Coffee wholesale loaf drop-off",
+      "start": "2025-07-03T08:00:00-05:00",
+      "end": "2025-07-03T09:30:00-05:00",
+      "timezone": "America/Chicago",
+      "organizer_person_id": "person-elena-morales",
+      "attendees": [
+        "person-elena-morales"
+      ],
+      "location": "Barton Springs Coffee Roasters",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-past-038",
+      "uid": "evt-past-038@hyde-bakehouse.example",
+      "account_id": "calendar-elena",
+      "calendar_id": "cal-elena",
+      "title": "Hill Country Flour & Grain delivery — Maplewood kitchen",
+      "start": "2025-07-08T10:00:00-05:00",
+      "end": "2025-07-08T12:00:00-05:00",
+      "timezone": "America/Chicago",
+      "organizer_person_id": "person-elena-morales",
+      "attendees": [
+        "person-elena-morales"
+      ],
+      "location": "2904 Maplewood Ave, Austin",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-past-039",
+      "uid": "evt-past-039@hyde-bakehouse.example",
+      "account_id": "calendar-elena",
+      "calendar_id": "cal-elena",
+      "title": "Mueller Farmers Market sourdough stall",
+      "start": "2025-07-13T07:30:00-05:00",
+      "end": "2025-07-13T12:30:00-05:00",
+      "timezone": "America/Chicago",
+      "organizer_person_id": "person-elena-morales",
+      "attendees": [
+        "person-elena-morales"
+      ],
+      "location": "Mueller Hangar East",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-past-040",
+      "uid": "evt-past-040@hyde-bakehouse.example",
+      "account_id": "calendar-elena",
+      "calendar_id": "cal-elena",
+      "title": "Bakehouse weekend dough mix & pastry prep",
+      "start": "2025-07-18T13:30:00-05:00",
+      "end": "2025-07-18T15:00:00-05:00",
+      "timezone": "America/Chicago",
+      "organizer_person_id": "person-elena-morales",
+      "attendees": [
+        "person-elena-morales"
+      ],
+      "location": "2904 Maplewood Ave, Austin",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-past-041",
+      "uid": "evt-past-041@hyde-bakehouse.example",
+      "account_id": "calendar-elena",
+      "calendar_id": "cal-elena",
+      "title": "Hyde Park PTA & school volunteer check-in",
+      "start": "2025-07-23T18:00:00-05:00",
+      "end": "2025-07-23T19:15:00-05:00",
+      "timezone": "America/Chicago",
+      "organizer_person_id": "person-elena-morales",
+      "attendees": [
+        "person-elena-morales"
+      ],
+      "location": "Hyde Park Elementary Library",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-past-042",
+      "uid": "evt-past-042@hyde-bakehouse.example",
+      "account_id": "calendar-elena",
+      "calendar_id": "cal-elena",
+      "title": "Bakehouse starter & weekly prep review with Nadia",
+      "start": "2025-07-28T13:00:00-05:00",
+      "end": "2025-07-28T14:00:00-05:00",
+      "timezone": "America/Chicago",
+      "organizer_person_id": "person-elena-morales",
+      "attendees": [
+        "person-elena-morales"
+      ],
+      "location": "2904 Maplewood Ave, Austin",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-past-043",
+      "uid": "evt-past-043@hyde-bakehouse.example",
+      "account_id": "calendar-elena",
+      "calendar_id": "cal-elena",
+      "title": "Saturday neighborhood bake counter service",
+      "start": "2025-08-02T08:00:00-05:00",
+      "end": "2025-08-02T12:00:00-05:00",
+      "timezone": "America/Chicago",
+      "organizer_person_id": "person-elena-morales",
+      "attendees": [
+        "person-elena-morales"
+      ],
+      "location": "2904 Maplewood Ave, Austin",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-past-044",
+      "uid": "evt-past-044@hyde-bakehouse.example",
+      "account_id": "calendar-elena",
+      "calendar_id": "cal-elena",
+      "title": "Barton Springs Coffee wholesale loaf drop-off",
+      "start": "2025-08-07T08:00:00-05:00",
+      "end": "2025-08-07T09:30:00-05:00",
+      "timezone": "America/Chicago",
+      "organizer_person_id": "person-elena-morales",
+      "attendees": [
+        "person-elena-morales"
+      ],
+      "location": "Barton Springs Coffee Roasters",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-past-045",
+      "uid": "evt-past-045@hyde-bakehouse.example",
+      "account_id": "calendar-elena",
+      "calendar_id": "cal-elena",
+      "title": "Hill Country Flour & Grain delivery — Maplewood kitchen",
+      "start": "2025-08-12T10:00:00-05:00",
+      "end": "2025-08-12T12:00:00-05:00",
+      "timezone": "America/Chicago",
+      "organizer_person_id": "person-elena-morales",
+      "attendees": [
+        "person-elena-morales"
+      ],
+      "location": "2904 Maplewood Ave, Austin",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-past-046",
+      "uid": "evt-past-046@hyde-bakehouse.example",
+      "account_id": "calendar-elena",
+      "calendar_id": "cal-elena",
+      "title": "Mueller Farmers Market sourdough stall",
+      "start": "2025-08-17T07:30:00-05:00",
+      "end": "2025-08-17T12:30:00-05:00",
+      "timezone": "America/Chicago",
+      "organizer_person_id": "person-elena-morales",
+      "attendees": [
+        "person-elena-morales"
+      ],
+      "location": "Mueller Hangar East",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-past-047",
+      "uid": "evt-past-047@hyde-bakehouse.example",
+      "account_id": "calendar-elena",
+      "calendar_id": "cal-elena",
+      "title": "Bakehouse weekend dough mix & pastry prep",
+      "start": "2025-08-22T13:30:00-05:00",
+      "end": "2025-08-22T15:00:00-05:00",
+      "timezone": "America/Chicago",
+      "organizer_person_id": "person-elena-morales",
+      "attendees": [
+        "person-elena-morales"
+      ],
+      "location": "2904 Maplewood Ave, Austin",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-past-048",
+      "uid": "evt-past-048@hyde-bakehouse.example",
+      "account_id": "calendar-elena",
+      "calendar_id": "cal-elena",
+      "title": "Hyde Park PTA & school volunteer check-in",
+      "start": "2025-08-27T18:00:00-05:00",
+      "end": "2025-08-27T19:15:00-05:00",
+      "timezone": "America/Chicago",
+      "organizer_person_id": "person-elena-morales",
+      "attendees": [
+        "person-elena-morales"
+      ],
+      "location": "Hyde Park Elementary Library",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-past-049",
+      "uid": "evt-past-049@hyde-bakehouse.example",
+      "account_id": "calendar-elena",
+      "calendar_id": "cal-elena",
+      "title": "Bakehouse starter & weekly prep review with Nadia",
+      "start": "2025-09-01T13:00:00-05:00",
+      "end": "2025-09-01T14:00:00-05:00",
+      "timezone": "America/Chicago",
+      "organizer_person_id": "person-elena-morales",
+      "attendees": [
+        "person-elena-morales"
+      ],
+      "location": "2904 Maplewood Ave, Austin",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-past-050",
+      "uid": "evt-past-050@hyde-bakehouse.example",
+      "account_id": "calendar-elena",
+      "calendar_id": "cal-elena",
+      "title": "Saturday neighborhood bake counter service",
+      "start": "2025-09-06T08:00:00-05:00",
+      "end": "2025-09-06T12:00:00-05:00",
+      "timezone": "America/Chicago",
+      "organizer_person_id": "person-elena-morales",
+      "attendees": [
+        "person-elena-morales"
+      ],
+      "location": "2904 Maplewood Ave, Austin",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-past-051",
+      "uid": "evt-past-051@hyde-bakehouse.example",
+      "account_id": "calendar-elena",
+      "calendar_id": "cal-elena",
+      "title": "Barton Springs Coffee wholesale loaf drop-off",
+      "start": "2025-09-11T08:00:00-05:00",
+      "end": "2025-09-11T09:30:00-05:00",
+      "timezone": "America/Chicago",
+      "organizer_person_id": "person-elena-morales",
+      "attendees": [
+        "person-elena-morales"
+      ],
+      "location": "Barton Springs Coffee Roasters",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-past-052",
+      "uid": "evt-past-052@hyde-bakehouse.example",
+      "account_id": "calendar-elena",
+      "calendar_id": "cal-elena",
+      "title": "Hill Country Flour & Grain delivery — Maplewood kitchen",
+      "start": "2025-09-16T10:00:00-05:00",
+      "end": "2025-09-16T12:00:00-05:00",
+      "timezone": "America/Chicago",
+      "organizer_person_id": "person-elena-morales",
+      "attendees": [
+        "person-elena-morales"
+      ],
+      "location": "2904 Maplewood Ave, Austin",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-past-053",
+      "uid": "evt-past-053@hyde-bakehouse.example",
+      "account_id": "calendar-elena",
+      "calendar_id": "cal-elena",
+      "title": "Mueller Farmers Market sourdough stall",
+      "start": "2025-09-21T07:30:00-05:00",
+      "end": "2025-09-21T12:30:00-05:00",
+      "timezone": "America/Chicago",
+      "organizer_person_id": "person-elena-morales",
+      "attendees": [
+        "person-elena-morales"
+      ],
+      "location": "Mueller Hangar East",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-past-054",
+      "uid": "evt-past-054@hyde-bakehouse.example",
+      "account_id": "calendar-elena",
+      "calendar_id": "cal-elena",
+      "title": "Bakehouse weekend dough mix & pastry prep",
+      "start": "2025-09-26T13:30:00-05:00",
+      "end": "2025-09-26T15:00:00-05:00",
+      "timezone": "America/Chicago",
+      "organizer_person_id": "person-elena-morales",
+      "attendees": [
+        "person-elena-morales"
+      ],
+      "location": "2904 Maplewood Ave, Austin",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-past-055",
+      "uid": "evt-past-055@hyde-bakehouse.example",
+      "account_id": "calendar-elena",
+      "calendar_id": "cal-elena",
+      "title": "Hyde Park PTA & school volunteer check-in",
+      "start": "2025-10-01T18:00:00-05:00",
+      "end": "2025-10-01T19:15:00-05:00",
+      "timezone": "America/Chicago",
+      "organizer_person_id": "person-elena-morales",
+      "attendees": [
+        "person-elena-morales"
+      ],
+      "location": "Hyde Park Elementary Library",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-past-056",
+      "uid": "evt-past-056@hyde-bakehouse.example",
+      "account_id": "calendar-elena",
+      "calendar_id": "cal-elena",
+      "title": "Bakehouse starter & weekly prep review with Nadia",
+      "start": "2025-10-06T13:00:00-05:00",
+      "end": "2025-10-06T14:00:00-05:00",
+      "timezone": "America/Chicago",
+      "organizer_person_id": "person-elena-morales",
+      "attendees": [
+        "person-elena-morales"
+      ],
+      "location": "2904 Maplewood Ave, Austin",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-past-057",
+      "uid": "evt-past-057@hyde-bakehouse.example",
+      "account_id": "calendar-elena",
+      "calendar_id": "cal-elena",
+      "title": "Saturday neighborhood bake counter service",
+      "start": "2025-10-11T08:00:00-05:00",
+      "end": "2025-10-11T12:00:00-05:00",
+      "timezone": "America/Chicago",
+      "organizer_person_id": "person-elena-morales",
+      "attendees": [
+        "person-elena-morales"
+      ],
+      "location": "2904 Maplewood Ave, Austin",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-past-058",
+      "uid": "evt-past-058@hyde-bakehouse.example",
+      "account_id": "calendar-elena",
+      "calendar_id": "cal-elena",
+      "title": "Barton Springs Coffee wholesale loaf drop-off",
+      "start": "2025-10-16T08:00:00-05:00",
+      "end": "2025-10-16T09:30:00-05:00",
+      "timezone": "America/Chicago",
+      "organizer_person_id": "person-elena-morales",
+      "attendees": [
+        "person-elena-morales"
+      ],
+      "location": "Barton Springs Coffee Roasters",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-past-059",
+      "uid": "evt-past-059@hyde-bakehouse.example",
+      "account_id": "calendar-elena",
+      "calendar_id": "cal-elena",
+      "title": "Hill Country Flour & Grain delivery — Maplewood kitchen",
+      "start": "2025-10-21T10:00:00-05:00",
+      "end": "2025-10-21T12:00:00-05:00",
+      "timezone": "America/Chicago",
+      "organizer_person_id": "person-elena-morales",
+      "attendees": [
+        "person-elena-morales"
+      ],
+      "location": "2904 Maplewood Ave, Austin",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-past-060",
+      "uid": "evt-past-060@hyde-bakehouse.example",
+      "account_id": "calendar-elena",
+      "calendar_id": "cal-elena",
+      "title": "Mueller Farmers Market sourdough stall",
+      "start": "2025-10-26T07:30:00-05:00",
+      "end": "2025-10-26T12:30:00-05:00",
+      "timezone": "America/Chicago",
+      "organizer_person_id": "person-elena-morales",
+      "attendees": [
+        "person-elena-morales"
+      ],
+      "location": "Mueller Hangar East",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-past-061",
+      "uid": "evt-past-061@hyde-bakehouse.example",
+      "account_id": "calendar-elena",
+      "calendar_id": "cal-elena",
+      "title": "Bakehouse weekend dough mix & pastry prep",
+      "start": "2025-10-31T13:30:00-05:00",
+      "end": "2025-10-31T15:00:00-05:00",
+      "timezone": "America/Chicago",
+      "organizer_person_id": "person-elena-morales",
+      "attendees": [
+        "person-elena-morales"
+      ],
+      "location": "2904 Maplewood Ave, Austin",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-past-062",
+      "uid": "evt-past-062@hyde-bakehouse.example",
+      "account_id": "calendar-elena",
+      "calendar_id": "cal-elena",
+      "title": "Hyde Park PTA & school volunteer check-in",
+      "start": "2025-11-05T18:00:00-06:00",
+      "end": "2025-11-05T19:15:00-06:00",
+      "timezone": "America/Chicago",
+      "organizer_person_id": "person-elena-morales",
+      "attendees": [
+        "person-elena-morales"
+      ],
+      "location": "Hyde Park Elementary Library",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-past-063",
+      "uid": "evt-past-063@hyde-bakehouse.example",
+      "account_id": "calendar-elena",
+      "calendar_id": "cal-elena",
+      "title": "Bakehouse starter & weekly prep review with Nadia",
+      "start": "2025-11-10T13:00:00-06:00",
+      "end": "2025-11-10T14:00:00-06:00",
+      "timezone": "America/Chicago",
+      "organizer_person_id": "person-elena-morales",
+      "attendees": [
+        "person-elena-morales"
+      ],
+      "location": "2904 Maplewood Ave, Austin",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-past-064",
+      "uid": "evt-past-064@hyde-bakehouse.example",
+      "account_id": "calendar-elena",
+      "calendar_id": "cal-elena",
+      "title": "Saturday neighborhood bake counter service",
+      "start": "2025-11-15T08:00:00-06:00",
+      "end": "2025-11-15T12:00:00-06:00",
+      "timezone": "America/Chicago",
+      "organizer_person_id": "person-elena-morales",
+      "attendees": [
+        "person-elena-morales"
+      ],
+      "location": "2904 Maplewood Ave, Austin",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-past-065",
+      "uid": "evt-past-065@hyde-bakehouse.example",
+      "account_id": "calendar-elena",
+      "calendar_id": "cal-elena",
+      "title": "Barton Springs Coffee wholesale loaf drop-off",
+      "start": "2025-11-20T08:00:00-06:00",
+      "end": "2025-11-20T09:30:00-06:00",
+      "timezone": "America/Chicago",
+      "organizer_person_id": "person-elena-morales",
+      "attendees": [
+        "person-elena-morales"
+      ],
+      "location": "Barton Springs Coffee Roasters",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-past-066",
+      "uid": "evt-past-066@hyde-bakehouse.example",
+      "account_id": "calendar-elena",
+      "calendar_id": "cal-elena",
+      "title": "Hill Country Flour & Grain delivery — Maplewood kitchen",
+      "start": "2025-11-25T10:00:00-06:00",
+      "end": "2025-11-25T12:00:00-06:00",
+      "timezone": "America/Chicago",
+      "organizer_person_id": "person-elena-morales",
+      "attendees": [
+        "person-elena-morales"
+      ],
+      "location": "2904 Maplewood Ave, Austin",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-past-067",
+      "uid": "evt-past-067@hyde-bakehouse.example",
+      "account_id": "calendar-elena",
+      "calendar_id": "cal-elena",
+      "title": "Mueller Farmers Market sourdough stall",
+      "start": "2025-11-30T07:30:00-06:00",
+      "end": "2025-11-30T12:30:00-06:00",
+      "timezone": "America/Chicago",
+      "organizer_person_id": "person-elena-morales",
+      "attendees": [
+        "person-elena-morales"
+      ],
+      "location": "Mueller Hangar East",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-past-068",
+      "uid": "evt-past-068@hyde-bakehouse.example",
+      "account_id": "calendar-elena",
+      "calendar_id": "cal-elena",
+      "title": "Bakehouse weekend dough mix & pastry prep",
+      "start": "2025-12-05T13:30:00-06:00",
+      "end": "2025-12-05T15:00:00-06:00",
+      "timezone": "America/Chicago",
+      "organizer_person_id": "person-elena-morales",
+      "attendees": [
+        "person-elena-morales"
+      ],
+      "location": "2904 Maplewood Ave, Austin",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-past-069",
+      "uid": "evt-past-069@hyde-bakehouse.example",
+      "account_id": "calendar-elena",
+      "calendar_id": "cal-elena",
+      "title": "Hyde Park PTA & school volunteer check-in",
+      "start": "2025-12-10T18:00:00-06:00",
+      "end": "2025-12-10T19:15:00-06:00",
+      "timezone": "America/Chicago",
+      "organizer_person_id": "person-elena-morales",
+      "attendees": [
+        "person-elena-morales"
+      ],
+      "location": "Hyde Park Elementary Library",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-past-070",
+      "uid": "evt-past-070@hyde-bakehouse.example",
+      "account_id": "calendar-elena",
+      "calendar_id": "cal-elena",
+      "title": "Bakehouse starter & weekly prep review with Nadia",
+      "start": "2025-12-15T13:00:00-06:00",
+      "end": "2025-12-15T14:00:00-06:00",
+      "timezone": "America/Chicago",
+      "organizer_person_id": "person-elena-morales",
+      "attendees": [
+        "person-elena-morales"
+      ],
+      "location": "2904 Maplewood Ave, Austin",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-past-071",
+      "uid": "evt-past-071@hyde-bakehouse.example",
+      "account_id": "calendar-elena",
+      "calendar_id": "cal-elena",
+      "title": "Saturday neighborhood bake counter service",
+      "start": "2025-12-20T08:00:00-06:00",
+      "end": "2025-12-20T12:00:00-06:00",
+      "timezone": "America/Chicago",
+      "organizer_person_id": "person-elena-morales",
+      "attendees": [
+        "person-elena-morales"
+      ],
+      "location": "2904 Maplewood Ave, Austin",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-past-072",
+      "uid": "evt-past-072@hyde-bakehouse.example",
+      "account_id": "calendar-elena",
+      "calendar_id": "cal-elena",
+      "title": "Barton Springs Coffee wholesale loaf drop-off",
+      "start": "2025-12-25T08:00:00-06:00",
+      "end": "2025-12-25T09:30:00-06:00",
+      "timezone": "America/Chicago",
+      "organizer_person_id": "person-elena-morales",
+      "attendees": [
+        "person-elena-morales"
+      ],
+      "location": "Barton Springs Coffee Roasters",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-past-073",
+      "uid": "evt-past-073@hyde-bakehouse.example",
+      "account_id": "calendar-elena",
+      "calendar_id": "cal-elena",
+      "title": "Hill Country Flour & Grain delivery — Maplewood kitchen",
+      "start": "2025-12-30T10:00:00-06:00",
+      "end": "2025-12-30T12:00:00-06:00",
+      "timezone": "America/Chicago",
+      "organizer_person_id": "person-elena-morales",
+      "attendees": [
+        "person-elena-morales"
+      ],
+      "location": "2904 Maplewood Ave, Austin",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-past-074",
+      "uid": "evt-past-074@hyde-bakehouse.example",
+      "account_id": "calendar-elena",
+      "calendar_id": "cal-elena",
+      "title": "Mueller Farmers Market sourdough stall",
+      "start": "2026-01-04T07:30:00-06:00",
+      "end": "2026-01-04T12:30:00-06:00",
+      "timezone": "America/Chicago",
+      "organizer_person_id": "person-elena-morales",
+      "attendees": [
+        "person-elena-morales"
+      ],
+      "location": "Mueller Hangar East",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-past-075",
+      "uid": "evt-past-075@hyde-bakehouse.example",
+      "account_id": "calendar-elena",
+      "calendar_id": "cal-elena",
+      "title": "Bakehouse weekend dough mix & pastry prep",
+      "start": "2026-01-09T13:30:00-06:00",
+      "end": "2026-01-09T15:00:00-06:00",
+      "timezone": "America/Chicago",
+      "organizer_person_id": "person-elena-morales",
+      "attendees": [
+        "person-elena-morales"
+      ],
+      "location": "2904 Maplewood Ave, Austin",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-past-076",
+      "uid": "evt-past-076@hyde-bakehouse.example",
+      "account_id": "calendar-elena",
+      "calendar_id": "cal-elena",
+      "title": "Hyde Park PTA & school volunteer check-in",
+      "start": "2026-01-14T18:00:00-06:00",
+      "end": "2026-01-14T19:15:00-06:00",
+      "timezone": "America/Chicago",
+      "organizer_person_id": "person-elena-morales",
+      "attendees": [
+        "person-elena-morales"
+      ],
+      "location": "Hyde Park Elementary Library",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-past-077",
+      "uid": "evt-past-077@hyde-bakehouse.example",
+      "account_id": "calendar-elena",
+      "calendar_id": "cal-elena",
+      "title": "Bakehouse starter & weekly prep review with Nadia",
+      "start": "2026-01-19T13:00:00-06:00",
+      "end": "2026-01-19T14:00:00-06:00",
+      "timezone": "America/Chicago",
+      "organizer_person_id": "person-elena-morales",
+      "attendees": [
+        "person-elena-morales"
+      ],
+      "location": "2904 Maplewood Ave, Austin",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-past-078",
+      "uid": "evt-past-078@hyde-bakehouse.example",
+      "account_id": "calendar-elena",
+      "calendar_id": "cal-elena",
+      "title": "Saturday neighborhood bake counter service",
+      "start": "2026-01-24T08:00:00-06:00",
+      "end": "2026-01-24T12:00:00-06:00",
+      "timezone": "America/Chicago",
+      "organizer_person_id": "person-elena-morales",
+      "attendees": [
+        "person-elena-morales"
+      ],
+      "location": "2904 Maplewood Ave, Austin",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-past-079",
+      "uid": "evt-past-079@hyde-bakehouse.example",
+      "account_id": "calendar-elena",
+      "calendar_id": "cal-elena",
+      "title": "Barton Springs Coffee wholesale loaf drop-off",
+      "start": "2026-01-29T08:00:00-06:00",
+      "end": "2026-01-29T09:30:00-06:00",
+      "timezone": "America/Chicago",
+      "organizer_person_id": "person-elena-morales",
+      "attendees": [
+        "person-elena-morales"
+      ],
+      "location": "Barton Springs Coffee Roasters",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-past-080",
+      "uid": "evt-past-080@hyde-bakehouse.example",
+      "account_id": "calendar-elena",
+      "calendar_id": "cal-elena",
+      "title": "Hill Country Flour & Grain delivery — Maplewood kitchen",
+      "start": "2026-02-03T10:00:00-06:00",
+      "end": "2026-02-03T12:00:00-06:00",
+      "timezone": "America/Chicago",
+      "organizer_person_id": "person-elena-morales",
+      "attendees": [
+        "person-elena-morales"
+      ],
+      "location": "2904 Maplewood Ave, Austin",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-past-081",
+      "uid": "evt-past-081@hyde-bakehouse.example",
+      "account_id": "calendar-elena",
+      "calendar_id": "cal-elena",
+      "title": "Mueller Farmers Market sourdough stall",
+      "start": "2026-02-08T07:30:00-06:00",
+      "end": "2026-02-08T12:30:00-06:00",
+      "timezone": "America/Chicago",
+      "organizer_person_id": "person-elena-morales",
+      "attendees": [
+        "person-elena-morales"
+      ],
+      "location": "Mueller Hangar East",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-past-082",
+      "uid": "evt-past-082@hyde-bakehouse.example",
+      "account_id": "calendar-elena",
+      "calendar_id": "cal-elena",
+      "title": "Bakehouse weekend dough mix & pastry prep",
+      "start": "2026-02-13T13:30:00-06:00",
+      "end": "2026-02-13T15:00:00-06:00",
+      "timezone": "America/Chicago",
+      "organizer_person_id": "person-elena-morales",
+      "attendees": [
+        "person-elena-morales"
+      ],
+      "location": "2904 Maplewood Ave, Austin",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-past-083",
+      "uid": "evt-past-083@hyde-bakehouse.example",
+      "account_id": "calendar-elena",
+      "calendar_id": "cal-elena",
+      "title": "Hyde Park PTA & school volunteer check-in",
+      "start": "2026-02-18T18:00:00-06:00",
+      "end": "2026-02-18T19:15:00-06:00",
+      "timezone": "America/Chicago",
+      "organizer_person_id": "person-elena-morales",
+      "attendees": [
+        "person-elena-morales"
+      ],
+      "location": "Hyde Park Elementary Library",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-past-084",
+      "uid": "evt-past-084@hyde-bakehouse.example",
+      "account_id": "calendar-elena",
+      "calendar_id": "cal-elena",
+      "title": "Bakehouse starter & weekly prep review with Nadia",
+      "start": "2026-02-23T13:00:00-06:00",
+      "end": "2026-02-23T14:00:00-06:00",
+      "timezone": "America/Chicago",
+      "organizer_person_id": "person-elena-morales",
+      "attendees": [
+        "person-elena-morales"
+      ],
+      "location": "2904 Maplewood Ave, Austin",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-past-085",
+      "uid": "evt-past-085@hyde-bakehouse.example",
+      "account_id": "calendar-elena",
+      "calendar_id": "cal-elena",
+      "title": "Saturday neighborhood bake counter service",
+      "start": "2026-02-28T08:00:00-06:00",
+      "end": "2026-02-28T12:00:00-06:00",
+      "timezone": "America/Chicago",
+      "organizer_person_id": "person-elena-morales",
+      "attendees": [
+        "person-elena-morales"
+      ],
+      "location": "2904 Maplewood Ave, Austin",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-past-086",
+      "uid": "evt-past-086@hyde-bakehouse.example",
+      "account_id": "calendar-elena",
+      "calendar_id": "cal-elena",
+      "title": "Barton Springs Coffee wholesale loaf drop-off",
+      "start": "2026-03-05T08:00:00-06:00",
+      "end": "2026-03-05T09:30:00-06:00",
+      "timezone": "America/Chicago",
+      "organizer_person_id": "person-elena-morales",
+      "attendees": [
+        "person-elena-morales"
+      ],
+      "location": "Barton Springs Coffee Roasters",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-past-087",
+      "uid": "evt-past-087@hyde-bakehouse.example",
+      "account_id": "calendar-elena",
+      "calendar_id": "cal-elena",
+      "title": "Hill Country Flour & Grain delivery — Maplewood kitchen",
+      "start": "2026-03-10T10:00:00-05:00",
+      "end": "2026-03-10T12:00:00-05:00",
+      "timezone": "America/Chicago",
+      "organizer_person_id": "person-elena-morales",
+      "attendees": [
+        "person-elena-morales"
+      ],
+      "location": "2904 Maplewood Ave, Austin",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-past-088",
+      "uid": "evt-past-088@hyde-bakehouse.example",
+      "account_id": "calendar-elena",
+      "calendar_id": "cal-elena",
+      "title": "Mueller Farmers Market sourdough stall",
+      "start": "2026-03-15T07:30:00-05:00",
+      "end": "2026-03-15T12:30:00-05:00",
+      "timezone": "America/Chicago",
+      "organizer_person_id": "person-elena-morales",
+      "attendees": [
+        "person-elena-morales"
+      ],
+      "location": "Mueller Hangar East",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-past-089",
+      "uid": "evt-past-089@hyde-bakehouse.example",
+      "account_id": "calendar-elena",
+      "calendar_id": "cal-elena",
+      "title": "Bakehouse weekend dough mix & pastry prep",
+      "start": "2026-03-20T13:30:00-05:00",
+      "end": "2026-03-20T15:00:00-05:00",
+      "timezone": "America/Chicago",
+      "organizer_person_id": "person-elena-morales",
+      "attendees": [
+        "person-elena-morales"
+      ],
+      "location": "2904 Maplewood Ave, Austin",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-past-090",
+      "uid": "evt-past-090@hyde-bakehouse.example",
+      "account_id": "calendar-elena",
+      "calendar_id": "cal-elena",
+      "title": "Hyde Park PTA & school volunteer check-in",
+      "start": "2026-03-25T18:00:00-05:00",
+      "end": "2026-03-25T19:15:00-05:00",
+      "timezone": "America/Chicago",
+      "organizer_person_id": "person-elena-morales",
+      "attendees": [
+        "person-elena-morales"
+      ],
+      "location": "Hyde Park Elementary Library",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-past-091",
+      "uid": "evt-past-091@hyde-bakehouse.example",
+      "account_id": "calendar-elena",
+      "calendar_id": "cal-elena",
+      "title": "Bakehouse starter & weekly prep review with Nadia",
+      "start": "2026-03-30T13:00:00-05:00",
+      "end": "2026-03-30T14:00:00-05:00",
+      "timezone": "America/Chicago",
+      "organizer_person_id": "person-elena-morales",
+      "attendees": [
+        "person-elena-morales"
+      ],
+      "location": "2904 Maplewood Ave, Austin",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-past-092",
+      "uid": "evt-past-092@hyde-bakehouse.example",
+      "account_id": "calendar-elena",
+      "calendar_id": "cal-elena",
+      "title": "Saturday neighborhood bake counter service",
+      "start": "2026-04-04T08:00:00-05:00",
+      "end": "2026-04-04T12:00:00-05:00",
+      "timezone": "America/Chicago",
+      "organizer_person_id": "person-elena-morales",
+      "attendees": [
+        "person-elena-morales"
+      ],
+      "location": "2904 Maplewood Ave, Austin",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-past-093",
+      "uid": "evt-past-093@hyde-bakehouse.example",
+      "account_id": "calendar-elena",
+      "calendar_id": "cal-elena",
+      "title": "Barton Springs Coffee wholesale loaf drop-off",
+      "start": "2026-04-09T08:00:00-05:00",
+      "end": "2026-04-09T09:30:00-05:00",
+      "timezone": "America/Chicago",
+      "organizer_person_id": "person-elena-morales",
+      "attendees": [
+        "person-elena-morales"
+      ],
+      "location": "Barton Springs Coffee Roasters",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-past-094",
+      "uid": "evt-past-094@hyde-bakehouse.example",
+      "account_id": "calendar-elena",
+      "calendar_id": "cal-elena",
+      "title": "Hill Country Flour & Grain delivery — Maplewood kitchen",
+      "start": "2026-04-14T10:00:00-05:00",
+      "end": "2026-04-14T12:00:00-05:00",
+      "timezone": "America/Chicago",
+      "organizer_person_id": "person-elena-morales",
+      "attendees": [
+        "person-elena-morales"
+      ],
+      "location": "2904 Maplewood Ave, Austin",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-past-095",
+      "uid": "evt-past-095@hyde-bakehouse.example",
+      "account_id": "calendar-elena",
+      "calendar_id": "cal-elena",
+      "title": "Mueller Farmers Market sourdough stall",
+      "start": "2026-04-19T07:30:00-05:00",
+      "end": "2026-04-19T12:30:00-05:00",
+      "timezone": "America/Chicago",
+      "organizer_person_id": "person-elena-morales",
+      "attendees": [
+        "person-elena-morales"
+      ],
+      "location": "Mueller Hangar East",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-past-096",
+      "uid": "evt-past-096@hyde-bakehouse.example",
+      "account_id": "calendar-elena",
+      "calendar_id": "cal-elena",
+      "title": "Bakehouse weekend dough mix & pastry prep",
+      "start": "2026-04-24T13:30:00-05:00",
+      "end": "2026-04-24T15:00:00-05:00",
+      "timezone": "America/Chicago",
+      "organizer_person_id": "person-elena-morales",
+      "attendees": [
+        "person-elena-morales"
+      ],
+      "location": "2904 Maplewood Ave, Austin",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-past-097",
+      "uid": "evt-past-097@hyde-bakehouse.example",
+      "account_id": "calendar-elena",
+      "calendar_id": "cal-elena",
+      "title": "Hyde Park PTA & school volunteer check-in",
+      "start": "2026-04-29T18:00:00-05:00",
+      "end": "2026-04-29T19:15:00-05:00",
+      "timezone": "America/Chicago",
+      "organizer_person_id": "person-elena-morales",
+      "attendees": [
+        "person-elena-morales"
+      ],
+      "location": "Hyde Park Elementary Library",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-past-098",
+      "uid": "evt-past-098@hyde-bakehouse.example",
+      "account_id": "calendar-elena",
+      "calendar_id": "cal-elena",
+      "title": "Bakehouse starter & weekly prep review with Nadia",
+      "start": "2026-05-04T13:00:00-05:00",
+      "end": "2026-05-04T14:00:00-05:00",
+      "timezone": "America/Chicago",
+      "organizer_person_id": "person-elena-morales",
+      "attendees": [
+        "person-elena-morales"
+      ],
+      "location": "2904 Maplewood Ave, Austin",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-past-099",
+      "uid": "evt-past-099@hyde-bakehouse.example",
+      "account_id": "calendar-elena",
+      "calendar_id": "cal-elena",
+      "title": "Saturday neighborhood bake counter service",
+      "start": "2026-05-09T08:00:00-05:00",
+      "end": "2026-05-09T12:00:00-05:00",
+      "timezone": "America/Chicago",
+      "organizer_person_id": "person-elena-morales",
+      "attendees": [
+        "person-elena-morales"
+      ],
+      "location": "2904 Maplewood Ave, Austin",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-past-100",
+      "uid": "evt-past-100@hyde-bakehouse.example",
+      "account_id": "calendar-elena",
+      "calendar_id": "cal-elena",
+      "title": "Barton Springs Coffee wholesale loaf drop-off",
+      "start": "2026-05-14T08:00:00-05:00",
+      "end": "2026-05-14T09:30:00-05:00",
+      "timezone": "America/Chicago",
+      "organizer_person_id": "person-elena-morales",
+      "attendees": [
+        "person-elena-morales"
+      ],
+      "location": "Barton Springs Coffee Roasters",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-past-101",
+      "uid": "evt-past-101@hyde-bakehouse.example",
+      "account_id": "calendar-elena",
+      "calendar_id": "cal-elena",
+      "title": "Hill Country Flour & Grain delivery — Maplewood kitchen",
+      "start": "2026-05-19T10:00:00-05:00",
+      "end": "2026-05-19T12:00:00-05:00",
+      "timezone": "America/Chicago",
+      "organizer_person_id": "person-elena-morales",
+      "attendees": [
+        "person-elena-morales"
+      ],
+      "location": "2904 Maplewood Ave, Austin",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-past-102",
+      "uid": "evt-past-102@hyde-bakehouse.example",
+      "account_id": "calendar-elena",
+      "calendar_id": "cal-elena",
+      "title": "Mueller Farmers Market sourdough stall",
+      "start": "2026-05-24T07:30:00-05:00",
+      "end": "2026-05-24T12:30:00-05:00",
+      "timezone": "America/Chicago",
+      "organizer_person_id": "person-elena-morales",
+      "attendees": [
+        "person-elena-morales"
+      ],
+      "location": "Mueller Hangar East",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-past-103",
+      "uid": "evt-past-103@hyde-bakehouse.example",
+      "account_id": "calendar-elena",
+      "calendar_id": "cal-elena",
+      "title": "Bakehouse weekend dough mix & pastry prep",
+      "start": "2026-05-29T13:30:00-05:00",
+      "end": "2026-05-29T15:00:00-05:00",
+      "timezone": "America/Chicago",
+      "organizer_person_id": "person-elena-morales",
+      "attendees": [
+        "person-elena-morales"
+      ],
+      "location": "2904 Maplewood Ave, Austin",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-past-104",
+      "uid": "evt-past-104@hyde-bakehouse.example",
+      "account_id": "calendar-elena",
+      "calendar_id": "cal-elena",
+      "title": "Hyde Park PTA & school volunteer check-in",
+      "start": "2026-06-03T18:00:00-05:00",
+      "end": "2026-06-03T19:15:00-05:00",
+      "timezone": "America/Chicago",
+      "organizer_person_id": "person-elena-morales",
+      "attendees": [
+        "person-elena-morales"
+      ],
+      "location": "Hyde Park Elementary Library",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-past-105",
+      "uid": "evt-past-105@hyde-bakehouse.example",
+      "account_id": "calendar-elena",
+      "calendar_id": "cal-elena",
+      "title": "Bakehouse starter & weekly prep review with Nadia",
+      "start": "2026-06-08T13:00:00-05:00",
+      "end": "2026-06-08T14:00:00-05:00",
+      "timezone": "America/Chicago",
+      "organizer_person_id": "person-elena-morales",
+      "attendees": [
+        "person-elena-morales"
+      ],
+      "location": "2904 Maplewood Ave, Austin",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-past-106",
+      "uid": "evt-past-106@hyde-bakehouse.example",
+      "account_id": "calendar-elena",
+      "calendar_id": "cal-elena",
+      "title": "Saturday neighborhood bake counter service",
+      "start": "2026-06-13T08:00:00-05:00",
+      "end": "2026-06-13T12:00:00-05:00",
+      "timezone": "America/Chicago",
+      "organizer_person_id": "person-elena-morales",
+      "attendees": [
+        "person-elena-morales"
+      ],
+      "location": "2904 Maplewood Ave, Austin",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-past-107",
+      "uid": "evt-past-107@hyde-bakehouse.example",
+      "account_id": "calendar-elena",
+      "calendar_id": "cal-elena",
+      "title": "Barton Springs Coffee wholesale loaf drop-off",
+      "start": "2026-06-18T08:00:00-05:00",
+      "end": "2026-06-18T09:30:00-05:00",
+      "timezone": "America/Chicago",
+      "organizer_person_id": "person-elena-morales",
+      "attendees": [
+        "person-elena-morales"
+      ],
+      "location": "Barton Springs Coffee Roasters",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-past-108",
+      "uid": "evt-past-108@hyde-bakehouse.example",
+      "account_id": "calendar-elena",
+      "calendar_id": "cal-elena",
+      "title": "Hill Country Flour & Grain delivery — Maplewood kitchen",
+      "start": "2026-06-23T10:00:00-05:00",
+      "end": "2026-06-23T12:00:00-05:00",
+      "timezone": "America/Chicago",
+      "organizer_person_id": "person-elena-morales",
+      "attendees": [
+        "person-elena-morales"
+      ],
+      "location": "2904 Maplewood Ave, Austin",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-past-109",
+      "uid": "evt-past-109@hyde-bakehouse.example",
+      "account_id": "calendar-elena",
+      "calendar_id": "cal-elena",
+      "title": "Mueller Farmers Market sourdough stall",
+      "start": "2026-06-28T07:30:00-05:00",
+      "end": "2026-06-28T12:30:00-05:00",
+      "timezone": "America/Chicago",
+      "organizer_person_id": "person-elena-morales",
+      "attendees": [
+        "person-elena-morales"
+      ],
+      "location": "Mueller Hangar East",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-past-110",
+      "uid": "evt-past-110@hyde-bakehouse.example",
+      "account_id": "calendar-elena",
+      "calendar_id": "cal-elena",
+      "title": "Bakehouse weekend dough mix & pastry prep",
+      "start": "2026-07-03T13:30:00-05:00",
+      "end": "2026-07-03T15:00:00-05:00",
+      "timezone": "America/Chicago",
+      "organizer_person_id": "person-elena-morales",
+      "attendees": [
+        "person-elena-morales"
+      ],
+      "location": "2904 Maplewood Ave, Austin",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-past-111",
+      "uid": "evt-past-111@hyde-bakehouse.example",
+      "account_id": "calendar-elena",
+      "calendar_id": "cal-elena",
+      "title": "Hyde Park PTA & school volunteer check-in",
+      "start": "2026-07-08T18:00:00-05:00",
+      "end": "2026-07-08T19:15:00-05:00",
+      "timezone": "America/Chicago",
+      "organizer_person_id": "person-elena-morales",
+      "attendees": [
+        "person-elena-morales"
+      ],
+      "location": "Hyde Park Elementary Library",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-past-112",
+      "uid": "evt-past-112@hyde-bakehouse.example",
+      "account_id": "calendar-elena",
+      "calendar_id": "cal-elena",
+      "title": "Bakehouse starter & weekly prep review with Nadia",
+      "start": "2026-07-13T13:00:00-05:00",
+      "end": "2026-07-13T14:00:00-05:00",
+      "timezone": "America/Chicago",
+      "organizer_person_id": "person-elena-morales",
+      "attendees": [
+        "person-elena-morales"
+      ],
+      "location": "2904 Maplewood Ave, Austin",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-past-113",
+      "uid": "evt-past-113@hyde-bakehouse.example",
+      "account_id": "calendar-elena",
+      "calendar_id": "cal-elena",
+      "title": "Saturday neighborhood bake counter service",
+      "start": "2026-07-18T08:00:00-05:00",
+      "end": "2026-07-18T12:00:00-05:00",
+      "timezone": "America/Chicago",
+      "organizer_person_id": "person-elena-morales",
+      "attendees": [
+        "person-elena-morales"
+      ],
+      "location": "2904 Maplewood Ave, Austin",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-past-114",
+      "uid": "evt-past-114@hyde-bakehouse.example",
+      "account_id": "calendar-elena",
+      "calendar_id": "cal-elena",
+      "title": "Barton Springs Coffee wholesale loaf drop-off",
+      "start": "2026-07-23T08:00:00-05:00",
+      "end": "2026-07-23T09:30:00-05:00",
+      "timezone": "America/Chicago",
+      "organizer_person_id": "person-elena-morales",
+      "attendees": [
+        "person-elena-morales"
+      ],
+      "location": "Barton Springs Coffee Roasters",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-past-115",
+      "uid": "evt-past-115@hyde-bakehouse.example",
+      "account_id": "calendar-elena",
+      "calendar_id": "cal-elena",
+      "title": "Hill Country Flour & Grain delivery — Maplewood kitchen",
+      "start": "2026-07-28T10:00:00-05:00",
+      "end": "2026-07-28T12:00:00-05:00",
+      "timezone": "America/Chicago",
+      "organizer_person_id": "person-elena-morales",
+      "attendees": [
+        "person-elena-morales"
+      ],
+      "location": "2904 Maplewood Ave, Austin",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-past-116",
+      "uid": "evt-past-116@hyde-bakehouse.example",
+      "account_id": "calendar-elena",
+      "calendar_id": "cal-elena",
+      "title": "Mueller Farmers Market sourdough stall",
+      "start": "2026-08-02T07:30:00-05:00",
+      "end": "2026-08-02T12:30:00-05:00",
+      "timezone": "America/Chicago",
+      "organizer_person_id": "person-elena-morales",
+      "attendees": [
+        "person-elena-morales"
+      ],
+      "location": "Mueller Hangar East",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-past-117",
+      "uid": "evt-past-117@hyde-bakehouse.example",
+      "account_id": "calendar-elena",
+      "calendar_id": "cal-elena",
+      "title": "Bakehouse weekend dough mix & pastry prep",
+      "start": "2026-08-07T13:30:00-05:00",
+      "end": "2026-08-07T15:00:00-05:00",
+      "timezone": "America/Chicago",
+      "organizer_person_id": "person-elena-morales",
+      "attendees": [
+        "person-elena-morales"
+      ],
+      "location": "2904 Maplewood Ave, Austin",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-past-118",
+      "uid": "evt-past-118@hyde-bakehouse.example",
+      "account_id": "calendar-elena",
+      "calendar_id": "cal-elena",
+      "title": "Hyde Park PTA & school volunteer check-in",
+      "start": "2026-08-12T18:00:00-05:00",
+      "end": "2026-08-12T19:15:00-05:00",
+      "timezone": "America/Chicago",
+      "organizer_person_id": "person-elena-morales",
+      "attendees": [
+        "person-elena-morales"
+      ],
+      "location": "Hyde Park Elementary Library",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-past-119",
+      "uid": "evt-past-119@hyde-bakehouse.example",
+      "account_id": "calendar-elena",
+      "calendar_id": "cal-elena",
+      "title": "Bakehouse starter & weekly prep review with Nadia",
+      "start": "2026-08-17T13:00:00-05:00",
+      "end": "2026-08-17T14:00:00-05:00",
+      "timezone": "America/Chicago",
+      "organizer_person_id": "person-elena-morales",
+      "attendees": [
+        "person-elena-morales"
+      ],
+      "location": "2904 Maplewood Ave, Austin",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-past-120",
+      "uid": "evt-past-120@hyde-bakehouse.example",
+      "account_id": "calendar-elena",
+      "calendar_id": "cal-elena",
+      "title": "Saturday neighborhood bake counter service",
+      "start": "2026-08-22T08:00:00-05:00",
+      "end": "2026-08-22T12:00:00-05:00",
+      "timezone": "America/Chicago",
+      "organizer_person_id": "person-elena-morales",
+      "attendees": [
+        "person-elena-morales"
+      ],
+      "location": "2904 Maplewood Ave, Austin",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-past-121",
+      "uid": "evt-past-121@hyde-bakehouse.example",
+      "account_id": "calendar-elena",
+      "calendar_id": "cal-elena",
+      "title": "Barton Springs Coffee wholesale loaf drop-off",
+      "start": "2026-08-27T08:00:00-05:00",
+      "end": "2026-08-27T09:30:00-05:00",
+      "timezone": "America/Chicago",
+      "organizer_person_id": "person-elena-morales",
+      "attendees": [
+        "person-elena-morales"
+      ],
+      "location": "Barton Springs Coffee Roasters",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-past-122",
+      "uid": "evt-past-122@hyde-bakehouse.example",
+      "account_id": "calendar-elena",
+      "calendar_id": "cal-elena",
+      "title": "Hill Country Flour & Grain delivery — Maplewood kitchen",
+      "start": "2026-09-01T10:00:00-05:00",
+      "end": "2026-09-01T12:00:00-05:00",
+      "timezone": "America/Chicago",
+      "organizer_person_id": "person-elena-morales",
+      "attendees": [
+        "person-elena-morales"
+      ],
+      "location": "2904 Maplewood Ave, Austin",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-past-123",
+      "uid": "evt-past-123@hyde-bakehouse.example",
+      "account_id": "calendar-elena",
+      "calendar_id": "cal-elena",
+      "title": "Mueller Farmers Market sourdough stall",
+      "start": "2026-09-06T07:30:00-05:00",
+      "end": "2026-09-06T12:30:00-05:00",
+      "timezone": "America/Chicago",
+      "organizer_person_id": "person-elena-morales",
+      "attendees": [
+        "person-elena-morales"
+      ],
+      "location": "Mueller Hangar East",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-past-124",
+      "uid": "evt-past-124@hyde-bakehouse.example",
+      "account_id": "calendar-elena",
+      "calendar_id": "cal-elena",
+      "title": "Bakehouse weekend dough mix & pastry prep",
+      "start": "2026-09-11T13:30:00-05:00",
+      "end": "2026-09-11T15:00:00-05:00",
+      "timezone": "America/Chicago",
+      "organizer_person_id": "person-elena-morales",
+      "attendees": [
+        "person-elena-morales"
+      ],
+      "location": "2904 Maplewood Ave, Austin",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-past-125",
+      "uid": "evt-past-125@hyde-bakehouse.example",
+      "account_id": "calendar-elena",
+      "calendar_id": "cal-elena",
+      "title": "Hyde Park PTA & school volunteer check-in",
+      "start": "2026-09-16T18:00:00-05:00",
+      "end": "2026-09-16T19:15:00-05:00",
+      "timezone": "America/Chicago",
+      "organizer_person_id": "person-elena-morales",
+      "attendees": [
+        "person-elena-morales"
+      ],
+      "location": "Hyde Park Elementary Library",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-past-126",
+      "uid": "evt-past-126@hyde-bakehouse.example",
+      "account_id": "calendar-elena",
+      "calendar_id": "cal-elena",
+      "title": "Bakehouse starter & weekly prep review with Nadia",
+      "start": "2026-09-21T13:00:00-05:00",
+      "end": "2026-09-21T14:00:00-05:00",
+      "timezone": "America/Chicago",
+      "organizer_person_id": "person-elena-morales",
+      "attendees": [
+        "person-elena-morales"
+      ],
+      "location": "2904 Maplewood Ave, Austin",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-past-127",
+      "uid": "evt-past-127@hyde-bakehouse.example",
+      "account_id": "calendar-elena",
+      "calendar_id": "cal-elena",
+      "title": "Saturday neighborhood bake counter service",
+      "start": "2026-09-26T08:00:00-05:00",
+      "end": "2026-09-26T12:00:00-05:00",
+      "timezone": "America/Chicago",
+      "organizer_person_id": "person-elena-morales",
+      "attendees": [
+        "person-elena-morales"
+      ],
+      "location": "2904 Maplewood Ave, Austin",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-past-128",
+      "uid": "evt-past-128@hyde-bakehouse.example",
+      "account_id": "calendar-elena",
+      "calendar_id": "cal-elena",
+      "title": "Barton Springs Coffee wholesale loaf drop-off",
+      "start": "2026-10-01T08:00:00-05:00",
+      "end": "2026-10-01T09:30:00-05:00",
+      "timezone": "America/Chicago",
+      "organizer_person_id": "person-elena-morales",
+      "attendees": [
+        "person-elena-morales"
+      ],
+      "location": "Barton Springs Coffee Roasters",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-past-129",
+      "uid": "evt-past-129@hyde-bakehouse.example",
+      "account_id": "calendar-elena",
+      "calendar_id": "cal-elena",
+      "title": "Hill Country Flour & Grain delivery — Maplewood kitchen",
+      "start": "2026-10-06T10:00:00-05:00",
+      "end": "2026-10-06T12:00:00-05:00",
+      "timezone": "America/Chicago",
+      "organizer_person_id": "person-elena-morales",
+      "attendees": [
+        "person-elena-morales"
+      ],
+      "location": "2904 Maplewood Ave, Austin",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-past-130",
+      "uid": "evt-past-130@hyde-bakehouse.example",
+      "account_id": "calendar-elena",
+      "calendar_id": "cal-elena",
+      "title": "Mueller Farmers Market sourdough stall",
+      "start": "2026-10-11T07:30:00-05:00",
+      "end": "2026-10-11T12:30:00-05:00",
+      "timezone": "America/Chicago",
+      "organizer_person_id": "person-elena-morales",
+      "attendees": [
+        "person-elena-morales"
+      ],
+      "location": "Mueller Hangar East",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-past-131",
+      "uid": "evt-past-131@hyde-bakehouse.example",
+      "account_id": "calendar-elena",
+      "calendar_id": "cal-elena",
+      "title": "Bakehouse weekend dough mix & pastry prep",
+      "start": "2026-10-16T13:30:00-05:00",
+      "end": "2026-10-16T15:00:00-05:00",
+      "timezone": "America/Chicago",
+      "organizer_person_id": "person-elena-morales",
+      "attendees": [
+        "person-elena-morales"
+      ],
+      "location": "2904 Maplewood Ave, Austin",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-past-133",
+      "uid": "evt-past-133@hyde-bakehouse.example",
+      "account_id": "calendar-elena",
+      "calendar_id": "cal-elena",
+      "title": "Bakehouse starter & weekly prep review with Nadia",
+      "start": "2026-10-26T13:00:00-05:00",
+      "end": "2026-10-26T14:00:00-05:00",
+      "timezone": "America/Chicago",
+      "organizer_person_id": "person-elena-morales",
+      "attendees": [
+        "person-elena-morales"
+      ],
+      "location": "2904 Maplewood Ave, Austin",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-past-134",
+      "uid": "evt-past-134@hyde-bakehouse.example",
+      "account_id": "calendar-elena",
+      "calendar_id": "cal-elena",
+      "title": "Saturday neighborhood bake counter service",
+      "start": "2026-10-31T08:00:00-05:00",
+      "end": "2026-10-31T12:00:00-05:00",
+      "timezone": "America/Chicago",
+      "organizer_person_id": "person-elena-morales",
+      "attendees": [
+        "person-elena-morales"
+      ],
+      "location": "2904 Maplewood Ave, Austin",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-past-135",
+      "uid": "evt-past-135@hyde-bakehouse.example",
+      "account_id": "calendar-elena",
+      "calendar_id": "cal-elena",
+      "title": "Barton Springs Coffee wholesale loaf drop-off",
+      "start": "2026-11-05T08:00:00-06:00",
+      "end": "2026-11-05T09:30:00-06:00",
+      "timezone": "America/Chicago",
+      "organizer_person_id": "person-elena-morales",
+      "attendees": [
+        "person-elena-morales"
+      ],
+      "location": "Barton Springs Coffee Roasters",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-past-136",
+      "uid": "evt-past-136@hyde-bakehouse.example",
+      "account_id": "calendar-elena",
+      "calendar_id": "cal-elena",
+      "title": "Hill Country Flour & Grain delivery — Maplewood kitchen",
+      "start": "2026-11-10T10:00:00-06:00",
+      "end": "2026-11-10T12:00:00-06:00",
+      "timezone": "America/Chicago",
+      "organizer_person_id": "person-elena-morales",
+      "attendees": [
+        "person-elena-morales"
+      ],
+      "location": "2904 Maplewood Ave, Austin",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-bakery-nov17",
+      "uid": "evt-bakery-nov17@hyde-bakehouse.example",
+      "account_id": "calendar-elena",
+      "calendar_id": "cal-elena",
+      "title": "Hill Country Flour & Grain delivery — Maplewood kitchen",
+      "start": "2026-11-17T10:00:00-06:00",
+      "end": "2026-11-17T12:00:00-06:00",
+      "timezone": "America/Chicago",
+      "organizer_person_id": "person-elena-morales",
+      "attendees": [
+        "person-elena-morales"
+      ],
+      "location": "2904 Maplewood Ave, Austin",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-ceramics-nov17",
+      "uid": "evt-ceramics-nov17@hyde-bakehouse.example",
+      "account_id": "calendar-elena",
+      "calendar_id": "cal-elena",
+      "title": "Sofia school pickup & Hyde Park Ceramics Club",
+      "start": "2026-11-17T15:30:00-06:00",
+      "end": "2026-11-17T17:00:00-06:00",
+      "timezone": "America/Chicago",
+      "organizer_person_id": "person-elena-morales",
+      "attendees": [
+        "person-elena-morales"
+      ],
+      "location": "Hyde Park Elementary / North Kiln Studio",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-wholesale-nov19",
+      "uid": "evt-wholesale-nov19@hyde-bakehouse.example",
+      "account_id": "calendar-elena",
+      "calendar_id": "cal-elena",
+      "title": "Barton Springs Coffee wholesale loaf drop-off",
+      "start": "2026-11-19T08:00:00-06:00",
+      "end": "2026-11-19T09:30:00-06:00",
+      "timezone": "America/Chicago",
+      "organizer_person_id": "person-elena-morales",
+      "attendees": [
+        "person-elena-morales"
+      ],
+      "location": "Barton Springs Coffee Roasters",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-dentist-nov20",
+      "uid": "evt-dentist-nov20@hyde-bakehouse.example",
+      "account_id": "calendar-elena",
+      "calendar_id": "cal-elena",
+      "title": "Routine dental cleaning — Dr. Lin",
+      "start": "2026-11-20T14:00:00-06:00",
+      "end": "2026-11-20T15:00:00-06:00",
+      "timezone": "America/Chicago",
+      "organizer_person_id": "person-elena-morales",
+      "attendees": [
+        "person-elena-morales"
+      ],
+      "location": "Burnet Dental Group",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-bakery-nov24",
+      "uid": "evt-bakery-nov24@hyde-bakehouse.example",
+      "account_id": "calendar-elena",
+      "calendar_id": "cal-elena",
+      "title": "Hill Country Flour & Grain delivery — Maplewood kitchen",
+      "start": "2026-11-24T10:00:00-06:00",
+      "end": "2026-11-24T12:00:00-06:00",
+      "timezone": "America/Chicago",
+      "organizer_person_id": "person-elena-morales",
+      "attendees": [
+        "person-elena-morales"
+      ],
+      "location": "2904 Maplewood Ave, Austin",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-ceramics-nov24",
+      "uid": "evt-ceramics-nov24@hyde-bakehouse.example",
+      "account_id": "calendar-elena",
+      "calendar_id": "cal-elena",
+      "title": "Sofia school pickup & Hyde Park Ceramics Club",
+      "start": "2026-11-24T15:30:00-06:00",
+      "end": "2026-11-24T17:00:00-06:00",
+      "timezone": "America/Chicago",
+      "organizer_person_id": "person-elena-morales",
+      "attendees": [
+        "person-elena-morales"
+      ],
+      "location": "Hyde Park Elementary / North Kiln Studio",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-thanksgiving-nov26",
+      "uid": "evt-thanksgiving-nov26@hyde-bakehouse.example",
+      "account_id": "calendar-elena",
+      "calendar_id": "cal-elena",
+      "title": "Thanksgiving dinner with Rosa & Mateo",
+      "start": "2026-11-26T13:00:00-06:00",
+      "end": "2026-11-26T18:00:00-06:00",
+      "timezone": "America/Chicago",
+      "organizer_person_id": "person-elena-morales",
+      "attendees": [
+        "person-elena-morales"
+      ],
+      "location": "4318 Cedar Bend Ln, Austin",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-bakery-dec01",
+      "uid": "evt-bakery-dec01@hyde-bakehouse.example",
+      "account_id": "calendar-elena",
+      "calendar_id": "cal-elena",
+      "title": "Hill Country Flour & Grain delivery — Maplewood kitchen",
+      "start": "2026-12-01T10:00:00-06:00",
+      "end": "2026-12-01T12:00:00-06:00",
+      "timezone": "America/Chicago",
+      "organizer_person_id": "person-elena-morales",
+      "attendees": [
+        "person-elena-morales"
+      ],
+      "location": "2904 Maplewood Ave, Austin",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-ceramics-dec01",
+      "uid": "evt-ceramics-dec01@hyde-bakehouse.example",
+      "account_id": "calendar-elena",
+      "calendar_id": "cal-elena",
+      "title": "Sofia school pickup & Hyde Park Ceramics Club",
+      "start": "2026-12-01T15:30:00-06:00",
+      "end": "2026-12-01T17:00:00-06:00",
+      "timezone": "America/Chicago",
+      "organizer_person_id": "person-elena-morales",
+      "attendees": [
+        "person-elena-morales"
+      ],
+      "location": "Hyde Park Elementary / North Kiln Studio",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-wholesale-dec03",
+      "uid": "evt-wholesale-dec03@hyde-bakehouse.example",
+      "account_id": "calendar-elena",
+      "calendar_id": "cal-elena",
+      "title": "Barton Springs Coffee wholesale loaf drop-off",
+      "start": "2026-12-03T08:00:00-06:00",
+      "end": "2026-12-03T09:30:00-06:00",
+      "timezone": "America/Chicago",
+      "organizer_person_id": "person-elena-morales",
+      "attendees": [
+        "person-elena-morales"
+      ],
+      "location": "Barton Springs Coffee Roasters",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-bakery-dec08",
+      "uid": "evt-bakery-dec08@hyde-bakehouse.example",
+      "account_id": "calendar-elena",
+      "calendar_id": "cal-elena",
+      "title": "Hill Country Flour & Grain delivery — Maplewood kitchen",
+      "start": "2026-12-08T10:00:00-06:00",
+      "end": "2026-12-08T12:00:00-06:00",
+      "timezone": "America/Chicago",
+      "organizer_person_id": "person-elena-morales",
+      "attendees": [
+        "person-elena-morales"
+      ],
+      "location": "2904 Maplewood Ave, Austin",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "evt-ceramics-dec08",
+      "uid": "evt-ceramics-dec08@hyde-bakehouse.example",
+      "account_id": "calendar-elena",
+      "calendar_id": "cal-elena",
+      "title": "Sofia school pickup & Hyde Park Ceramics Club",
+      "start": "2026-12-08T15:30:00-06:00",
+      "end": "2026-12-08T17:00:00-06:00",
+      "timezone": "America/Chicago",
+      "organizer_person_id": "person-elena-morales",
+      "attendees": [
+        "person-elena-morales"
+      ],
+      "location": "Hyde Park Elementary / North Kiln Studio",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    }
+  ]
+}
