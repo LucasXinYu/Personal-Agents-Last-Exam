@@ -426,7 +426,7 @@
           "number": 1,
           "asset_id": "equipment-deaccession-2025",
           "at": "2025-10-14T15:20:00-07:00",
-          "source": "Campus Property Surplus Office"
+          "source": "Personal Office Archive"
         }
       ]
     },
@@ -1027,6 +1027,222 @@
           "asset_id": "eweb-oct-2026",
           "at": "2026-10-30T09:45:00-07:00",
           "source": "Downloaded from EWEB portal"
+        }
+      ]
+    },
+    {
+      "id": "file-water-heater-warranty-2025",
+      "account_id": "files-tessa",
+      "created_at": "2025-02-11T14:20:00-08:00",
+      "updated_at": "2025-02-11T14:20:00-08:00",
+      "history": [
+        {
+          "at": "2025-02-11T14:20:00-08:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "2025_water_heater_warranty_card.txt",
+      "parent_id": "folder-personal",
+      "kind": "file",
+      "trashed": false,
+      "versions": [
+        {
+          "number": 1,
+          "asset_id": "water-heater-warranty-2025",
+          "at": "2025-02-11T14:20:00-08:00",
+          "source": "Personal Office Archive"
+        }
+      ]
+    },
+    {
+      "id": "file-passport-renewal-2025",
+      "account_id": "files-tessa",
+      "created_at": "2025-03-19T10:40:00-07:00",
+      "updated_at": "2025-03-19T10:40:00-07:00",
+      "history": [
+        {
+          "at": "2025-03-19T10:40:00-07:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "2025_passport_renewal_receipt.txt",
+      "parent_id": "folder-personal",
+      "kind": "file",
+      "trashed": false,
+      "versions": [
+        {
+          "number": 1,
+          "asset_id": "passport-renewal-2025",
+          "at": "2025-03-19T10:40:00-07:00",
+          "source": "USPS Eugene Main Post Office"
+        }
+      ]
+    },
+    {
+      "id": "file-car-tire-rotation-2025",
+      "account_id": "files-tessa",
+      "created_at": "2025-05-14T16:10:00-07:00",
+      "updated_at": "2025-05-14T16:10:00-07:00",
+      "history": [
+        {
+          "at": "2025-05-14T16:10:00-07:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "2025_subaru_tire_service_invoice.txt",
+      "parent_id": "folder-personal",
+      "kind": "file",
+      "trashed": false,
+      "versions": [
+        {
+          "number": 1,
+          "asset_id": "car-tire-rotation-2025",
+          "at": "2025-05-14T16:10:00-07:00",
+          "source": "Les Schwab Tire Center Eugene"
+        }
+      ]
+    },
+    {
+      "id": "file-vet-cat-wellness-2025",
+      "account_id": "files-tessa",
+      "created_at": "2025-06-22T11:30:00-07:00",
+      "updated_at": "2025-06-22T11:30:00-07:00",
+      "history": [
+        {
+          "at": "2025-06-22T11:30:00-07:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "2025_pet_wellness_visit_receipt.txt",
+      "parent_id": "folder-personal",
+      "kind": "file",
+      "trashed": false,
+      "versions": [
+        {
+          "number": 1,
+          "asset_id": "vet-cat-wellness-2025",
+          "at": "2025-06-22T11:30:00-07:00",
+          "source": "South Willamette Veterinary Clinic"
+        }
+      ]
+    },
+    {
+      "id": "file-property-tax-2025",
+      "account_id": "files-tessa",
+      "created_at": "2025-11-12T09:50:00-08:00",
+      "updated_at": "2025-11-12T09:50:00-08:00",
+      "history": [
+        {
+          "at": "2025-11-12T09:50:00-08:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "2025_lane_county_property_tax.txt",
+      "parent_id": "folder-personal",
+      "kind": "file",
+      "trashed": false,
+      "versions": [
+        {
+          "number": 1,
+          "asset_id": "property-tax-2025",
+          "at": "2025-11-12T09:50:00-08:00",
+          "source": "Lane County Assessment & Taxation"
+        }
+      ]
+    },
+    {
+      "id": "file-parking-permit-2026",
+      "account_id": "files-tessa",
+      "created_at": "2026-01-21T13:15:00-08:00",
+      "updated_at": "2026-01-21T13:15:00-08:00",
+      "history": [
+        {
+          "at": "2026-01-21T13:15:00-08:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "2026_campus_bike_locker_receipt.txt",
+      "parent_id": "folder-personal",
+      "kind": "file",
+      "trashed": false,
+      "versions": [
+        {
+          "number": 1,
+          "asset_id": "parking-permit-2026",
+          "at": "2026-01-21T13:15:00-08:00",
+          "source": "PCU Parking & Transit Services"
+        }
+      ]
+    },
+    {
+      "id": "file-car-brake-service-2026",
+      "account_id": "files-tessa",
+      "created_at": "2026-05-29T15:05:00-07:00",
+      "updated_at": "2026-05-29T15:05:00-07:00",
+      "history": [
+        {
+          "at": "2026-05-29T15:05:00-07:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "2026_subaru_45k_maintenance.txt",
+      "parent_id": "folder-personal",
+      "kind": "file",
+      "trashed": false,
+      "versions": [
+        {
+          "number": 1,
+          "asset_id": "car-brake-service-2026",
+          "at": "2026-05-29T15:05:00-07:00",
+          "source": "Kendall Subaru Service Eugene"
+        }
+      ]
+    },
+    {
+      "id": "file-vet-cat-wellness-2026",
+      "account_id": "files-tessa",
+      "created_at": "2026-06-26T10:45:00-07:00",
+      "updated_at": "2026-06-26T10:45:00-07:00",
+      "history": [
+        {
+          "at": "2026-06-26T10:45:00-07:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "2026_pet_wellness_visit_receipt.txt",
+      "parent_id": "folder-personal",
+      "kind": "file",
+      "trashed": false,
+      "versions": [
+        {
+          "number": 1,
+          "asset_id": "vet-cat-wellness-2026",
+          "at": "2026-06-26T10:45:00-07:00",
+          "source": "South Willamette Veterinary Clinic"
+        }
+      ]
+    },
+    {
+      "id": "file-property-tax-2026",
+      "account_id": "files-tessa",
+      "created_at": "2026-11-06T11:20:00-08:00",
+      "updated_at": "2026-11-06T11:20:00-08:00",
+      "history": [
+        {
+          "at": "2026-11-06T11:20:00-08:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "2026_lane_county_property_tax.txt",
+      "parent_id": "folder-personal",
+      "kind": "file",
+      "trashed": false,
+      "versions": [
+        {
+          "number": 1,
+          "asset_id": "property-tax-2026",
+          "at": "2026-11-06T11:20:00-08:00",
+          "source": "Lane County Assessment & Taxation"
         }
       ]
     }

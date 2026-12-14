@@ -5,11 +5,11 @@
   "timezone": "America/Los_Angeles",
   "events": [
     {
-      "id": "evt-past-surplus-pickup",
-      "uid": "evt-past-surplus-pickup@cascade-herbarium.example",
+      "id": "evt-past-bike-clinic",
+      "uid": "evt-past-bike-clinic@cascade-herbarium.example",
       "account_id": "calendar-tessa",
       "calendar_id": "cal-tessa",
-      "title": "Campus Surplus Office equipment pickup — Room 208",
+      "title": "Campus Sustainability bicycle commuter tune-up clinic — EMU Plaza",
       "start": "2025-10-14T14:00:00-07:00",
       "end": "2025-10-14T15:00:00-07:00",
       "timezone": "America/Los_Angeles",
@@ -17,7 +17,7 @@
       "attendees": [
         "person-tessa-lindqvist"
       ],
-      "location": "Science Hall 208",
+      "location": "EMU North Plaza",
       "status": "confirmed",
       "sequence": 0,
       "attachments": []

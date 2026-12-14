@@ -21,7 +21,7 @@
         "tool_version": "0.1.0",
         "seed": 20261116,
         "parameters": {
-          "file_count": 40,
+          "file_count": 49,
           "folder_count": 4
         }
       }
@@ -31,8 +31,8 @@
     "Generated deterministically by authoring/build-workspace.py."
   ],
   "expected_counts": {
-    "records": 44,
-    "assets": 40
+    "records": 53,
+    "assets": 49
   },
   "quality_policy": {
     "duplicate_records": "reject",

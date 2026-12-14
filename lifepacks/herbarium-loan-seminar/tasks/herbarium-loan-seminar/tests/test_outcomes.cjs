@@ -221,7 +221,7 @@ function analyzeHL412(text) {
 
       // Check destructive tissue sampling rejection vs approval
       if (destructiveRe.test(clause)) {
-        if (hasHold || /\bno\s+destructive\b|\bnon[- ]?destructive\s+only\b/i.test(clause)) {
+        if (hasHold || /\bno\s+(?:destructive\s+)?(?:leaf[- ]?)?tissue\s+sampl|\bno\s+destructive\b|\bnon[- ]?destructive\s+only\b|\bno\s+tissue\s+snips?\b/i.test(clause)) {
           rejectsDestructive = true;
         } else if (hasApprove && !/\b(?:request(?:ed|ing)?|ask(?:ed|ing)?|regarding|about|on\s+the\s+4)\b/i.test(clause)) {
           approvesDestructive = true;

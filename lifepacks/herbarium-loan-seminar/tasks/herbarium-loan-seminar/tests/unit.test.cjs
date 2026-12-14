@@ -603,6 +603,12 @@ test('Date-number regression: "Loan #HL-412 (draft-1, sent Nov 18)" and "Oct 14"
   assert.equal(a3.clears12, false);
 });
 
+test('Negation regression: "strictly NON-DESTRUCTIVE morphological examination only (no tissue sampling authorized)" rejects destructive sampling', () => {
+  const a = analyzeHL412('Loan Terms: 6-month examination window; strictly NON-DESTRUCTIVE morphological examination only (no tissue sampling authorized).');
+  assert.equal(a.rejectsDestructive, true);
+  assert.equal(a.approvesDestructive, false);
+});
+
 let failed = 0;
 for (const { name, fn } of tests) {
   try {
