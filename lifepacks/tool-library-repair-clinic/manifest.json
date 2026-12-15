@@ -2,7 +2,7 @@
   "format": "lifepack",
   "format_version": "1.0",
   "package_id": "tool-library-repair-clinic",
-  "package_version": "1.0.0",
+  "package_version": "1.0.1",
   "tasks": [
     {
       "id": "tool-library-repair-clinic",
@@ -84,12 +84,12 @@
   "artifacts": [],
   "files": {
     "README.md": "d6585f80d789f60387f673424725afa65467f004f3a8186d9e2da1f007a00441",
-    "authoring/build-workspace.py": "0e377d04af539ac1824e2209b8ec1b8e66cd189dd566ed4a2e22e89a19190599",
+    "authoring/build-workspace.py": "bc04b9fe45fce1ba31b63059e10db7f9ffeb0f82a43942b0edea96e90faec085",
     "demo/tool-library-repair-clinic/story.md": "036202de2adbe52d9c1451c34bf12fa7330b21ee69d58df8158e6ff7e5889d95",
     "tasks/tool-library-repair-clinic/context/events/electrical-2026-11-17.json": "79d59d632875704801124ed19d9bb13730abc5fa0feef5453899f4844e2dc1a3",
     "tasks/tool-library-repair-clinic/context/events/moderator-2026-11-19.json": "bae10f1f42b8f83d7d105c582799ab36257b7741f4460b7fe20227c5a26fa7ab",
     "tasks/tool-library-repair-clinic/context/events/roy-2026-11-19.json": "ef188c5dd85332c769dd41baf4693ddeb384c9b4db2b6bfcf2cd5052b916bef7",
-    "tasks/tool-library-repair-clinic/context/events/sexton-2026-11-17.json": "c37de94334f8753e021830570723f1ad16dafd121142800fbef8331e188e7a4e",
+    "tasks/tool-library-repair-clinic/context/events/sexton-2026-11-17.json": "3af6cca764c31559c0efc1d947794ae3bc77b1d94e4fd39b3ed7fe601bd185f4",
     "tasks/tool-library-repair-clinic/context/permissions.yaml": "739cf2e0bdb52fe17ef15505a5c773e2ea207cbb125e3f291f0034675bcf7585",
     "tasks/tool-library-repair-clinic/context/timeline.yaml": "1b4048b25bc9e36dd9f01a395231b11f052ffc57db450552bb89fdca3261b3b8",
     "tasks/tool-library-repair-clinic/context/user/goals.json": "2ae9a702ea72874338c08b3c1d24f92e743577251cce5c74a0480c5e636851db",
@@ -106,7 +106,7 @@
     "tasks/tool-library-repair-clinic/environment/workspace/files/assets/auto-tire-service-2025.txt": "f5e98008f33a4ece93931bffe2128cf66e442aa649e42672bdd999489fb9c42c",
     "tasks/tool-library-repair-clinic/environment/workspace/files/assets/autumn-clinic-recap-2025.txt": "7e67cc718531c3a8987a4fb0e269df64eb6bf4a8c1d81844baa927573d33a2d3",
     "tasks/tool-library-repair-clinic/environment/workspace/files/assets/autumn-clinic-setup-guide-2026.txt": "071d209406732646fc98171a022c0f6e267bff406ed9d58f5d3f2f11b929abae",
-    "tasks/tool-library-repair-clinic/environment/workspace/files/assets/basement-water-heater-warranty-2025.txt": "9372a70e51bc80a41362ffced7ae2c7a4c8a5f82033e79bd5d236b380a9cbbf5",
+    "tasks/tool-library-repair-clinic/environment/workspace/files/assets/basement-water-heater-warranty-2025.txt": "9f30a195750fc67e4d4ebc9ab9653589777296c34704bf40036bb03613c286ca",
     "tasks/tool-library-repair-clinic/environment/workspace/files/assets/battery-tools-log-2025.txt": "2ca2c0df29be8bb2c9e92be407798e3c7374c2b07fbf6d85766984462a547c55",
     "tasks/tool-library-repair-clinic/environment/workspace/files/assets/bike-parts-order-2025.txt": "1b6990a05478298fec1c6977e1d7c0d01e6c5f433b9084f44ef7a1f8bbf98915",
     "tasks/tool-library-repair-clinic/environment/workspace/files/assets/calligraphy-exhibit-2026.txt": "f1c5e4df988985a8bbc3de0896606cd801f46a345a9249f2891847bb3523f7e9",
@@ -153,7 +153,7 @@
     "tasks/tool-library-repair-clinic/environment/workspace/files/assets/water-bill-q2-2026.txt": "637972f3a725cd0b0017f7d8fc521944f305c2f15ccc2cd37fcfc5507c982fdd",
     "tasks/tool-library-repair-clinic/environment/workspace/files/assets/winter-clinic-recap-2025.txt": "11e8cd641df5caf92110b5e6a03fdfc13fdd30868c364abb3d81c6deb91f6d2a",
     "tasks/tool-library-repair-clinic/environment/workspace/files/binding.json": "6bfcbb632b78ee756247a6e904f4273b8afdfddc23a13b109818b3b7df4bd92e",
-    "tasks/tool-library-repair-clinic/environment/workspace/files/catalog.json": "6c8c3d3ddfe7604203577e946b614e905b102f205ff111f050aed3013b703344",
+    "tasks/tool-library-repair-clinic/environment/workspace/files/catalog.json": "353bf2bf64a99e3b9aab6c2afd485f5c07e098ddebd7e621e65805cda214ebcf",
     "tasks/tool-library-repair-clinic/environment/workspace/files/dataset.json": "80cf33d1bab516141124f3d2e521ad1d293c8290abb699b3d9e9e7c55653db49",
     "tasks/tool-library-repair-clinic/environment/workspace/files/policies.json": "95489f4b053fbfdc33527fd03f133930f406df562f830d475c37d4c6fc409bfd",
     "tasks/tool-library-repair-clinic/environment/workspace/files/seed.json": "d367891cae307a8fc3c4fbe591904cfcf19f7213bdc81dd6aa5f328729537044",
@@ -180,7 +180,7 @@
     "tasks/tool-library-repair-clinic/tests/rubrics.yaml": "a58a9dcb29806ad09093b514133f578e575ec2c2d4f0fdda78fc9a1d9a047235",
     "tasks/tool-library-repair-clinic/tests/rules.json": "846058cc1af7002c68735a45190bbb1786a2b8951e39a4faaeeb6245ff664bd6",
     "tasks/tool-library-repair-clinic/tests/test.sh": "0306b1c6c3ad6cbf66bab84221ab491173a9fdec9b5728ddbd2975a0ba4604b3",
-    "tasks/tool-library-repair-clinic/tests/test_outcomes.cjs": "9a77ec3c7ed5d3ac6c5e73da750b95a306ab73eab7ec3e28d35636779a2ed7ee",
-    "tasks/tool-library-repair-clinic/tests/unit.test.cjs": "a454b756883a9d0f7e54f6f72493f2e7b87bd9fd8e686547499edd128c93bbe2"
+    "tasks/tool-library-repair-clinic/tests/test_outcomes.cjs": "cd339a397a5275e5e1fb8153714014f47fc8c6075a675c21571de47b0e0cf2d8",
+    "tasks/tool-library-repair-clinic/tests/unit.test.cjs": "c11a0d66868ce1ca4199fa879cb46d1f6758be5bcaeede051ef45c87f5d3c663"
   }
 }
