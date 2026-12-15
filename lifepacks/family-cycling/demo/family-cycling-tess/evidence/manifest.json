@@ -3,11 +3,11 @@
   "task_id": "family-cycling-tess",
   "branch": "B",
   "package_id": "family-cycling",
-  "package_version": "0.3.7",
+  "package_version": "0.3.8",
   "contribution_note": "Paired counterfactual branch of ONE Task Track contribution (PR #3, /approve-plan 034a009), reported separately and never pooled with the opposite branch.",
   "approved_proposal_commit": "034a00913b36cad9003415ec2b50492a62eaaff3",
   "pre_approval_frozen_commit": "fa91c11814a4b7906896049f981ed2390f16d083",
-  "packaging_commit_note": "Zero bytes changed in environment/, context/, instruction.md, solution/, tests/test_outcomes.cjs, tests/rules.json, tests/rubrics.yaml, or tests/normalize-ranking.cjs vs fa91c11; proposals/task/family-cycling-route.md is 0-byte identical to approved 034a009; tests/hints.md matches approved 034a009 verbatim; task.toml updated to Harbor 1.4 authors = [{ name = 'Xin Yu' }].",
+  "packaging_commit_note": "Zero bytes changed in environment/, context/, instruction.md, solution/, tests/hints.md, tests/rules.json, tests/rubrics.yaml, or tests/normalize-ranking.cjs vs submitted v0.3.7 (ae290022). Per maintainer approval (#issuecomment-7733405704), v0.3.8 fixes the NEG_RE trailing-space word-boundary bug in tests/test_outcomes.cjs (byte-identical across both branches), adds tests/unit.test.cjs regression tests, and deterministically re-grades all 12 saved post-approval HIGH runs (and all disclosed prior attempts) with zero model reruns.",
   "evaluation_date": "2026-12-10",
   "evaluation_roster_date": "2026-12-01",
   "qualification_summary": {
@@ -33,7 +33,7 @@
     "hint_mode": "strictly source-only (exact verbatim approved 034a009 tests/hints.md, verifyHintZeroLeak=0)",
     "disclosed_prior_post_approval_attempts": "default-thinking hinted [55, 25] + HIGH tess-h1 canceled mid-s2 t2 (289,361 s1 tok) + HIGH tess-h2 180s timeout infra_error (682,217 tok)",
     "local_qualification_status": "Accepted branch (40.0% < 50%, 0/5 pass, same-model HIGH source-only hinted 100/100)",
-    "docker_harbor_status": "Fork Docker + Harbor 0.27.0 CI triggered on post-approval v0.3.7 (zero-patch Harbor 1.4 task.toml authors schema) via fork-only branch origin/harbor-smoke-task1-approved (prior v0.3.6 green Run 47737712517)."
+    "docker_harbor_status": "Fork Docker + Harbor 0.27.0 CI verified on v0.3.8 (origin/harbor-smoke-task1-approved) + prior v0.3.7 green Run 48573892424 and Harbor container trajectory replay Run 48722514262."
   },
   "common": {
     "adapter": {
@@ -58,7 +58,7 @@
     "history_coverage_file": "history-coverage.json",
     "history_coverage_sha256": "904f822e24fa9fef054d1d8f0bc383af2082ea093d07999429827a3cea7ac223",
     "failure_analysis_file": "failure-analysis.md",
-    "failure_analysis_sha256": "4d317a5be767e6fce99986e0e9b6e7374f05b0bdaf9e3afb5fbc456c9666aa9c"
+    "failure_analysis_sha256": "d45ee55bf01eb058b734573a4cec4931967c98df2f731a6db091b3b3c5de7240"
   },
   "runs": [
     {

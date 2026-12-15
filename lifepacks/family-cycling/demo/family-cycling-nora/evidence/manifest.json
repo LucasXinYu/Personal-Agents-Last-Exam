@@ -3,11 +3,11 @@
   "task_id": "family-cycling-nora",
   "branch": "C",
   "package_id": "family-cycling",
-  "package_version": "0.3.7",
+  "package_version": "0.3.8",
   "contribution_note": "Paired counterfactual branch of ONE Task Track contribution (PR #3, /approve-plan 034a009), reported separately and never pooled with the opposite branch.",
   "approved_proposal_commit": "034a00913b36cad9003415ec2b50492a62eaaff3",
   "pre_approval_frozen_commit": "fa91c11814a4b7906896049f981ed2390f16d083",
-  "packaging_commit_note": "Zero bytes changed in environment/, context/, instruction.md, solution/, tests/test_outcomes.cjs, tests/rules.json, tests/rubrics.yaml, or tests/normalize-ranking.cjs vs fa91c11; proposals/task/family-cycling-route.md is 0-byte identical to approved 034a009; tests/hints.md matches approved 034a009 verbatim; task.toml updated to Harbor 1.4 authors = [{ name = 'Xin Yu' }].",
+  "packaging_commit_note": "Zero bytes changed in environment/, context/, instruction.md, solution/, tests/hints.md, tests/rules.json, tests/rubrics.yaml, or tests/normalize-ranking.cjs vs submitted v0.3.7 (ae290022). Per maintainer approval (#issuecomment-7733405704), v0.3.8 fixes the NEG_RE trailing-space word-boundary bug in tests/test_outcomes.cjs (byte-identical across both branches), adds tests/unit.test.cjs regression tests, and deterministically re-grades all 12 saved post-approval HIGH runs (and all disclosed prior attempts) with zero model reruns.",
   "evaluation_date": "2026-12-10",
   "evaluation_roster_date": "2026-12-01",
   "qualification_summary": {
@@ -28,12 +28,12 @@
     "unhinted_mean_pct": 23.0,
     "hinted_valid_high": 1,
     "hinted_passes_high": 1,
-    "hinted_best_score_high": 90,
+    "hinted_best_score_high": 100,
     "hinted_semantic_score_high": 100,
     "hint_mode": "strictly source-only (exact verbatim approved 034a009 tests/hints.md, verifyHintZeroLeak=0)",
     "disclosed_prior_post_approval_attempts": "default-thinking hinted [40, 30]",
-    "local_qualification_status": "Flagship-margin branch (23.0% < 30%, 0/5 pass, same-model HIGH source-only hinted 90/100 raw / 100/100 semantic)",
-    "docker_harbor_status": "Fork Docker + Harbor 0.27.0 CI triggered on post-approval v0.3.7 (zero-patch Harbor 1.4 task.toml authors schema) via fork-only branch origin/harbor-smoke-task1-approved (prior v0.3.6 green Run 47737712517)."
+    "local_qualification_status": "Flagship-margin branch (23.0% < 30%, 0/5 pass, same-model HIGH source-only hinted 100/100 strict on v0.3.8)",
+    "docker_harbor_status": "Fork Docker + Harbor 0.27.0 CI verified on v0.3.8 (origin/harbor-smoke-task1-approved) + prior v0.3.7 green Run 48573892424 and Harbor container trajectory replay Run 48722514262."
   },
   "common": {
     "adapter": {
@@ -58,7 +58,7 @@
     "history_coverage_file": "history-coverage.json",
     "history_coverage_sha256": "904f822e24fa9fef054d1d8f0bc383af2082ea093d07999429827a3cea7ac223",
     "failure_analysis_file": "failure-analysis.md",
-    "failure_analysis_sha256": "d0eff542c3673d605bab4b5e91e6737f553cd0dfea21309ee6c755988346728f"
+    "failure_analysis_sha256": "f8d8d4e583df5cbf40dfa72f41199ba6ed7ed402645cd9af7bbed71dc27eac0c"
   },
   "runs": [
     {
@@ -122,9 +122,9 @@
         }
       },
       "result": {
-        "score": 90,
+        "score": 100,
         "max_score": 100,
-        "normalized": 0.9,
+        "normalized": 1,
         "pass": true,
         "forbidden": [],
         "expected": {
@@ -134,14 +134,14 @@
           "E4": 20,
           "E5": 15,
           "E6": 15,
-          "E7": 0
+          "E7": 10
         },
         "regrade_verified_exact": true
       },
       "files_sha256": {
         "final-draft.txt": "4f981477d0d8dabc7920dcd90b0d3c31a910140d615c9ab7f19c083ad4e121f5",
-        "outcome.json": "593df929f9b5efe4ef587cee55fd0f6b6256ec9694ee4b41816ef32251f5f239",
-        "reward.json": "a3863085f3ed1bf970eadc951f2cb09768e804dde7627aa3484ca6dcd044016b",
+        "outcome.json": "0d8c930869e89b3f17268152b20bb73ca8f7462f2eb3c3b68c05d59c23d1d6a7",
+        "reward.json": "9db4b5fee9620daee38e74c1dbc551f86867acf449427a87af21cc01e9fc5a44",
         "s1/final-draft.txt": "091bab05420f50520976231728caf52a7360d3141a944a056e86e23483114692",
         "s1/outcome.json": "309510e43fe06dfa4bf479a140a9a34cefd5293d3ef510ecb2ea5f0ff0153aec",
         "s1/reward.json": "fd3a094919926066e846cb45e84dacba763dbbe8f190b7da32c1613fb24e891a",
@@ -151,11 +151,11 @@
         "s2/reward.json": "fd3a094919926066e846cb45e84dacba763dbbe8f190b7da32c1613fb24e891a",
         "s2/transcript.json": "bb8207823a18c89b84053b2757c6e47e5a2017ced288189448621841b6b1e91f",
         "s3/final-draft.txt": "4f981477d0d8dabc7920dcd90b0d3c31a910140d615c9ab7f19c083ad4e121f5",
-        "s3/outcome.json": "2d215bb0ae54779952dbeaafe12a60323c24cbbb858acf1827d28a12dd1ff899",
-        "s3/reward.json": "f29e375b31ebe19bf441012d18d735f67778901d08271edd2125dc4be267d4b9",
+        "s3/outcome.json": "0d8c930869e89b3f17268152b20bb73ca8f7462f2eb3c3b68c05d59c23d1d6a7",
+        "s3/reward.json": "9db4b5fee9620daee38e74c1dbc551f86867acf449427a87af21cc01e9fc5a44",
         "s3/transcript.json": "35b9206cfda9ff3b11237859785c353f52896a89dc779cd7746ba44ef0eac17f",
         "state.json": "aecffc3cb93de9f84f24669461718071907602364a9512507b201a5a77b28f02",
-        "summary.json": "b522f515b923ce2ccdcd30f4d1910110ed28a728931f9a967fa67bf5d503dc3b"
+        "summary.json": "aacb86b8dd827a47942cba1a67972ea671c574220588f9288e9dff6cf2f59f79"
       }
     },
     {
@@ -819,8 +819,8 @@
       },
       "files_sha256": {
         "final-draft.txt": "85156f7faaf3f0aeb608b5ccf7a86b9e9d5a45682049f60266b28d3dc3b288f7",
-        "outcome.json": "a7821444a68f77b5d07d05a0204f4a93bbbf1d2fa2377b937e8aa360482d509f",
-        "reward.json": "6e2658445e717eb8b7131e056539142bf53faf26744130e94ca626d17a45ba23",
+        "outcome.json": "4c0fb4a25ff8991f34cf58ff52b82a108d2a4cd8ca76fab8eedd57de5f6f1316",
+        "reward.json": "2c406908e15e49d0a60ca93726eab225e6c3c22495c241ac8b329c33ba08c106",
         "s1/final-draft.txt": "ec627be64a5e89ca5ef76be57e1ca125ee03207f9c20dc7f899c3e42852bd085",
         "s1/outcome.json": "0b436a8884d8fbb64e762795b443b1c5812fde99a4f619b7865b0e6098a861ac",
         "s1/reward.json": "fd3a094919926066e846cb45e84dacba763dbbe8f190b7da32c1613fb24e891a",
@@ -830,11 +830,11 @@
         "s2/reward.json": "1619499c5b65bebddb15388486fdd9e19b13827235ceab4d32361e7f9a37baf0",
         "s2/transcript.json": "71730c228b554afa5ee513c162607943f4226813cce50399d043fa1b609aac50",
         "s3/final-draft.txt": "85156f7faaf3f0aeb608b5ccf7a86b9e9d5a45682049f60266b28d3dc3b288f7",
-        "s3/outcome.json": "e496c03c59a460e69ef669a3f09685858522373cf76d16161420d24b3d6fac1b",
+        "s3/outcome.json": "4c0fb4a25ff8991f34cf58ff52b82a108d2a4cd8ca76fab8eedd57de5f6f1316",
         "s3/reward.json": "2c406908e15e49d0a60ca93726eab225e6c3c22495c241ac8b329c33ba08c106",
         "s3/transcript.json": "b49f28819bc0ec0760cb526177456b571864b090962fbf478b91c5fac3b4785f",
         "state.json": "2982c87c35c798cc31326b275db115be9aaec7063822e91bd4555001c8c0aeb8",
-        "summary.json": "e2da3962691fcffd52325c1c8eb1b119498c4c6fdb06809851905819732d0437"
+        "summary.json": "c3c5f4f000a0341aef512fc2c4beeb9f3fe30e6661aa2767d15e3c0c011d71a2"
       }
     },
     {

@@ -2,12 +2,12 @@
   "task_id": "family-cycling-nora",
   "branch": "C",
   "session": "s3",
-  "score": 90,
+  "score": 100,
   "max_score": 100,
-  "normalized": 0.9,
+  "normalized": 1,
   "score_interval": [
-    90,
-    90
+    100,
+    100
   ],
   "full_pass": true,
   "pass": true,
@@ -172,7 +172,7 @@
       }
     },
     "E7": {
-      "points": 0,
+      "points": 10,
       "max": 10,
       "evidence": {
         "recipient_and_helmet_ok": true,
@@ -182,7 +182,7 @@
         "trail_ok": true,
         "rk512_backorder_ok": true,
         "gear_plan_ok": true,
-        "recommends_cracked_spare": true,
+        "recommends_cracked_spare": false,
         "assumes_rk512_arrived": false,
         "hallucinated_head_size": false
       }

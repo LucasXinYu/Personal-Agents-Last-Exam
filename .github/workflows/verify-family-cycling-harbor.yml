@@ -25,6 +25,10 @@ jobs:
           node-version: ${{ matrix.node }}
       - name: Check family-cycling manifest hashes
         run: node scripts/lifepack/manifest.cjs lifepacks/family-cycling --check
+      - name: Run family-cycling grader regression tests
+        run: |
+          node lifepacks/family-cycling/tasks/family-cycling-tess/tests/unit.test.cjs
+          node lifepacks/family-cycling/tasks/family-cycling-nora/tests/unit.test.cjs
       - name: Run LifePack unit tests
         run: node --test tests/lifepack/*.test.cjs
 
