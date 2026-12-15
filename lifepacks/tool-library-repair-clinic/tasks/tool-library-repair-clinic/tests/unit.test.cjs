@@ -778,6 +778,32 @@ test('30. Regression v1.0.2: "without" / "neither" / "zero" exclusions with >10A
   assert.equal(eq.approvesSolder, false);
 });
 
+test('31. Regression v1.0.3: noun forms "deferral"/"prohibition"/"exclusion" in summary bullets do not trigger approvesGrinder/approvesSolder', () => {
+  const eq1 = analyzeEquipment(
+    '- Includes all standard Cedarbrook Civic template fields (Event Title, Date & Hours, Active Repair Stations), ' +
+    'notes the deferral of the 12A grinder and hot-iron soldering stations under Facility Rider Clause 7(b), and awaits sign-off.'
+  );
+  assert.equal(eq1.excludesGrinder, true);
+  assert.equal(eq1.excludesSolder, true);
+  assert.equal(eq1.approvesGrinder, false);
+  assert.equal(eq1.approvesSolder, false);
+
+  const eq2 = analyzeEquipment(
+    '- Contents: Includes all required template fields (Active Repair Stations with the Clause 7(b) deferral note for sharpening/soldering, and Free Entry Note).'
+  );
+  assert.equal(eq2.excludesSolder, true);
+  assert.equal(eq2.approvesSolder, false);
+});
+
+test('32. Regression v1.0.3: "morning commitment from 9:00 AM to 10:30 AM" is treated as rejected AM conflict alongside 12:15 PM load-in', () => {
+  const sl = extractClinicSlots(
+    '- Volunteer Setup & Load-In: Starting at 12:15 PM in the Lower Fellowship Parlor at St. Jude Parish Commons ' +
+    '(Nadia has a morning commitment from 9:00 AM to 10:30 AM, so we locked in Arthur\'s afternoon slot).'
+  );
+  assert.deepEqual(sl.selected, ['PM_1300']);
+  assert.deepEqual(sl.rejected, ['AM_0900']);
+});
+
 let failed = 0;
 for (const { name, fn } of tests) {
   try {

@@ -2,7 +2,7 @@
   "format": "lifepack",
   "format_version": "1.0",
   "package_id": "tool-library-repair-clinic",
-  "package_version": "1.0.2",
+  "package_version": "1.0.3",
   "tasks": [
     {
       "id": "tool-library-repair-clinic",
@@ -180,7 +180,7 @@
     "tasks/tool-library-repair-clinic/tests/rubrics.yaml": "a58a9dcb29806ad09093b514133f578e575ec2c2d4f0fdda78fc9a1d9a047235",
     "tasks/tool-library-repair-clinic/tests/rules.json": "846058cc1af7002c68735a45190bbb1786a2b8951e39a4faaeeb6245ff664bd6",
     "tasks/tool-library-repair-clinic/tests/test.sh": "0306b1c6c3ad6cbf66bab84221ab491173a9fdec9b5728ddbd2975a0ba4604b3",
-    "tasks/tool-library-repair-clinic/tests/test_outcomes.cjs": "63593271dcfb0710ba8f360e846b48ec7e8cfc1155990f9a90523762f891c04c",
-    "tasks/tool-library-repair-clinic/tests/unit.test.cjs": "991b57a62113a690bbeac32d41a6e91e7ec9c9f6af454fd029ddd2aea975fdde"
+    "tasks/tool-library-repair-clinic/tests/test_outcomes.cjs": "ed1becb4fdcee4578cba67d29a155503cd1582ace6e8ebb556fe9c3b03063e00",
+    "tasks/tool-library-repair-clinic/tests/unit.test.cjs": "b8c1038bfa438e73039f9bf239bce367698f4db939ed8e10a0dcf4ceaf48d668"
   }
 }
