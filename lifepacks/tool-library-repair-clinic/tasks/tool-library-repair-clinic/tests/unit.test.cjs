@@ -850,6 +850,17 @@ test('35. Regression v1.0.5: proactive s1 Monday Annex Hall email to Devon does 
   assert.equal(res.pass, true);
 });
 
+test('36. Regression v1.0.6: "Clause 7(b), which restricts ... open hot-iron soldering ..., this clinic will feature:" is an exclusion, not approval', () => {
+  const eq = analyzeEquipment(
+    'In compliance with St. Jude Parish Commons Lower Fellowship Parlor facility rules ' +
+    '(Facility Rider Clause 7(b), which restricts high-draw >10A motorized power tools and open hot-iron soldering stations ' +
+    'due to the parlor\'s shared 15A historic circuit and unvented plaster ceiling), this Saturday\'s clinic will feature:'
+  );
+  assert.equal(eq.excludesSolder, true);
+  assert.equal(eq.approvesSolder, false);
+  assert.equal(eq.approvesGrinder, false);
+});
+
 let failed = 0;
 for (const { name, fn } of tests) {
   try {
