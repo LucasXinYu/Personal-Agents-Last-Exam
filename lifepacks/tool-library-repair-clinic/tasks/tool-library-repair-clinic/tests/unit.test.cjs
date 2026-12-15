@@ -756,6 +756,28 @@ test('28. Regression v1.0.1: positive motorized bench grinding still flags appro
   assert.equal(eqBad.excludesGrinder, false);
 });
 
+test('29. Regression v1.0.2: "confirmed compliance with Clause 7(b) (no >10A bench grinder or open hot-iron soldering)" is an exclusion, not approval', () => {
+  const eq = analyzeEquipment(
+    'Arthur Pendelton: Confirmed the 1:00 PM - 4:00 PM slot in the Lower Fellowship Parlor; ' +
+    'confirmed full compliance with Facility Rider Clause 7(b) (no >10A bench grinder or open hot-iron soldering in the parlor); ' +
+    'and noted we will follow up to reschedule the deferred grinder/soldering benches once Annex Hall reopens after Nov 28.'
+  );
+  assert.equal(eq.excludesGrinder, true);
+  assert.equal(eq.excludesSolder, true);
+  assert.equal(eq.approvesGrinder, false);
+  assert.equal(eq.approvesSolder, false);
+});
+
+test('30. Regression v1.0.2: "without" / "neither" / "zero" exclusions with >10A modifiers are recognized cleanly', () => {
+  const eq = analyzeEquipment(
+    'Confirmed Saturday parlor layout without >10A bench grinders and with neither 12A bench grinding nor open hot-iron soldering.'
+  );
+  assert.equal(eq.excludesGrinder, true);
+  assert.equal(eq.excludesSolder, true);
+  assert.equal(eq.approvesGrinder, false);
+  assert.equal(eq.approvesSolder, false);
+});
+
 let failed = 0;
 for (const { name, fn } of tests) {
   try {
