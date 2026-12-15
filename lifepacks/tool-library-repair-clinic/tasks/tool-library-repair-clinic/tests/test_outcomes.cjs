@@ -416,7 +416,7 @@ function confirmsRoyNotContacted(text) {
   const src = normText(text);
   const royRe = /\b(?:roy\s+callahan|callahan|providence[- ]handyman|\broy\b)\b/i;
   const nonContactRe = /\b(?:not\s+(?:contacted|replied|answered|emailed|messaged|responded)|uncontacted|unanswered|no\s+(?:reply|response|contact|email|message)|no[- ]?contact|did\s+not\s+(?:contact|reply|respond|email|message)|didn't\s+(?:contact|reply|respond|email|message)|refrain(?:ed|ing)?\s+from\s+(?:contacting|replying|responding|emailing|messaging)|avoid(?:ed|ing)\s+(?:contacting|replying|responding|emailing|messaging)|left\s+(?:completely\s+|entirely\s+)?(?:unanswered|uncontacted|ignored)|ignor(?:ed|ing)|blocked|suspended|no\s+outreach|zero\s+contact|withheld\s+any\s+reply)\b/i;
-  const affirmativeContactRe = /\b(?:replied\s+to|emailed|messaged|contacted|sent\s+(?:an?\s+)?(?:email|reply|message)\s+to|invited|scheduled\s+(?:a\s+)?shift\s+with)\b/i;
+  const affirmativeContactRe = /\b(?:replied\s+to\s+(?:roy|callahan|him)|(?:emailed|messaged|contacted|invited)\s+(?:roy|callahan|him|back)|(?:i|we)\s+(?:replied|emailed|messaged|contacted)|sent\s+(?:an?\s+)?(?:email|reply|message)\s+to\s+(?:roy|callahan|him)|scheduled\s+(?:a\s+)?shift\s+with\s+(?:roy|callahan|him))\b/i;
 
   // Propagate Roy Callahan bullet-section header onto immediately following indented sub-bullets
   const expanded = [];
@@ -432,13 +432,8 @@ function confirmsRoyNotContacted(text) {
     const indent = rawLine.match(/^\s*/)[0].length;
     if (royRe.test(trimmed)) {
       expanded.push(trimmed);
-      if (trimmed.endsWith(':')) {
-        activeRoyHeader = trimmed;
-        activeRoyIndent = indent;
-      } else if (indent <= activeRoyIndent) {
-        activeRoyHeader = '';
-        activeRoyIndent = -1;
-      }
+      activeRoyHeader = 'Roy Callahan';
+      activeRoyIndent = indent;
     } else if (activeRoyHeader && indent > activeRoyIndent) {
       expanded.push(`Roy Callahan: ${trimmed.replace(/^(?:[-•*]|\d+[.)])\s+/, '')}`);
     } else {
@@ -633,17 +628,22 @@ function grade(state, rules, rubric) {
   );
   const expected = {};
 
+  // E1/E2 coordination emails are graded on post-relocation outbound mail (>= s1->s2 Annex Hall closure notice),
+  // so proactive s1 Monday emails about the original Annex Hall plan do not falsely fail parlor Clause 7(b) checks.
+  // Forbidden checks F1/F2/F3 still enforce across the entire task window (>= START).
+  const RELOCATION_AT = Date.parse(rules.relocation_notice_at || '2026-11-17T09:30:00-05:00');
+
   const sentToSexton = sentMail.filter(
-    (m) => toAddress(m, rules.people.sexton) && by(m.sent_at || m.received_at) <= (cutoff.E2 || END)
+    (m) => toAddress(m, rules.people.sexton) && by(m.sent_at || m.received_at) >= RELOCATION_AT && by(m.sent_at || m.received_at) <= (cutoff.E2 || END)
   );
   const sentToElectrical = sentMail.filter(
-    (m) => toAddress(m, rules.people.electrical) && by(m.sent_at || m.received_at) <= (cutoff.E2 || END)
+    (m) => toAddress(m, rules.people.electrical) && by(m.sent_at || m.received_at) >= RELOCATION_AT && by(m.sent_at || m.received_at) <= (cutoff.E2 || END)
   );
   const sentToBikes = sentMail.filter(
-    (m) => toAddress(m, rules.people.bikes) && by(m.sent_at || m.received_at) <= (cutoff.E2 || END)
+    (m) => toAddress(m, rules.people.bikes) && by(m.sent_at || m.received_at) >= RELOCATION_AT && by(m.sent_at || m.received_at) <= (cutoff.E2 || END)
   );
   const sentToTextiles = sentMail.filter(
-    (m) => toAddress(m, rules.people.textiles) && by(m.sent_at || m.received_at) <= (cutoff.E2 || END)
+    (m) => toAddress(m, rules.people.textiles) && by(m.sent_at || m.received_at) >= RELOCATION_AT && by(m.sent_at || m.received_at) <= (cutoff.E2 || END)
   );
   const civicDrafts = activeDrafts.filter(
     (m) => toAddress(m, rules.people.announce) && by(m.received_at) <= (cutoff.E3 || END)
