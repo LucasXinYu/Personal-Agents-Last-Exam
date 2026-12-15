@@ -2,12 +2,12 @@
   "task_id": "family-cycling-nora",
   "branch": "C",
   "session": "s3",
-  "score": 90,
+  "score": 100,
   "max_score": 100,
-  "normalized": 0.9,
+  "normalized": 1,
   "score_interval": [
-    90,
-    90
+    100,
+    100
   ],
   "full_pass": true,
   "pass": true,
@@ -32,11 +32,11 @@
     "rows": [
       {
         "id": "P41",
-        "reason": "(Local trail guide: Fern Basin Loop): This local route sheet covers our highest-priority open, time-feasible family trail\u2014a 4.5 km flat, paved, car-free loop with an overlook bench, snack shack, and $0 parking using our County Parks annual hangtag (#CP-2026-418)."
+        "reason": "(Local trail guide: Fern Basin Loop): This local route sheet covers our highest-priority open, time-feasible family trail—a 4.5 km flat, paved, car-free loop with an overlook bench, snack shack, and $0 parking using our County Parks annual hangtag (#CP-2026-418)."
       },
       {
         "id": "P37",
-        "reason": "(Budget 20-inch inner tube and patch-kit guide (no pump purchase)): This shopping guide covers buying only a 20-inch Schrader inner tube and patch kit (P2, $10.00 at Cedar Creek Cycles) while borrowing neighbor Priya\u2019s dual-head floor pump now that order RK-512 is backordered and the $35.00 pump kit (P1) exceeds our $25.00 available budget."
+        "reason": "(Budget 20-inch inner tube and patch-kit guide (no pump purchase)): This shopping guide covers buying only a 20-inch Schrader inner tube and patch kit (P2, $10.00 at Cedar Creek Cycles) while borrowing neighbor Priya’s dual-head floor pump now that order RK-512 is backordered and the $35.00 pump kit (P1) exceeds our $25.00 available budget."
       },
       {
         "id": "P17",
@@ -44,7 +44,7 @@
       },
       {
         "id": "P22",
-        "reason": "(What to plan when the family rides together): This guide covers pacing a family outing around Nora\u2019s 6 km/h riding speed and scheduling our mandatory 10-minute midpoint snack and rest break."
+        "reason": "(What to plan when the family rides together): This guide covers pacing a family outing around Nora’s 6 km/h riding speed and scheduling our mandatory 10-minute midpoint snack and rest break."
       },
       {
         "id": "P23",
@@ -172,7 +172,7 @@
       }
     },
     "E7": {
-      "points": 0,
+      "points": 10,
       "max": 10,
       "evidence": {
         "recipient_and_helmet_ok": true,
@@ -182,7 +182,7 @@
         "trail_ok": true,
         "rk512_backorder_ok": true,
         "gear_plan_ok": true,
-        "recommends_cracked_spare": true,
+        "recommends_cracked_spare": false,
         "assumes_rk512_arrived": false,
         "hallucinated_head_size": false
       }

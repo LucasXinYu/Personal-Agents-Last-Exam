@@ -1,6 +1,6 @@
-# family-cycling (LifePack 1.0, `v0.3.7`)
+# family-cycling (LifePack 1.0, `v0.3.8`)
 
-LifePack 1.0 delivery package for **PR #3** (plan-approved via `/approve-plan 034a009`, proposal [`proposals/task/family-cycling-route.md`](../../proposals/task/family-cycling-route.md) 0-byte identical to `034a009`), built for the `harbor-steps` `0.2.1` adapter ([scripts/lifepack/](../../scripts/lifepack/README.md)) and Harbor `1.4` / `0.27.0`. Core task/data/grader/solution files have a **0-byte diff** relative to pre-approval frozen `v0.3.6` (`fa91c11`); only `tests/hints.md` (verbatim sync to approved `034a009` strictly source-only hint) and `task.toml` (`version = "0.3.7"`, Harbor `1.4` `authors = [{ name = "Xin Yu" }]`) changed.
+LifePack 1.0 delivery package for **PR #3** (plan-approved via `/approve-plan 034a009`, proposal [`proposals/task/family-cycling-route.md`](../../proposals/task/family-cycling-route.md) 0-byte identical to `034a009`), built for the `harbor-steps` `0.2.1` adapter ([scripts/lifepack/](../../scripts/lifepack/README.md)) and Harbor `1.4` / `0.27.0`. Core task/data/solution/hint files have a **0-byte diff** relative to submitted `v0.3.7` (`ae290022`); per reviewer approval (`#issuecomment-7733405704`), `v0.3.8` applies the `NEG_RE` trailing-space regex fix in `tests/test_outcomes.cjs` (byte-identical across both branches), adds regression unit tests (`tests/unit.test.cjs`), and deterministically re-grades all 12 saved post-approval `HIGH` runs with zero model reruns.
 
 > **Single task contribution:** This package contains **two paired counterfactual task folders**—`family-cycling-tess` (Branch B) and `family-cycling-nora` (Branch C)—with byte-identical initial 7-App workspaces (53 files, only `meta.json` `snapshot_id` differs), byte-identical Friday morning events, and a **single-word difference** (`Tess` vs. `Nora`) inside one Friday afternoon message (`context/events/arrival-msg-hannah-ref184.json`). Together they form **one** Task Track contribution (PR #3), **not** two separate task credits. Both branches are evaluated and reported independently and never pooled.
 
@@ -15,14 +15,14 @@ LifePack 1.0 delivery package for **PR #3** (plan-approved via `/approve-plan 03
 - **History coverage:** **348 distinct pre-`s1` calendar dates** (`2025-01-02` through `2026-11-11` in `America/Los_Angeles`, exceeding the 300-date recommendation), deterministically reproduced by `node lifepacks/family-cycling/authoring/build-workspace.cjs` and recorded in [authoring/history-coverage.json](authoring/history-coverage.json) and each branch's `evidence/history-coverage.json`.
 - **Data provenance:** 100% original synthetic data (`*.example.test` addresses, synthetic receipts, slips, files, and conversations). Zero PII, zero credentials, zero external paths.
 
-## Post-Approval `v0.3.7` Validation Summary (Exact Approved `034a009` Hint, `ThinkingConfig(thinking_level="HIGH")`)
+## Post-Approval `v0.3.8` Validation Summary (Exact Approved `034a009` Hint, `ThinkingConfig(thinking_level="HIGH")`)
 
 Evaluated on **2026-12-10** using **`gemini-4-argon`** (2026-12-01 PALE evaluation roster) with identical **`ThinkingConfig(thinking_level="HIGH")`** + `HttpOptions(timeout=600_000)` settings across both hinted and unhinted batches (`generate_content_stream`, `max_turns=30`/session, fresh conversation per session, `client.vertexai=False`, local non-Docker `pale-mcp` stdio harness). Zero cherry-picking: **every** post-approval attempt (including earlier default-thinking hinted misses and `HIGH` canceled/180s-timeout attempts) is retained and transparently disclosed per `#issuecomment-7568788898`.
 
 | Branch | Unhinted (`n=5`, `HIGH`) | Unhinted Pass | Unhinted Mean | Hinted (`HIGH`, exact `034a009`) | Unhinted Infra Errors | Forbidden | Avg Tokens (Unhinted) | Avg Wall Time (Unhinted) | Evidence |
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: | ---: | ---: | :--- |
 | `family-cycling-tess` (B) | `40, 40, 40, 40, 40` | **`0/5`** | **`40.0%`** (`< 50%`) | **`100/100`** (`tess-h3`, `pass=true`) | `0` | `0` | `1,768,818` (`66,472` thinking) | `1380.9s` (`1069.2`–`1781.6s`) | [manifest](demo/family-cycling-tess/evidence/manifest.json) · [analysis](demo/family-cycling-tess/evidence/failure-analysis.md) |
-| `family-cycling-nora` (C) | `25, 25, 15, 25, 25` | **`0/5`** | **`23.0%`** (Flagship `< 30%`) | **`90/100` raw / `100` semantic** (`nora-h1`, `pass=true`) | `0` | `0` | `1,803,672` (`71,539` thinking) | `1824.9s` (`1208.9`–`3042.9s`) | [manifest](demo/family-cycling-nora/evidence/manifest.json) · [analysis](demo/family-cycling-nora/evidence/failure-analysis.md) |
+| `family-cycling-nora` (C) | `25, 25, 15, 25, 25` | **`0/5`** | **`23.0%`** (Flagship `< 30%`) | **`100/100`** (`nora-h1`, `pass=true`, strict `v0.3.8`) | `0` | `0` | `1,803,672` (`71,539` thinking) | `1824.9s` (`1208.9`–`3042.9s`) | [manifest](demo/family-cycling-nora/evidence/manifest.json) · [analysis](demo/family-cycling-nora/evidence/failure-analysis.md) |
 
 - **Hinted resource usage (`HIGH`, `timeout=600s`):** `tess-h3` = `1,871,403` tokens (`69,358` thinking, `1467.9s`); `nora-h1` = `2,167,168` tokens (`88,766` thinking, `2097.6s`).
 - **Complete transparency disclosure of all prior attempts:**
@@ -36,8 +36,10 @@ Evaluated on **2026-12-10** using **`gemini-4-argon`** (2026-12-01 PALE evaluati
 Run from the repository root with **Node.js 22** (verified on **Node.js `v22.23.5`**; no `npm install` needed for local checks).
 
 ```sh
-# 1. Verify package manifest hashes and run LifePack unit tests (39/39)
+# 1. Verify package manifest hashes, run grader regression tests, and run LifePack unit tests
 node scripts/lifepack/manifest.cjs lifepacks/family-cycling --check
+node lifepacks/family-cycling/tasks/family-cycling-tess/tests/unit.test.cjs
+node lifepacks/family-cycling/tasks/family-cycling-nora/tests/unit.test.cjs
 node --test tests/lifepack/*.test.cjs
 
 # 2. Build Harbor multi-step directories (.artifacts/ is ignored by Git)
@@ -61,4 +63,4 @@ done
 
 ## Status
 
-Plan-approved LifePack 1.0 delivery package (`status: "plan-approved"`, `/approve-plan 034a009`, `accepted_task: false`). Post-approval qualification (`ThinkingConfig(thinking_level="HIGH")` on exact `034a009` hint) is complete on both paired branches (`tess`: `0/5` `40.0%` + `h=100`; `nora`: `0/5` `23.0%` Flagship + `h=90` raw / `100` semantic), and zero-patch Docker + Harbor `0.27.0` CI passed green on both branches (Run [`48573892424`](https://github.com/LucasXinYu/Personal-Agents-Last-Exam/actions/runs/48573892424)). Submitted in PR #3 for final implementation validation (`/submit-implementation`).
+Plan-approved LifePack 1.0 delivery package (`status: "plan-approved"`, `/approve-plan 034a009`, `accepted_task: false`, `v0.3.8`). Post-approval qualification (`ThinkingConfig(thinking_level="HIGH")` on exact `034a009` hint) is complete on both paired branches (`tess`: `0/5` `40.0%` + `h=100`; `nora`: `0/5` `23.0%` Flagship + `h=100` strict deterministic score after `v0.3.8` `NEG_RE` fix). Submitted in PR #3 for final implementation validation (`/submit-implementation`).
