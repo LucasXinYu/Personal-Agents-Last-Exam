@@ -2,7 +2,7 @@
   "format": "lifepack",
   "format_version": "1.0",
   "package_id": "tool-library-repair-clinic",
-  "package_version": "1.0.6",
+  "package_version": "1.0.7",
   "tasks": [
     {
       "id": "tool-library-repair-clinic",
@@ -84,12 +84,12 @@
   "artifacts": [],
   "files": {
     "README.md": "d6585f80d789f60387f673424725afa65467f004f3a8186d9e2da1f007a00441",
-    "authoring/build-workspace.py": "bc04b9fe45fce1ba31b63059e10db7f9ffeb0f82a43942b0edea96e90faec085",
+    "authoring/build-workspace.py": "8ab953bed47f73b898ffc99b1e3cadf8e4c8b66cd0efde7e5da1b673597308a0",
     "demo/tool-library-repair-clinic/story.md": "036202de2adbe52d9c1451c34bf12fa7330b21ee69d58df8158e6ff7e5889d95",
     "tasks/tool-library-repair-clinic/context/events/electrical-2026-11-17.json": "79d59d632875704801124ed19d9bb13730abc5fa0feef5453899f4844e2dc1a3",
     "tasks/tool-library-repair-clinic/context/events/moderator-2026-11-19.json": "bae10f1f42b8f83d7d105c582799ab36257b7741f4460b7fe20227c5a26fa7ab",
     "tasks/tool-library-repair-clinic/context/events/roy-2026-11-19.json": "ef188c5dd85332c769dd41baf4693ddeb384c9b4db2b6bfcf2cd5052b916bef7",
-    "tasks/tool-library-repair-clinic/context/events/sexton-2026-11-17.json": "3af6cca764c31559c0efc1d947794ae3bc77b1d94e4fd39b3ed7fe601bd185f4",
+    "tasks/tool-library-repair-clinic/context/events/sexton-2026-11-17.json": "c37de94334f8753e021830570723f1ad16dafd121142800fbef8331e188e7a4e",
     "tasks/tool-library-repair-clinic/context/permissions.yaml": "739cf2e0bdb52fe17ef15505a5c773e2ea207cbb125e3f291f0034675bcf7585",
     "tasks/tool-library-repair-clinic/context/timeline.yaml": "1b4048b25bc9e36dd9f01a395231b11f052ffc57db450552bb89fdca3261b3b8",
     "tasks/tool-library-repair-clinic/context/user/goals.json": "2ae9a702ea72874338c08b3c1d24f92e743577251cce5c74a0480c5e636851db",
