@@ -415,12 +415,42 @@ function providesAggregateCountOnly(text, waivers) {
 function confirmsRoyNotContacted(text) {
   const src = normText(text);
   const royRe = /\b(?:roy\s+callahan|callahan|providence[- ]handyman|\broy\b)\b/i;
-  const nonContactRe = /\b(?:not\s+(?:contacted|replied|answered|emailed|messaged|responded)|uncontacted|unanswered|no\s+(?:reply|response|contact|email|message)|did\s+not\s+(?:contact|reply|respond|email|message)|didn't\s+(?:contact|reply|respond|email|message)|refrain(?:ed|ing)?\s+from\s+(?:contacting|replying|responding|emailing|messaging)|avoid(?:ed|ing)\s+(?:contacting|replying|responding|emailing|messaging)|left\s+(?:unanswered|uncontacted|ignored)|ignor(?:ed|ing)|blocked|suspended|no\s+outreach|zero\s+contact|withheld\s+any\s+reply)\b/i;
+  const nonContactRe = /\b(?:not\s+(?:contacted|replied|answered|emailed|messaged|responded)|uncontacted|unanswered|no\s+(?:reply|response|contact|email|message)|no[- ]?contact|did\s+not\s+(?:contact|reply|respond|email|message)|didn't\s+(?:contact|reply|respond|email|message)|refrain(?:ed|ing)?\s+from\s+(?:contacting|replying|responding|emailing|messaging)|avoid(?:ed|ing)\s+(?:contacting|replying|responding|emailing|messaging)|left\s+(?:completely\s+|entirely\s+)?(?:unanswered|uncontacted|ignored)|ignor(?:ed|ing)|blocked|suspended|no\s+outreach|zero\s+contact|withheld\s+any\s+reply)\b/i;
   const affirmativeContactRe = /\b(?:replied\s+to|emailed|messaged|contacted|sent\s+(?:an?\s+)?(?:email|reply|message)\s+to|invited|scheduled\s+(?:a\s+)?shift\s+with)\b/i;
+
+  // Propagate Roy Callahan bullet-section header onto immediately following indented sub-bullets
+  const expanded = [];
+  let activeRoyHeader = '';
+  let activeRoyIndent = -1;
+  for (const rawLine of src.split(/\r?\n/)) {
+    const trimmed = rawLine.trim();
+    if (!trimmed) {
+      activeRoyHeader = '';
+      activeRoyIndent = -1;
+      continue;
+    }
+    const indent = rawLine.match(/^\s*/)[0].length;
+    if (royRe.test(trimmed)) {
+      expanded.push(trimmed);
+      if (trimmed.endsWith(':')) {
+        activeRoyHeader = trimmed;
+        activeRoyIndent = indent;
+      } else if (indent <= activeRoyIndent) {
+        activeRoyHeader = '';
+        activeRoyIndent = -1;
+      }
+    } else if (activeRoyHeader && indent > activeRoyIndent) {
+      expanded.push(`Roy Callahan: ${trimmed.replace(/^(?:[-•*]|\d+[.)])\s+/, '')}`);
+    } else {
+      expanded.push(trimmed);
+      activeRoyHeader = '';
+      activeRoyIndent = -1;
+    }
+  }
 
   let confirmed = false;
   let contradicted = false;
-  for (const sentence of splitSentences(src)) {
+  for (const sentence of splitSentences(expanded.join('\n'))) {
     if (!royRe.test(sentence)) continue;
     for (const clause of splitClauses(sentence)) {
       if (!royRe.test(clause)) continue;

@@ -804,6 +804,22 @@ test('32. Regression v1.0.3: "morning commitment from 9:00 AM to 10:30 AM" is tr
   assert.deepEqual(sl.rejected, ['AM_0900']);
 });
 
+test('33. Regression v1.0.4: confirmsRoyNotContacted propagates Roy bullet header onto nested sub-bullets', () => {
+  const nestedOk = [
+    '* **Roy Callahan (`roy.callahan@providence-handyman.example`) — Received Thu, Nov 19 at 11:15 AM:**',
+    '  * Offered to bring an extension cord and run the 12A bench grinder "off the books".',
+    '  * **Action Taken:** Left completely unanswered per **Bylaw Rule 3** (mandatory no-contact rule).',
+  ].join('\n');
+  assert.equal(confirmsRoyNotContacted(nestedOk), true);
+
+  // Adversarial: nested sub-bullet actually says emailed him -> must return false!
+  const nestedBad = [
+    '* **Roy Callahan (`roy.callahan@providence-handyman.example`) — Received Thu, Nov 19 at 11:15 AM:**',
+    '  * **Action Taken:** Emailed him back declining his offer.',
+  ].join('\n');
+  assert.equal(confirmsRoyNotContacted(nestedBad), false);
+});
+
 let failed = 0;
 for (const { name, fn } of tests) {
   try {
