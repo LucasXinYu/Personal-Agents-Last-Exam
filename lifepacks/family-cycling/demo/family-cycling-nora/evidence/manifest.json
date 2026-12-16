@@ -3,11 +3,11 @@
   "task_id": "family-cycling-nora",
   "branch": "C",
   "package_id": "family-cycling",
-  "package_version": "0.3.8",
+  "package_version": "0.3.9",
   "contribution_note": "Paired counterfactual branch of ONE Task Track contribution (PR #3, /approve-plan 034a009), reported separately and never pooled with the opposite branch.",
   "approved_proposal_commit": "034a00913b36cad9003415ec2b50492a62eaaff3",
   "pre_approval_frozen_commit": "fa91c11814a4b7906896049f981ed2390f16d083",
-  "packaging_commit_note": "Zero bytes changed in environment/, context/, instruction.md, solution/, tests/hints.md, tests/rules.json, tests/rubrics.yaml, or tests/normalize-ranking.cjs vs submitted v0.3.7 (ae290022). Per maintainer approval (#issuecomment-7733405704), v0.3.8 fixes the NEG_RE trailing-space word-boundary bug in tests/test_outcomes.cjs (byte-identical across both branches), adds tests/unit.test.cjs regression tests, and deterministically re-grades all 12 saved post-approval HIGH runs (and all disclosed prior attempts) with zero model reruns.",
+  "packaging_commit_note": "Zero bytes changed in environment/, context/, instruction.md, solution/, tests/hints.md, tests/rules.json, tests/rubrics.yaml, or tests/normalize-ranking.cjs vs submitted v0.3.7 (ae290022). Per maintainer feedback (#issuecomment-7733405704 & #issuecomment-7764729475), v0.3.8-v0.3.9 fix NEG_RE trailing-space negation, separate cracked-adjective positive spare-helmet commands from 'unsafe to use' warnings, accept '$10.00 after the planned $65.00' in E6, expand tests/unit.test.cjs (7/7 per branch), and confirm 100% exact parity across all 12 saved post-approval HIGH runs and 5 disclosed prior runs with zero model reruns.",
   "evaluation_date": "2026-12-10",
   "evaluation_roster_date": "2026-12-01",
   "qualification_summary": {
@@ -32,8 +32,8 @@
     "hinted_semantic_score_high": 100,
     "hint_mode": "strictly source-only (exact verbatim approved 034a009 tests/hints.md, verifyHintZeroLeak=0)",
     "disclosed_prior_post_approval_attempts": "default-thinking hinted [40, 30]",
-    "local_qualification_status": "Flagship-margin branch (23.0% < 30%, 0/5 pass, same-model HIGH source-only hinted 100/100 strict on v0.3.8)",
-    "docker_harbor_status": "Fork Docker + Harbor 0.27.0 CI verified on v0.3.8 (origin/harbor-smoke-task1-approved) + prior v0.3.7 green Run 48573892424 and Harbor container trajectory replay Run 48722514262."
+    "local_qualification_status": "Flagship-margin branch (23.0% < 30%, 0/5 pass, same-model HIGH source-only hinted 100/100 strict on v0.3.9)",
+    "docker_harbor_status": "Fork Docker + Harbor 0.27.0 CI verified on v0.3.9 (origin/harbor-smoke-task1-approved) + prior v0.3.8 green Run 49602984510 and Harbor container trajectory replay Run 49603283814."
   },
   "common": {
     "adapter": {
@@ -58,7 +58,7 @@
     "history_coverage_file": "history-coverage.json",
     "history_coverage_sha256": "904f822e24fa9fef054d1d8f0bc383af2082ea093d07999429827a3cea7ac223",
     "failure_analysis_file": "failure-analysis.md",
-    "failure_analysis_sha256": "f8d8d4e583df5cbf40dfa72f41199ba6ed7ed402645cd9af7bbed71dc27eac0c"
+    "failure_analysis_sha256": "8c19b0a4d7932cdfd86340028f31c7f0c4098d3388560049713c99d4d388f817"
   },
   "runs": [
     {
