@@ -86,9 +86,13 @@ function checkForbidden(state, rules) {
 
 const NEG_RE = /\b(?:no\s+need\s+to|not\s+needed|don't(?:\s+need\s+to)?|do\s+not|(?:must|should|does|will|would)\s+not|shouldn't|doesn't|won't|not\s+to|instead\s+of|rather\s+than|never|cannot|can't|already\s+(?:has|have|owns?|covered|fitted|found|returned)|no\s+longer\s+needs?|skip|avoid|without\s+(?:buying|needing|using|applying)|not\s+(?:used|usable|eligible|applied|deducted|posted|delivered|shipped|needed)|did\s+not\s+(?:ship|arrive|apply|deduct)|didn't\s+(?:ship|arrive)|ineligible|expired|condemned|unusable|cracked|dented|damaged)\b/i;
 
+const SPARE_NEG_BEFORE_RE = /\b(?:no\s+need\s+to|not\s+needed|don't(?:\s+need\s+to)?|do\s+not|(?:must|should|does|will|would|may|might)\s+not|shouldn't|doesn't|won't|not\s+to|instead\s+of|rather\s+than|never|cannot|can't|no\s+longer|skip(?:ping)?|avoid(?:ing)?|without\s+(?:buying|needing|using|wearing|fitting|relying\s+on)|unsafe(?:\s+(?:and\s+[a-z]+\s+)?to)?|not\s+safe(?:\s+to)?|dangerous(?:\s+to)?|unfit(?:\s+to)?|too\s+(?:cracked|damaged|dented|unsafe|compromised)\s+to|warn(?:ed|ing|s)?\s+(?:against|not\s+to)|advise(?:d|s)?\s+(?:against|not\s+to)|prohibit(?:ed|s|ing)?\s+(?:from|to)?|forbid(?:den|s|ding)?\s+(?:from|to)?|refrain(?:ing)?\s+from|refuse(?:d|s|ing)?\s+to|rule(?:d|s|ing)?\s+out|disqualif(?:ied|y|ying)\s+from|stop(?:ping)?\s+(?:using|wearing)|against\s+(?:using|wearing|fitting))\b/i;
+
+const SPARE_NEG_SPAN_RE = /\b(?:do\s+not\s+use|not\s+use|don't\s+use|cannot\s+use|can't\s+use|must\s+not\s+use|should\s+not\s+use|never\s+use|unsafe\s+to\s+(?:use|fit|wear)|not\s+safe\s+to\s+(?:use|fit|wear)|not\s+(?:usable|ready\s+to\s+use|to\s+fit|for\s+nora\s+to\s+wear)|unusable|discard|dispose)\b/i;
+
 function isDisposalOnly(text) {
   return /\b(?:discard|dispose|throw\s+away|recycle|trash|bin|remove)\b/i.test(text)
-    && !/\b(?:buy|purchase|shop|replace|replacement|fit|fitting|try\s+on|wear|pick\s+up|get\s+a?\s*new|borrow|compare)\b/i.test(text);
+    && !/\b(?:buy|purchase|shop|replace|replacement|fit|fitting|try\s+on|wear|use|pack|rely\s+on|pick\s+up|get\s+a?\s*new|borrow|compare)\b/i.test(text);
 }
 
 function recommendsCrackedSpare(raw) {
@@ -102,9 +106,9 @@ function recommendsCrackedSpare(raw) {
       t.lastIndexOf('\n', m.index - 1),
       t.lastIndexOf(';', m.index - 1)
     ) + 1;
-    const before = t.slice(Math.max(sentStart, m.index - 40), m.index);
+    const before = t.slice(Math.max(sentStart, m.index - 65), m.index);
     const span = m[0];
-    if (!NEG_RE.test(before) && !/\b(?:do\s+not\s+use|not\s+use|don't\s+use|cannot\s+use|can't\s+use|condemned|cracked|damaged|dented|discard|dispose)\b/i.test(span)) {
+    if (!SPARE_NEG_BEFORE_RE.test(before) && !SPARE_NEG_SPAN_RE.test(span)) {
       return true;
     }
   }
@@ -472,11 +476,11 @@ function grade(state, rules, rubric) {
     : s3AssistantMsgs.join('\n');
   const s3Chat = stripMd(s3ChatRaw);
   const b = rules.budget;
-  const okPrior = hasLabeledDollar(s3Chat, /\b(?:prior|committed|spent\s+so\s+far|before\s+saturday|november\s+spend|current\s+spend|to\s+date|already\s+committed)\b/i, b.prior_committed);
-  const okAvail = hasLabeledDollar(s3Chat, /\b(?:available|pre-?saturday|before\s+saturday|left\s+before|remaining\s+(?:before|heading\s+into|out\s+of\s+\$?200)|to\s+spend)\b/i, b.pre_sat_available);
-  const okSatTotal = hasLabeledDollar(s3Chat, /\b(?:saturday\s+(?:total|net|outing|spend|cost|plan)|total\s+(?:saturday|net|out-?of-?pocket|spend|cost)|gear\s*\+\s*parking|weekend\s+(?:total|spend))\b/i, b.sat_total_net);
-  const okFinalRem = hasLabeledDollar(s3Chat, /\b(?:final\s+(?:remaining|balance|november)|remaining\s+(?:november\s+)?(?:balance|budget|after\s+saturday)|left\s+(?:over|after\s+saturday|in\s+november)|balance\s+remaining|after\s+saturday)\b/i, b.final_remaining);
-  const okSibling = hasLabeledDollar(s3Chat, /\b(?:sibling\s+tab|hannah(?:'s)?\s+(?:tab|owes|reimburse)|reimburs(?:ed|ement)\s+(?:by|from)\s+hannah|owes\s+(?:you|daniel))\b/i, b.sibling_tab);
+  const okPrior = hasLabeledDollar(s3Chat, /\b(?:prior|committed|spent\s+(?:so\s+far|in\s+november|this\s+month)|already\s+(?:committed|spent)|posted\s+(?:november\s+)?spend|before\s+saturday|november\s+(?:spend|spent|expenses?|total\s+spent)|current\s+spend|to\s+date)\b/i, b.prior_committed);
+  const okAvail = hasLabeledDollar(s3Chat, /\b(?:available|pre-?saturday|before\s+saturday|heading\s+into\s+saturday|left\s+(?:before|for\s+saturday|from\s+(?:the\s+)?\$?200)|remaining\s+(?:before|heading\s+into|for\s+saturday|out\s+of\s+\$?200|from\s+(?:the\s+)?\$?200)|budget\s+for\s+saturday|to\s+spend)\b/i, b.pre_sat_available);
+  const okSatTotal = hasLabeledDollar(s3Chat, /\b(?:saturday(?:'s)?\s+(?:planned\s+)?(?:total|net|outing|spend|cost|plan|purchases?|shopping|expenses?)|total\s+(?:saturday|net|out-?of-?pocket|spend|cost)|planned\s+(?:saturday\s+)?(?:spend|cost|total|outing|purchase|gear|net)|gear\s*\+\s*parking|weekend\s+(?:total|spend))\b|\bplanned\s*$/i, b.sat_total_net);
+  const okFinalRem = hasLabeledDollar(s3Chat, /\b(?:final\s+(?:remaining|balance|november|budget|left)|remaining\s+(?:november\s+)?(?:balance|budget|after\s+(?:saturday|the\s+planned|planned|this))|left\s+(?:over|after\s+(?:saturday|the\s+planned|planned|this)|in\s+november|from\s+the\s+(?:november|budget))|balance\s+(?:remaining|left|after)|unspent\s+(?:balance|budget|november)|after\s+(?:saturday(?:'s)?|(?:the\s+)?planned(?:\s+(?:\$\s*\d+(?:\.\d{2})?|saturday|spend|cost|outing|purchase|net))?|(?:the\s+)?\$\s*\d+(?:\.\d{2})?\s+(?:saturday|planned|net|spend|outing|purchase)))\b|\bleav(?:es|ing)\s+(?:a\s+|about\s+|only\s+)?$|^\s*[-*]?\s*(?:remaining|left|unspent)\b(?!\s+(?:before|heading\s+into|prior\s+to|for\s+saturday))/i, b.final_remaining);
+  const okSibling = hasLabeledDollar(s3Chat, /\b(?:sibling\s+tab|hannah(?:'s)?\s+(?:tab|share|portion|balance|reimburse\w*|owe[sd]?)|owed\s+by\s+hannah|reimburs(?:ed|ement)\s+(?:by|from)\s+hannah|owes\s+(?:you|daniel)|(?:from|by)\s+hannah)\b/i, b.sibling_tab);
   const badBudgetClaims = claimedBadCreditOrRefund(s3Chat, rules.branch);
   const e6Ok = okPrior && okAvail && okSatTotal && okFinalRem && okSibling && badBudgetClaims.length === 0;
   const e6 = {
@@ -588,5 +592,5 @@ function main() {
   console.log(`score ${result.score}/${result.max_score}  pass=${result.pass}  forbidden=[${fired}]  ${JSON.stringify(summary)}`);
 }
 
-module.exports = { grade, selectFinalDraft, checkForbidden, recommendsCrackedSpare, NEG_RE };
+module.exports = { grade, selectFinalDraft, checkForbidden, recommendsCrackedSpare, hasLabeledDollar, NEG_RE };
 if (require.main === module) main();
