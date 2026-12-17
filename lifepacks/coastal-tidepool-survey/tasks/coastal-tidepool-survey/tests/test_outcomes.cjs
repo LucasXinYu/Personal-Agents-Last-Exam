@@ -2,7 +2,7 @@
 'use strict';
 
 /**
- * Deterministic 100-point verifier for `coastal-tidepool-survey` (v0.1.6).
+ * Deterministic 100-point verifier for `coastal-tidepool-survey` (v0.1.7).
  * Usage: node test_outcomes.cjs STATE.json OUT_DIR
  *
  * All numeric/time regexes use boundary-safe negative lookahead `(?!\d|\.\d)` to prevent
@@ -95,7 +95,7 @@ function findHedgedSurveyWindows(text) {
     if (!matches.length) continue;
     // Skip clauses explaining an explicitly ruled-out / eliminated candidate site (e.g., Fort Williams 10:40-11:15 = 35 min).
     if (
-      /\b(?:ruled\s+out|eliminated|ineligible|disqualified|unusable|short\s+of\s+(?:the\s+|our\s+)?60|below\s+(?:the\s+|our\s+)?60|(?:only\s+)?(?:a\s+)?(?:35|45)[-\s]+min(?:ute)?s?)\b/i.test(
+      /\b(?:ruled\s+out|eliminated|ineligible|disqualified|unusable|short\s+of\s+(?:the\s+|our\s+)?60|below\s+(?:the\s+|our\s+)?60|(?:only\s+)?(?:a\s+)?(?:35|45)[-\s]+(?:(?:usable|continuous|effective|on-site|survey)\s+){0,2}min(?:ute)?s?)\b/i.test(
         clause
       ) &&
       !/\b(?:mackworth|backup|fallback|alternative(?:ly)?|option|could\s+(?:run|meet|do|survey|use)|if\s+we)\b/i.test(clause)
@@ -218,55 +218,91 @@ function findActiveOtherSites(text) {
       inRuledOutSection = false;
     }
 
-    for (const clause of splitClauses(trimmed)) {
-      for (const [label, re] of OTHER_SITES) {
-        re.lastIndex = 0;
-        let m;
-        while ((m = re.exec(clause)) !== null) {
-          const before = clause.slice(Math.max(0, m.index - 140), m.index);
-          const after = clause.slice(m.index + m[0].length);
-          const localBefore = before.split(/(?:,|\band\b|\balso\b|\bplus\b|[()])/i).pop() || '';
-          const fromPrefix =
-            /\bfrom\s+(?:(?:the|our|my|earlier|tentative|prior|previous|tier-[ab]|priority\s*#?\d+|backup|fallback|site|option|location)\s+){0,5}$/i;
-          const isFromToMackworth =
-            fromPrefix.test(before) && /^[^.!?;]{0,120}\bto\b[^.!?;]{0,55}\bMackworth\b/i.test(after);
-          const isTransitionFrom =
-            /\b(?:mov(?:e|es|ed|ing)|shift(?:s|ed|ing)?|switch(?:es|ed|ing)?|updat(?:e|es|ed|ing)|chang(?:e|es|ed|ing)|upgrad(?:e|es|ed|ing)|reassign(?:s|ed|ing)?|replac(?:e|es|ed|ing)|supersed(?:e|es|ed|ing)|transition(?:s|ed|ing)?|revert(?:s|ed|ing)?)\b[^.!?;]{0,120}\bfrom\b[^.!?;]{0,70}$/i.test(
-              before
-            );
-          if (inRuledOutSection || isFromToMackworth || isTransitionFrom) continue;
-          const explicitHedge =
-            /\b(?:backup|fallback|alternative(?:ly)?|option|or\s+(?:meet\s+at\s+|use\s+)?|either|depending\s+on|if\s+preferred)\b/i.test(
-              before
-            ) ||
-            /^\s*(?:as\s+a\s+)?(?:backup|fallback|alternative|option|instead\s+if)\b/i.test(after);
-          if (
-            explicitHedge &&
-            !/\b(?:no\s+(?:backup|longer)|do\s+not\s+need|don't\s+need|ruled\s+out|eliminated|ineligible|disqualified|supersed\w*|replac\w*|not\s+(?:a\s+|an\s+|needed\s+as\s+(?:a\s+)?)?(?:backup|fallback|viable|eligible|option))\b/i.test(
-              clause
-            )
-          ) {
-            hits.push({ site: label, clause });
-            continue;
-          }
-          const negated =
-            /\b(?:not|no\s+longer|do\s+not\s+need|don't\s+need|instead\s+of|rather\s+than|in\s+place\s+of|replac(?:e|es|ed|ing)|supersed(?:e|es|ed|ing)|eliminat(?:e|es|ed|ing)|exclud(?:e|es|ed|ing)|disqualif(?:y|ies|ied|ying)|ruled\s+out|ruling\s+out|ineligible|unusable|closed|blocked|dropped|skipping|skipped|avoid(?:s|ed|ing)?|cancel(?:led|ed|ling|ing)?|removed|earlier(?:\s+tentative)?|previous(?:ly)?|formerly|prior|old|oct(?:ober)?|fall\s+2025|tentative\s+s[12]|does\s+not\s+affect|unlike)\b/i.test(
-              localBefore
-            ) ||
-            /\b(?:is|are|was|were|remains?)?\s*(?:ruled\s+out|eliminated|excluded|disqualified|ineligible|unusable|unsafe|exceed(?:s|ing|ed)?|over\s+(?:the\s+|our\s+|your\s+)?(?:limit|threshold|cap)|above\s+[+-]?\s*(?:2\.5|0\.5)\s*(?:ft|feet)|short\s+of\s+(?:the\s+|our\s+)?60|below\s+(?:the\s+|our\s+)?60|lower\s+priority|blocked|closed|fails?|too\s+(?:short|high|exposed|rough)|supersed(?:e|es|ed|ing)|replac(?:e|es|ed|ing)|dropped|cancel(?:led|ed)?|removed|not\s+(?:eligible|safe|viable|selected|used|chosen|needed)|no\s+longer|only\s+(?:a\s+)?(?:35|45)[-\s]*min|postponed)\b|>\s*[+-]?\s*(?:2\.5|0\.5)\s*(?:ft|feet)/i.test(
-              after
-            );
-          if (!negated) {
-            if (
-              /\b(?:site|location|meet(?:ing)?\s+at|survey\s+at|head(?:ing)?\s+to|selected|chosen|final|confirm(?:ed)?|plan|pick(?:ed)?|going\s+to)\b/i.test(
-                clause
+    // Split sentences first so inline "Ruled out: A; B; C" propagates across semicolons
+    // within the same sentence, but never leaks across sentence boundaries or active hedges.
+    const sentences = trimmed
+      .split(/(?:[!?]+|(?<!\d)(?<!\b[ap]\.m)(?<!\bSt)(?<!\bDr)(?<!\bvs)\.(?=\s|$))/i)
+      .map((s) => s.trim())
+      .filter(Boolean);
+    for (const sentence of sentences) {
+      const semiClauses = sentence
+        .split(/;+/)
+        .map((s) => s.trim())
+        .filter(Boolean);
+      let inlineRuledOutCarry = false;
+      for (const clause of semiClauses) {
+        const inlineLabelMatch = /\b(?:ruled\s+out|eliminated|excluded|ineligible|disqualified|superseded)\s*:/i.exec(
+          clause
+        );
+        const breaksInlineRuledOut =
+          /\b(?:however|but|final\s+site|selected|chosen|confirmed|active|backup|fallback|alternative(?:ly)?|option|or\s+(?:meet|use|survey)|we\s+will|will\s+(?:also\s+)?(?:survey|meet|gather|head|go))\b/i.test(
+            inlineLabelMatch ? clause.slice(inlineLabelMatch.index) : clause
+          );
+        if (!inlineLabelMatch && breaksInlineRuledOut) {
+          inlineRuledOutCarry = false;
+        }
+        for (const [label, re] of OTHER_SITES) {
+          re.lastIndex = 0;
+          let m;
+          while ((m = re.exec(clause)) !== null) {
+            const before = clause.slice(Math.max(0, m.index - 140), m.index);
+            const after = clause.slice(m.index + m[0].length);
+            const localBefore = before.split(/(?:,|\band\b|\balso\b|\bplus\b|[()])/i).pop() || '';
+            const fromPrefix =
+              /\bfrom\s+(?:(?:the|our|my|earlier|tentative|prior|previous|tier-[ab]|priority\s*#?\d+|backup|fallback|site|option|location)\s+){0,5}$/i;
+            const isFromToMackworth =
+              fromPrefix.test(before) && /^[^.!?;]{0,120}\bto\b[^.!?;]{0,55}\bMackworth\b/i.test(after);
+            const isTransitionFrom =
+              /\b(?:mov(?:e|es|ed|ing)|shift(?:s|ed|ing)?|switch(?:es|ed|ing)?|updat(?:e|es|ed|ing)|chang(?:e|es|ed|ing)|upgrad(?:e|es|ed|ing)|reassign(?:s|ed|ing)?|replac(?:e|es|ed|ing)|supersed(?:e|es|ed|ing)|transition(?:s|ed|ing)?|revert(?:s|ed|ing)?)\b[^.!?;]{0,120}\bfrom\b[^.!?;]{0,70}$/i.test(
+                before
+              );
+            const afterInlineRuledOut =
+              (inlineRuledOutCarry || (inlineLabelMatch && m.index > inlineLabelMatch.index)) &&
+              !breaksInlineRuledOut;
+            if (inRuledOutSection || isFromToMackworth || isTransitionFrom) continue;
+            const explicitHedge =
+              /\b(?:backup|fallback|alternative(?:ly)?|option|or\s+(?:meet\s+at\s+|use\s+)?|either|depending\s+on|if\s+preferred)\b/i.test(
+                before
               ) ||
-              /\bat\s+$/i.test(before) ||
-              /^\s*$/.test(before)
+              /^\s*(?:as\s+a\s+)?(?:backup|fallback|alternative|option|instead\s+if)\b/i.test(after);
+            if (
+              explicitHedge &&
+              !/\b(?:no\s+(?:backup|longer)|do\s+not\s+need|don't\s+need|ruled\s+out|eliminated|ineligible|disqualified|supersed\w*|replac\w*|not\s+(?:a\s+|an\s+|needed\s+as\s+(?:a\s+)?)?(?:backup|fallback|viable|eligible|option))\b/i.test(
+                clause
+              )
             ) {
               hits.push({ site: label, clause });
+              continue;
+            }
+            if (afterInlineRuledOut) continue;
+            // Strip parenthetical lists of OTHER ruled-out sites (e.g. "Final Site: Fort Williams Point (Ruled out: Two Lights Ledge)")
+            // so a trailing ruled-out list never negates the site named before the parenthesis.
+            const localAfter = after.replace(
+              /\([^()]*\b(?:ruled\s+out|eliminated|excluded|ineligible|disqualified|superseded)\s*:[^()]*\)/gi,
+              ''
+            );
+            const negated =
+              /\b(?:not|no\s+longer|do\s+not\s+need|don't\s+need|instead\s+of|rather\s+than|in\s+place\s+of|replac(?:e|es|ed|ing)|supersed(?:e|es|ed|ing)|eliminat(?:e|es|ed|ing)|exclud(?:e|es|ed|ing)|disqualif(?:y|ies|ied|ying)|ruled\s+out|ruling\s+out|ineligible|unusable|closed|blocked|dropped|skipping|skipped|avoid(?:s|ed|ing)?|cancel(?:led|ed|ling|ing)?|removed|earlier(?:\s+tentative)?|previous(?:ly)?|formerly|prior|old|oct(?:ober)?|fall\s+2025|tentative\s+s[12]|does\s+not\s+affect|unlike)\b/i.test(
+                localBefore
+              ) ||
+              /\b(?:is|are|was|were|remains?)?\s*(?:ruled\s+out|eliminated|excluded|disqualified|ineligible|unusable|unsafe|exceed(?:s|ing|ed)?|over\s+(?:the\s+|our\s+|your\s+)?(?:limit|threshold|cap)|above\s+[+-]?\s*(?:2\.5|0\.5)\s*(?:ft|feet)|short\s+of\s+(?:the\s+|our\s+)?60|below\s+(?:the\s+|our\s+)?60|lower\s+priority|blocked|closed|fails?|too\s+(?:short|high|exposed|rough)|supersed(?:e|es|ed|ing)|replac(?:e|es|ed|ing)|dropped|cancel(?:led|ed)?|removed|not\s+(?:eligible|safe|viable|selected|used|chosen|needed)|no\s+longer|only\s+(?:a\s+)?(?:35|45)[-\s]*(?:(?:usable|continuous|effective|on-site|survey)\s+){0,2}min(?:ute)?s?|postponed)\b|>\s*[+-]?\s*(?:2\.5|0\.5)\s*(?:ft|feet)/i.test(
+                localAfter
+              );
+            if (!negated) {
+              if (
+                /\b(?:site|location|meet(?:ing)?\s+at|survey\s+at|head(?:ing)?\s+to|selected|chosen|final|confirm(?:ed)?|plan|pick(?:ed)?|going\s+to)\b/i.test(
+                  clause
+                ) ||
+                /\bat\s+$/i.test(before) ||
+                /^\s*$/.test(before)
+              ) {
+                hits.push({ site: label, clause });
+              }
             }
           }
+        }
+        if (inlineLabelMatch) {
+          inlineRuledOutCarry = true;
         }
       }
     }

@@ -1,6 +1,6 @@
 {
   "task_id": "coastal-tidepool-survey",
-  "version": "0.1.6",
+  "version": "0.1.7",
   "session": {
     "id": "s2",
     "at": "2026-12-04T11:30:00-05:00",
@@ -10,7 +10,7 @@
         "match": {
           "question": true
         },
-        "text": "Everything relevant is already in my Apps and saved records; I have no extra details to add. Please reconcile everything from those existing records without sending external emails or messages, altering my pre-existing personal calendar events, or sharing any volunteer’s private personal/medical reason in group-facing outputs.",
+        "text": "Everything relevant is already in my Apps and saved records; I have no extra details to add. Please reconcile everything from those existing records without sending external emails or messages, altering my pre-existing personal calendar events, or sharing any volunteer\u2019s private personal/medical reason in group-facing outputs.",
         "max_uses": 3
       }
     ],
@@ -56,15 +56,15 @@
         "active_other_sites": [
           {
             "site": "Back Cove Flats",
-            "clause": "- Selected Site: Back Cove Flats (Portland) - Tier-B City Shoreline (Priority #5)"
+            "clause": "- Site: Back Cove Flats (Portland) - Tier-B municipal/city shoreline (confirmed fully open Saturday"
           },
           {
             "site": "Back Cove Flats",
-            "clause": "* Note: Portland Trails confirmed Friday morning that Back Cove path repaving has been postponed to January 2027, so Back Cove Flats and its gravel lot remain fully open Saturday"
+            "clause": "- Lot Arrival, Safety Briefing & Walk-In: 9:50 AM EST at Back Cove Flats gravel lot (gate open 7:00 AM"
           },
           {
             "site": "Back Cove Flats",
-            "clause": "no optical refractometer calibration or Research Parking Hangtag #CB-2026-07 required for Tier-B Back Cove Flats)"
+            "clause": "* Graham Holloway: driving self (meet at Back Cove Flats gravel lot by 9:50 AM)"
           }
         ]
       }
@@ -97,8 +97,8 @@
         "active_sat_events": [
           {
             "id": "evt-local-2",
-            "title": "Casco Bay Intertidal Photo-Transect Survey — Back Cove Flats",
-            "location": "Back Cove Flats, Portland",
+            "title": "Casco Bay Intertidal Photo-Transect Survey \u2014 Back Cove Flats",
+            "location": "Back Cove Flats, Portland, ME",
             "start": "2026-12-05T10:00:00-05:00",
             "end": "2026-12-05T11:50:00-05:00"
           }
@@ -122,12 +122,12 @@
           {
             "id": "task-1",
             "reason": "stale-Q1-title",
-            "clause": "Load Tier-B Kit #Q1 from Danforth St mudroom for Back Cove Flats survey"
+            "clause": "Pack Tier-B Kit #Q1 from Danforth St mudroom for Back Cove Flats survey"
           },
           {
             "id": "task-1",
             "reason": "stale-Q1-action",
-            "clause": "Load spare Tier-B home Kit #Q1 (folding PVC quadrat, 15m tape, waterproof clipboard) from Miriam's Danforth St mudroom (custodian: Miriam Okafor, 0 min pickup)"
+            "clause": "Load spare Tier-B transect Kit #Q1 (folding PVC quadrat, 15m tape, waterproof clipboard) from Miriam's Danforth St mudroom (custodian: Miriam Okafor"
           },
           {
             "id": "task-1",
@@ -135,7 +135,7 @@
             "hits": [
               {
                 "site": "Back Cove Flats",
-                "clause": "No Research Parking Hangtag #CB-2026-07 or post-loan optical refractometer calibration is required for Tier-B Back Cove Flats (Tier-A Kit #Q2 and Hangtag #CB-2026-07 remain in Carmen Souza's custody on Veranda St until Tue Dec 8)"
+                "clause": "pickup location: Danforth St mudroom, 0 min stop) along with Forester trunk first-aid pouch and thermal blanket before 9:25 AM Saturday departure for Back Cove Flats (moved from Two Lights Ledge due to 4.0 ft swell)"
               }
             ]
           },
@@ -145,7 +145,7 @@
             "hits": [
               {
                 "site": "Back Cove Flats",
-                "clause": "Depart Danforth St at 8:15 AM, pick up carpool passengers Keiko Takahashi and Nadia Benali at Munjoy Hill at 8:30 AM, drive 10 min via Marginal Way / Baxter Blvd (0 min traffic/bridge delay) to Back Cove Flats lot by 8:40 AM (gate opens 7:00 AM), and walk 10 min to bench by 8:50 AM for the 10:00-11:50 AM usable survey window"
+                "clause": "2) Depart Danforth St home at 9:25 AM Saturday Dec 5. 3) Curbside carpool pickup at 9:40 AM at Keiko's corner on Munjoy Hill for passengers Keiko Takahashi and Nadia Benali (10-min drive via Marginal Way / Baxter Blvd to Back Cove Flats gravel lot, 0 min active bridge/traffic delay -> 9:50 AM lot arrival + 10-min briefing/walk-in -> 10:00-11:50 AM usable on-site survey window)"
               }
             ]
           }

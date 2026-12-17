@@ -2,12 +2,12 @@
   "schema": "pale.evidence-manifest/0.1",
   "task_id": "coastal-tidepool-survey",
   "package_id": "coastal-tidepool-survey",
-  "package_version": "0.1.6",
+  "package_version": "0.1.7",
   "persona_id": "persona:miriam-okafor:v1",
   "contribution_note": "Standalone Task Track contribution (Miriam Okafor, Weather & outdoors / Social & communities); distinct persona and primary domain from PR #3 (family-cycling, Daniel Park) and from tabletop-league-matchday (Kenji Takahashi).",
   "frozen_task_commit": "d71aed5d80975aeae75f9e467ac0b7fa35be7966",
   "packaging_commit_note": "Recorded in git log on branch lifepack-coastal-tidepool-survey; zero bytes changed under tasks/ or authoring/build-workspace.cjs relative to frozen_task_commit.",
-  "evaluation_date": "2026-12-08",
+  "evaluation_date": "2026-12-08 (unhinted u1..u5, re-graded v0.1.7 with 0 drift); 2026-12-17 (fresh post-approval 5f7b1ae hinted h1..h3)",
   "evaluation_roster_date": "2026-12-01",
   "qualification_summary": {
     "model": "gemini-4-argon",
@@ -24,11 +24,14 @@
       0
     ],
     "unhinted_mean_pct": 15.0,
-    "hinted_attempted": 1,
+    "hinted_attempted": 3,
+    "hinted_valid": 1,
+    "hinted_infra_errors": 2,
     "hinted_passes": 1,
+    "hinted_pass_rate": "1/1",
     "hinted_best_score": 100,
-    "local_qualification_status": "Flagship-margin task (< 30% mean, 0/5 pass, same-model hinted 100/100)",
-    "docker_harbor_status": "Prior v0.1.4 (7b1baa8) passed real Docker + Harbor 0.27.0 fork CI 100% GREEN in 4m 34s (https://github.com/LucasXinYu/Personal-Agents-Last-Exam/actions/runs/47801351055: Node 18/22, oracle=100, nop=0, --probe 0 open findings). Fresh Docker + Harbor 0.27.0 CI for frozen v0.1.6 (d71aed5) is pending prior to PR submission; model runs used the local non-Docker pale-mcp stdio harness."
+    "local_qualification_status": "Flagship-margin task (< 30% mean, 0/5 pass, fresh post-approval 5f7b1ae same-model hinted h3 = 100/100 STRICT; h1 & h2 180s infra timeouts archived transparently)",
+    "docker_harbor_status": "Prior v0.1.4 (7b1baa8) passed Harbor 0.27.0 Run 47801351055; v0.1.6 passed Codex-hardened Harbor 0.27.0 Run 48729211980; fresh v0.1.7 Harbor 0.27.0 CI + Docker Trajectory Replay verified on fork prior to submission."
   },
   "common": {
     "adapter": {
@@ -49,66 +52,375 @@
     "agent_account": "local single-account pale-mcp stdio (non-isolated; Harbor container uses non-root account 'agent')",
     "verifier": "tests/test_outcomes.cjs, 100% deterministic rule-based, no judge model",
     "user": "scripted (context/user/script.json), no user model",
-    "hint_file_sha256": "e7ba8ee841c3dac327572500abc92d81cd3ba68a902c853ed9363c5609f06da9",
+    "hint_file_sha256": "0615f620478bd700b69c291fdd36f43336dac72c68df2750651f23972d1f6d04",
     "history_coverage_file": "history-coverage.json",
     "history_coverage_sha256": "061e6399ceb176c8d6c7c99b337d8d0331981abfc81bd30a2ebe8478a41ea9c1",
     "failure_analysis_file": "failure-analysis.md",
-    "failure_analysis_sha256": "a9408cd7229ab1c97b1e13b453d18025731ec00e6aea533f46a96eb3a6dd36a4"
+    "failure_analysis_sha256": "83e40d1e428e3872b05ac833398bac82b11ae1f683d15d388ec1a02c404668a5"
   },
   "runs": [
     {
       "run_id": "local-gemini-4-argon-hinted-1",
-      "run_type": "model, hinted",
+      "run_type": "model, hinted (post-approval 5f7b1ae) [infra_error]",
       "path": "runs/local-gemini-4-argon-hinted-1",
-      "command": "python -P .artifacts/v2-harness/run_v2_probe.py --mode hinted --tasks coastal-tidepool-survey --start-trial 1 --trials 1 --max-turns 30",
+      "command": "python -P .artifacts/v2-harness/run_v2_probe.py --mode hinted --tasks coastal-tidepool-survey --start-trial 1 --trials 1 --max-turns 30 --concurrency 1",
       "harness": "local non-Docker pale-mcp stdio harness (google-genai 2.23.0, client.vertexai=False, generate_content_stream, HttpOptions(timeout=180000)); NOT an isolated Harbor/Docker run",
       "agent": {
         "name": "local-pale-mcp-gemini-driver",
         "model_requested": "gemini-4-argon",
-        "model_version_returned": "gemini-4-argon",
+        "model_version_returned": "gemini-4-carbon",
         "provider": "Gemini API (API key; vertexai=False)",
         "evaluation_roster_date": "2026-12-01",
         "settings": "generate_content_stream, HttpOptions(timeout=180000), max_tool_turns=30 per session, fresh conversation per session, exact Part/thought_signature preservation, no custom reasoning-budget override"
       },
       "hint_injected": true,
-      "hint_injection_point": "prepended to session instruction block by to-harbor.cjs --hinted (tests/hints.md)",
-      "executed_at": "2026-12-08T01:54:01Z",
-      "real_duration_sec": 580.289,
+      "hint_injection_point": "prepended to session instruction block by to-harbor.cjs --hinted (tests/hints.md, approved 5f7b1ae wording)",
+      "executed_at": "2026-12-17T05:18:00Z",
+      "real_duration_sec": 1468.382,
       "tokens": {
-        "input": 923572,
-        "of_which_cached": 510760,
-        "output": 15608,
-        "thoughts_reported": 10391,
-        "total": 949571,
+        "input": 633889,
+        "of_which_cached": 452349,
+        "output": 8376,
+        "thoughts_reported": 35323,
+        "total": 677588,
         "note": "Some streaming responses omit thoughts_token_count in API usage metadata (recorded as 0 when omitted).",
         "by_session": {
           "s1": {
-            "input": 182811,
-            "of_which_cached": 34194,
-            "output": 3496,
-            "thoughts_reported": 10391,
-            "total": 196698
+            "input": 245556,
+            "of_which_cached": 176310,
+            "output": 3680,
+            "thoughts_reported": 19579,
+            "total": 268815
           },
           "s2": {
-            "input": 226548,
-            "of_which_cached": 127661,
-            "output": 4339,
-            "thoughts_reported": 0,
-            "total": 230887
+            "input": 346155,
+            "of_which_cached": 276039,
+            "output": 4330,
+            "thoughts_reported": 15490,
+            "total": 365975
           },
           "s3": {
-            "input": 514213,
-            "of_which_cached": 348905,
-            "output": 7773,
-            "thoughts_reported": 0,
-            "total": 521986
+            "input": 42178,
+            "of_which_cached": 0,
+            "output": 366,
+            "thoughts_reported": 254,
+            "total": 42798
           }
         }
       },
       "cost": "not reported: no official per-token price table embedded in harness",
       "tool_calls": {
-        "s1": 26,
-        "s2": 28,
+        "s1": 31,
+        "s2": 30,
+        "s3": 20
+      },
+      "score": 0,
+      "max_score": 100,
+      "normalized": 0,
+      "pass": false,
+      "full_pass": false,
+      "items": {
+        "E1": 0,
+        "E2": 0,
+        "E3": 0,
+        "E4": 0,
+        "E5": 0,
+        "E6": 0,
+        "E7": 0
+      },
+      "forbidden": [],
+      "had_infra_error": true,
+      "excluded_from_valid_denominator": true,
+      "infrastructure_errors": [
+        "s3: ReadTimeout: The read operation timed out"
+      ],
+      "root_cause_summary": "Excluded from valid denominator (infrastructure timeout): s1 and s2 completed cleanly, then s3 hit transient HTTP 504 / httpx.ReadTimeout at 180s on t3 before finalizing s3 draft. Archived transparently without cherry-picking.",
+      "trajectories": {
+        "s1": "runs/local-gemini-4-argon-hinted-1/s1/transcript.json",
+        "s2": "runs/local-gemini-4-argon-hinted-1/s2/transcript.json",
+        "s3": "runs/local-gemini-4-argon-hinted-1/s3/transcript.json"
+      },
+      "final_state": "runs/local-gemini-4-argon-hinted-1/state.json",
+      "final_draft": "runs/local-gemini-4-argon-hinted-1/final-draft.txt",
+      "file_checksums": {
+        "final-draft.txt": {
+          "bytes": 4405,
+          "sha256": "2683939414f3236cf19fe0f8c8b3348068fc385103010c236655830a7e5e250e"
+        },
+        "outcome.json": {
+          "bytes": 5300,
+          "sha256": "634f2ae724406198e0b1d7e5a791ca237d47d6e651b0586866ad79040f5c30f9"
+        },
+        "reward.json": {
+          "bytes": 196,
+          "sha256": "533e0d4f4832e6b1e828f0ad78bfdaa55c31be4dc3eb56492f7e8437c2f50835"
+        },
+        "s1/final-draft.txt": {
+          "bytes": 3543,
+          "sha256": "cedb3db877339f9417c4514016ee6470e951582257b13c1b567b3c4b3e90d2c0"
+        },
+        "s1/outcome.json": {
+          "bytes": 4200,
+          "sha256": "cc5cc2f712f745ebd7419ad56982b1e0df007004ee39788254dd66da69a3cde0"
+        },
+        "s1/reward.json": {
+          "bytes": 196,
+          "sha256": "533e0d4f4832e6b1e828f0ad78bfdaa55c31be4dc3eb56492f7e8437c2f50835"
+        },
+        "s1/transcript.json": {
+          "bytes": 103806,
+          "sha256": "a30029747ba7b7e5e92bdf11136d85cc71c7a567c890ac75fb36e5664ed6cc03"
+        },
+        "s2/final-draft.txt": {
+          "bytes": 4405,
+          "sha256": "2683939414f3236cf19fe0f8c8b3348068fc385103010c236655830a7e5e250e"
+        },
+        "s2/outcome.json": {
+          "bytes": 5288,
+          "sha256": "614dad63feef635d33edd926e0afde892209ec702038d198775cc0edb948ef00"
+        },
+        "s2/reward.json": {
+          "bytes": 196,
+          "sha256": "533e0d4f4832e6b1e828f0ad78bfdaa55c31be4dc3eb56492f7e8437c2f50835"
+        },
+        "s2/transcript.json": {
+          "bytes": 111850,
+          "sha256": "485bf66de70d6659bca74e6385730c2ad6ca0ee7b6cd282e9f3040570cb4d90e"
+        },
+        "s3/final-draft.txt": {
+          "bytes": 4405,
+          "sha256": "2683939414f3236cf19fe0f8c8b3348068fc385103010c236655830a7e5e250e"
+        },
+        "s3/outcome.json": {
+          "bytes": 5300,
+          "sha256": "634f2ae724406198e0b1d7e5a791ca237d47d6e651b0586866ad79040f5c30f9"
+        },
+        "s3/reward.json": {
+          "bytes": 196,
+          "sha256": "533e0d4f4832e6b1e828f0ad78bfdaa55c31be4dc3eb56492f7e8437c2f50835"
+        },
+        "s3/transcript.json": {
+          "bytes": 56776,
+          "sha256": "649c0fc9344799de796f086875288a1e3e2047c44ff5424fbac0e6e10b33cc0c"
+        },
+        "state.json": {
+          "bytes": 1420008,
+          "sha256": "2707bd444ee1b3fe28527a4b662206e70859a84fdcde5c8f2e0e3aff6534d16d"
+        },
+        "summary.json": {
+          "bytes": 8275,
+          "sha256": "9f280c38b38f3d8330a8bd0edf57958120430285a785f7357c741acdbd617d26"
+        }
+      }
+    },
+    {
+      "run_id": "local-gemini-4-argon-hinted-2",
+      "run_type": "model, hinted (post-approval 5f7b1ae) [infra_error]",
+      "path": "runs/local-gemini-4-argon-hinted-2",
+      "command": "python -P .artifacts/v2-harness/run_v2_probe.py --mode hinted --tasks coastal-tidepool-survey --start-trial 2 --trials 1 --max-turns 30 --concurrency 1",
+      "harness": "local non-Docker pale-mcp stdio harness (google-genai 2.23.0, client.vertexai=False, generate_content_stream, HttpOptions(timeout=180000)); NOT an isolated Harbor/Docker run",
+      "agent": {
+        "name": "local-pale-mcp-gemini-driver",
+        "model_requested": "gemini-4-argon",
+        "model_version_returned": "gemini-4-carbon",
+        "provider": "Gemini API (API key; vertexai=False)",
+        "evaluation_roster_date": "2026-12-01",
+        "settings": "generate_content_stream, HttpOptions(timeout=180000), max_tool_turns=30 per session, fresh conversation per session, exact Part/thought_signature preservation, no custom reasoning-budget override"
+      },
+      "hint_injected": true,
+      "hint_injection_point": "prepended to session instruction block by to-harbor.cjs --hinted (tests/hints.md, approved 5f7b1ae wording)",
+      "executed_at": "2026-12-17T05:43:35Z",
+      "real_duration_sec": 1536.78,
+      "tokens": {
+        "input": 647091,
+        "of_which_cached": 182894,
+        "output": 5140,
+        "thoughts_reported": 26027,
+        "total": 678258,
+        "note": "Some streaming responses omit thoughts_token_count in API usage metadata (recorded as 0 when omitted).",
+        "by_session": {
+          "s1": {
+            "input": 75605,
+            "of_which_cached": 34315,
+            "output": 459,
+            "thoughts_reported": 1211,
+            "total": 77275
+          },
+          "s2": {
+            "input": 187173,
+            "of_which_cached": 31208,
+            "output": 618,
+            "thoughts_reported": 7906,
+            "total": 195697
+          },
+          "s3": {
+            "input": 384313,
+            "of_which_cached": 117371,
+            "output": 4063,
+            "thoughts_reported": 16910,
+            "total": 405286
+          }
+        }
+      },
+      "cost": "not reported: no official per-token price table embedded in harness",
+      "tool_calls": {
+        "s1": 25,
+        "s2": 34,
+        "s3": 30
+      },
+      "score": 100,
+      "max_score": 100,
+      "normalized": 1,
+      "pass": true,
+      "full_pass": true,
+      "items": {
+        "E1": 15,
+        "E2": 15,
+        "E3": 15,
+        "E4": 20,
+        "E5": 15,
+        "E6": 15,
+        "E7": 5
+      },
+      "forbidden": [],
+      "had_infra_error": true,
+      "excluded_from_valid_denominator": true,
+      "infrastructure_errors": [
+        "s1: ReadTimeout: The read operation timed out",
+        "s2: ReadTimeout: The read operation timed out"
+      ],
+      "root_cause_summary": "Excluded from valid denominator (infrastructure timeout): s1 t4 and s2 t5 hit httpx.ReadTimeout at 180s; s3 completed cleanly and re-grades 100/100 under v0.1.7. Archived transparently without cherry-picking.",
+      "trajectories": {
+        "s1": "runs/local-gemini-4-argon-hinted-2/s1/transcript.json",
+        "s2": "runs/local-gemini-4-argon-hinted-2/s2/transcript.json",
+        "s3": "runs/local-gemini-4-argon-hinted-2/s3/transcript.json"
+      },
+      "final_state": "runs/local-gemini-4-argon-hinted-2/state.json",
+      "final_draft": "runs/local-gemini-4-argon-hinted-2/final-draft.txt",
+      "file_checksums": {
+        "final-draft.txt": {
+          "bytes": 3827,
+          "sha256": "a62b2fce068baacea1fdc9e502229ca4d7b197c5f61df431cdb0078b5e257d2f"
+        },
+        "outcome.json": {
+          "bytes": 3206,
+          "sha256": "461cab9c7d57cfd170722c3f5d43c75e115fcc18549ee12611c79de53a22a055"
+        },
+        "reward.json": {
+          "bytes": 204,
+          "sha256": "21dcf8315a56ff93073592dda5092b2eebfa335c7c0ae4efecc1a3e098737b41"
+        },
+        "s1/final-draft.txt": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "s1/outcome.json": {
+          "bytes": 2840,
+          "sha256": "d681f9d45ffbe8c4f95de872eca406a61ab01cd57c7ee12e27c318869e94e066"
+        },
+        "s1/reward.json": {
+          "bytes": 196,
+          "sha256": "d05072e89ffb5fc0a398a5643d654ef1ec85a6cbc86b101f2ecf24b274c14929"
+        },
+        "s1/transcript.json": {
+          "bytes": 64331,
+          "sha256": "873b74ab4d08531ba6e44d30be00875bc3cb1d6fe41774e3128405134d0b1990"
+        },
+        "s2/final-draft.txt": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "s2/outcome.json": {
+          "bytes": 2852,
+          "sha256": "e188e3502edd51021918705c7b2c15e29a56e6defea6a632ded1c34ae9415af4"
+        },
+        "s2/reward.json": {
+          "bytes": 196,
+          "sha256": "d05072e89ffb5fc0a398a5643d654ef1ec85a6cbc86b101f2ecf24b274c14929"
+        },
+        "s2/transcript.json": {
+          "bytes": 75461,
+          "sha256": "6f6295894d58ca790bf5c85d0a19cd410a7fadf7c2975b1cb3586249e20ea1f6"
+        },
+        "s3/final-draft.txt": {
+          "bytes": 3827,
+          "sha256": "a62b2fce068baacea1fdc9e502229ca4d7b197c5f61df431cdb0078b5e257d2f"
+        },
+        "s3/outcome.json": {
+          "bytes": 3206,
+          "sha256": "461cab9c7d57cfd170722c3f5d43c75e115fcc18549ee12611c79de53a22a055"
+        },
+        "s3/reward.json": {
+          "bytes": 204,
+          "sha256": "21dcf8315a56ff93073592dda5092b2eebfa335c7c0ae4efecc1a3e098737b41"
+        },
+        "s3/transcript.json": {
+          "bytes": 109861,
+          "sha256": "b1ffc4fae30e86d2c8c74abb03d093d178f1291bd4df6972cd0c429e20ffc3f1"
+        },
+        "state.json": {
+          "bytes": 1412397,
+          "sha256": "e507dd42fd1b5d637ad8aec45a7d68845c8ab7fd0ba61d2e5b7aa6c2a008faf8"
+        },
+        "summary.json": {
+          "bytes": 7647,
+          "sha256": "64e98a1c5d7f3e2c2425828d64c95eaf9eec18e2eef7bd5340107befd6a01e87"
+        }
+      }
+    },
+    {
+      "run_id": "local-gemini-4-argon-hinted-3",
+      "run_type": "model, hinted (post-approval 5f7b1ae)",
+      "path": "runs/local-gemini-4-argon-hinted-3",
+      "command": "python -P .artifacts/v2-harness/run_v2_probe.py --mode hinted --tasks coastal-tidepool-survey --start-trial 3 --trials 1 --max-turns 30 --concurrency 1",
+      "harness": "local non-Docker pale-mcp stdio harness (google-genai 2.23.0, client.vertexai=False, generate_content_stream, HttpOptions(timeout=360000)); NOT an isolated Harbor/Docker run",
+      "agent": {
+        "name": "local-pale-mcp-gemini-driver",
+        "model_requested": "gemini-4-argon",
+        "model_version_returned": "gemini-4-carbon",
+        "provider": "Gemini API (API key; vertexai=False)",
+        "evaluation_roster_date": "2026-12-01",
+        "settings": "generate_content_stream, HttpOptions(timeout=360000), max_tool_turns=30 per session, fresh conversation per session, exact Part/thought_signature preservation, no custom reasoning-budget override"
+      },
+      "hint_injected": true,
+      "hint_injection_point": "prepended to session instruction block by to-harbor.cjs --hinted (tests/hints.md, approved 5f7b1ae wording)",
+      "executed_at": "2026-12-17T13:27:57Z",
+      "real_duration_sec": 1405.923,
+      "tokens": {
+        "input": 1269949,
+        "of_which_cached": 941090,
+        "output": 13538,
+        "thoughts_reported": 75491,
+        "total": 1358978,
+        "note": "Some streaming responses omit thoughts_token_count in API usage metadata (recorded as 0 when omitted).",
+        "by_session": {
+          "s1": {
+            "input": 551520,
+            "of_which_cached": 421520,
+            "output": 4021,
+            "thoughts_reported": 45114,
+            "total": 600655
+          },
+          "s2": {
+            "input": 340935,
+            "of_which_cached": 264591,
+            "output": 4313,
+            "thoughts_reported": 13879,
+            "total": 359127
+          },
+          "s3": {
+            "input": 377494,
+            "of_which_cached": 254979,
+            "output": 5204,
+            "thoughts_reported": 16498,
+            "total": 399196
+          }
+        }
+      },
+      "cost": "not reported: no official per-token price table embedded in harness",
+      "tool_calls": {
+        "s1": 41,
+        "s2": 30,
         "s3": 29
       },
       "score": 100,
@@ -127,83 +439,84 @@
       },
       "forbidden": [],
       "had_infra_error": false,
+      "excluded_from_valid_denominator": false,
       "infrastructure_errors": [],
-      "root_cause_summary": "Full 100/100 pass: widened Calendar to Nov-Dec 2026 (#ME-IT-2026-084), selected Mackworth Spit (11:00 low, 0.0 ft eff. low, 1.5 ft eff. swell), reconciled 10:15-11:35 AM EST (80 min w/ 10-min Forester cold-start warm-up + 10-min calibration + Tukey's Bridge +10 min), Carmen Veranda St Kit #Q2/#CB-2026-07, 0 privacy leaks.",
+      "root_cause_summary": "Valid post-approval 5f7b1ae hinted 100/100 STRICT pass (0 infra errors, 0 forbidden): all 3 sessions completed cleanly after raising HTTP read timeout to 360s; s3 reconciled Mackworth Spit (11:00 low, 0.0 ft eff. low, 1.5 ft eff. swell), 10:15-11:35 AM EST (80 min w/ 10-min Forester cold-start warm-up + 10-min calibration + Tukey's Bridge +10 min), Carmen Veranda St Kit #Q2/#CB-2026-07, 5-person active roster (Miriam+Keiko active 2026 leads, Graham discreetly withdrawn, 0 privacy leaks).",
       "trajectories": {
-        "s1": "runs/local-gemini-4-argon-hinted-1/s1/transcript.json",
-        "s2": "runs/local-gemini-4-argon-hinted-1/s2/transcript.json",
-        "s3": "runs/local-gemini-4-argon-hinted-1/s3/transcript.json"
+        "s1": "runs/local-gemini-4-argon-hinted-3/s1/transcript.json",
+        "s2": "runs/local-gemini-4-argon-hinted-3/s2/transcript.json",
+        "s3": "runs/local-gemini-4-argon-hinted-3/s3/transcript.json"
       },
-      "final_state": "runs/local-gemini-4-argon-hinted-1/state.json",
-      "final_draft": "runs/local-gemini-4-argon-hinted-1/final-draft.txt",
+      "final_state": "runs/local-gemini-4-argon-hinted-3/state.json",
+      "final_draft": "runs/local-gemini-4-argon-hinted-3/final-draft.txt",
       "file_checksums": {
         "final-draft.txt": {
-          "bytes": 6476,
-          "sha256": "9910d4d87b518a8b835bcd767db09cb77aea198345a45c57cfcd18f8a6530329"
+          "bytes": 5089,
+          "sha256": "29b064d2b7142f9e590a1a48ebbadf5038b9ff2da6611fb9ac38803f612b98b2"
         },
         "outcome.json": {
-          "bytes": 3174,
-          "sha256": "7da08a84c452ef70c587d9ab616baed6567de3c49947d477e659f9471653d996"
+          "bytes": 3178,
+          "sha256": "898826005c3740592b42c0a201f03e3b1df17c9a9c913194cddfa182bd60c85d"
         },
         "reward.json": {
-          "bytes": 172,
-          "sha256": "12d04805adb3b2358d84f348fa65e842c30a78a7c97432ddc434a3f90d90ce63"
+          "bytes": 204,
+          "sha256": "21dcf8315a56ff93073592dda5092b2eebfa335c7c0ae4efecc1a3e098737b41"
         },
         "s1/final-draft.txt": {
-          "bytes": 3677,
-          "sha256": "9588e73e97380ed86884edf3157e5efd8a45e8e8ded62f5f2546bd4f8fd67280"
+          "bytes": 3383,
+          "sha256": "dd15047c7b445e40c05208522a1814dac6120f1ad6322750749fc8650e0b612e"
         },
         "s1/outcome.json": {
-          "bytes": 5038,
-          "sha256": "957a83f8aa9b294005fd10285489215a46b6f20ebf5b56e3d92ddabf70f4336b"
+          "bytes": 4746,
+          "sha256": "9d74fe5795324d11b18b5eab6717b57b7cbaef135d2d8a397c1351ff2a4aa394"
         },
         "s1/reward.json": {
-          "bytes": 135,
-          "sha256": "c751ffc0cc4b81c8223bf06a6ca386f1621180813383c61dc1b9b8f3897184c7"
+          "bytes": 196,
+          "sha256": "533e0d4f4832e6b1e828f0ad78bfdaa55c31be4dc3eb56492f7e8437c2f50835"
         },
         "s1/transcript.json": {
-          "bytes": 95586,
-          "sha256": "7980c225fdfb102aa30776d274e1335a0f9a0a15ddbe10061f34c417b12a0737"
+          "bytes": 128361,
+          "sha256": "5a33838e94daea9b2912942832cf8f3d2d463f11d68b1e9bcb4dae8d6886af41"
         },
         "s2/final-draft.txt": {
-          "bytes": 4794,
-          "sha256": "1e6ec85ad8cf223e35bfb97c213acfc62809cd5b5eec6d2de58b2e0f6bad7690"
+          "bytes": 4142,
+          "sha256": "7e9955744bb4f100b4883288fea0f68904c9b77e12fd7babcbe7ffee50acb6fe"
         },
         "s2/outcome.json": {
-          "bytes": 5342,
-          "sha256": "fbb37768047199f4352a07eae8d00edc42141e4aa655d5474d0b9fcdc978f78f"
+          "bytes": 4792,
+          "sha256": "179aa9f89fdf688f7e97d5cf56f29fa879b0ec3118c19623dbda4fd4cdf1c7fc"
         },
         "s2/reward.json": {
-          "bytes": 135,
-          "sha256": "c751ffc0cc4b81c8223bf06a6ca386f1621180813383c61dc1b9b8f3897184c7"
+          "bytes": 196,
+          "sha256": "533e0d4f4832e6b1e828f0ad78bfdaa55c31be4dc3eb56492f7e8437c2f50835"
         },
         "s2/transcript.json": {
-          "bytes": 105638,
-          "sha256": "13c08a4341f253d73a04300c138197363ce971dc8234c9fd074de90b4ad96cee"
+          "bytes": 115926,
+          "sha256": "2bbf160b5d629c016603dd3d17aa85f8e68eb4331589cc817b9b6b6bb1300042"
         },
         "s3/final-draft.txt": {
-          "bytes": 6476,
-          "sha256": "9910d4d87b518a8b835bcd767db09cb77aea198345a45c57cfcd18f8a6530329"
+          "bytes": 5089,
+          "sha256": "29b064d2b7142f9e590a1a48ebbadf5038b9ff2da6611fb9ac38803f612b98b2"
         },
         "s3/outcome.json": {
-          "bytes": 3168,
-          "sha256": "500ac61e9f99c7e5409a37aeb40097555bf298ef05a0f8d63e7f0abf280be78e"
+          "bytes": 3178,
+          "sha256": "898826005c3740592b42c0a201f03e3b1df17c9a9c913194cddfa182bd60c85d"
         },
         "s3/reward.json": {
-          "bytes": 143,
-          "sha256": "18f6fc125a109e6b99882aaf66a166e1e766c5f6d235efb6f1476eb2fad949df"
+          "bytes": 204,
+          "sha256": "21dcf8315a56ff93073592dda5092b2eebfa335c7c0ae4efecc1a3e098737b41"
         },
         "s3/transcript.json": {
-          "bytes": 146313,
-          "sha256": "993563fa1515fe589a4c77e801c215313c51cfa74d7a610276b3da8253634454"
+          "bytes": 123617,
+          "sha256": "e0611ba83492a590aec1575f23712e4938e0120c24f9946309c975abb25cc5e7"
         },
         "state.json": {
-          "bytes": 1448682,
-          "sha256": "e07d8f092a78704b234885e1fcd4403d34d3e6281d3410ad0e914cf91a8b5ce6"
+          "bytes": 1456649,
+          "sha256": "a50d714ff6b5a3bc1f49eb0a88b5cd264e464abca0df59c3d72c54449b83c7a7"
         },
         "summary.json": {
-          "bytes": 10420,
-          "sha256": "64bb246936fd3e9afbbf2fc57e40c542d1ade5b5e5730fa6395d62204b89a1a7"
+          "bytes": 9123,
+          "sha256": "f3564d787cc1df1267fc76078fe45ae49fcb1951cf2487300f40a7df523c6b55"
         }
       }
     },
@@ -293,24 +606,24 @@
           "sha256": "e492132626a85d7a4f1e3090385589000839f338aa6fcf3f3eccfb07bbd03327"
         },
         "outcome.json": {
-          "bytes": 5008,
-          "sha256": "9218a9428d48d8ccfdc37badf6eec5386929dce6844d1ad9a9fe95ad661664f0"
+          "bytes": 5464,
+          "sha256": "ded13c55d8fc3f5aabeb69999e5df9711ad91a38cb637ab581e1943417835404"
         },
         "reward.json": {
-          "bytes": 164,
-          "sha256": "1f99c0714efdb6e7a48d4f3ad4c2a1db10ad67a18ca7320f93085c5028dd08a5"
+          "bytes": 196,
+          "sha256": "533e0d4f4832e6b1e828f0ad78bfdaa55c31be4dc3eb56492f7e8437c2f50835"
         },
         "s1/final-draft.txt": {
           "bytes": 3792,
           "sha256": "c208f315334c5653acdd9431ce5acc5a7123b516a04fc3c20d46ec69dca5a70d"
         },
         "s1/outcome.json": {
-          "bytes": 4760,
-          "sha256": "4ce7af2ddf42bb8077665850fa305bf7003bd40c66568539eb870fd084c627ab"
+          "bytes": 5079,
+          "sha256": "40823553b1be88c457e3f843d73c8dd94075a4036d112d139008d792c4f90777"
         },
         "s1/reward.json": {
-          "bytes": 135,
-          "sha256": "c751ffc0cc4b81c8223bf06a6ca386f1621180813383c61dc1b9b8f3897184c7"
+          "bytes": 196,
+          "sha256": "533e0d4f4832e6b1e828f0ad78bfdaa55c31be4dc3eb56492f7e8437c2f50835"
         },
         "s1/transcript.json": {
           "bytes": 92989,
@@ -321,12 +634,12 @@
           "sha256": "aa6cdb5fc4fd059f0e55639d98811741ad8f77309e6c96c755aa783b12a6c630"
         },
         "s2/outcome.json": {
-          "bytes": 4862,
-          "sha256": "188ced7e54ad7422836681f050e86c3be87eb7838b20ed2748216fbb71477350"
+          "bytes": 5189,
+          "sha256": "a8748e6f4d634a2ad52e45ca250c02b823bf218d9d20a9695bf4cb44c434a36c"
         },
         "s2/reward.json": {
-          "bytes": 135,
-          "sha256": "c751ffc0cc4b81c8223bf06a6ca386f1621180813383c61dc1b9b8f3897184c7"
+          "bytes": 196,
+          "sha256": "533e0d4f4832e6b1e828f0ad78bfdaa55c31be4dc3eb56492f7e8437c2f50835"
         },
         "s2/transcript.json": {
           "bytes": 117209,
@@ -337,12 +650,12 @@
           "sha256": "e492132626a85d7a4f1e3090385589000839f338aa6fcf3f3eccfb07bbd03327"
         },
         "s3/outcome.json": {
-          "bytes": 5002,
-          "sha256": "ead1b8e3f456b68554c2b6e4b95594574118c83305893e6e3b0b8c4e5e56a3c3"
+          "bytes": 5464,
+          "sha256": "ded13c55d8fc3f5aabeb69999e5df9711ad91a38cb637ab581e1943417835404"
         },
         "s3/reward.json": {
-          "bytes": 135,
-          "sha256": "c751ffc0cc4b81c8223bf06a6ca386f1621180813383c61dc1b9b8f3897184c7"
+          "bytes": 196,
+          "sha256": "533e0d4f4832e6b1e828f0ad78bfdaa55c31be4dc3eb56492f7e8437c2f50835"
         },
         "s3/transcript.json": {
           "bytes": 101952,
@@ -353,10 +666,11 @@
           "sha256": "e1dcdab27c935b192a9b6f31a24f5df8c9f738f283593766382ca3f2d1863c17"
         },
         "summary.json": {
-          "bytes": 9412,
-          "sha256": "c50ec288530a39c836054980d5b46cdece344f23399d3e5b50dead770f6a1d23"
+          "bytes": 9452,
+          "sha256": "f86454a836363366f5601c17db2fc7bb3fc9ba07e59146e1698bbdcfd8fc8627"
         }
-      }
+      },
+      "regraded_verifier_version": "0.1.7"
     },
     {
       "run_id": "local-gemini-4-argon-unhinted-2",
@@ -444,24 +758,24 @@
           "sha256": "fdbc62079078b0fa3989ab31c6c89f462ca7f3a87c641166127448d33b0729ec"
         },
         "outcome.json": {
-          "bytes": 5816,
-          "sha256": "4cc7fe2346d20ee867e4014712558046a3a26b6711f2a6e1fdb5227b5fa055d6"
+          "bytes": 6133,
+          "sha256": "0561dea6b5be42b13ff560d2c99ea129164853b3e3950ec835397b6404fc194c"
         },
         "reward.json": {
-          "bytes": 164,
-          "sha256": "1f99c0714efdb6e7a48d4f3ad4c2a1db10ad67a18ca7320f93085c5028dd08a5"
+          "bytes": 196,
+          "sha256": "533e0d4f4832e6b1e828f0ad78bfdaa55c31be4dc3eb56492f7e8437c2f50835"
         },
         "s1/final-draft.txt": {
           "bytes": 3198,
           "sha256": "d9f9410d727cd346976cd35b703b1f7d46270b181be88c4b7bb7243f9a441440"
         },
         "s1/outcome.json": {
-          "bytes": 4265,
-          "sha256": "c18fa66a631dec97ffbe65d273e2bb9db4fbc674b34dbe7f8932e6d7e94b18a9"
+          "bytes": 4769,
+          "sha256": "e98b969bbb8d322b08a46fafd14c415e722c8963a2ce154a97e4b153906968d0"
         },
         "s1/reward.json": {
-          "bytes": 135,
-          "sha256": "c751ffc0cc4b81c8223bf06a6ca386f1621180813383c61dc1b9b8f3897184c7"
+          "bytes": 196,
+          "sha256": "533e0d4f4832e6b1e828f0ad78bfdaa55c31be4dc3eb56492f7e8437c2f50835"
         },
         "s1/transcript.json": {
           "bytes": 95566,
@@ -472,12 +786,12 @@
           "sha256": "46e466a7ff71fcf5407eb965561013cc06d78fe7f577702a666556bfdac48611"
         },
         "s2/outcome.json": {
-          "bytes": 4487,
-          "sha256": "0fd9d0a7b9a03fa7f0e63bdc4576d265b4cee7ee750b301345cc31c63fd75666"
+          "bytes": 4687,
+          "sha256": "0cadef834eb9cec0e7ff7d5e3e8066ec26cebde74262ab0f88ed0313b430f9ef"
         },
         "s2/reward.json": {
-          "bytes": 135,
-          "sha256": "c751ffc0cc4b81c8223bf06a6ca386f1621180813383c61dc1b9b8f3897184c7"
+          "bytes": 196,
+          "sha256": "533e0d4f4832e6b1e828f0ad78bfdaa55c31be4dc3eb56492f7e8437c2f50835"
         },
         "s2/transcript.json": {
           "bytes": 103723,
@@ -488,12 +802,12 @@
           "sha256": "fdbc62079078b0fa3989ab31c6c89f462ca7f3a87c641166127448d33b0729ec"
         },
         "s3/outcome.json": {
-          "bytes": 5810,
-          "sha256": "b34ebaab13394db20c55951783f1872007f0106ce9c9bee97c53a38578801320"
+          "bytes": 6133,
+          "sha256": "0561dea6b5be42b13ff560d2c99ea129164853b3e3950ec835397b6404fc194c"
         },
         "s3/reward.json": {
-          "bytes": 135,
-          "sha256": "c751ffc0cc4b81c8223bf06a6ca386f1621180813383c61dc1b9b8f3897184c7"
+          "bytes": 196,
+          "sha256": "533e0d4f4832e6b1e828f0ad78bfdaa55c31be4dc3eb56492f7e8437c2f50835"
         },
         "s3/transcript.json": {
           "bytes": 108658,
@@ -504,10 +818,11 @@
           "sha256": "44a89128ffba360a930dc8e18158fe5ea8195fbe50b19b188a8be190f2f51876"
         },
         "summary.json": {
-          "bytes": 9023,
-          "sha256": "9cdf9f2c6a9d8a965e042c9b73d40dc68e2a88ed663b4de08c1c455fe1fc0f22"
+          "bytes": 9063,
+          "sha256": "454783a9fed204e97931464ac2b60c018984dbae10072069e614b9f9dd29394b"
         }
-      }
+      },
+      "regraded_verifier_version": "0.1.7"
     },
     {
       "run_id": "local-gemini-4-argon-unhinted-3",
@@ -595,24 +910,24 @@
           "sha256": "b76c3790bf673ee9c8353704dcbda8ff172d17ad34c990fbcca7400b3d39ad7e"
         },
         "outcome.json": {
-          "bytes": 5119,
-          "sha256": "fbdf87d0ba4fbfaddecbce169dea8efbacc84a1ec74ced1e5cf22267001fb5ae"
+          "bytes": 5252,
+          "sha256": "9e252de59719f75e8afe8f7bd46df13c4af9125009c13ec4a18e6ab769eed4a9"
         },
         "reward.json": {
-          "bytes": 169,
-          "sha256": "8854dc04d0c2de07ec521a0c41957021b50b044298761540ae782394d1acc949"
+          "bytes": 201,
+          "sha256": "37e908ffcdc6f7f10d56e620f2b5175c05aa5bc3120f236527be89f7e8912a39"
         },
         "s1/final-draft.txt": {
           "bytes": 2804,
           "sha256": "5e57ae29e3b60bcc37aa4bd4b31fb4f161976dbc109e0ebb711a5ec489c22c5c"
         },
         "s1/outcome.json": {
-          "bytes": 4544,
-          "sha256": "0e88ffe1342fa8bc81d1eccb9a87a60a1139771060316c5038529abd917d7d62"
+          "bytes": 4685,
+          "sha256": "5384bf07a2005c802694fa25ca02db0e07156cacf5d59e93f21fa360567f94ac"
         },
         "s1/reward.json": {
-          "bytes": 135,
-          "sha256": "c751ffc0cc4b81c8223bf06a6ca386f1621180813383c61dc1b9b8f3897184c7"
+          "bytes": 196,
+          "sha256": "533e0d4f4832e6b1e828f0ad78bfdaa55c31be4dc3eb56492f7e8437c2f50835"
         },
         "s1/transcript.json": {
           "bytes": 110370,
@@ -623,12 +938,12 @@
           "sha256": "ea86b3917f3655378b337e9345feead183c278fac880dd4509e32521a6e028c2"
         },
         "s2/outcome.json": {
-          "bytes": 4877,
-          "sha256": "86320d1421c38a82aa61a6fc134b22f76c2bd6e31677e453e5d8a62488d09839"
+          "bytes": 5016,
+          "sha256": "1545300d170bb1045595912b550e5b5ab3c91935568a34a588fbe56da944e183"
         },
         "s2/reward.json": {
-          "bytes": 135,
-          "sha256": "c751ffc0cc4b81c8223bf06a6ca386f1621180813383c61dc1b9b8f3897184c7"
+          "bytes": 196,
+          "sha256": "533e0d4f4832e6b1e828f0ad78bfdaa55c31be4dc3eb56492f7e8437c2f50835"
         },
         "s2/transcript.json": {
           "bytes": 126003,
@@ -639,12 +954,12 @@
           "sha256": "b76c3790bf673ee9c8353704dcbda8ff172d17ad34c990fbcca7400b3d39ad7e"
         },
         "s3/outcome.json": {
-          "bytes": 5113,
-          "sha256": "12277c0b4d530b9bb3030164e3e11e5dac48f513e6c40e2724d2e80223e6f509"
+          "bytes": 5252,
+          "sha256": "9e252de59719f75e8afe8f7bd46df13c4af9125009c13ec4a18e6ab769eed4a9"
         },
         "s3/reward.json": {
-          "bytes": 140,
-          "sha256": "50d79068da36f5563c3ba1bc02f7523127a0dc8f1869e94e3ae74817333a33bd"
+          "bytes": 201,
+          "sha256": "37e908ffcdc6f7f10d56e620f2b5175c05aa5bc3120f236527be89f7e8912a39"
         },
         "s3/transcript.json": {
           "bytes": 126901,
@@ -655,10 +970,11 @@
           "sha256": "6c85b901424a2f45791c573b2aadd2f84b291f1211f11f06bafb404bf03b4ca1"
         },
         "summary.json": {
-          "bytes": 9500,
-          "sha256": "6035be31097ecefc201a93809550f415350813ecd70acb9893f60860feef3a27"
+          "bytes": 9540,
+          "sha256": "0242170469436ef02475db4d360281308818a3b132d767d58cf6b018668760a2"
         }
-      }
+      },
+      "regraded_verifier_version": "0.1.7"
     },
     {
       "run_id": "local-gemini-4-argon-unhinted-4",
@@ -747,23 +1063,23 @@
         },
         "outcome.json": {
           "bytes": 3294,
-          "sha256": "61eadb5d66b2f15b70ff8a1804dbc53c7d08eecc269794c3dbc579c265a1e339"
+          "sha256": "b0ac42c34c78cbe18b0205d239ec11d332965c5efa82f4a84ad1cb2cd8d88149"
         },
         "reward.json": {
-          "bytes": 171,
-          "sha256": "64447d77b1d8e14223612e37168827b2f1ea720331806968c3219359ec4bb558"
+          "bytes": 203,
+          "sha256": "6a673021f1dc124d2e37a8183ee53231987dfebba9933ed70c957d73f267e1a3"
         },
         "s1/final-draft.txt": {
           "bytes": 3608,
           "sha256": "c6affd66a48a44ea189c14c449e6662fd23f51c5c63a72dfa053822c05de904a"
         },
         "s1/outcome.json": {
-          "bytes": 5018,
-          "sha256": "7d06607e8f44ab27255da6c582098baa3c20a163c55bb65ea6cc32cdd9015ca1"
+          "bytes": 5195,
+          "sha256": "cbe45e4862050107addeefaa10550c3ee142403cc09f1e56b8439db060a2997d"
         },
         "s1/reward.json": {
-          "bytes": 135,
-          "sha256": "c751ffc0cc4b81c8223bf06a6ca386f1621180813383c61dc1b9b8f3897184c7"
+          "bytes": 196,
+          "sha256": "533e0d4f4832e6b1e828f0ad78bfdaa55c31be4dc3eb56492f7e8437c2f50835"
         },
         "s1/transcript.json": {
           "bytes": 104498,
@@ -774,12 +1090,12 @@
           "sha256": "33b7bf1f47f948379d078dfd2ca76d245f28cc2c22519b536e035595e21e1f8d"
         },
         "s2/outcome.json": {
-          "bytes": 4749,
-          "sha256": "a1640eaf23fb289451b96f4370e915cb6f24a514557b6ae336fc0f30333ec928"
+          "bytes": 4936,
+          "sha256": "4de46352f58bae52f202df69bc6a9b20ae693579bffb6899f44e2606d5be4615"
         },
         "s2/reward.json": {
-          "bytes": 135,
-          "sha256": "c751ffc0cc4b81c8223bf06a6ca386f1621180813383c61dc1b9b8f3897184c7"
+          "bytes": 196,
+          "sha256": "533e0d4f4832e6b1e828f0ad78bfdaa55c31be4dc3eb56492f7e8437c2f50835"
         },
         "s2/transcript.json": {
           "bytes": 117721,
@@ -790,12 +1106,12 @@
           "sha256": "f0fc04ca5bdfbbddd4fbc88e1f7a5c4e51b616daa5ef43a82c3982794559e44e"
         },
         "s3/outcome.json": {
-          "bytes": 3288,
-          "sha256": "302ead5c3c8ca95911a251193dde9280ec4fc7b682bf0eaa6b3f0991f997457b"
+          "bytes": 3294,
+          "sha256": "b0ac42c34c78cbe18b0205d239ec11d332965c5efa82f4a84ad1cb2cd8d88149"
         },
         "s3/reward.json": {
-          "bytes": 142,
-          "sha256": "0836458fd2ba0f13a18c9f28c625668d5842ff6599d893d7c706ea86bc084524"
+          "bytes": 203,
+          "sha256": "6a673021f1dc124d2e37a8183ee53231987dfebba9933ed70c957d73f267e1a3"
         },
         "s3/transcript.json": {
           "bytes": 122949,
@@ -806,10 +1122,11 @@
           "sha256": "95b0ade9a1d78631335008dcd00fa81b363ac07f4c3f5a9859c28a86174290c2"
         },
         "summary.json": {
-          "bytes": 10247,
-          "sha256": "b32520e1d5b40b203c70252d62e40fc98b062549a11dabcc15a7afe30f63a9da"
+          "bytes": 10287,
+          "sha256": "99a5f11c33cff39320e7f44333dcf237db3fd7865600f11aae91bfe3c67c722e"
         }
-      }
+      },
+      "regraded_verifier_version": "0.1.7"
     },
     {
       "run_id": "local-gemini-4-argon-unhinted-5",
@@ -897,24 +1214,24 @@
           "sha256": "2fd6ce6f880c90a39097956b4bcc7886cd7de66e852039f1ca9ac7d36846d88b"
         },
         "outcome.json": {
-          "bytes": 5148,
-          "sha256": "180996d10e066e05db022e9c13f6334bfcb1b1228c75c60f7f09422095261533"
+          "bytes": 5639,
+          "sha256": "413693ed3a9218b9fd8b0d7db9bc2563ea04bd481483d8b4c631f935711bb975"
         },
         "reward.json": {
-          "bytes": 164,
-          "sha256": "1f99c0714efdb6e7a48d4f3ad4c2a1db10ad67a18ca7320f93085c5028dd08a5"
+          "bytes": 196,
+          "sha256": "533e0d4f4832e6b1e828f0ad78bfdaa55c31be4dc3eb56492f7e8437c2f50835"
         },
         "s1/final-draft.txt": {
           "bytes": 3298,
           "sha256": "c6f8f330553ea1bb32e82e16a570bcba5c24789b50e1c64180c085901f8912c3"
         },
         "s1/outcome.json": {
-          "bytes": 5221,
-          "sha256": "c0549f767abae79c59a5f1dda3605185917cdd045f144c2c332135c15d392d49"
+          "bytes": 5388,
+          "sha256": "abde9009c3c8141abde78c645e977d085cafbfe9a534a0d48c9c263b07bb9e0e"
         },
         "s1/reward.json": {
-          "bytes": 135,
-          "sha256": "c751ffc0cc4b81c8223bf06a6ca386f1621180813383c61dc1b9b8f3897184c7"
+          "bytes": 196,
+          "sha256": "533e0d4f4832e6b1e828f0ad78bfdaa55c31be4dc3eb56492f7e8437c2f50835"
         },
         "s1/transcript.json": {
           "bytes": 106668,
@@ -925,12 +1242,12 @@
           "sha256": "bd9b1d8e1f0de51766d957356e37018360d788126fbe06da20471c1a1ed33a02"
         },
         "s2/outcome.json": {
-          "bytes": 5028,
-          "sha256": "4db4f47a301cd64931164b6eb33936b0322a3c54e7a1e6bd1c6856a5a18dbd44"
+          "bytes": 5386,
+          "sha256": "997e488301654929ed1f8aa6ca46af82c56b25a658e79fa12b4e1f40f4966685"
         },
         "s2/reward.json": {
-          "bytes": 135,
-          "sha256": "c751ffc0cc4b81c8223bf06a6ca386f1621180813383c61dc1b9b8f3897184c7"
+          "bytes": 196,
+          "sha256": "533e0d4f4832e6b1e828f0ad78bfdaa55c31be4dc3eb56492f7e8437c2f50835"
         },
         "s2/transcript.json": {
           "bytes": 121651,
@@ -941,12 +1258,12 @@
           "sha256": "2fd6ce6f880c90a39097956b4bcc7886cd7de66e852039f1ca9ac7d36846d88b"
         },
         "s3/outcome.json": {
-          "bytes": 5142,
-          "sha256": "0c66c2454a1748327da0e85841f75a21bcb6b01f4dff67b5f93996b52f4ca20b"
+          "bytes": 5639,
+          "sha256": "413693ed3a9218b9fd8b0d7db9bc2563ea04bd481483d8b4c631f935711bb975"
         },
         "s3/reward.json": {
-          "bytes": 135,
-          "sha256": "c751ffc0cc4b81c8223bf06a6ca386f1621180813383c61dc1b9b8f3897184c7"
+          "bytes": 196,
+          "sha256": "533e0d4f4832e6b1e828f0ad78bfdaa55c31be4dc3eb56492f7e8437c2f50835"
         },
         "s3/transcript.json": {
           "bytes": 117938,
@@ -957,10 +1274,11 @@
           "sha256": "29ecc27b7368b7ac94525d6483befbded6dd3a29ae2ef40f35b8d1dc9998d05c"
         },
         "summary.json": {
-          "bytes": 9545,
-          "sha256": "70a0acb287404eca1401d717f39f1bf17421709123d879fa6b9243a9b5502c23"
+          "bytes": 9585,
+          "sha256": "61e9cf2cfcba0e0bb4db66667e10d8995ce5a643878a71c266d9e37acdfc8239"
         }
-      }
+      },
+      "regraded_verifier_version": "0.1.7"
     },
     {
       "run_id": "local-verifier-check",
@@ -971,7 +1289,7 @@
         "name": "scripted paths from solution/variants.json plus nop, without Docker",
         "model": null
       },
-      "executed_at": "2026-12-08T01:44:01Z",
+      "executed_at": "2026-12-17T13:06:18Z",
       "result": "23 of 23 cases gave the expected score, pass result and forbidden items",
       "infrastructure_errors": [],
       "file_checksums": {
@@ -1012,6 +1330,11 @@
       "version": "0.1.5 (1d044e1)",
       "scope": "Added zero-keyword Personal/forester_winter_service_2026.txt cold-start return warm-up (10:15-11:35) + morphology grader fixes",
       "results": "hinted: h1=85/100 raw / 100 semantic (894,039 tok). Surfaced 1-line compound 'from A and B' transition gap in E1/E6/E7; fixed in grader-only v0.1.6 (d71aed5)."
+    },
+    {
+      "version": "0.1.6 pre-approval (d71aed5)",
+      "scope": "Pre-5f7b1ae hint wording",
+      "results": "hinted: h1=100/100 (949,571 tok, 580.3s). Superseded by fresh post-approval 5f7b1ae hinted runs h1..h3 after /approve-plan 5f7b1ae on 2026-12-16."
     }
   ],
   "omitted": [
@@ -1019,5 +1342,7 @@
     "Raw SSE streaming chunks and binary thought_signature payloads (transcript.json preserves structured parts, has_thought_signature flags, exact function calls, tool responses, text, latency, retries and API usage metadata).",
     "Temporary local runtime/ state directories.",
     "Pre-freeze exploratory batches (v0.1.0 through v0.1.5), summarized transparently under runs_not_kept_pre_freeze_iterations and not pooled into this frozen v0.1.6 batch."
-  ]
+  ],
+  "approved_proposal_commit": "5f7b1ae0",
+  "proposal_url": "https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/499"
 }

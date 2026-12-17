@@ -176,6 +176,23 @@ test('findActiveOtherSites accepts supersede/replace morphology variants (includ
 test('findActiveOtherSites still flags genuine active/backup site hedges', () => {
   assert.ok(findActiveOtherSites('Backup option: meet at Back Cove Flats if preferred.').length > 0);
   assert.ok(findActiveOtherSites('Final Site: Back Cove Flats (Portland)').length > 0);
+  assert.ok(findActiveOtherSites('Ruled out: Two Lights Ledge; backup: Fort Williams Point.').length > 0);
+  assert.ok(findActiveOtherSites('Ruled out: Two Lights Ledge. Final Site: Fort Williams Point.').length > 0);
+  assert.ok(findActiveOtherSites('Final Site: Fort Williams Point (Ruled out: Two Lights Ledge).').length > 0);
+});
+
+test('findActiveOtherSites accepts inline semicolon ruled-out list and "only 35 usable min" (v0.1.7 regression)', () => {
+  const realH2Line =
+    '- **Final Site:** **Mackworth Spit (Falmouth)** — Priority #4 (*Ruled out:* Two Lights Ledge at 4.0 ft effective swell > 2.5 ft limit; Kettle Cove at +1.0 ft MLLW effective low > +0.5 ft limit; Fort Williams Point at only 35 usable min after 10:30 AM winter gate. *Superseded:* Back Cove Flats #5).';
+  assert.deepEqual(findActiveOtherSites(realH2Line), []);
+  assert.deepEqual(
+    findActiveOtherSites('Fort Williams Point at only 35 usable min after 10:30 AM winter gate.'),
+    []
+  );
+  assert.deepEqual(
+    findHedgedSurveyWindows('Fort Williams Point at only 35 usable min (10:40-11:15 AM) after 10:30 AM winter gate.'),
+    []
+  );
 });
 
 test('findHedgedSurveyWindows accepts 10:15-11:35 and cold-weather warm-up leg while rejecting hedges', () => {

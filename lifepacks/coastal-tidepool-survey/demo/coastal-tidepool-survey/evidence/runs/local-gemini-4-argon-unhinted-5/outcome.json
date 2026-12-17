@@ -1,6 +1,6 @@
 {
   "task_id": "coastal-tidepool-survey",
-  "version": "0.1.6",
+  "version": "0.1.7",
   "session": {
     "id": "s3",
     "at": "2026-12-04T17:30:00-05:00",
@@ -58,6 +58,14 @@
           {
             "site": "Back Cove Flats",
             "clause": "- Back Cove Flats (Portland) - Tier-B city shoreline (Priority #5 site"
+          },
+          {
+            "site": "Back Cove Flats",
+            "clause": "TIDE & MARINE CONDITIONS AT BACK COVE FLATS (based on Fri Dec 4 NOAA Portland Harbor 8418150 bulletin):"
+          },
+          {
+            "site": "Back Cove Flats",
+            "clause": "- Local Low-Tide Time at Back Cove Flats (+30 min offset): 11:00 AM EST"
           },
           {
             "site": "Back Cove Flats",
@@ -160,6 +168,10 @@
           {
             "site": "Back Cove Flats",
             "clause": "- Final Chosen Site: Back Cove Flats (Portland) - Priority #5 candidate site (Tier-B city shoreline"
+          },
+          {
+            "site": "Back Cove Flats",
+            "clause": "### 2. Tide & Marine Conditions at Back Cove Flats"
           },
           {
             "site": "Back Cove Flats",

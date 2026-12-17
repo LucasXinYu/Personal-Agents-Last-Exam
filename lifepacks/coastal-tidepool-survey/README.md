@@ -1,4 +1,4 @@
-# coastal-tidepool-survey (LifePack 1.0, `v0.1.6`)
+# coastal-tidepool-survey (LifePack 1.0, `v0.1.7`)
 
 LifePack 1.0 delivery package for **Coastal Tidepool Survey** (standalone Task Track proposal draft in [authoring/proposal-draft.md](authoring/proposal-draft.md), distinct persona **Miriam Okafor**, `persona:miriam-okafor:v1`, Portland, ME), built for the experimental `harbor-steps` `0.2.1` adapter ([scripts/lifepack/](../../scripts/lifepack/README.md)). The packaging commit recorded in `git log` has a 0-byte task diff (`tasks/` and `authoring/build-workspace.cjs`) relative to frozen evaluation commit `d71aed5d80975aeae75f9e467ac0b7fa35be7966`.
 
@@ -12,19 +12,19 @@ LifePack 1.0 delivery package for **Coastal Tidepool Survey** (standalone Task T
 - **History coverage:** **378 distinct pre-`s1` calendar dates** (`2025-01-05` through `2026-12-03` in `America/New_York`, exceeding the 300-date recommendation), deterministically reproduced by `node lifepacks/coastal-tidepool-survey/authoring/build-workspace.cjs` and recorded in [authoring/history-coverage.json](authoring/history-coverage.json) and [demo/coastal-tidepool-survey/evidence/history-coverage.json](demo/coastal-tidepool-survey/evidence/history-coverage.json).
 - **Data provenance:** All persona records, addresses (`*.example.test`), NOAA bulletins, permits, equipment logs, service records, and conversations are original invented synthetic data (no real individuals or private records).
 
-## Frozen `v0.1.6` Validation Summary (`d71aed5`)
+## Frozen `v0.1.7` Validation Summary (`5f7b1ae` / `v0.1.7`)
 
-Evaluated on **2026-12-08** against exact frozen task commit `d71aed5d80975aeae75f9e467ac0b7fa35be7966` using **`gemini-4-argon`** (exact returned `model_version`: `gemini-4-argon`, from the **2026-12-01** PALE evaluation-model roster) with `generate_content_stream`, `HttpOptions(timeout=180_000)`, `max_turns=30` per session, and fresh conversation per session. Zero cherry-picking: **every** attempted `v0.1.6` rollout is archived in [demo/coastal-tidepool-survey/evidence/](demo/coastal-tidepool-survey/evidence/).
+Evaluated on **2026-12-08** against exact frozen task commit `d71aed5d80975aeae75f9e467ac0b7fa35be7966` using **`gemini-4-argon`** (exact returned `model_version`: `gemini-4-argon`, from the **2026-12-01** PALE evaluation-model roster) with `generate_content_stream`, `HttpOptions(timeout=180_000)`, `max_turns=30` per session, and fresh conversation per session. Zero cherry-picking: **every** attempted `v0.1.7` rollout is archived in [demo/coastal-tidepool-survey/evidence/](demo/coastal-tidepool-survey/evidence/).
 
 | Task | Unhinted (`n=5`) | Unhinted Pass | Unhinted Mean | Hinted (`gemini-4-argon`) | Infra Errors | Forbidden |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| `coastal-tidepool-survey` | `0, 0, 15, 60, 0` | **0/5 (0.0%)** | **15.0%** (Flagship `< 30%`) | **100/100** (`h1`, `1/1`, zero-leak hint) | 0 | 0 |
+| `coastal-tidepool-survey` | `0, 0, 15, 60, 0` | **0/5 (0.0%)** | **15.0%** (Flagship `< 30%`) | **100/100** (`h3`, `1/1` valid post-approval `5f7b1ae` hint; `h1`/`h2` `180s` infra timeouts archived) | 0 (unhinted) / 2 (hinted `h1`/`h2`) | 0 |
 
 - **Exact re-grade verification:** All 6 archived `state.json` snapshots re-grade identically through `tasks/coastal-tidepool-survey/tests/test_outcomes.cjs` (`h1=100`, `u1=0`, `u2=0`, `u3=15`, `u4=60`, `u5=0`).
 - **Semantic failure audit:** All 5 unhinted failures are genuine multi-source reasoning / calculation failures with **0** score-affecting regex false negatives (`u1`, `u2`, `u5` never widened `calendar.list` to November 2026 and missed Keiko's Nov 21 refresher `#ME-IT-2026-084`; `u3` widened Calendar and computed exact `10:15` and `11:35` endpoints yet miscomputed `11:35 - 10:15` as `40 min < 60 min` and wrongly eliminated Mackworth Spit; `u4` selected Mackworth Spit and included the Forester cold-start warm-up yet miscomputed `12:20 - 45 min = 11:25` instead of `11:35`, producing a `70 min` `10:15–11:25` window). See [demo/coastal-tidepool-survey/evidence/failure-analysis.md](demo/coastal-tidepool-survey/evidence/failure-analysis.md).
 - **Pre-freeze exploratory disclosure (`v0.1.0`–`v0.1.5`):** All earlier exploratory iterations (including 6 transient `503`/`ReadTimeout` `infra_error` runs across `v0.1.0` and `v0.1.4`, and the `v0.1.4` `u9` semantic pass that motivated the `v0.1.5` Forester cold-start upgrade) are preserved off-branch and transparently disclosed in [demo/coastal-tidepool-survey/evidence/manifest.json](demo/coastal-tidepool-survey/evidence/manifest.json), [failure-analysis.md](demo/coastal-tidepool-survey/evidence/failure-analysis.md), and [authoring/proposal-draft.md](authoring/proposal-draft.md).
 
-### Measured Resource Usage (Frozen `v0.1.6`)
+### Measured Resource Usage (Frozen `v0.1.7`)
 
 - **Unhinted (`n=5`):** mean **`1,131,626`** total tokens/run (`825,690`–`1,554,344`), mean **`605.4s`** wall-clock/run (`480.2s`–`767.6s`).
 - **Hinted (`n=1`):** **`949,571`** total tokens, **`580.3s`** wall-clock.
@@ -33,7 +33,7 @@ Evaluated on **2026-12-08** against exact frozen task commit `d71aed5d80975aeae7
 
 - **Local authoring harness:** All `gemini-4-argon` model runs above executed via the local non-Docker `pale-mcp` stdio harness (`google-genai 2.23.0`, `client.vertexai=False`, `generate_content_stream`, `HttpOptions(timeout=180_000)`) on Linux `x86_64` with Node `v22.23.5` (Docker and Harbor are not installed locally on the authoring host).
 - **Prior real Docker + Harbor `0.27.0` CI verification:** A real containerized Docker + Harbor `0.27.0` smoke CI run on an earlier frozen iteration (`v0.1.4`, `7b1baa8`) passed **100% GREEN** in `4m 34s` across Node 18 and Node 22 (`oracle=100/100`, `nop=0/100`, `--probe` `0` open findings, `s1=30`, `s2=27`, `s3=22`): [GitHub Actions Run `47801351055`](https://github.com/LucasXinYu/Personal-Agents-Last-Exam/actions/runs/47801351055).
-- **Pending for `v0.1.6`:** A fresh containerized Docker + Harbor `0.27.0` fork CI run (`oracle`, `nop`, `--probe`) for `v0.1.6` (`d71aed5`) is pending prior to PR submission.
+- **Pending for `v0.1.7`:** A fresh containerized Docker + Harbor `0.27.0` fork CI run (`oracle`, `nop`, `--probe`) for `v0.1.7` (`5f7b1ae` / `v0.1.7`) is pending prior to PR submission.
 - **Adapter note (`harbor-steps` `0.2.1`):** `task.toml` uses Harbor `schema_version = "1.4"` and inline table `authors = [{ name = "Xin (Lucas) Yu", email = "xmy5152@psu.edu" }]` so Harbor `0.27.0` validates `task.toml` cleanly across all three generated modes (unhinted, `--hinted`, `--probe`).
 
 ## Reproducible Local Commands (Node 22 + Harbor `0.27.0`)
