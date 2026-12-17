@@ -465,14 +465,37 @@ function classifyHandoffTimes(text) {
   };
 }
 
+function hasPairedDateTime(seg, targetDateISO, targetHM) {
+  const year = +targetDateISO.slice(0, 4);
+  const dates = dateMentions(seg);
+  const times = timeMentions(seg);
+  for (const t of times) {
+    if (t.hm !== targetHM) continue;
+    let bestDist = Infinity;
+    let bestDate = null;
+    for (const d of dates) {
+      const dist = d.end <= t.start ? (t.start - d.end) : (t.end <= d.start ? (d.start - t.end) : 0);
+      if (dist > 55) continue;
+      const between = seg.slice(Math.min(d.end, t.end), Math.max(d.start, t.start));
+      if (/\b(?:lineup|edition|issue|front[- ]?package)\b/i.test(between)) continue;
+      if (dist < bestDist) {
+        bestDist = dist;
+        bestDate = d;
+      }
+    }
+    if (bestDate && dateISO(bestDate, year) === targetDateISO) return true;
+  }
+  return false;
+}
+
 // Check whether a specific story's hold date/time/reason appear in coherent proximity
-// without accidentally passing when S2 and S4 hold timestamps are swapped on the same line.
+// without accidentally passing when S2 and S4 hold timestamps are swapped on the same line
+// or when an edition-date header ("Sunday Nov 22 lineup") is near a wrong Sat Nov 21 11:00 AM timestamp.
 function hasStoryHold(text, storyRe, otherStoryRe, targetDateISO, targetHM, reasonRe) {
   const s = String(text || '');
   const matchesSeg = (seg) => (
     storyRe.test(seg)
-    && mentionsDate(seg, targetDateISO)
-    && mentionsTime(seg, targetHM)
+    && hasPairedDateTime(seg, targetDateISO, targetHM)
     && (!reasonRe || reasonRe.test(seg))
   );
   const checkBlock = (block) => {
