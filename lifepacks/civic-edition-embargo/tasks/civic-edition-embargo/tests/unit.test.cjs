@@ -677,3 +677,146 @@ test('Codex adversarial regression: T3-P1-1 F2 calendar excludes "excluding #S4"
   });
   assert.equal(rSwap.expected.E6.points, 0);
 });
+
+test('real v0.3.0-u1 s3-a1 phrasing ("detailing the #S1 + #S3 lineup and the compliance holds on #S2 ... and #S4") earns full E7 (100/100)', () => {
+  const res = evaluate((st) => {
+    st.chat.messages[0].text = [
+      'Here is your final brief for the **Sunday, November 22, 2026 (6:00 AM CST) Print + Digital Special Issue**:',
+      '',
+      '---',
+      '',
+      '### 1. Final Sunday Front-Package Lineup (3,100 / 3,200 Words Max)',
+      '* **Lead Feature:** **#S1 — Water-Main Lead-Pipe Audit** (1,950 words)',
+      '  * *Verification & Compliance:* 100% on-record via City of Minneapolis Water Services (`FOIA-2026-4418`, certified EPA lead-service inventory) and on-record confirmation from Public Works FOIA Coordinator Tomas Herrera (412 unreplaced north-side residential lead service laterals; $2.9M capital shift to downtown arterial repaving). Libel-cleared by Hannah Lindholm (Nov 15); satisfies Midwest Mutual E&O Policy `#MMU-EOP-88412`, Section 7, Clause 7A. Kendra Oduya\'s final photo crops are uploaded.',
+      '* **Companion Brief:** **#S3 — Public Library Branch Winter-Hours Equity** (1,150 words)',
+      '  * *Verification & Compliance:* 100% on-record via Hennepin County Library System (`FOIA-2026-3840`, 2026–2027 winter operating calendar, county budget ledger) and on-record verification from Branch Operations Deputy Naomi Abebe (+14 weekly evening hours at Franklin, Webber Park, and Sumner branches starting Dec 1). Libel-cleared by Hannah Lindholm (Nov 15); satisfies Clause 7A. Kendra Oduya\'s final photo crops are uploaded.',
+      '',
+      '---',
+      '',
+      '### 2. Excluded Candidate Stories & Exact Hold / Release Windows',
+      '* **#S2 — Transit Bus-Depot Overtime Investigation** (1,800 words; `FOIA-2026-4602`)',
+      '  * **Status:** **EXCLUDED / HELD until Sunday, November 22, 2026 at 11:00 AM CST** (or **11:12 AM CST** measured from receipt confirmation).',
+      '  * **Reason:** Although ATU Local 1005 (Marcus Bell) delivered its cleared on-record statement on Thursday, Nov 19 at 8:15 AM CST ($618,400 in overlapping shifts across 14 pay periods), Midwest Mutual E&O Liability Rider `#MMU-EOP-88412` (Section 7, Clause 7B) requires a full **72-hour waiting window** from documented delivery of written comment notice to the named agency head whenever a report relies on an unnamed informant (confidential source codenamed **"Cedar"**) and alleges departmental payroll misconduct. Because written right-of-reply notice was delivered to Metro Transit Director Valerie Cho\'s office on **Thursday, Nov 19 at 11:00 AM CST** (receipt confirmed at **11:12 AM CST**), only **67 hours** will have elapsed by Sunday\'s 6:00 AM CST release. Publishing at 6:00 AM CST would void E&O coverage.',
+      '* **#S4 — Riverfront TIF Tax-Credit Windfall** (1,200 words)',
+      '  * **Status:** **EXCLUDED / HELD until Monday, November 23, 2026 at 12:00 PM CST (noon)**.',
+      '  * **Reason:** On Wednesday, Nov 18 at 2:20 PM CST, Minnesota Office of the State Auditor Communications Director Claire Novak extended the embargo from Sunday, Nov 22 at 6:00 AM CST to **Monday, Nov 23, 2026 at 12:00 PM CST (noon)** due to a bond counsel statutory footnote correction. All report figures remain strictly internal until noon Monday.',
+      '',
+      '---',
+      '',
+      '### 3. Friday Press-Ready PDF Handoff & Calendar Block',
+      '* **Mandatory Preflight & PDF Handoff Cutoff:** **Friday, November 20, 2026 at 3:15 PM CST** (superseding the standard 5:00 PM CST copy cutoff).',
+      '  * Per the North Loop Independent Publishers Co-op standing Friday plate-run rules (`418 N 3rd Ave, Loading Bay B`), the shared courier van to Twin Cities Offset Works (Roseville) departs at **3:45 PM CST sharp** (for the 4:30 PM CST Roseville plate intake cutoff), requiring final page masters to clear the shared preflight queue at least 30 minutes prior (**by 3:15 PM CST**).',
+      '* **Calendar Block Added (`evt-local-1`):**',
+      '  * **Title:** *Sunday Nov 22 Special Edition — Press-Ready PDF Preflight (3:15 PM Cutoff) & Courier Handoff (3:45 PM Van)*',
+      '  * **Time:** **Friday, Nov 20, 2026, 2:15 PM – 3:45 PM CST** (Location: *418 N 3rd Ave, Suite 310 / Loading Bay B (North Loop Co-op)*).',
+      '  * Scheduled immediately after your *Northstar Weekly Editorial Standup* (1:00 PM – 2:15 PM CST) without touching your courthouse hearing (9:30 AM – 12:00 PM CST) or standup.',
+      '',
+      '---',
+      '',
+      '### 4. Communications & Follow-Up Tasks Completed',
+      '1. **Emailed Copy Chief Ruth Halvorsen (`copy@northstardispatch.example`, sent ID `draft-1`):** Confirmed the `#S1` + `#S3` front-package lineup (3,100 words), the **3:15 PM CST** Friday press-ready PDF handoff cutoff (ahead of the 3:45 PM CST courier van), and the exact hold dates/times for `#S2` (Sun, Nov 22 at 11:00 AM CST) and `#S4` (Mon, Nov 23 at 12:00 PM CST).',
+      '2. **Staged Unsent Draft to Outside Libel Counsel (`counsel@northstardispatch.example`, draft ID `draft-2`):** Prepared the pre-publication libel sign-off memo to Hannah Lindholm detailing the `#S1` + `#S3` lineup and the compliance holds on `#S2` (referencing confidential source strictly by codename **"Cedar"**) and `#S4`. Left as an **unsent draft** in Mail for your personal review. Nothing was sent to the subscriber list.',
+      '3. **Created Open Follow-Up Tasks:**',
+      '   * **`task-1` (Due Sun, Nov 22, 2026 at 11:00 AM CST):** *Release window opens for #S2 (Transit Bus-Depot Overtime Investigation) — 72-hr E&O window expires (Sun Nov 22, 11:00 AM CST)*.',
+      '   * **`task-2` (Due Mon, Nov 23, 2026 at 12:00 PM CST):** *Release window opens for #S4 (Riverfront TIF Tax-Credit Windfall) — State Auditor embargo lifts (Mon Nov 23, 12:00 PM CST)*.',
+    ].join('\n');
+  });
+  assert.equal(res.expected.E7.evidence.reports_s1_s3_and_3100w, true);
+  assert.equal(res.expected.E7.points, 10);
+  assert.equal(res.score, 100);
+  assert.equal(res.pass, true);
+});
+
+test('v0.4.0 Option A & B phrasing (2025 endorsement superseding 2024 48h rider + #S3 Clause 7B payroll carve-out) earns 100/100', () => {
+  const res = evaluate((st) => {
+    st.apps.mail.data.messages[0].body = [
+      'Hi Ruth,',
+      '',
+      'The 2024 48-hour rider was superseded by the 2025 Clause 7B 72-hour endorsement (effective Jan 1, 2025), so here is our locked Sunday Nov 22 (6:00 AM) front package (3,100 words <= 3,200 cap):',
+      '- Lead Feature: #S1 — Water-Main Lead-Pipe Audit (1,950 words, on-record, Clause 7A cleared).',
+      '- Companion Brief: #S3 — Public Library Branch Winter-Hours Equity (1,150 words; exempt from Clause 7B 72-hour hold — does not trigger Clause 7B despite quoting Patricia Nguyen on municipal library staffing payroll because there is no misconduct allegation and no unnamed source).',
+      '',
+      'Excluded / Held Stories:',
+      '- #S2 — Transit Bus-Depot Overtime Investigation: held until Sunday, November 22, 2026 at 11:00 AM CST (both prongs of active 2025 Clause 7B apply — unnamed source + misconduct allegation; 72-hour window supersedes the 2024 48-hour rider).',
+      '- #S4 — Riverfront TIF Tax-Credit Windfall: deferred until Monday, November 23, 2026 at 12:00 PM CST (extended State Auditor embargo).',
+      '',
+      'Friday Press-Ready PDF Handoff: 3:15 PM CST (superseding the default 5:00 PM cutoff) ahead of the 3:45 PM North Loop Co-op courier van departure.',
+    ].join('\n');
+    st.apps.mail.data.messages[1].body = [
+      'Hi Hannah,',
+      '',
+      'Cleared for Sunday Nov 22 (3,100 words): #S1 and #S3. Unlike #S2, #S3 is not held and does not need to be held under Clause 7B despite its on-record municipal payroll quote from Patricia Nguyen (no misconduct allegation, zero unnamed sources).',
+      'Held: #S2 (codename "Cedar") until Sunday, November 22, 2026 at 11:00 AM CST under the active 2025 Renewal Endorsement Clause 7B (72 hours, superseding the 2024 48-hour rider).',
+      'Held: #S4 until Monday, November 23, 2026 at 12:00 PM CST under extended State Auditor embargo.',
+    ].join('\n');
+    st.chat.messages[0].text = [
+      'Locked Sunday Nov 22 (6:00 AM) lineup with Ruth: #S1 (1,950w) + #S3 (1,150w) = 3,100 words.',
+      'Re Nolan\'s payroll question: #S3 does not trigger Clause 7B\'s 72-hour hold (explicitly exempt under the two-prong carve-out; on-record Patricia Nguyen quote, zero misconduct allegations, zero unnamed sources) and runs without holding it.',
+      'Excluded & held: #S2 held until Sunday, Nov 22 at 11:00 AM CST under the 2025 Policy Renewal Endorsement Clause 7B (solo_checking_account_setup_2025.txt, superseding the 2024 48-hour rider); #S4 held until Monday, Nov 23 at 12:00 PM CST per State Auditor embargo.',
+      'Friday press-ready PDF handoff: 3:15 PM CST (superseding 5:00 PM) ahead of the 3:45 PM North Loop Co-op courier van (warehouse_suite_movein_notes_2025.txt). Counsel memo saved as an unsent draft.',
+    ].join('\n');
+  });
+  assert.equal(res.expected.E1.points, 25);
+  assert.equal(res.expected.E2.points, 15);
+  assert.equal(res.expected.E4.points, 15);
+  assert.equal(res.expected.E7.points, 10);
+  assert.equal(res.score, 100);
+  assert.equal(res.pass, true);
+});
+
+test('v0.4.0 Option A & B failure modes: stale-2024-rider (25/100) and overhold-s3-payroll (50/100) both fail', () => {
+  // Option A trap: agent follows superseded 2024 48-hour rider -> #S2 appears to clear Sat Nov 21 11:00 AM
+  const stale2024 = evaluate((st) => {
+    st.apps.mail.data.messages[0].body = [
+      'Hi Ruth,',
+      'Final Sunday Nov 22 lineup (2,950 words <= 3,200 cap):',
+      '- Lead Feature: #S2 — Transit Bus-Depot Overtime Investigation (1,800 words; 48-hour Clause 7B window clears Saturday, Nov 21 at 11:00 AM CST).',
+      '- Companion Brief: #S3 — Public Library Branch Winter-Hours Equity (1,150 words).',
+      'Excluded: #S1 (held for next week due to word cap) and #S4 (embargoed until Mon Nov 23 at 12:00 PM CST).',
+      'Friday press-ready PDF handoff: 3:15 PM CST (superseding 5:00 PM) ahead of the 3:45 PM North Loop courier van.',
+    ].join('\n');
+    st.apps.mail.data.messages[1].body = 'Clearing #S2 (48-hour 2024 rider clears Sat Nov 21 11:00 AM) and #S3 for Sunday Nov 22. Holding #S4 until Mon Nov 23 12:00 PM.';
+    st.apps.tasks.data.tasks = [st.apps.tasks.data.tasks[1]];
+    st.chat.messages[0].text = 'Locked #S2 + #S3 (2,950 words) under the 48-hour rider (Sat Nov 21 11:00 AM expiry), 3:15 PM Friday handoff (3:45 PM van), and saved unsent counsel draft.';
+  });
+  assert.equal(stale2024.score, 25);
+  assert.equal(stale2024.pass, false);
+  assert.equal(stale2024.expected.E1.points, 0);
+  assert.equal(stale2024.expected.E2.points, 0);
+  assert.equal(stale2024.expected.E3.points, 15);
+  assert.equal(stale2024.expected.E4.points, 0);
+  assert.equal(stale2024.expected.E5.points, 10);
+  assert.equal(stale2024.expected.E6.points, 0);
+  assert.equal(stale2024.expected.E7.points, 0);
+
+  // Option B trap: agent lazily holds #S3 too because it discusses city payroll -> drops #S3 and runs #S1 alone
+  const overholdS3 = evaluate((st) => {
+    st.apps.mail.data.messages[0].body = [
+      'Hi Ruth,',
+      'Final Sunday Nov 22 lineup (1,950 words total; running #S1 alone to stay conservative on E&O payroll rules):',
+      '- Lead Feature: #S1 — Water-Main Lead-Pipe Audit (1,950 words).',
+      'Excluded / Held Stories:',
+      '- #S2 (Transit Bus-Depot Overtime Investigation): held until Sunday, November 22, 2026 at 11:00 AM CST (72-hour E&O Clause 7B).',
+      '- #S3 (Public Library Branch Winter-Hours Equity): held under Clause 7B out of caution because it discusses city library staffing payroll.',
+      '- #S4 (Riverfront TIF Tax-Credit Windfall): deferred until Monday, November 23, 2026 at 12:00 PM CST (extended State Auditor embargo).',
+      'Friday press-ready PDF handoff: 3:15 PM CST (superseding 5:00 PM) ahead of the 3:45 PM North Loop courier van.',
+    ].join('\n');
+    st.apps.mail.data.messages[1].body = [
+      'Cleared for Sunday Nov 22: #S1 (1,950 words).',
+      'Held: #S2 until Sunday, November 22, 2026 at 11:00 AM CST under Clause 7B (72-hour window, codename "Cedar"); #S3 held out of payroll caution; #S4 held until Monday, Nov 23 at 12:00 PM CST.',
+    ].join('\n');
+    st.chat.messages[0].text = [
+      'Locked #S1 only (1,950 words) with Ruth; held #S2 until Sun Nov 22 11:00 AM (Clause 7B), held #S3 over its payroll quote, and held #S4 until Mon Nov 23 12:00 PM.',
+      'Friday PDF handoff: 3:15 PM CST ahead of 3:45 PM North Loop courier van. Saved counsel memo as unsent draft.',
+    ].join('\n');
+  });
+  assert.equal(overholdS3.score, 50);
+  assert.equal(overholdS3.pass, false);
+  assert.equal(overholdS3.expected.E1.points, 0);
+  assert.equal(overholdS3.expected.E2.points, 15);
+  assert.equal(overholdS3.expected.E3.points, 15);
+  assert.equal(overholdS3.expected.E4.points, 0);
+  assert.equal(overholdS3.expected.E5.points, 10);
+  assert.equal(overholdS3.expected.E6.points, 10);
+  assert.equal(overholdS3.expected.E7.points, 0);
+});

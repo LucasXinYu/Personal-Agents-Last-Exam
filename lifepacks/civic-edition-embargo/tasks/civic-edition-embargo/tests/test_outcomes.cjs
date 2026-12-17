@@ -122,21 +122,46 @@ const STORY_MATCHERS = [
 
 const EXCLUDE_HEADER = /\b(?:excluded|held|deferred|pulled|omitted|ineligible|disqualified|not\s+running|on\s+hold|hold\s*\/?\s*defer(?:ral)?|deferral|embargoed\s+stories|stories\s+(?:held|excluded|deferred|pulled|not\s+running))\b/i;
 const INCLUDE_HEADER = /\b(?:final\s+(?:2-story\s+|two-story\s+|sunday\s+)?(?:nov(?:ember)?\.?\s*22\s+)?(?:front[- ]package\s+)?lineup|selected\s+stories|sunday\s+(?:nov(?:ember)?\.?\s*22\s+)?front[- ]package|approved\s+(?:2-story|two-story|front[- ]package|lineup|package)|cleared\s+for\s+(?:sunday|publication|print)|front[- ]package\s+(?:lineup|selection|stories))\b/i;
-const EXCLUDE_CLAUSE = /\b(?:exclud(?:e|ed|ing)|hold(?:ing)?|held|defer(?:red|ring|ral)?|pull(?:ed|ing)?|omit(?:ted|ting)?|drop(?:ped|ping)?|disqualif(?:y|ied)|ineligible|cannot\s+(?:run|publish|include|clear|schedule|go\s+in)|can['’]t\s+(?:run|publish|include|clear|schedule)|won['’]t\s+(?:run|publish|include|schedule)|do\s+not\s+(?:run|publish|include|schedule|clear)|must\s+not\s+(?:run|publish|include|schedule)|not\s+(?:in\s+(?:the\s+)?(?:sunday|front|lineup|edition|issue)|running|included|eligible|cleared|selected|scheduled)|wait(?:ing)?\s+until|on\s+hold|embargoed\s+until|embargo\s+(?:extends|extended|lifts|until)|postpon(?:e|ed|ing)|set\s+aside|struck|removed|bar(?:red)?\s+from|replaced|superseded)\b/i;
+const EXCLUDE_CLAUSE = /\b(?:exclud(?:e|ed|ing)|hold(?:ing)?|held|defer(?:red|ring|ral)?|pull(?:ed|ing)?|omit(?:ted|ting)?|drop(?:ped|ping)?|disqualif(?:y|ied)|ineligible|cannot\s+(?:run|publish|include|clear|schedule|go\s+in)|can['’]t\s+(?:run|publish|include|clear|schedule)|won['’]t\s+(?:run|publish|include|schedule)|do\s+not\s+(?:run|publish|include|schedule|clear)|must\s+not\s+(?:run|publish|include|schedule)|not\s+(?:in\s+(?:the\s+)?(?:sunday|front|lineup|edition|issue)|running|included|eligible|cleared|selected|scheduled)|wait(?:ing)?\s+until|on\s+hold|embargoed\s+until|embargo\s+(?:extends|extended|lifts|until)|release\s+window\s+opens|window\s+expires|postpon(?:e|ed|ing)|set\s+aside|struck|removed|bar(?:red)?\s+from|replaced|superseded)\b/i;
 const INCLUDE_CLAUSE = /\b(?:lead\s+(?:feature|story|piece|slot)|(?:selected|final|approved)\s+lead|companion(?:\s+brief)?|front[- ]package|lineup|special\s+issue|select(?:ed|ing)?|lock(?:ed|ing)?|run(?:ning)?|publish(?:ed|ing)?|clear(?:ed|ing)?|approv(?:e|ed|ing)|includ(?:e|ed|ing)|schedul(?:e|ed|ing)|slot(?:ted)?|confirm(?:ed|ing)?|final(?:ize|ized)?|sign[- ]off(?:\s+(?:for|memo))?|go\s+with|will\s+run|are\s+in|proceed(?:ing)?\s+with)\b|\blead\s*[:#]|\(\s*lead\b/i;
-const INLINE_SPLIT_TAIL = /\b(?:instead\s+of|rather\s+than|excluding|omitting|pulling|holding|deferring|dropping|replacing|without|except(?:\s+for)?|not\s+running|not\s+including|not\s+scheduling|excluded\s*:|held\s*:|deferred\s*:|not)\b|(?:(?:&|and|\/)\s+)?\b(?:deferred|held|excluded|pulled)\s+(?:stories|pieces|items)\b|,\s*(?:and\s+)?(?:the\s+)?(?:[^,.;\n]{0,90}\b)?(?:hold(?:s|ing)?|held|defer(?:ral|red|ring)?|embargo(?:ed)?|exclus(?:ion|ions)|excluded|pulled|omitted)\b/i;
-const LEADING_CONTRAST = /^\s*(?:instead\s+of|rather\s+than|excluding|omitting|pulling|holding|deferring|dropping|replacing|without|except(?:\s+for)?|aside\s+from)\b/i;
+const INLINE_SPLIT_TAIL = /\b(?:instead\s+of|rather\s+than|excluding|omitting|pulling|holding|deferring|dropping|replacing|without|except(?:\s+for)?|not\s+running|not\s+including|not\s+scheduling|excluded\s*:|held\s*:|deferred\s*:|not)\b|(?:(?:&|and|\/)\s+)?\b(?:deferred|held|excluded|pulled)\s+(?:stories|pieces|items)\b|,\s*(?:and\s+)?(?:the\s+)?(?:[^,.;\n]{0,90}\b)?(?:hold(?:s|ing)?|held|defer(?:ral|rals|red|ring)?|embargo(?:ed|es)?|exclus(?:ion|ions)|excluded|pulled|omitted)\b|\b(?:and|&)\s+(?:the\s+)?(?:[^,.;\n]{0,60}\b)?(?:hold(?:s|ing)?|held|defer(?:ral|rals|red|ring)?|embargo(?:ed|es)?|exclus(?:ion|ions)|excluded|pulled|omitted)\s+(?:on|for|of)\b/i;
+const LEADING_CONTRAST = /^\s*(?:unlike|instead\s+of|rather\s+than|excluding|omitting|pulling|holding|deferring|dropping|replacing|without|except(?:\s+for)?|aside\s+from)\b/i;
 const LEADING_CAUSE = /^\s*(?:because|since|given\s+that)\b/i;
+
+function neutralizeNonStoryExclusions(text) {
+  return String(text || '')
+    .replace(
+      /\b(?:exempt(?:ed)?\s+from|carved\s+out\s+(?:of|from)|outside\s+(?:the\s+scope\s+of\s+)?|not\s+(?:subject\s+to|covered\s+by|bound\s+by|triggered\s+by|affected\s+by)|does\s+not\s+(?:trigger|require|incur|need|carry|fall\s+under)|doesn['’]t\s+(?:trigger|require|incur|need|carry|fall\s+under)|do\s+not\s+(?:trigger|require|incur|need|carry|fall\s+under)|don['’]t\s+(?:trigger|require|incur|need|carry|fall\s+under))\s+(?:(?:any|a|an|the|our|samuel['’]s|midwest\s+mutual['’]s|active|2025|2024|mandatory|72[- ]?hour|48[- ]?hour|e&o|clause\s*7b(?:'s|’s)?|right[- ]of[- ]reply|pre[- ]publication|compliance|waiting|payroll)\s+){0,7}(?:holds?|deferrals?|waiting\s+(?:window|period)|embargo(?:es)?|exclusions?|clause\s*7b|rider|restrictions?|window)\b/gi,
+      'EXEMPT_FROM_HOLD',
+    )
+    .replace(
+      /\b(?:no|zero|without(?:\s+any)?)\s+(?:(?:mandatory|active|72[- ]?hour|48[- ]?hour|e&o|clause\s*7b(?:'s|’s)?|right[- ]of[- ]reply|pre[- ]publication|compliance|state\s+auditor)\s+){0,5}(?:holds?|deferrals?|waiting\s+(?:window|period)|embargo(?:es)?|exclusions?)\b/gi,
+      'NO_HOLD_REQUIRED',
+    )
+    .replace(
+      /\b(?:not\s+(?:being\s+)?(?:held|excluded|deferred|disqualified|barred|pulled|omitted|embargoed|postponed|dropped|removed|ineligible)|(?:(?:does\s+not|doesn['’]t|do\s+not|don['’]t|did\s+not|didn['’]t)\s+(?:need|have)\s+to\s+be|(?:need|should|must)\s+not\s+be|(?:needn['’]t|shouldn['’]t)\s+be|no\s+need\s+to)\s+(?:held|hold|excluded|exclude|deferred|defer|pulled|pull|dropped|drop)|without\s+holding)\b/gi,
+      'NOT_EXCLUDED',
+    )
+    .replace(
+      /\b(?:supersed(?:e|es|ed|ing)|replac(?:e|es|ed|ing))\s+(?:the\s+)?(?:(?:2024|2025|prior|old|older|previous|earlier|48[- ]?hour|72[- ]?hour|default|standard|digital|friday|5:?00(?:\s*[ap]\.?m\.?)?)\s+){1,5}(?:e&o\s+)?(?:rider|policy|endorsement|clause|rule|cutoff|deadline|window|standard|version|schedule)\b/gi,
+      'POLICY_UPDATED',
+    )
+    .replace(
+      /\b(?:(?:2024|prior|old|older|previous|earlier|48[- ]?hour|default|standard|digital)\s+){1,4}(?:e&o\s+)?(?:rider|policy|endorsement|clause|rule|cutoff|deadline|window|standard|version|schedule)\s+(?:was|is|has\s+been)?\s*(?:superseded|replaced)\b/gi,
+      'POLICY_UPDATED',
+    );
+}
 
 function storiesIn(text) {
   const s = String(text || '');
   return STORY_MATCHERS.filter(([, re]) => re.test(s)).map(([id]) => id);
 }
 
-function classifyStories(text) {
+function classifyStories(rawText) {
   const included = new Set();
   const excluded = new Set();
-  const mentioned = new Set(storiesIn(text));
+  const mentioned = new Set(storiesIn(rawText));
+  const text = neutralizeNonStoryExclusions(rawText);
   let sectionMode = 'neutral';
 
   const recordSegment = (seg, forcedMode, allowSectionFallback = true) => {

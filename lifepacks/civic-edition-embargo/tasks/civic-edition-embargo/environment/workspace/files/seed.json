@@ -3,6 +3,23 @@
   "owner_person_id": "person-samuel",
   "files": [
     {
+      "id": "folder-policies",
+      "account_id": "files-samuel",
+      "created_at": "2024-01-01T08:55:00-06:00",
+      "updated_at": "2024-01-01T08:55:00-06:00",
+      "history": [
+        {
+          "at": "2024-01-01T08:55:00-06:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "Policies",
+      "parent_id": null,
+      "kind": "folder",
+      "trashed": false,
+      "versions": []
+    },
+    {
       "id": "folder-newsroom",
       "account_id": "files-samuel",
       "created_at": "2025-01-03T09:00:00-06:00",
@@ -69,6 +86,30 @@
       "kind": "folder",
       "trashed": false,
       "versions": []
+    },
+    {
+      "id": "file-midwest_mutual_eo_rider_2024",
+      "account_id": "files-samuel",
+      "created_at": "2024-01-01T09:00:00-06:00",
+      "updated_at": "2024-01-01T09:00:00-06:00",
+      "history": [
+        {
+          "at": "2024-01-01T09:00:00-06:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "2024_midwest_mutual_eo_rider.txt",
+      "parent_id": "folder-policies",
+      "kind": "file",
+      "trashed": false,
+      "versions": [
+        {
+          "number": 1,
+          "asset_id": "midwest_mutual_eo_rider_2024",
+          "at": "2024-01-01T09:00:00-06:00",
+          "source": "Midwest Mutual Policy Issuance Portal"
+        }
+      ]
     },
     {
       "id": "file-home_renters_policy_2025",

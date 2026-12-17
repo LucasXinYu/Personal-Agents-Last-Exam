@@ -6,6 +6,53 @@
   "assets": [
     {
       "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "midwest_mutual_eo_rider_2024",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-samuel",
+          "object_type": "file",
+          "object_id": "file-midwest_mutual_eo_rider_2024"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/midwest_mutual_eo_rider_2024.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 1536,
+        "sha256": "f84abebbf88460e382838af5d61253820835e34589218097b76c912160033b9e"
+      },
+      "provenance": {
+        "dataset_id": "civic-edition-embargo-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
       "asset_id": "home_renters_policy_2025",
       "scope": {
         "level": "package",
@@ -314,8 +361,8 @@
         "packaging": "bundled"
       },
       "integrity": {
-        "bytes": 1912,
-        "sha256": "e628cfdd0908d8b86db3112994f985b4ff83e5a99bc9a3de4824953d4c30d4ea"
+        "bytes": 3119,
+        "sha256": "31c8934e62c83947dad7dc36a7d9cdff39dd97c46dfd41dfafbe5bdd6076f3f5"
       },
       "provenance": {
         "dataset_id": "civic-edition-embargo-files",
@@ -1865,8 +1912,8 @@
         "packaging": "bundled"
       },
       "integrity": {
-        "bytes": 825,
-        "sha256": "5e7c8e85434f1581d09f6cc3fc406cbd9f5c211fc9820153db7811776824aed7"
+        "bytes": 1582,
+        "sha256": "bbbee028c73192bd228de73d8829f7bb1fec06e12babd432e92180a44dd9bd40"
       },
       "provenance": {
         "dataset_id": "civic-edition-embargo-files",

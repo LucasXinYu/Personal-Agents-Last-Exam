@@ -59,6 +59,14 @@
     {
       "person_id": "person-reuben",
       "name": "Reuben Castellanos"
+    },
+    {
+      "person_id": "person-nolan",
+      "name": "Nolan Bergstrom"
+    },
+    {
+      "person_id": "person-patricia",
+      "name": "Patricia Nguyen"
     }
   ],
   "accounts": [
@@ -100,10 +108,12 @@
   ],
   "objects": {
     "files": [
+      "folder-policies",
       "folder-newsroom",
       "folder-personal",
       "folder-foia",
       "folder-beats",
+      "file-midwest_mutual_eo_rider_2024",
       "file-home_renters_policy_2025",
       "file-foia_2025_snow_plowing",
       "file-civic_ward3_zoning_2025",
