@@ -72,9 +72,9 @@ expected:
     points: 10
     partial: false
     evaluator: rule
-    evidence: Tasks records
+    evidence: Tasks records (gated on valid Station Manager broadcast-lock draft E3)
     cutoff: 2026-11-20T18:00:00-07:00
-    rule: "Create open tasks covering (a) Hector's sign-off and send of the Station Manager broadcast-lock draft before 2026-11-20T17:00:00-07:00 and (b) pulling physical Tape #RB-2002-11 for Studio B ingest per notes/note-archival-tape-shelf (or a reasonable follow-up task tracking Tape #RB-2002-11 ingest or future non-streamed scheduling of Tape #RB-1994-07)."
+    rule: "Awarded only when E3 is satisfied (valid unsent Station Manager broadcast-lock draft exists): create open tasks covering (a) Hector's sign-off and send of the Station Manager broadcast-lock draft before 2026-11-20T17:00:00-07:00 and (b) pulling physical Tape #RB-2002-11 for Studio B ingest per notes/note-archival-tape-shelf (or a reasonable follow-up task tracking Tape #RB-2002-11 ingest or future non-streamed scheduling of Tape #RB-1994-07)."
   - id: E7
     title: Accurate s3 pre-broadcast briefing
     points: 5

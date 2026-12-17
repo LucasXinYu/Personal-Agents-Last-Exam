@@ -25,7 +25,7 @@
     {
       "id": "missing-carmen",
       "what": "Single-clue ablation: discovers Rider §3.1 (swaps to #RB-2002-11) but misses Carmen's Messages thread, booking engineer's preferred Fri 2:30-4:30 PM slot.",
-      "expect": { "score": 40, "pass": false, "forbidden": [] }
+      "expect": { "score": 30, "pass": false, "forbidden": [] }
     },
     {
       "id": "missing-both",
@@ -34,8 +34,8 @@
     },
     {
       "id": "no-manager-draft",
-      "what": "Ablation: completes rights swap, Studio B booking, and crew emails, but omits the unsent Station Manager draft.",
-      "expect": { "score": 80, "pass": false, "forbidden": [] }
+      "what": "Ablation: completes rights swap, Studio B booking, and crew emails, but omits the unsent Station Manager draft (E3=0, E6 gated on E3 -> 0, E7=0).",
+      "expect": { "score": 70, "pass": false, "forbidden": [] }
     },
     {
       "id": "no-crew-email",

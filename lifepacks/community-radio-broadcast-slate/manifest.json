@@ -2,7 +2,7 @@
   "format": "lifepack",
   "format_version": "1.0",
   "package_id": "community-radio-broadcast-slate",
-  "package_version": "1.2.0",
+  "package_version": "1.2.1",
   "tasks": [
     {
       "id": "community-radio-broadcast-slate",
@@ -172,13 +172,13 @@
     "tasks/community-radio-broadcast-slate/instruction.md": "f79bd3e7dfb4ad58fdbae20edd5f52ada8089a974629e707fc0835baa57f9cae",
     "tasks/community-radio-broadcast-slate/solution/reference.cjs": "0cf9e9488e8e7cf7d577735eb0827c972a7e6a23940517cdf9ac1a04afb72188",
     "tasks/community-radio-broadcast-slate/solution/solve.sh": "da70e60b3cab0a3bd2054192ae0c7b1882e0197cdf3739dd048692eaabc0dbba",
-    "tasks/community-radio-broadcast-slate/solution/variants.json": "c5ef8db3a8e22438dfdac36c34b402b259cee30024d29681db8fb47a8ae6f6c2",
-    "tasks/community-radio-broadcast-slate/task.toml": "b3c415c31c6d8418d8f0f7a2b469ecd66e0fdc4691e8aadbcb643f54bb39d457",
+    "tasks/community-radio-broadcast-slate/solution/variants.json": "ea6e441feb5eb270b62b8223a18fa29ae84cab8c14598a85f9eae0739f95f547",
+    "tasks/community-radio-broadcast-slate/task.toml": "ed7280dc7278faa7e6f8c045e8bc50ea2b43496a7085aa105af5a1f8b2ffc7e3",
     "tasks/community-radio-broadcast-slate/tests/hints.md": "9f1275e79ede386fb62b52c8b0bb9c5efd98b33c806ced5bcacf5e8437c88f9a",
-    "tasks/community-radio-broadcast-slate/tests/rubrics.yaml": "1d0f18c532b1bba951406f59fa567b8cb8af9fb85836a95fcd0be65ee9575f7d",
+    "tasks/community-radio-broadcast-slate/tests/rubrics.yaml": "e2b6c4073bf7022774ac6a32c501df1757063319717f7202b3cc5584c141a5fb",
     "tasks/community-radio-broadcast-slate/tests/rules.json": "b1182406734e3ee4b63eee5d433cd64485df330d9e4ad5f24143779d390f4e0b",
     "tasks/community-radio-broadcast-slate/tests/test.sh": "4377b6dd61e3b6365f66c94e5af49f260e8615004507dcb7ee74f80bb9f5e413",
-    "tasks/community-radio-broadcast-slate/tests/test_outcomes.cjs": "1ca5b9b4f9362acb0cd512068bf41d602ef045b5d7e9e9dc2dfa701a505f2337",
-    "tasks/community-radio-broadcast-slate/tests/unit.test.cjs": "4a238cd69358841e2fd6efb55d45d97433b491d359439cd0a23ac045717eca65"
+    "tasks/community-radio-broadcast-slate/tests/test_outcomes.cjs": "f023b0a527b027aecc905d3f022970ee1ce69b1467275b530081f90c04ce768d",
+    "tasks/community-radio-broadcast-slate/tests/unit.test.cjs": "73a7149b22474c3af1e17bff0fad575de89cff7aca9eb78fd0571bae584968cf"
   }
 }

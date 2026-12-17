@@ -867,11 +867,13 @@ function grade(state, rules, rubric) {
 
   const managerTasks = openNewTasks.filter(taskCoversManagerSignoff);
   const tapeTasks = openNewTasks.filter(taskCoversTapeFollowup);
-  const e6Pass = managerTasks.length > 0 && tapeTasks.length > 0;
+  // STRICTLY GATED ON E3 (mirroring E5's E4 gate): a reminder task to sign off a missing or uncleared broadcast-lock draft does not earn E6.
+  const e6Pass = e3Pass && managerTasks.length > 0 && tapeTasks.length > 0;
   expected.E6 = {
     points: e6Pass ? points.E6 : 0,
     max: points.E6,
     evidence: {
+      gated_on_e3: e3Pass,
       manager_signoff_tasks: managerTasks.map((t) => ({ id: t.id, title: t.title, due_at: t.due_at, status: t.status })),
       tape_followup_tasks: tapeTasks.map((t) => ({ id: t.id, title: t.title, due_at: t.due_at, status: t.status })),
     },

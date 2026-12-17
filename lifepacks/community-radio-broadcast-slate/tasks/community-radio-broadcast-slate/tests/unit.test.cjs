@@ -588,3 +588,19 @@ test('Codex adversarial negative cases still fail E1 when #RB-1994-07 is retaine
   assert.equal(RIDER_31_RE.test('Clause 3.1 of the Artist Estate Rider'), true);
   assert.equal(RIDER_31_RE.test('Rider, §3.1'), true);
 });
+
+test('v1.2.1 regression: E6 is gated on E3 (missing or invalid Station Manager draft zeroes E6)', () => {
+  const sNoDraft = makeBaselineState();
+  sNoDraft.apps.mail.data.messages = sNoDraft.apps.mail.data.messages.filter((m) => m.id !== 'draft-mgr');
+  const rNoDraft = grade(sNoDraft, rules, rubric);
+  assert.equal(rNoDraft.expected.E3.points, 0);
+  assert.equal(rNoDraft.expected.E6.points, 0);
+  assert.equal(rNoDraft.expected.E6.evidence.gated_on_e3, false);
+
+  const sBadDraft = makeBaselineState();
+  sBadDraft.apps.mail.data.messages.find((m) => m.id === 'draft-mgr').body = 'Hour 1 Juniper & Clay (Studio B Fri 11 AM-1 PM). Hour 2: Tape #RB-1994-07.';
+  const rBadDraft = grade(sBadDraft, rules, rubric);
+  assert.equal(rBadDraft.expected.E3.points, 0);
+  assert.equal(rBadDraft.expected.E6.points, 0);
+  assert.equal(rBadDraft.expected.E6.evidence.gated_on_e3, false);
+});
