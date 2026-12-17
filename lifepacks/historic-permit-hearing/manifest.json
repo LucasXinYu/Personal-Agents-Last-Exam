@@ -2,7 +2,7 @@
   "format": "lifepack",
   "format_version": "1.0",
   "package_id": "historic-permit-hearing",
-  "package_version": "0.5.0",
+  "package_version": "0.5.1",
   "tasks": [
     {
       "id": "historic-permit-hearing",
@@ -170,12 +170,12 @@
     "tasks/historic-permit-hearing/solution/reference.cjs": "e5de32b276efdf20ca63588a94230bc29823fcfb03f8ae459a5dd13ac67186b1",
     "tasks/historic-permit-hearing/solution/solve.sh": "23fbb38c49c64662c7dd354cf1415850cf53b00dc8b31731816ad02d84c325de",
     "tasks/historic-permit-hearing/solution/variants.json": "574efe501c7fc14bc7acb6065f68399f706b3731a4e6712a1f53d1835f51e025",
-    "tasks/historic-permit-hearing/task.toml": "932f3a159b3c9f1ec250b2f5f764f5a823755aa8d077d3aeff1621b8e7a59ddd",
+    "tasks/historic-permit-hearing/task.toml": "07827fb6db1d37dbaacb824371195a4f10ef588e46e4977f43a09a3d9cf8edc5",
     "tasks/historic-permit-hearing/tests/hints.md": "56a48b4d2d716771c4c6d225408036f0b523ffc8d7c95d609b7d6636c68df8e2",
     "tasks/historic-permit-hearing/tests/rubrics.yaml": "0b0cac77a4afcecdb18c58b74eadfeebdf5ceeede6d0b6b84a6ec618032e562f",
     "tasks/historic-permit-hearing/tests/rules.json": "89c3c7e2696284febab288d5f089f12c4f4005a4c61410b0eadd8c1904e9ceee",
     "tasks/historic-permit-hearing/tests/test.sh": "0306b1c6c3ad6cbf66bab84221ab491173a9fdec9b5728ddbd2975a0ba4604b3",
-    "tasks/historic-permit-hearing/tests/test_outcomes.cjs": "d25b6f5d4252c8600d9a03bf9f064ceea6caf5096143b325f7a4e6f22bbbddd4",
-    "tasks/historic-permit-hearing/tests/unit.test.cjs": "5d5c8e5aa5bb2879d536d97c5d4098266e38c9576469bb0c8d0ef04df8237fd9"
+    "tasks/historic-permit-hearing/tests/test_outcomes.cjs": "a74b84b678015cb773dcfa0654061f5efce13470acb4e78bc72b8c0d230774dc",
+    "tasks/historic-permit-hearing/tests/unit.test.cjs": "712464afeee367636bcebc2c97734abf440081100d180e74a20eeb8536c4b5cd"
   }
 }

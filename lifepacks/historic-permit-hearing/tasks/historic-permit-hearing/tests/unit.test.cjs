@@ -811,6 +811,19 @@ test('v0.5.0 Option A & Option B ablations: missing 2019 sunset or 16.5-ft surve
   }
 });
 
+test('v0.5.1 regression: HAS_14_FT matches decimal 14.0 linear feet and 14.0 lf', () => {
+  for (const phrase of ['replacement of 14.0 linear feet of street-facing porch fascia', 'replacement of 14.0 lf of porch fascia', '14 lf fascia repair']) {
+    const st = passingState();
+    const clerk = st.apps.mail.data.messages.find((m) => m.id === 'draft-1');
+    clerk.body = clerk.body.replace(/14 linear feet/gi, phrase);
+    const res = grade(st, rules, rubric);
+    assert.equal(res.expected.E1.evidence.rationale.has_14_ft, true, `Expected has_14_ft=true for: ${phrase}`);
+    assert.equal(res.expected.E1.points, 25);
+    assert.equal(res.score, 100);
+    assert.equal(res.pass, true);
+  }
+});
+
 let failed = 0;
 for (const { name, fn } of tests) {
   try {
