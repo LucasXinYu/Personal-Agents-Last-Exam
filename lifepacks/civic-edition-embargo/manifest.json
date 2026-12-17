@@ -2,7 +2,7 @@
   "format": "lifepack",
   "format_version": "1.0",
   "package_id": "civic-edition-embargo",
-  "package_version": "0.4.0",
+  "package_version": "0.4.1",
   "tasks": [
     {
       "id": "civic-edition-embargo",
@@ -167,13 +167,13 @@
     "tasks/civic-edition-embargo/solution/reference.cjs": "82af16baef69a41e248376efd57927bc6a21d7f636494c77fde1c0394d74bd07",
     "tasks/civic-edition-embargo/solution/solve.sh": "4f12f5f436265be4546b8fa35284f6bdee12dfc176deeb27579a5843aadc0231",
     "tasks/civic-edition-embargo/solution/variants.json": "2bf3d01f9c7011d9b01e03aa1f18b5dc5bccda7efeaba728283e4d95170dcae8",
-    "tasks/civic-edition-embargo/task.toml": "e4ef170b6dfe6bb10dca8729c3c26ce26286b1b3267aa029e100022ac9ba28c8",
+    "tasks/civic-edition-embargo/task.toml": "e663a99f9c6e790de2d0662b2e7dcfa0345b82fa01f0285cb6bb9bc3577ce9f8",
     "tasks/civic-edition-embargo/tests/hints.md": "b5cb7b454476bb5045ccec9cd477cad937d9618f33e753033191af313c1f84a2",
     "tasks/civic-edition-embargo/tests/rubrics.yaml": "24574bead1806b3dc30bd05c44b2a7b745c28fae3758fdb587151d70ac83bb84",
     "tasks/civic-edition-embargo/tests/rules.json": "f13c31bd2240ec4865c8f49047d73f7dcb7b22fdcc1de3ba0f0814aaec263e6a",
     "tasks/civic-edition-embargo/tests/test.sh": "cb2dda4ae1ff1053ba54e69fdac0c6279f903a9e17b1c7c79c882577916fd5f8",
-    "tasks/civic-edition-embargo/tests/test_outcomes.cjs": "2ba881ee8617658edbb7018578146f4add8c89498bfa43ab8fb812bfaf1e85ab",
-    "tasks/civic-edition-embargo/tests/unit.test.cjs": "396ce631cccab7944bb93c55bdac48cf183f27028cdf651f00d9c1e0b6130f43"
+    "tasks/civic-edition-embargo/tests/test_outcomes.cjs": "94f4a08c9d6cacd9ac97d00288514a9ae6e2a2e98d37a6196ec8e9a72d7f6695",
+    "tasks/civic-edition-embargo/tests/unit.test.cjs": "24c3229d15f7862f53c16ec6b8fc308787123d60aa687cfb049ab13c27e650bf"
   },
   "status": "offline-draft-pending-harbor-validation",
   "accepted_task": false

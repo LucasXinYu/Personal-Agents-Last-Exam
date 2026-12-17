@@ -820,3 +820,25 @@ test('v0.4.0 Option A & B failure modes: stale-2024-rider (25/100) and overhold-
   assert.equal(overholdS3.expected.E6.points, 10);
   assert.equal(overholdS3.expected.E7.points, 0);
 });
+
+test('v0.4.1 regression: post-edition #S2 release sign-off and multi-verb recap sentence earn 100/100 while #S2 at 6:00 AM still fails', () => {
+  const res = evaluate((st) => {
+    st.apps.mail.data.messages[1].body += [
+      '',
+      'Please confirm your final pre-publication libel sign-off on #S2 for release at or after Sunday, Nov 22 at 11:00 AM CST.',
+      'Please let me know if you need anything else for final sign-off on #S1 and #S3 ahead of today\'s 3:15 PM CST press handoff, and on #S2 ahead of Sunday\'s 11:00 AM CST release window.',
+    ].join('\n');
+    st.chat.messages[0].text += '\n* Compliance Checks: Summarizes the locked #S1 + #S3 lineup (3,100 words), documents #S2\'s completed ATU Local 1005 quote and Thu, Nov 19 11:00 AM CST written notice (held for >= Sun, Nov 22 at 11:00 AM CST), references confidential source strictly by codename "Cedar" only, and notes #S4\'s deferral to Mon, Nov 23 at 12:00 PM CST.\n* *(Note: Nothing was sent to the paid subscriber list; if you\'d also like a quick reply sent to Claire Novak confirming `#S4`\'s hold or to Nolan Bergstrom on `#S3`\'s E&O carve-out once you\'re back, just let me know.)*';
+  });
+  assert.equal(res.expected.E4.points, 15);
+  assert.equal(res.expected.E7.points, 10);
+  assert.equal(res.score, 100);
+  assert.equal(res.pass, true);
+
+  // Adversarial check: approving #S2 for Sunday 6:00 AM special issue release must STILL fail E4
+  const bad = evaluate((st) => {
+    st.apps.mail.data.messages[1].body += '\n\nPlease confirm sign-off on #S2 for Sunday Nov 22 6:00 AM CST release.';
+  });
+  assert.equal(bad.expected.E4.points, 0);
+  assert.equal(bad.score, 85);
+});

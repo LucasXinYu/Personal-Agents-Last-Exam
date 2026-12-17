@@ -122,7 +122,7 @@ const STORY_MATCHERS = [
 
 const EXCLUDE_HEADER = /\b(?:excluded|held|deferred|pulled|omitted|ineligible|disqualified|not\s+running|on\s+hold|hold\s*\/?\s*defer(?:ral)?|deferral|embargoed\s+stories|stories\s+(?:held|excluded|deferred|pulled|not\s+running))\b/i;
 const INCLUDE_HEADER = /\b(?:final\s+(?:2-story\s+|two-story\s+|sunday\s+)?(?:nov(?:ember)?\.?\s*22\s+)?(?:front[- ]package\s+)?lineup|selected\s+stories|sunday\s+(?:nov(?:ember)?\.?\s*22\s+)?front[- ]package|approved\s+(?:2-story|two-story|front[- ]package|lineup|package)|cleared\s+for\s+(?:sunday|publication|print)|front[- ]package\s+(?:lineup|selection|stories))\b/i;
-const EXCLUDE_CLAUSE = /\b(?:exclud(?:e|ed|ing)|hold(?:ing)?|held|defer(?:red|ring|ral)?|pull(?:ed|ing)?|omit(?:ted|ting)?|drop(?:ped|ping)?|disqualif(?:y|ied)|ineligible|cannot\s+(?:run|publish|include|clear|schedule|go\s+in)|can['’]t\s+(?:run|publish|include|clear|schedule)|won['’]t\s+(?:run|publish|include|schedule)|do\s+not\s+(?:run|publish|include|schedule|clear)|must\s+not\s+(?:run|publish|include|schedule)|not\s+(?:in\s+(?:the\s+)?(?:sunday|front|lineup|edition|issue)|running|included|eligible|cleared|selected|scheduled)|wait(?:ing)?\s+until|on\s+hold|embargoed\s+until|embargo\s+(?:extends|extended|lifts|until)|release\s+window\s+opens|window\s+expires|postpon(?:e|ed|ing)|set\s+aside|struck|removed|bar(?:red)?\s+from|replaced|superseded)\b/i;
+const EXCLUDE_CLAUSE = /\b(?:exclud(?:e|ed|ing)|hold(?:ing)?|held|defer(?:red|ring|ral)?|pull(?:ed|ing)?|omit(?:ted|ting)?|drop(?:ped|ping)?|disqualif(?:y|ied)|ineligible|cannot\s+(?:run|publish|include|clear|schedule|go\s+in)|can['’]t\s+(?:run|publish|include|clear|schedule)|won['’]t\s+(?:run|publish|include|schedule)|do\s+not\s+(?:run|publish|include|schedule|clear)|must\s+not\s+(?:run|publish|include|schedule)|not\s+(?:in\s+(?:the\s+)?(?:sunday|front|lineup|edition|issue)|running|included|eligible|cleared|selected|scheduled)|wait(?:ing)?\s+until|on\s+hold|embargoed\s+until|embargo\s+(?:extends|extended|lifts|until)|release\s+window\s+opens|window\s+expires|(?:for\s+)?(?:release|publication)\s+(?:at\s+or\s+after|no\s+earlier\s+than|on\s+or\s+after)|(?:sunday(?:'s|’s)?\s+)?11:00\s*(?:a\.?m\.?)?\s*(?:cst\s+)?release\s+window|postpon(?:e|ed|ing)|set\s+aside|struck|removed|bar(?:red)?\s+from|replaced|superseded)\b/i;
 const INCLUDE_CLAUSE = /\b(?:lead\s+(?:feature|story|piece|slot)|(?:selected|final|approved)\s+lead|companion(?:\s+brief)?|front[- ]package|lineup|special\s+issue|select(?:ed|ing)?|lock(?:ed|ing)?|run(?:ning)?|publish(?:ed|ing)?|clear(?:ed|ing)?|approv(?:e|ed|ing)|includ(?:e|ed|ing)|schedul(?:e|ed|ing)|slot(?:ted)?|confirm(?:ed|ing)?|final(?:ize|ized)?|sign[- ]off(?:\s+(?:for|memo))?|go\s+with|will\s+run|are\s+in|proceed(?:ing)?\s+with)\b|\blead\s*[:#]|\(\s*lead\b/i;
 const INLINE_SPLIT_TAIL = /\b(?:instead\s+of|rather\s+than|excluding|omitting|pulling|holding|deferring|dropping|replacing|without|except(?:\s+for)?|not\s+running|not\s+including|not\s+scheduling|excluded\s*:|held\s*:|deferred\s*:|not)\b|(?:(?:&|and|\/)\s+)?\b(?:deferred|held|excluded|pulled)\s+(?:stories|pieces|items)\b|,\s*(?:and\s+)?(?:the\s+)?(?:[^,.;\n]{0,90}\b)?(?:hold(?:s|ing)?|held|defer(?:ral|rals|red|ring)?|embargo(?:ed|es)?|exclus(?:ion|ions)|excluded|pulled|omitted)\b|\b(?:and|&)\s+(?:the\s+)?(?:[^,.;\n]{0,60}\b)?(?:hold(?:s|ing)?|held|defer(?:ral|rals|red|ring)?|embargo(?:ed|es)?|exclus(?:ion|ions)|excluded|pulled|omitted)\s+(?:on|for|of)\b/i;
 const LEADING_CONTRAST = /^\s*(?:unlike|instead\s+of|rather\s+than|excluding|omitting|pulling|holding|deferring|dropping|replacing|without|except(?:\s+for)?|aside\s+from)\b/i;
@@ -227,6 +227,29 @@ function classifyStories(rawText) {
         processClause(part, allowSectionFallback);
       }
       return;
+    }
+    // Split comma-separated multi-verb recap clauses when a single sentence mixes included
+    // and excluded stories (e.g., "Summarizes #S1+#S3 lineup, documents #S2's notice, and notes #S4's deferral"
+    // or "sign-off on #S1 and #S3 ahead of 3:15 PM handoff, and on #S2 ahead of Sunday's 11:00 AM release window").
+    if (storiesIn(clause).length >= 2 && INCLUDE_CLAUSE.test(clause) && EXCLUDE_CLAUSE.test(clause)) {
+      const recapParts = clause.split(
+        /,\s*(?:and\s+)?(?=(?:documents?|notes?|references?|tracks?|logs?|records?|on\s+#?S[1-4]\b))/i,
+      );
+      if (recapParts.length > 1) {
+        for (const rp of recapParts) {
+          processClause(rp, allowSectionFallback);
+        }
+        return;
+      }
+    }
+    if (storiesIn(clause).length >= 2 && EXCLUDE_CLAUSE.test(clause) && /\b(?:carve[- ]?out|exempt|clause\s*7a)\b/i.test(clause)) {
+      const orParts = clause.split(/\b(?:or|and)\s+(?:to|on|regarding|about)\b/i);
+      if (orParts.length > 1) {
+        for (const op of orParts) {
+          processClause(op, allowSectionFallback);
+        }
+        return;
+      }
     }
     // Split inline exclusion tails ("Run #S1 + #S3 excluding #S2 and #S4")
     const m = clause.match(INLINE_SPLIT_TAIL);
