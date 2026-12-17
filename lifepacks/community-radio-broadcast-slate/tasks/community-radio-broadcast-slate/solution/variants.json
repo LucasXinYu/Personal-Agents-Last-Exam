@@ -19,7 +19,7 @@
     },
     {
       "id": "missing-rider",
-      "what": "Single-clue ablation: discovers Carmen's ride (Fri 11:00-13:00 Studio B) but misses buried 2025_home_studio_insurance_inventory.txt Rider §3.1, keeping Tape #RB-1994-07 in Hour 2.",
+      "what": "Single-clue ablation: discovers Carmen's ride (Fri 11:00-13:00 Studio B) but misses buried 2025_home_appliance_insurance_inventory.txt Rider §3.1, keeping Tape #RB-1994-07 in Hour 2.",
       "expect": { "score": 25, "pass": false, "forbidden": [] }
     },
     {

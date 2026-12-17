@@ -71,7 +71,7 @@
       "versions": []
     },
     {
-      "id": "file-2025_home_studio_insurance_inventory",
+      "id": "file-2025_home_appliance_insurance_inventory",
       "account_id": "files-hector",
       "created_at": "2025-11-04T15:20:00-07:00",
       "updated_at": "2025-11-04T15:20:00-07:00",
@@ -81,15 +81,159 @@
           "action": "seeded"
         }
       ],
-      "name": "2025_home_studio_insurance_inventory.txt",
+      "name": "2025_home_appliance_insurance_inventory.txt",
       "parent_id": "folder-personal",
       "kind": "file",
       "trashed": false,
       "versions": [
         {
           "number": 1,
-          "asset_id": "2025_home_studio_insurance_inventory",
+          "asset_id": "2025_home_appliance_insurance_inventory",
           "at": "2025-11-04T15:20:00-07:00",
+          "source": "homeowners-property-schedule"
+        }
+      ]
+    },
+    {
+      "id": "file-2025_garage_tool_insurance_inventory",
+      "account_id": "files-hector",
+      "created_at": "2025-09-14T14:10:00-06:00",
+      "updated_at": "2025-09-14T14:10:00-06:00",
+      "history": [
+        {
+          "at": "2025-09-14T14:10:00-06:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "2025_garage_tool_insurance_inventory.txt",
+      "parent_id": "folder-personal",
+      "kind": "file",
+      "trashed": false,
+      "versions": [
+        {
+          "number": 1,
+          "asset_id": "2025_garage_tool_insurance_inventory",
+          "at": "2025-09-14T14:10:00-06:00",
+          "source": "homeowners-property-schedule"
+        }
+      ]
+    },
+    {
+      "id": "file-2025_home_umbrella_insurance_schedule",
+      "account_id": "files-hector",
+      "created_at": "2025-10-08T11:35:00-06:00",
+      "updated_at": "2025-10-08T11:35:00-06:00",
+      "history": [
+        {
+          "at": "2025-10-08T11:35:00-06:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "2025_home_umbrella_insurance_schedule.txt",
+      "parent_id": "folder-personal",
+      "kind": "file",
+      "trashed": false,
+      "versions": [
+        {
+          "number": 1,
+          "asset_id": "2025_home_umbrella_insurance_schedule",
+          "at": "2025-10-08T11:35:00-06:00",
+          "source": "homeowners-property-schedule"
+        }
+      ]
+    },
+    {
+      "id": "file-2025_kitchen_appliance_warranty_ledger",
+      "account_id": "files-hector",
+      "created_at": "2025-07-22T16:20:00-06:00",
+      "updated_at": "2025-07-22T16:20:00-06:00",
+      "history": [
+        {
+          "at": "2025-07-22T16:20:00-06:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "2025_kitchen_appliance_warranty_ledger.txt",
+      "parent_id": "folder-personal",
+      "kind": "file",
+      "trashed": false,
+      "versions": [
+        {
+          "number": 1,
+          "asset_id": "2025_kitchen_appliance_warranty_ledger",
+          "at": "2025-07-22T16:20:00-06:00",
+          "source": "appliance-warranty"
+        }
+      ]
+    },
+    {
+      "id": "file-2026_home_contents_insurance_inventory",
+      "account_id": "files-hector",
+      "created_at": "2026-02-17T13:15:00-07:00",
+      "updated_at": "2026-02-17T13:15:00-07:00",
+      "history": [
+        {
+          "at": "2026-02-17T13:15:00-07:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "2026_home_contents_insurance_inventory.txt",
+      "parent_id": "folder-personal",
+      "kind": "file",
+      "trashed": false,
+      "versions": [
+        {
+          "number": 1,
+          "asset_id": "2026_home_contents_insurance_inventory",
+          "at": "2026-02-17T13:15:00-07:00",
+          "source": "homeowners-property-schedule"
+        }
+      ]
+    },
+    {
+      "id": "file-2026_personal_property_deductible_summary",
+      "account_id": "files-hector",
+      "created_at": "2026-06-11T10:50:00-06:00",
+      "updated_at": "2026-06-11T10:50:00-06:00",
+      "history": [
+        {
+          "at": "2026-06-11T10:50:00-06:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "2026_personal_property_deductible_summary.txt",
+      "parent_id": "folder-personal",
+      "kind": "file",
+      "trashed": false,
+      "versions": [
+        {
+          "number": 1,
+          "asset_id": "2026_personal_property_deductible_summary",
+          "at": "2026-06-11T10:50:00-06:00",
+          "source": "homeowners-declarations"
+        }
+      ]
+    },
+    {
+      "id": "file-2026_patio_shed_insurance_inventory",
+      "account_id": "files-hector",
+      "created_at": "2026-08-29T15:05:00-06:00",
+      "updated_at": "2026-08-29T15:05:00-06:00",
+      "history": [
+        {
+          "at": "2026-08-29T15:05:00-06:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "2026_patio_shed_insurance_inventory.txt",
+      "parent_id": "folder-personal",
+      "kind": "file",
+      "trashed": false,
+      "versions": [
+        {
+          "number": 1,
+          "asset_id": "2026_patio_shed_insurance_inventory",
+          "at": "2026-08-29T15:05:00-06:00",
           "source": "homeowners-property-schedule"
         }
       ]
@@ -138,54 +282,6 @@
           "number": 1,
           "asset_id": "2025_adobe_roof_inspection",
           "at": "2025-04-03T14:10:00-06:00",
-          "source": "home-maintenance"
-        }
-      ]
-    },
-    {
-      "id": "file-2025_property_tax_receipt_bernalillo",
-      "account_id": "files-hector",
-      "created_at": "2025-05-06T11:40:00-06:00",
-      "updated_at": "2025-05-06T11:40:00-06:00",
-      "history": [
-        {
-          "at": "2025-05-06T11:40:00-06:00",
-          "action": "seeded"
-        }
-      ],
-      "name": "2025_property_tax_receipt_bernalillo.txt",
-      "parent_id": "folder-personal",
-      "kind": "file",
-      "trashed": false,
-      "versions": [
-        {
-          "number": 1,
-          "asset_id": "2025_property_tax_receipt_bernalillo",
-          "at": "2025-05-06T11:40:00-06:00",
-          "source": "county-tax-receipt"
-        }
-      ]
-    },
-    {
-      "id": "file-2025_swamp_cooler_service",
-      "account_id": "files-hector",
-      "created_at": "2025-05-22T16:05:00-06:00",
-      "updated_at": "2025-05-22T16:05:00-06:00",
-      "history": [
-        {
-          "at": "2025-05-22T16:05:00-06:00",
-          "action": "seeded"
-        }
-      ],
-      "name": "2025_swamp_cooler_service.txt",
-      "parent_id": "folder-personal",
-      "kind": "file",
-      "trashed": false,
-      "versions": [
-        {
-          "number": 1,
-          "asset_id": "2025_swamp_cooler_service",
-          "at": "2025-05-22T16:05:00-06:00",
           "source": "home-maintenance"
         }
       ]
@@ -695,54 +791,6 @@
       ]
     },
     {
-      "id": "file-fcc_eas_quarterly_log_q3_2025",
-      "account_id": "files-hector",
-      "created_at": "2025-09-30T17:00:00-06:00",
-      "updated_at": "2025-09-30T17:00:00-06:00",
-      "history": [
-        {
-          "at": "2025-09-30T17:00:00-06:00",
-          "action": "seeded"
-        }
-      ],
-      "name": "fcc_eas_quarterly_log_q3_2025.txt",
-      "parent_id": "folder-station-ops",
-      "kind": "file",
-      "trashed": false,
-      "versions": [
-        {
-          "number": 1,
-          "asset_id": "fcc_eas_quarterly_log_q3_2025",
-          "at": "2025-09-30T17:00:00-06:00",
-          "source": "fcc-compliance"
-        }
-      ]
-    },
-    {
-      "id": "file-spring_drive_postmortem_2026",
-      "account_id": "files-hector",
-      "created_at": "2026-04-18T12:00:00-06:00",
-      "updated_at": "2026-04-18T12:00:00-06:00",
-      "history": [
-        {
-          "at": "2026-04-18T12:00:00-06:00",
-          "action": "seeded"
-        }
-      ],
-      "name": "spring_drive_postmortem_2026.txt",
-      "parent_id": "folder-station-ops",
-      "kind": "file",
-      "trashed": false,
-      "versions": [
-        {
-          "number": 1,
-          "asset_id": "spring_drive_postmortem_2026",
-          "at": "2026-04-18T12:00:00-06:00",
-          "source": "station-ops"
-        }
-      ]
-    },
-    {
       "id": "file-underwriting_guidelines_2026",
       "account_id": "files-hector",
       "created_at": "2026-06-04T10:20:00-06:00",
@@ -859,30 +907,6 @@
           "asset_id": "studio_b_ingest_checklist",
           "at": "2026-10-25T11:30:00-06:00",
           "source": "engineering-log"
-        }
-      ]
-    },
-    {
-      "id": "file-mesa_echoes_playlist_2025_03",
-      "account_id": "files-hector",
-      "created_at": "2025-03-14T21:30:00-06:00",
-      "updated_at": "2025-03-14T21:30:00-06:00",
-      "history": [
-        {
-          "at": "2025-03-14T21:30:00-06:00",
-          "action": "seeded"
-        }
-      ],
-      "name": "mesa_echoes_playlist_2025_03.txt",
-      "parent_id": "folder-music-catalog",
-      "kind": "file",
-      "trashed": false,
-      "versions": [
-        {
-          "number": 1,
-          "asset_id": "mesa_echoes_playlist_2025_03",
-          "at": "2025-03-14T21:30:00-06:00",
-          "source": "show-playlist"
         }
       ]
     },
@@ -1099,30 +1123,6 @@
           "asset_id": "youth_brass_clinic_spring_2025",
           "at": "2025-02-22T11:30:00-07:00",
           "source": "community-music"
-        }
-      ]
-    },
-    {
-      "id": "file-bosque_trail_cleanup_2025",
-      "account_id": "files-hector",
-      "created_at": "2025-04-26T12:15:00-06:00",
-      "updated_at": "2025-04-26T12:15:00-06:00",
-      "history": [
-        {
-          "at": "2025-04-26T12:15:00-06:00",
-          "action": "seeded"
-        }
-      ],
-      "name": "bosque_trail_cleanup_2025.txt",
-      "parent_id": "folder-community",
-      "kind": "file",
-      "trashed": false,
-      "versions": [
-        {
-          "number": 1,
-          "asset_id": "bosque_trail_cleanup_2025",
-          "at": "2025-04-26T12:15:00-06:00",
-          "source": "community-volunteer"
         }
       ]
     },

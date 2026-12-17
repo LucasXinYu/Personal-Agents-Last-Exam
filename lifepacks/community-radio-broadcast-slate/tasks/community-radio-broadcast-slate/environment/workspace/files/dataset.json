@@ -1,7 +1,7 @@
 {
   "schema_version": "pale.dataset.v1",
   "dataset_id": "community-radio-broadcast-slate-files",
-  "version": "1.0.0",
+  "version": "1.2.0",
   "description": "Hand-authored synthetic community radio, music catalog, community, and personal records for the community-radio-broadcast-slate task.",
   "record_source_ids": [
     "authored"
@@ -18,7 +18,7 @@
       "generation": {
         "method": "deterministic-script",
         "tool": "build-workspace.py",
-        "tool_version": "1.0.0",
+        "tool_version": "1.2.0",
         "seed": 20261116,
         "parameters": {
           "file_count": 49

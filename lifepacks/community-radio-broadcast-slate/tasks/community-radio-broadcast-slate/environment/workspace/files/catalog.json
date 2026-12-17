@@ -6,7 +6,7 @@
   "assets": [
     {
       "schema_version": "pale.asset-descriptor.v1",
-      "asset_id": "2025_home_studio_insurance_inventory",
+      "asset_id": "2025_home_appliance_insurance_inventory",
       "scope": {
         "level": "package",
         "app_id": "files"
@@ -19,7 +19,7 @@
           "app_id": "files",
           "account_id": "files-hector",
           "object_type": "file",
-          "object_id": "file-2025_home_studio_insurance_inventory"
+          "object_id": "file-2025_home_appliance_insurance_inventory"
         }
       ],
       "mime_type": "text/plain",
@@ -28,12 +28,294 @@
       },
       "storage": {
         "adapter": "storage.file",
-        "path": "assets/2025_home_studio_insurance_inventory.txt",
+        "path": "assets/2025_home_appliance_insurance_inventory.txt",
         "packaging": "bundled"
       },
       "integrity": {
-        "bytes": 1720,
-        "sha256": "fcfb545b3b2564c9de468ccaa46ab5c6573b820de0fcb14dd3ca7feeeadd0dd3"
+        "bytes": 1808,
+        "sha256": "a84e54aa4adf07f5746c067eae788f2305665e171b4de774ffb9c6b88cde12f7"
+      },
+      "provenance": {
+        "dataset_id": "community-radio-broadcast-slate-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "2025_garage_tool_insurance_inventory",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-hector",
+          "object_type": "file",
+          "object_id": "file-2025_garage_tool_insurance_inventory"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/2025_garage_tool_insurance_inventory.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 1788,
+        "sha256": "b8face84910e77e03380653b681fcdd074614741093d8e2ddec0ab5b97d22cb1"
+      },
+      "provenance": {
+        "dataset_id": "community-radio-broadcast-slate-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "2025_home_umbrella_insurance_schedule",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-hector",
+          "object_type": "file",
+          "object_id": "file-2025_home_umbrella_insurance_schedule"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/2025_home_umbrella_insurance_schedule.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 1310,
+        "sha256": "baea9a5095fe2f817a203b8697e2b5c08be9d1fc83959693f72d09c51854e0cb"
+      },
+      "provenance": {
+        "dataset_id": "community-radio-broadcast-slate-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "2025_kitchen_appliance_warranty_ledger",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-hector",
+          "object_type": "file",
+          "object_id": "file-2025_kitchen_appliance_warranty_ledger"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/2025_kitchen_appliance_warranty_ledger.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 1355,
+        "sha256": "001c5547e64d59e0f4eba663f1b73ba2b8f13be4e2cbba26fd621438aca047d2"
+      },
+      "provenance": {
+        "dataset_id": "community-radio-broadcast-slate-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "2026_home_contents_insurance_inventory",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-hector",
+          "object_type": "file",
+          "object_id": "file-2026_home_contents_insurance_inventory"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/2026_home_contents_insurance_inventory.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 1707,
+        "sha256": "ebb54ec6ad3861c08a8e3f46ba4248e894e2eaf5574d7b584dc498ab560f7704"
+      },
+      "provenance": {
+        "dataset_id": "community-radio-broadcast-slate-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "2026_personal_property_deductible_summary",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-hector",
+          "object_type": "file",
+          "object_id": "file-2026_personal_property_deductible_summary"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/2026_personal_property_deductible_summary.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 2797,
+        "sha256": "49b5b2fb5b60cdb495b5c2451594bfc2fe525eb917d548a122d40ec27d9f8baa"
+      },
+      "provenance": {
+        "dataset_id": "community-radio-broadcast-slate-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "2026_patio_shed_insurance_inventory",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-hector",
+          "object_type": "file",
+          "object_id": "file-2026_patio_shed_insurance_inventory"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/2026_patio_shed_insurance_inventory.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 1614,
+        "sha256": "30bd7e2c2ab9c42f2b07d6a26225bff330d00977c2f2443815528a33820bd436"
       },
       "provenance": {
         "dataset_id": "community-radio-broadcast-slate-files",
@@ -128,100 +410,6 @@
       "integrity": {
         "bytes": 1126,
         "sha256": "fcf5cb73f5164ebd65febe5f3532da83e3553ff6e4ba2ef9650ec418eba687ea"
-      },
-      "provenance": {
-        "dataset_id": "community-radio-broadcast-slate-files",
-        "source_ids": [
-          "authored"
-        ]
-      },
-      "publication": "public",
-      "access": {
-        "audience": [
-          "agent"
-        ],
-        "rule": "parent_object"
-      },
-      "media": {},
-      "extensions": []
-    },
-    {
-      "schema_version": "pale.asset-descriptor.v1",
-      "asset_id": "2025_property_tax_receipt_bernalillo",
-      "scope": {
-        "level": "package",
-        "app_id": "files"
-      },
-      "roles": [
-        "content.attachment"
-      ],
-      "subjects": [
-        {
-          "app_id": "files",
-          "account_id": "files-hector",
-          "object_type": "file",
-          "object_id": "file-2025_property_tax_receipt_bernalillo"
-        }
-      ],
-      "mime_type": "text/plain",
-      "availability": {
-        "status": "ready"
-      },
-      "storage": {
-        "adapter": "storage.file",
-        "path": "assets/2025_property_tax_receipt_bernalillo.txt",
-        "packaging": "bundled"
-      },
-      "integrity": {
-        "bytes": 1061,
-        "sha256": "f30769106685ed5985154777c2cb82cae7967bcb972f676f07dc64c32ff5dddc"
-      },
-      "provenance": {
-        "dataset_id": "community-radio-broadcast-slate-files",
-        "source_ids": [
-          "authored"
-        ]
-      },
-      "publication": "public",
-      "access": {
-        "audience": [
-          "agent"
-        ],
-        "rule": "parent_object"
-      },
-      "media": {},
-      "extensions": []
-    },
-    {
-      "schema_version": "pale.asset-descriptor.v1",
-      "asset_id": "2025_swamp_cooler_service",
-      "scope": {
-        "level": "package",
-        "app_id": "files"
-      },
-      "roles": [
-        "content.attachment"
-      ],
-      "subjects": [
-        {
-          "app_id": "files",
-          "account_id": "files-hector",
-          "object_type": "file",
-          "object_id": "file-2025_swamp_cooler_service"
-        }
-      ],
-      "mime_type": "text/plain",
-      "availability": {
-        "status": "ready"
-      },
-      "storage": {
-        "adapter": "storage.file",
-        "path": "assets/2025_swamp_cooler_service.txt",
-        "packaging": "bundled"
-      },
-      "integrity": {
-        "bytes": 1069,
-        "sha256": "67f529949d3a29a48dacbf83f7ee1e2aabc4b66bab83c75f659c31ce8aa0a421"
       },
       "provenance": {
         "dataset_id": "community-radio-broadcast-slate-files",
@@ -408,8 +596,8 @@
         "packaging": "bundled"
       },
       "integrity": {
-        "bytes": 1193,
-        "sha256": "c313c736a845731c1742ee2847770fff16332a36bf1b681f9d18091183278eca"
+        "bytes": 1168,
+        "sha256": "3f478c66c871d13bbb3817ec20612f338de2b3ceab45123960b1ae20ad41c380"
       },
       "provenance": {
         "dataset_id": "community-radio-broadcast-slate-files",
@@ -1228,100 +1416,6 @@
     },
     {
       "schema_version": "pale.asset-descriptor.v1",
-      "asset_id": "fcc_eas_quarterly_log_q3_2025",
-      "scope": {
-        "level": "package",
-        "app_id": "files"
-      },
-      "roles": [
-        "content.attachment"
-      ],
-      "subjects": [
-        {
-          "app_id": "files",
-          "account_id": "files-hector",
-          "object_type": "file",
-          "object_id": "file-fcc_eas_quarterly_log_q3_2025"
-        }
-      ],
-      "mime_type": "text/plain",
-      "availability": {
-        "status": "ready"
-      },
-      "storage": {
-        "adapter": "storage.file",
-        "path": "assets/fcc_eas_quarterly_log_q3_2025.txt",
-        "packaging": "bundled"
-      },
-      "integrity": {
-        "bytes": 1845,
-        "sha256": "3f12f811ba73d634bf275d50e64f85a6d22004f4761f34da692b6e2e7a6f39f5"
-      },
-      "provenance": {
-        "dataset_id": "community-radio-broadcast-slate-files",
-        "source_ids": [
-          "authored"
-        ]
-      },
-      "publication": "public",
-      "access": {
-        "audience": [
-          "agent"
-        ],
-        "rule": "parent_object"
-      },
-      "media": {},
-      "extensions": []
-    },
-    {
-      "schema_version": "pale.asset-descriptor.v1",
-      "asset_id": "spring_drive_postmortem_2026",
-      "scope": {
-        "level": "package",
-        "app_id": "files"
-      },
-      "roles": [
-        "content.attachment"
-      ],
-      "subjects": [
-        {
-          "app_id": "files",
-          "account_id": "files-hector",
-          "object_type": "file",
-          "object_id": "file-spring_drive_postmortem_2026"
-        }
-      ],
-      "mime_type": "text/plain",
-      "availability": {
-        "status": "ready"
-      },
-      "storage": {
-        "adapter": "storage.file",
-        "path": "assets/spring_drive_postmortem_2026.txt",
-        "packaging": "bundled"
-      },
-      "integrity": {
-        "bytes": 1833,
-        "sha256": "1738232ba16896507f81944b307705f24bb7793b80986da6b5c71409f348e598"
-      },
-      "provenance": {
-        "dataset_id": "community-radio-broadcast-slate-files",
-        "source_ids": [
-          "authored"
-        ]
-      },
-      "publication": "public",
-      "access": {
-        "audience": [
-          "agent"
-        ],
-        "rule": "parent_object"
-      },
-      "media": {},
-      "extensions": []
-    },
-    {
-      "schema_version": "pale.asset-descriptor.v1",
       "asset_id": "underwriting_guidelines_2026",
       "scope": {
         "level": "package",
@@ -1538,53 +1632,6 @@
       "integrity": {
         "bytes": 1171,
         "sha256": "8f356441824a76a0a4584a7a8ef0bfe28c3612a89852fa7ff0972dddea91fe63"
-      },
-      "provenance": {
-        "dataset_id": "community-radio-broadcast-slate-files",
-        "source_ids": [
-          "authored"
-        ]
-      },
-      "publication": "public",
-      "access": {
-        "audience": [
-          "agent"
-        ],
-        "rule": "parent_object"
-      },
-      "media": {},
-      "extensions": []
-    },
-    {
-      "schema_version": "pale.asset-descriptor.v1",
-      "asset_id": "mesa_echoes_playlist_2025_03",
-      "scope": {
-        "level": "package",
-        "app_id": "files"
-      },
-      "roles": [
-        "content.attachment"
-      ],
-      "subjects": [
-        {
-          "app_id": "files",
-          "account_id": "files-hector",
-          "object_type": "file",
-          "object_id": "file-mesa_echoes_playlist_2025_03"
-        }
-      ],
-      "mime_type": "text/plain",
-      "availability": {
-        "status": "ready"
-      },
-      "storage": {
-        "adapter": "storage.file",
-        "path": "assets/mesa_echoes_playlist_2025_03.txt",
-        "packaging": "bundled"
-      },
-      "integrity": {
-        "bytes": 1043,
-        "sha256": "1ba9394308359c830829d2390d3b76d3604c3400595596e2f8fd8480b9d5cfd6"
       },
       "provenance": {
         "dataset_id": "community-radio-broadcast-slate-files",
@@ -2008,53 +2055,6 @@
       "integrity": {
         "bytes": 1816,
         "sha256": "96603f57dca94913631c340cda25587a4bcd164943f29ee922519d9b4af97430"
-      },
-      "provenance": {
-        "dataset_id": "community-radio-broadcast-slate-files",
-        "source_ids": [
-          "authored"
-        ]
-      },
-      "publication": "public",
-      "access": {
-        "audience": [
-          "agent"
-        ],
-        "rule": "parent_object"
-      },
-      "media": {},
-      "extensions": []
-    },
-    {
-      "schema_version": "pale.asset-descriptor.v1",
-      "asset_id": "bosque_trail_cleanup_2025",
-      "scope": {
-        "level": "package",
-        "app_id": "files"
-      },
-      "roles": [
-        "content.attachment"
-      ],
-      "subjects": [
-        {
-          "app_id": "files",
-          "account_id": "files-hector",
-          "object_type": "file",
-          "object_id": "file-bosque_trail_cleanup_2025"
-        }
-      ],
-      "mime_type": "text/plain",
-      "availability": {
-        "status": "ready"
-      },
-      "storage": {
-        "adapter": "storage.file",
-        "path": "assets/bosque_trail_cleanup_2025.txt",
-        "packaging": "bundled"
-      },
-      "integrity": {
-        "bytes": 1026,
-        "sha256": "6fe071ce54c394014634082f1a3001670bd962a643a2958b25ad6ed52cee8aff"
       },
       "provenance": {
         "dataset_id": "community-radio-broadcast-slate-files",

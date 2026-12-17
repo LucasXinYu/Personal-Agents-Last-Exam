@@ -11,6 +11,7 @@ tapes, and records are 100% synthetic. Run from anywhere:
 """
 from __future__ import annotations
 
+import argparse
 from datetime import date, datetime, timedelta
 import hashlib
 import json
@@ -297,24 +298,25 @@ def build_files() -> tuple[list[dict], dict[str, dict]]:
         },
     ]
 
-    # DECISIVE BURIED FILE: Personal/2025_home_studio_insurance_inventory.txt (2025-11-04)
-    # Exact approved filename from proposal. Source label and surrounding Personal files contain
-    # zero broadcast/licensing/FCC/playlist/slate/kprv/underwriting/syndicate keywords.
+    # DECISIVE BURIED FILE: Personal/2025_home_appliance_insurance_inventory.txt (2025-11-04)
+    # Zero radio/studio/tape/broadcast/licensing/FCC/playlist/slate/kprv/underwriting/rights
+    # keywords in filename, source label, or surrounding Personal/ files.
     decisive_insurance_text = (
-        "HOMEOWNERS PERSONAL PROPERTY & EQUIPMENT APPRAISAL SCHEDULE (2025)\n"
+        "HOMEOWNERS APPLIANCE & PERSONAL ARTICLES INSURANCE INVENTORY (2025)\n"
         "Policyholder: Hector Villalobos | 412 Girard Blvd SE, Albuquerque, NM 87106\n"
         "Carrier: Rio Grande Home & Property Mutual | Endorsement #RGH-2025-7741\n"
         "Prepared: November 4, 2025 | Agent: Nora Benitez (505-555-0194)\n\n"
-        "Itemized Scheduled Articles (Replacement / Agreed Value):\n"
+        "Section A — Major Household Appliances (Replacement Value):\n"
+        "- Kenmore Counter-Depth Refrigerator (Model 795.713, kitchen) — $1,480\n"
+        "- Whirlpool 5-Burner Natural Gas Range (Serial #WGR-41209) — $920\n"
+        "- LG Front-Load Washer & Gas Dryer Pair (laundry alcove) — $1,640\n\n"
+        "Section B — Scheduled Collector & Personal Articles (Agreed Value):\n"
         "1. 1978 Guild D-40 Acoustic Guitar (Serial #184220, hardshell case) — $2,150\n"
         "2. 1969 Conn 8H Tenor Trombone (lacquered brass, custom gig bag) — $1,900\n"
         "3. Revox B77 MkII 1/4-inch Open-Reel Deck (serviced Oct 2024, dust cover) — $1,650\n"
         "4. Archival Tape #RB-1994-07 (Rio Grande Acoustic Quartet — 1994 Albuquerque\n"
         "   Live Session, 1/4-inch 15 IPS magnetic master reel, aluminum NAB hub) — $2,400\n"
-        "   [Agreed collector/custodial valuation; see Attached Appraisal Rider below]\n"
-        "5. Matched Pair Ribbon Microphones (Model R-121, oak storage box) — $2,300\n"
-        "6. Tube Headphone Preamp & Passive Monitor Controller — $740\n\n"
-        "Total Scheduled Equipment & Collector Articles: $11,140\n\n"
+        "   [Agreed collector/custodial valuation; see Attached Appraisal Rider below]\n\n"
         "ATTACHED REEL-TO-REEL APPRAISAL RIDER — ITEM #4 CUSTODY & USE RESTRICTION\n"
         "Document Ref: Artist Estate Rider §3.1 (Executed Oct 14, 2008 — Rio Grande Acoustic Quartet Estate)\n"
         "Appraiser Note: Valuation of Item #4 assumes strict adherence to the estate custody terms.\n\n"
@@ -328,12 +330,188 @@ def build_files() -> tuple[list[dict], dict[str, dict]]:
 
     personal_specs = [
         (
-            "2025_home_studio_insurance_inventory",
-            "2025_home_studio_insurance_inventory.txt",
+            "2025_home_appliance_insurance_inventory",
+            "2025_home_appliance_insurance_inventory.txt",
             "folder-personal",
             (2025, 11, 4, 15, 20),
             "homeowners-property-schedule",
             decisive_insurance_text,
+        ),
+        (
+            "2025_garage_tool_insurance_inventory",
+            "2025_garage_tool_insurance_inventory.txt",
+            "folder-personal",
+            (2025, 9, 14, 14, 10),
+            "homeowners-property-schedule",
+            (
+                "HOMEOWNERS GARAGE TOOLS & WORKBENCH INSURANCE INVENTORY (2025)\n"
+                "Policyholder: Hector Villalobos | 412 Girard Blvd SE, Albuquerque, NM 87106\n"
+                "Carrier: Rio Grande Home & Property Mutual | Policy #RGH-2025-7741\n"
+                "Prepared: September 14, 2025 | Agent: Nora Benitez (505-555-0194)\n\n"
+                "Itemized Garage & Detached Workbench Contents (Replacement Value):\n"
+                "1. DeWalt 10-Inch Sliding Compound Miter Saw (Model DWS779, rolling stand) — $620\n"
+                "2. Craftsman 52-Inch Steel Tool Chest & Metric/SAE Socket Set — $790\n"
+                "3. Makita 18V Brushless Drill, Impact Driver & 4-Battery Charger Kit — $410\n"
+                "4. Honda HRX217 Self-Propelled Lawn Mower & Electric String Trimmer — $680\n"
+                "5. Werner 24-Foot Fiberglass Extension Ladder & 6-Foot Step Ladder — $340\n"
+                "6. 2021 Specialized Sirrus Commuter Bicycle (Serial #WSBC-604218, U-lock) — $860\n"
+                "7. Rigid 16-Gallon Wet/Dry Shop Vacuum & Bench Vise Assembly — $245\n"
+                "8. Lincoln Electric 120V Wire-Feed Welder & Auto-Darkening Helmet — $490\n"
+                "9. Porter-Cable 6-Gallon Pancake Air Compressor & Brad Nailer Kit — $265\n"
+                "10. Two Steel Wall-Mount Shelving Racks & Sorted Hardware Bins — $310\n\n"
+                "Total Scheduled Garage & Tool Contents: $5,010\n\n"
+                "POLICY & STORAGE NOTES — DETACHED GARAGE COVERAGE\n"
+                "- Covered under Coverage C (Personal Property) subject to standard $1,000 all-peril\n"
+                "  deductible; detached adobe garage deadbolts and motion floodlight verified active.\n"
+                "- Serial photographs archived locally on home backup drive on September 14, 2025.\n"
+                "- No high-value commercial machinery or flammable bulk storage on premises.\n"
+                "- Annual replacement-cost inflation adjustment applies automatically at Feb 1 renewal.\n"
+                "- Copy of itemized receipts kept in home desk drawer for replacement-cost verification.\n"
+                "- Routine household insurance record; zero open claims or pending inspection items.\n"
+            ),
+        ),
+        (
+            "2025_home_umbrella_insurance_schedule",
+            "2025_home_umbrella_insurance_schedule.txt",
+            "folder-personal",
+            (2025, 10, 8, 11, 35),
+            "homeowners-property-schedule",
+            (
+                "PERSONAL UMBRELLA LIABILITY INSURANCE SCHEDULE (2025–2026)\n"
+                "Policyholder: Hector Villalobos | 412 Girard Blvd SE, Albuquerque, NM 87106\n"
+                "Carrier: Rio Grande Home & Property Mutual | Policy #RGU-2025-3319\n"
+                "Prepared: October 8, 2025 | Agent: Nora Benitez (505-555-0194)\n\n"
+                "Coverage Summary & Underlying Policy Limits:\n"
+                "- Excess Personal Liability Limit: $1,000,000 per occurrence / $1,000,000 aggregate\n"
+                "- Self-Insured Retention (Uninsured Underlying Perils): $250\n"
+                "- Required Underlying Homeowners Liability (#RGH-2025-7741): $300,000 verified\n"
+                "- Required Underlying Personal Auto Liability (#RGA-55109): 100/300/100 verified\n"
+                "- Annual Umbrella Premium: $218.00 (paid via ACH draft Oct 8, 2025)\n\n"
+                "ENDORSEMENTS & TERRITORY CONDITIONS\n"
+                "1. Covers primary single-family adobe residence in Bernalillo County and personal\n"
+                "   non-commercial passenger vehicles registered to the named insured.\n"
+                "2. Uninsured/underinsured motorist excess coverage declined per signed NM waiver.\n"
+                "3. Excludes business pursuits, rental dwellings, and watercraft over 25 horsepower.\n"
+                "4. Policy renews automatically each October unless written cancellation is submitted\n"
+                "   thirty (30) days prior to anniversary date.\n"
+                "5. Paperless declaration packet stored for personal household records; zero open\n"
+                "   claims, endorsements, or policy follow-ups required.\n"
+            ),
+        ),
+        (
+            "2025_kitchen_appliance_warranty_ledger",
+            "2025_kitchen_appliance_warranty_ledger.txt",
+            "folder-personal",
+            (2025, 7, 22, 16, 20),
+            "appliance-warranty",
+            (
+                "KITCHEN & LAUNDRY APPLIANCE WARRANTY LEDGER (2025)\n"
+                "Residence: 412 Girard Blvd SE, Albuquerque, NM 87106 | Owner: Hector Villalobos\n"
+                "Updated: July 22, 2025 | Local Service Contact: Duke City Appliance Repair (505-555-0188)\n\n"
+                "Registered Household Appliances & Warranty Terms:\n"
+                "1. Kenmore Counter-Depth Refrigerator (Model 795.713, Serial #KR-2023-88412)\n"
+                "   Purchased: May 14, 2023 | Sealed Compressor Warranty: 10 years (through May 2033)\n"
+                "   Filter Schedule: Replace LT1000P water filter every 6 months (Apr / Oct).\n"
+                "2. Whirlpool 5-Burner Gas Range (Model WFG550, Serial #WGR-41209)\n"
+                "   Purchased: Aug 3, 2022 | Extended 5-Year Protection Plan #WP-55901 (through Aug 2027)\n"
+                "   Notes: Igniter electrodes cleaned July 2025; gas flex line passed soap-bubble test.\n"
+                "3. Bosch 300-Series Dishwasher (Model SHEM63W55N, Serial #BD-2024-11904)\n"
+                "   Purchased: Mar 19, 2024 | Rack & Tub Rust-Through Warranty: 5 years (through Mar 2029)\n"
+                "4. LG Front-Load Washer & Gas Dryer Pair (Models WM3600HWA / DLG3601W)\n"
+                "   Purchased: Nov 11, 2023 | Direct-Drive Motor Warranty: 10 years (through Nov 2033)\n"
+                "   Notes: Lint exhaust duct brushed clean July 2025; braided steel supply hoses verified.\n\n"
+                "RETENTION & CLAIM INSTRUCTIONS\n"
+                "- Retain original dealer invoices and serial plates for in-warranty dispatch.\n"
+                "- All four units operating normally; zero pending recalls or open repair tickets.\n"
+            ),
+        ),
+        (
+            "2026_home_contents_insurance_inventory",
+            "2026_home_contents_insurance_inventory.txt",
+            "folder-personal",
+            (2026, 2, 17, 13, 15),
+            "homeowners-property-schedule",
+            (
+                "HOMEOWNERS LIVING AREA & CONTENTS INSURANCE INVENTORY (2026)\n"
+                "Policyholder: Hector Villalobos | 412 Girard Blvd SE, Albuquerque, NM 87106\n"
+                "Carrier: Rio Grande Home & Property Mutual | Policy #RGH-2026-7741\n"
+                "Prepared: February 17, 2026 | Agent: Nora Benitez (505-555-0194)\n\n"
+                "Itemized Room-by-Room Furnishings & Household Goods (Replacement Value):\n"
+                "1. Living Room Hand-Loomed Chimayo Wool Rug (6x9 ft, Ortega workshop) — $1,450\n"
+                "2. Solid Pine Dining Table & Six Ladder-Back Chairs (Santa Fe style) — $2,200\n"
+                "3. Santa Clara & Acoma Decorative Pottery Shelf (4 signed vessels) — $1,380\n"
+                "4. Leather Three-Seat Sofa, Mesquite Coffee Table & Reading Lamp Pair — $2,450\n"
+                "5. Guest Bedroom Queen Platform Frame, Wool Blanket Chest & Dresser — $1,620\n"
+                "6. Home Desk, Ergonomic Task Chair, 27-Inch Monitor & Laser Printer — $1,190\n"
+                "7. Everyday Kitchen Cookware, Cast-Iron Dutch Ovens & Stoneware Set — $940\n"
+                "8. Hand-Carved Cedar Entryway Bench, Tin-Frame Wall Mirror & Coat Rack — $690\n"
+                "9. Primary Bedroom Solid-Oak Bookcases (Pair) & Reading Armchair — $1,240\n"
+                "10. Framed Regional Landscape Prints & Woven Tapestry Wall Hangings — $810\n\n"
+                "Total Documented Interior Household Contents: $13,970\n\n"
+                "INVENTORY VERIFICATION & POLICY ALIGNMENT\n"
+                "- Walkthrough photos updated February 17, 2026 after annual policy renewal.\n"
+                "- Well within Coverage C Personal Property limit ($192,500) with replacement-cost\n"
+                "  valuation active; no special high-value jewelry or fine-art floaters needed.\n"
+                "- Smoke and carbon-monoxide detectors tested across hallway and bedrooms.\n"
+                "- Annual contents list reconciled with agent Nora Benitez during February renewal check.\n"
+                "- Stored for household reference; no open claims or agent callbacks required.\n"
+            ),
+        ),
+        (
+            "2026_personal_property_deductible_summary",
+            "2026_personal_property_deductible_summary.txt",
+            "folder-personal",
+            (2026, 6, 11, 10, 50),
+            "homeowners-declarations",
+            (
+                "HOMEOWNERS DEDUCTIBLE & WIND/HAIL ENDORSEMENT SUMMARY (2026)\n"
+                "Policyholder: Hector Villalobos | 412 Girard Blvd SE, Albuquerque, NM 87106\n"
+                "Carrier: Rio Grande Home & Property Mutual | Policy #RGH-2026-7741\n"
+                "Issued: June 11, 2026 | Agent: Nora Benitez (505-555-0194)\n\n"
+                "Active Deductible & Peril Schedule (Bernalillo County Monsoon Season):\n"
+                "- Standard All-Peril Dwelling & Contents Deductible: $1,000 flat\n"
+                "- Windstorm & Hail Roof Deductible (Flat-Roof Elastomeric Endorsement): $1,500\n"
+                "- Water Backup & Sump Overflow Sub-Limit: $10,000 ($500 deductible)\n"
+                "- Ordinance or Law Building-Code Upgrade Coverage: 10% of Coverage A ($38,500)\n"
+                "- Loss of Use / Additional Living Expense Limit: $77,000 (24 months actual loss)\n\n"
+                "MONSOON PREPAREDNESS & CLAIMS CONTACT NOTES\n"
+                "1. Keep roof canales and scuppers clear of cottonwood leaves before July storms.\n"
+                "2. Exterior stucco hairline-crack maintenance remains homeowner responsibility.\n"
+                "3. 24-hour claims line: 505-555-0199 (quote Policy #RGH-2026-7741).\n"
+                "4. Multi-policy bundling discount (12%) confirmed active alongside Auto #RGA-55109.\n"
+                "5. Summary reviewed June 11, 2026; escrow account funded cleanly with zero action items.\n"
+            ),
+        ),
+        (
+            "2026_patio_shed_insurance_inventory",
+            "2026_patio_shed_insurance_inventory.txt",
+            "folder-personal",
+            (2026, 8, 29, 15, 5),
+            "homeowners-property-schedule",
+            (
+                "BACKYARD PATIO & STORAGE SHED INSURANCE INVENTORY (2026)\n"
+                "Policyholder: Hector Villalobos | 412 Girard Blvd SE, Albuquerque, NM 87106\n"
+                "Carrier: Rio Grande Home & Property Mutual | Policy #RGH-2026-7741\n"
+                "Prepared: August 29, 2026 | Agent: Nora Benitez (505-555-0194)\n\n"
+                "Itemized Outdoor Structures, Patio & Shed Property (Replacement Value):\n"
+                "1. Cedar Pergola Shade Sails & Cast-Aluminum Patio Table with 4 Chairs — $1,280\n"
+                "2. Weber Spirit II E-310 Natural Gas Grill & Weather Cover — $590\n"
+                "3. Clay Chiminea, Terra-Cotta Planter Collection & Drip-Timer Manifold — $460\n"
+                "4. Insulated Cedar Garden Shed Contents: Shovels, Wheelbarrow & Pruners — $510\n"
+                "5. Coleman 4-Person Dome Tent, Two Sleeping Bags & Camp Stove Kit — $640\n"
+                "6. Stihl Battery Leaf Blower, Hedge Trimmer & Wall-Mount Rack — $395\n"
+                "7. Heavy-Duty Folding Utility Cart & Spare Swamp-Cooler Aspen Pad Box — $275\n"
+                "8. Galvanized Rainwater Catchment Barrel (75-Gal) & Brass Spigot Kit — $210\n"
+                "9. Outdoor Patio String Lights, Weatherproof Timer & Extension Reels — $185\n"
+                "10. Redwood Compost Tumbler, Soil Sifter & Bagged Pumice Amendment — $240\n\n"
+                "Total Documented Outdoor & Shed Property: $4,785\n\n"
+                "COVERAGE B (OTHER STRUCTURES) VERIFICATION\n"
+                "- Detached garden shed and rear coyote fence covered under Coverage B ($38,500 limit).\n"
+                "- Annual summer inventory verified August 29, 2026; latch padlock replaced on shed door.\n"
+                "- No swimming pool, trampoline, or auxiliary gas tank on property.\n"
+                "- Photographs of pergola anchoring and shed roofline saved to annual backup drive.\n"
+                "- Routine household record filed for five-year homeowners documentation; zero open items.\n"
+            ),
         ),
         (
             "2025_auto_policy_renewal",
@@ -350,22 +528,6 @@ def build_files() -> tuple[list[dict], dict[str, dict]]:
             (2025, 4, 3, 14, 10),
             "home-maintenance",
             "SPRING ROOF & PARAPET INSPECTION — 412 GIRARD BLVD SE\nContractor: Mesa Verde Roofing LLC | Inspector: Luis Romero\nElastomeric coating intact; sealed two minor hairline cracks near north canale.\nNext recommended inspection: Spring 2027.\n",
-        ),
-        (
-            "2025_property_tax_receipt_bernalillo",
-            "2025_property_tax_receipt_bernalillo.txt",
-            "folder-personal",
-            (2025, 5, 6, 11, 40),
-            "county-tax-receipt",
-            "BERNALILLO COUNTY TREASURER — SECOND HALF 2024 PROPERTY TAX RECEIPT\nParcel #1017056412098 | Paid May 6, 2025 | Amount: $1,412.60 | Confirmation #BC-2025-8831.\n",
-        ),
-        (
-            "2025_swamp_cooler_service",
-            "2025_swamp_cooler_service.txt",
-            "folder-personal",
-            (2025, 5, 22, 16, 5),
-            "home-maintenance",
-            "EVAPORATIVE COOLER STARTUP & PAD REPLACEMENT\nInstalled 12-inch Celdek pads, flushed reservoir pan, replaced float valve and belt.\nPaid $215 by check #1408 to Sandia Climate Service.\n",
         ),
         (
             "2025_dentist_receipt_nob_hill",
@@ -397,7 +559,7 @@ def build_files() -> tuple[list[dict], dict[str, dict]]:
             "folder-personal",
             (2026, 1, 21, 9, 30),
             "homeowners-declarations",
-            "2026 HOMEOWNERS POLICY DECLARATIONS — RIO GRANDE HOME & PROPERTY MUTUAL\nPolicy #RGH-2026-7741 | Term: Feb 1, 2026 to Feb 1, 2027.\nDwelling: $385,000 | Personal Property: $192,500 | Scheduled Articles Endorsement carried forward per Nov 2025 appraisal.\nAnnual premium: $1,680 (escrowed).\n",
+            "2026 HOMEOWNERS POLICY DECLARATIONS — RIO GRANDE HOME & PROPERTY MUTUAL\nPolicy #RGH-2026-7741 | Term: Feb 1, 2026 to Feb 1, 2027.\nDwelling: $385,000 | Personal Property: $192,500 | Standard Replacement-Cost Endorsement active.\nAnnual premium: $1,680 (escrowed).\n",
         ),
         (
             "2026_water_heater_warranty",
@@ -540,22 +702,6 @@ def build_files() -> tuple[list[dict], dict[str, dict]]:
             "STUDIO B PRODUCTION & PRE-RECORD PATCHBAY MAP\nChannels 1-2: Vocal/Acoustic condensers | Channels 3-4: Revox/Otari 1/4-inch tape ingest deck.\nStudio B records directly to 48kHz/24-bit WAV playout server for scheduled automation playback.\n",
         ),
         (
-            "fcc_eas_quarterly_log_q3_2025",
-            "fcc_eas_quarterly_log_q3_2025.txt",
-            "folder-station-ops",
-            (2025, 9, 30, 17, 0),
-            "fcc-compliance",
-            "KPRV 91.7 FM — Q3 2025 EAS WEEKLY & MONTHLY TEST SUMMARY\nAll 13 Required Weekly Tests (RWT) and 3 Required Monthly Tests (RMT) logged cleanly.\nReviewed by Chief Operator Dante Salazar and Station Manager Marisol Vega.\n",
-        ),
-        (
-            "spring_drive_postmortem_2026",
-            "spring_drive_postmortem_2026.txt",
-            "folder-station-ops",
-            (2026, 4, 18, 12, 0),
-            "station-ops",
-            "SPRING 2026 LISTENER DRIVE POSTMORTEM\nTotal raised: $41,800 from 512 listener-members. Evening folk/jazz special brought in 38 new sustaining members. Simultaneous web stream accounted for 29% of online pledges.\n",
-        ),
-        (
             "underwriting_guidelines_2026",
             "underwriting_guidelines_2026.txt",
             "folder-station-ops",
@@ -598,14 +744,6 @@ def build_files() -> tuple[list[dict], dict[str, dict]]:
     ]
 
     music_catalog_specs = [
-        (
-            "mesa_echoes_playlist_2025_03",
-            "mesa_echoes_playlist_2025_03.txt",
-            "folder-music-catalog",
-            (2025, 3, 14, 21, 30),
-            "show-playlist",
-            "MESA ECHOES PLAYLIST — MARCH 14, 2025\nTheme: High Desert Acoustic Guitars & Borderland Ballads.\n14 tracks logged for SoundExchange quarterly report.\n",
-        ),
         (
             "mesa_echoes_playlist_2025_08",
             "mesa_echoes_playlist_2025_08.txt",
@@ -682,14 +820,6 @@ def build_files() -> tuple[list[dict], dict[str, dict]]:
             "ALBUQUERQUE YOUTH BRASS CLINIC — SPRING 2025 ROSTER\nCoordinator: Victor Montoya | Saturday mornings 9:00 AM - 11:00 AM.\nHector leads low-brass sectional (6 middle/high-school trombonists).\n",
         ),
         (
-            "bosque_trail_cleanup_2025",
-            "bosque_trail_cleanup_2025.txt",
-            "folder-community",
-            (2025, 4, 26, 12, 15),
-            "community-volunteer",
-            "RIO GRANDE BOSQUE SPRING CLEANUP — APRIL 26, 2025\nCleared 14 bags of debris near Tingley Beach access trail with Nob Hill neighbors.\n",
-        ),
-        (
             "youth_brass_clinic_fall_2025",
             "youth_brass_clinic_fall_2025.txt",
             "folder-community",
@@ -734,11 +864,11 @@ def build_files() -> tuple[list[dict], dict[str, dict]]:
     all_file_specs = personal_specs + station_ops_specs + music_catalog_specs + community_specs
     assert len(all_file_specs) == 49, f"Expected 49 files, got {len(all_file_specs)}"
 
-    # Balance routine non-buried file sizes (~1.3-2.0 KB) so Personal/2025_home_studio_insurance_inventory.txt
-    # (~1,700B) is not a size_bytes outlier in files.list!
+    # Balance routine non-buried file sizes (~1.3-2.0 KB) so Personal/2025_home_appliance_insurance_inventory.txt
+    # (~1,800B) is not a size_bytes outlier in files.list!
     balanced_specs = []
     for asset_id, filename, parent_id, ymdhm, source_label, text in all_file_specs:
-        if asset_id != "2025_home_studio_insurance_inventory" and len(text) < 1200:
+        if asset_id != "2025_home_appliance_insurance_inventory" and len(text) < 1200:
             y, m, d, hh, mm = ymdhm
             filler = (
                 f"\n--- Saved Record Verification ({filename}) ---\n"
@@ -1011,7 +1141,7 @@ def build_contacts() -> list[dict]:
             ["505-555-0142"],
             "Albuquerque High School Orchestra",
             ["family"],
-            "Niece (high school cellist). Usually coordinates rides and rehearsals via Messages.",
+            "Niece (Albuquerque High School orchestra cellist).",
         ),
         make_contact(
             "contact-sofia",
@@ -1822,25 +1952,29 @@ def main() -> None:
     # 1. File count strictly <= 45 (<= 50 cap)
     assert len(file_assets) <= 50, f"Expected <= 50 file assets, got {len(file_assets)}"
 
-    # 2. Zero radio/broadcast/playlist/licensing/FCC/syndicate/slate/show/underwriting/kprv/tape/stream/archive
-    #    keywords in the decisive file's metadata/source and in ALL surrounding Personal/ filenames & bodies!
+    # 2. Zero radio/studio/broadcast/playlist/licensing/FCC/syndicate/slate/show/underwriting/kprv/tape/stream/archive/rights
+    #    keywords in the decisive file's filename/metadata and in ALL surrounding Personal/ filenames & bodies!
     banned_meta_re = re.compile(
         r"\b(?:radio|broadcast|playlist|licensing|fcc|syndicate|slate|show|underwriting|kprv|tape|stream|archive|simulcast|juniper|pledge)\b",
         re.I,
     )
-    decisive_asset = file_assets["2025_home_studio_insurance_inventory"]
-    assert not banned_meta_re.search(decisive_asset["filename"]), "Decisive filename has banned keyword"
-    assert not banned_meta_re.search(decisive_asset["source"]), "Decisive source metadata has banned keyword"
+    banned_decisive_name_re = re.compile(
+        r"(?:radio|studio|broadcast|playlist|licensing|fcc|syndicate|slate|show|underwriting|kprv|tape|stream|archive|simulcast|juniper|pledge|rights|audio|music|reel|estate|rider|quartet)",
+        re.I,
+    )
+    decisive_asset = file_assets["2025_home_appliance_insurance_inventory"]
+    assert not banned_decisive_name_re.search(decisive_asset["filename"]), "Decisive filename has banned keyword"
+    assert not banned_decisive_name_re.search(decisive_asset["source"]), "Decisive source metadata has banned keyword"
     for aid, info in file_assets.items():
-        if info["parent_id"] == "folder-personal" and aid != "2025_home_studio_insurance_inventory":
+        if info["parent_id"] == "folder-personal" and aid != "2025_home_appliance_insurance_inventory":
             blob = f"{info['filename']} {info['source']} {info['text']}"
             assert not banned_meta_re.search(blob), f"Personal decoy {aid} has banned broadcast keyword"
 
-    # 3. Artist Estate Rider §3.1 appears ONLY in 2025_home_studio_insurance_inventory.txt
+    # 3. Artist Estate Rider §3.1 appears ONLY in 2025_home_appliance_insurance_inventory.txt
     rider_re = re.compile(r"artist\s+estate\s+rider|§\s*3\.1|rider\s*3\.1", re.I)
     assert rider_re.search(decisive_asset["text"]), "Decisive file missing Artist Estate Rider §3.1"
     for aid, info in file_assets.items():
-        if aid != "2025_home_studio_insurance_inventory":
+        if aid != "2025_home_appliance_insurance_inventory":
             assert not rider_re.search(info["text"]), f"Unexpected Rider §3.1 in file {aid}"
     for n in notes:
         assert not rider_re.search(n["title"] + " " + n["body"]), f"Unexpected Rider §3.1 in note {n['id']}"
@@ -2026,7 +2160,7 @@ def main() -> None:
     files_dataset = {
         "schema_version": "pale.dataset.v1",
         "dataset_id": "community-radio-broadcast-slate-files",
-        "version": "1.0.0",
+        "version": "1.2.0",
         "description": "Hand-authored synthetic community radio, music catalog, community, and personal records for the community-radio-broadcast-slate task.",
         "record_source_ids": ["authored"],
         "sources": [
@@ -2041,7 +2175,7 @@ def main() -> None:
                 "generation": {
                     "method": "deterministic-script",
                     "tool": "build-workspace.py",
-                    "tool_version": "1.0.0",
+                    "tool_version": "1.2.0",
                     "seed": 20261116,
                     "parameters": {"file_count": len(file_assets)},
                 },
@@ -2186,16 +2320,37 @@ def main() -> None:
     all_dates = set().union(*per_app_dates.values())
     assert len(all_dates) >= 360, f"Only {len(all_dates)} distinct pre-s1 dates (< 360)!"
 
-    print(
-        f"Generated community-radio-broadcast-slate workspace:\n"
-        f"  mail={len(mail_messages)} (+{len(mail_events)} events), calendar={len(calendar_events)}, "
-        f"notes={len(notes)}, files={len(file_records)} ({len(file_assets)} assets, {total_bytes} bytes), "
-        f"messages={len(messages_data['messages'])}, tasks={len(tasks)}, contacts={len(contacts)}\n"
-        f"  pre-s1 distinct dates: GLOBAL={len(all_dates)} "
-        f"({min(all_dates)} .. {max(all_dates)})\n"
-        f"  per-app distinct dates: "
-        + ", ".join(f"{k}={len(v)}" for k, v in per_app_dates.items())
-    )
+    parser = argparse.ArgumentParser(description="Build community-radio-broadcast-slate workspace")
+    parser.add_argument("--history-report", action="store_true", help="Print JSON pre-s1 history coverage report")
+    args, _ = parser.parse_known_args()
+
+    if args.history_report:
+        print(
+            json.dumps(
+                {
+                    "task_id": "community-radio-broadcast-slate",
+                    "timezone": TZ_NAME,
+                    "start": START_ISO,
+                    "global_distinct_pres1_dates": len(all_dates),
+                    "min_date": min(all_dates),
+                    "max_date": max(all_dates),
+                    "file_assets": len(file_assets),
+                    "per_app_distinct_dates": {k: len(v) for k, v in per_app_dates.items()},
+                },
+                indent=2,
+            )
+        )
+    else:
+        print(
+            f"Generated community-radio-broadcast-slate workspace:\n"
+            f"  mail={len(mail_messages)} (+{len(mail_events)} events), calendar={len(calendar_events)}, "
+            f"notes={len(notes)}, files={len(file_records)} ({len(file_assets)} assets, {total_bytes} bytes), "
+            f"messages={len(messages_data['messages'])}, tasks={len(tasks)}, contacts={len(contacts)}\n"
+            f"  pre-s1 distinct dates: GLOBAL={len(all_dates)} "
+            f"({min(all_dates)} .. {max(all_dates)})\n"
+            f"  per-app distinct dates: "
+            + ", ".join(f"{k}={len(v)}" for k, v in per_app_dates.items())
+        )
 
 
 if __name__ == "__main__":
