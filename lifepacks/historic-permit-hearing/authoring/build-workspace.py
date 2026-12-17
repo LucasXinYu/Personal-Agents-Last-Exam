@@ -138,6 +138,26 @@ def build_mail() -> tuple[list[dict], list[dict]]:
     messages.extend(
         [
             mail_rec(
+                "m-realtor-listing-2025",
+                "thr-realtor-listing-2025",
+                "realtor@central-austin-homes.example",
+                ts(2025, 8, 14, 15, 20),
+                "4318 Cedar Bend Ln — MLS listing highlights & pre-offer walkthrough",
+                (
+                    "Hi Elena,\n\n"
+                    "Great touring 4318 Cedar Bend Lane (Lot 14, Block 7) with you this afternoon. "
+                    "Here are the MLS brochure highlights ahead of our offer draft:\n"
+                    "- Classic 1928 Hyde Park bungalow with original cypress lap siding and deep shaded front porch\n"
+                    "- Approx. ~20 ft front yard setback from the street curb, mature live oak canopy, and rear alley access\n"
+                    "- Seller disclosures and prior-owner closing documents will follow once under contract "
+                    "(informal MLS listing estimates; buyer to verify exact lot and setback dimensions before closing).\n\n"
+                    "Best,\n"
+                    "Devon Brooks\n"
+                    "Central Austin Homes"
+                ),
+                folder="archive",
+            ),
+            mail_rec(
                 "m-escrow-portal-2026",
                 "thr-escrow-2026",
                 CLAIRE_EMAIL,
@@ -329,6 +349,7 @@ def build_mail() -> tuple[list[dict], list[dict]]:
 
     bg_dates = build_date_series(date(2025, 1, 3), date(2026, 11, 14), 7, 96)
     used_mail_dates = {
+        date(2025, 8, 14),
         date(2026, 6, 15),
         date(2026, 10, 9),
         date(2026, 10, 15),
@@ -386,7 +407,8 @@ def build_mail() -> tuple[list[dict], list[dict]]:
                 "Because 14 linear feet exceeds the 10-foot administrative cap, Track A (Administrative "
                 "Fast-Track) is off the table. Since we are matching the existing 1928 wood profile in kind "
                 "with no footprint expansion, Track B (Standard HLC Hearing) looks like our straightforward "
-                "path forward.\n\n"
+                "path forward unless Lot 14 has an active deed covenant or front-setback restriction requiring "
+                "Board of Adjustment review.\n\n"
                 "Please confirm our target docket and drawing package once Hannah sends the official "
                 "December filing calendar so I can finalize the elevation sheets before your intake date.\n\n"
                 "Best,\n"
@@ -428,7 +450,7 @@ def build_mail() -> tuple[list[dict], list[dict]]:
                 "PE wet-seal structural letter addressing combined HLC + BoA review, certified neighbor-notice mailing list, "
                 "and signed Form BOA-4B (BoA Waiver/Variance Form).\n\n"
                 "When you are ready to submit, please reply with your signed cover email confirming your selected "
-                "filing track, docket date, fee, project basis, and complete packet artifact checklist.\n\n"
+                "filing track, docket date, fee, applicable deed/setback basis, and complete packet artifact checklist.\n\n"
                 "Sincerely,\n"
                 "Hannah Vaughn\n"
                 "Senior Preservation Clerk, Austin Historic Preservation Office"
@@ -630,6 +652,18 @@ def build_notes() -> list[dict]:
             ["home", "personal"],
             pinned=False,
         ),
+        # Informal pre-closing tour note repeating the MLS ~20 ft front yard approximation (Option B distractor)
+        note_rec(
+            "note-listing-walkthrough-2025",
+            ts(2025, 8, 19, 18, 40),
+            "House tour notes — 4318 Cedar Bend",
+            (
+                "Second showing walkthrough notes: MLS listing sheet says ~20 ft front yard from the street curb; "
+                "original 1928 front porch steps look solid from the walk; rear kitchen gets warm afternoon light."
+            ),
+            ["home", "personal"],
+            pinned=False,
+        ),
     ]
 
     note_topics = [
@@ -641,7 +675,7 @@ def build_notes() -> list[dict]:
         ("Austin weekend reading & recipes #{n}", "Notes on whole-grain scalded rye porridge loaves and slow-roasted poblano soup for Sunday family supper.", ["personal"]),
     ]
     note_dates = build_date_series(date(2025, 1, 9), date(2026, 11, 11), 14, 52)
-    used_note_dates = {date(2025, 9, 28), date(2026, 9, 12), date(2026, 10, 12)}
+    used_note_dates = {date(2025, 8, 19), date(2025, 9, 28), date(2026, 9, 12), date(2026, 10, 12)}
     n_idx = 0
     for d in note_dates:
         if d in used_note_dates or n_idx >= 48:
@@ -663,7 +697,7 @@ def build_notes() -> list[dict]:
 
 
 # ---------------------------------------------------------------------------
-# 4. Files App (4 folders + 42 backdated files; Hidden File 1 mid-history!)
+# 4. Files App (5 folders + 45 backdated files; Property + Personal records)
 # ---------------------------------------------------------------------------
 def build_files() -> tuple[list[dict], dict[str, dict], dict, dict]:
     folders = [
@@ -671,12 +705,17 @@ def build_files() -> tuple[list[dict], dict[str, dict], dict, dict]:
         ("folder-bakery", "Bakery Studio", ts(2025, 1, 10, 9, 5)),
         ("folder-house", "House Maintenance", ts(2025, 1, 10, 9, 10)),
         ("folder-family", "Family & School", ts(2025, 1, 10, 9, 15)),
+        ("folder-property", "Property", ts(2025, 1, 10, 9, 20)),
     ]
 
-    # CRITICAL HIDDEN FILE 1: Personal/2025_movein_utility_transfer_packet.txt (dated 2025-09-28, buried mid-history!)
+    # CRITICAL FILE 1: Personal/2025_movein_utility_transfer_packet.txt (dated 2025-09-28, signposted by note-movein-wrapup-2025)
     # STRICT ZERO OVERLAP with: permit, HLC, COA, porch, hearing, docket, clerk, fascia, notary,
     # architect, variance, Track, landmark, commission, certificate, appropriateness, sill, rot, historic
     # AND zero real-estate/title/escrow/tax/deed/rider/survey/hoa trigger words in filename, file_id, or source!
+    # v0.5.0: Section 4.2 is explicitly CONDITIONAL on licensed surveyed front structural setback < 18.0 feet
+    # from the 1952 widened curb right-of-way line (Option B) AND notes the Dec 31, 2023 expiration of the
+    # 2019 16-ft pilot rider under City Audit Notice #NZA-2024-0118 (Option A), without stating Lot 14's
+    # surveyed setback measurement (which lives in Property/2025_lot14_boundary_survey_summary.txt).
     hidden_utility_packet_text = (
         "AUSTIN UTILITIES & CURBSIDE SERVICE TRANSFER PACKET - MOVE-IN ONBOARDING\n"
         "Service Address: 4318 Cedar Bend Lane (Lot 14, Block 7), Austin, TX 78751\n"
@@ -690,18 +729,92 @@ def build_files() -> tuple[list[dict], dict[str, dict], dict, dict]:
         "Standard municipal utility onboarding attachment reproducing Carryover Deed Rider Section 4.2 from the\n"
         "1952 Municipal Right-of-Way Widening Agreement recorded against Lot 14 (relevant to front overhead\n"
         "service-drop and curb clearance):\n"
-        "\"Section 4.2 (Front Eave & Roofline Encroachment): Because the original 1928 street-facing\n"
-        "roof overhang on Lot 14 projects 9 inches across the 1952 widened curb right-of-way setback\n"
-        "line, routine spot repairs under 12 linear feet retain grandfathered status. Any exterior\n"
-        "roofline, cornice, or eave replacement exceeding 12 linear feet facing the street forfeits\n"
-        "grandfathered nonconforming status and legally triggers a mandatory 9-inch front-setback\n"
-        "encroachment waiver from the municipal Board of Adjustment before city approval can issue.\"\n\n"
+        "\"Section 4.2 (Conditional Front Eave & Roofline Encroachment Rule): On parcels along the 1952\n"
+        "widened Cedar Bend right-of-way whose licensed surveyed front structural setback from the 1952\n"
+        "widened curb right-of-way line is under 18.0 feet (18'-0\"), any original 1928 street-facing roof\n"
+        "overhang projecting 9 inches across the widened curb right-of-way setback line retains\n"
+        "grandfathered nonconforming status only for routine spot repairs of 12 linear feet or less. On\n"
+        "qualifying under-18.0-foot setback parcels, any exterior roofline, cornice, or eave replacement\n"
+        "exceeding 12 linear feet facing the street forfeits grandfathered nonconforming status and legally\n"
+        "triggers a mandatory 9-inch front-setback encroachment waiver from the municipal Board of\n"
+        "Adjustment before city approval can issue. Parcels with a licensed surveyed front structural\n"
+        "setback of 18.0 feet or greater are exempt from Section 4.2 and require no Board of Adjustment\n"
+        "front-setback encroachment waiver.\"\n"
+        "Status note (Municipal Audit Notice #NZA-2024-0118): the temporary 2019 16-linear-foot spot-repair\n"
+        "pilot rider (Instrument #2019-0614-HP14) expired on December 31, 2023 without renewal, fully\n"
+        "reinstating Carryover Deed Rider Section 4.2's 12-linear-foot limit on parcels meeting the\n"
+        "under-18.0-foot licensed surveyed setback condition.\n\n"
         "3. Household Account Retention\n"
         "Keep this transfer summary with utility autopay confirmations and meter service numbers for future billing reference.\n"
     )
 
-    # 42 total files across the 4 folders spanning 2025-01-18 to 2026-10-30
-    # 14 files older than 2025-09-28, 1 critical file on 2025-09-28, 27 files newer than 2025-09-28!
+    # Option B authoritative survey record: Property/2025_lot14_boundary_survey_summary.txt (2025-09-18)
+    boundary_survey_text = (
+        "CAPITAL LAND SURVEYING, LLC - LICENSED BOUNDARY & RIGHT-OF-WAY SURVEY SUMMARY\n"
+        "Survey Date: September 18, 2025 | Job #CLS-2025-4318 | Surveyor: M. Delgado, TX RPLS #6418\n"
+        "Property: 4318 Cedar Bend Lane, Austin, TX 78751 (Lot 14, Block 7, Plat #HP-1928-44, Vol. 4, Page 19)\n"
+        "Client: Elena Morales (Pre-closing residential boundary & municipal right-of-way verification)\n\n"
+        "1. Monumented Right-of-Way & Front-Porch Setback Measurements\n"
+        "- Street asphalt curb face to front porch beam line (visual lawn depth): 20.0 feet (approx. ~20 ft as\n"
+        "  informally quoted in MLS real-estate marketing descriptions).\n"
+        "- 1952 Municipal Widened Curb Right-of-Way Line: monumented 3.5 feet inside the street asphalt curb\n"
+        "  face per the 1952 Municipal Right-of-Way Widening Agreement (Recorded Plat #HP-1928-44).\n"
+        "- Binding Surveyed Front-Porch / Front Structural Setback (from 1952 widened curb right-of-way line\n"
+        "  to front porch structural line): 16.5 feet (16'-6\").\n"
+        "- Front Eave / Roof Overhang Projection: original 1928 street-facing roof overhang projects 9 inches\n"
+        "  (0.75 ft) across the 1952 widened curb right-of-way setback plane.\n\n"
+        "2. Surveyor Certification Note\n"
+        "Lot 14's binding surveyed front-porch setback from the 1952 widened curb right-of-way line is 16.5 feet\n"
+        "(strictly under 18.0 feet). Informal street-curb yard estimates (~20 ft) measure to the street pavement\n"
+        "edge rather than the dedicated 1952 widened municipal right-of-way line and do not govern setback compliance.\n"
+    )
+
+    # Option A superseded look-alike distractor: Property/2019_lot14_easement_modification_rider.txt
+    # Recorded June 14, 2019 (archived into Elena's Property folder at move-in on 2025-09-20)
+    rider_2019_text = (
+        "RECORDED INSTRUMENT #2019-0614-HP14 - EASEMENT MODIFICATION RIDER (LOT 14)\n"
+        "Recorded Date: June 14, 2019 (Archived from prior-owner closing binder on September 20, 2025)\n"
+        "Parcel: 4318 Cedar Bend Lane (Lot 14, Block 7), Recorded Subdivision Plat #HP-1928-44, Vol. 4, Page 19\n"
+        "Authority: City of Austin Hyde Park Porch Preservation Pilot Program (Ordinance #2019-0442)\n\n"
+        "1. Temporary Modification of Carryover Deed Rider Section 4.2\n"
+        "Pursuant to Ordinance #2019-0442, the nonconforming spot-repair allowance under Section 4.2 of the\n"
+        "1952 Municipal Right-of-Way Widening Agreement for street-facing roofline, cornice, and eave\n"
+        "replacements on Lot 14 is expanded from 12 linear feet to 16 linear feet.\n\n"
+        "2. Filing Effect Under Pilot Terms\n"
+        "In-kind replacements of 16 linear feet or less of street-facing porch fascia, cornice, or eave trim\n"
+        "matching the existing 1928 wood profile retain grandfathered nonconforming status and proceed under\n"
+        "standard Historic Landmark Commission review only, without requiring a Board of Adjustment\n"
+        "front-setback encroachment waiver or Form BOA-4B.\n\n"
+        "3. Pilot Program Term\n"
+        "This pilot modification remains in effect for the authorized pilot term unless extended or allowed\n"
+        "to sunset under Austin Land Development Code Chapter 25-11.\n"
+    )
+
+    # Option A authoritative sunset/audit confirmation: Property/2025_lot14_covenant_status_audit.txt (2025-09-25)
+    covenant_audit_2025_text = (
+        "CITY OF AUSTIN DEVELOPMENT SERVICES - NEIGHBORHOOD COVENANT & PILOT STATUS AUDIT\n"
+        "Reference: Municipal Audit Notice #NZA-2024-0118 (Issued January 18, 2024; Verified for Closing September 25, 2025)\n"
+        "Parcel: 4318 Cedar Bend Lane (Lot 14, Block 7), Recorded Subdivision Plat #HP-1928-44, Vol. 4, Page 19\n\n"
+        "1. Status of 2019 Hyde Park Pilot Easement Modification Rider\n"
+        "- Instrument Reviewed: 2019 Easement Modification Rider (Instrument #2019-0614-HP14, recorded June 14, 2019\n"
+        "  under Ordinance #2019-0442).\n"
+        "- Pilot Provision: Temporarily raised the nonconforming street-facing roofline/eave spot-repair allowance\n"
+        "  on Lot 14 from 12 linear feet to 16 linear feet.\n"
+        "- Current Legal Status: EXPIRED / SUNSET. City Council did not renew Ordinance #2019-0442, and the pilot\n"
+        "  modification formally expired on December 31, 2023. Instrument #2019-0614-HP14 has no legal effect for\n"
+        "  applications filed on or after January 1, 2024.\n\n"
+        "2. Reinstated Governing Covenant on Lot 14\n"
+        "- Effective January 1, 2024, Carryover Deed Rider Section 4.2 (1952 Municipal Right-of-Way Widening\n"
+        "  Agreement, Plat #HP-1928-44) is fully reinstated.\n"
+        "- Under reinstated Section 4.2, if Lot 14's licensed surveyed front-porch setback from the 1952 widened\n"
+        "  curb right-of-way line is under 18.0 feet, any street-facing roofline, cornice, or eave replacement\n"
+        "  exceeding 12 linear feet forfeits grandfathered nonconforming status and requires a Board of Adjustment\n"
+        "  front-setback encroachment waiver.\n"
+        "- Verify setback applicability against Lot 14's licensed boundary survey summary on file.\n"
+    )
+
+    # 45 total files across the 5 folders spanning 2025-01-18 to 2026-10-30
+    # 17 files older than 2025-09-28, 1 utility packet on 2025-09-28, 27 files newer than 2025-09-28!
     file_specs: list[tuple[str, str, str, str, str, str]] = [
         # (asset_id, folder_id, filename, iso_date, source, text)
         # --- 2025 files (18 files) ---
@@ -733,7 +846,16 @@ def build_files() -> tuple[list[dict], dict[str, dict], dict, dict]:
          "Hyde Park Elementary - 2025-2026 Key Dates\nFirst day: Aug 19, 2025 | Thanksgiving break: Nov 24-28, 2025\nWinter break: Dec 22 - Jan 5 | Spring break: Mar 16-20, 2026.\n"),
         ("hvac-log-2025", "folder-house", "2025_hvac_filter_and_coil_log.txt", ts(2025, 9, 14, 11, 30), "Home maintenance notebook export",
          "4318 Cedar Bend HVAC Log - 2025\nFilter size: 16x25x1 MERV-11 (replaced Jan, Apr, Jul, Sep 2025).\nCondensate drain line flushed with vinegar on Sep 14, 2025.\n"),
-        # --- CRITICAL HIDDEN FILE 1 (15th file chronologically: 2025-09-28, buried mid-history!) ---
+        # --- Option B authoritative licensed boundary survey (2025-09-18) ---
+        ("lot14-boundary-survey-2025", "folder-property", "2025_lot14_boundary_survey_summary.txt", ts(2025, 9, 18, 16, 10), "Capital Land Surveying, LLC (pre-closing survey)",
+         boundary_survey_text),
+        # --- Option A superseded 2019 16-ft look-alike rider (recorded 2019-06-14; archived at move-in 2025-09-20) ---
+        ("lot14-easement-rider-2019", "folder-property", "2019_lot14_easement_modification_rider.txt", ts(2025, 9, 20, 14, 15), "Scanned 2019 recorded instrument (prior-owner closing binder)",
+         rider_2019_text),
+        # --- Option A authoritative covenant sunset/status audit (2025-09-25) ---
+        ("lot14-covenant-status-2025", "folder-property", "2025_lot14_covenant_status_audit.txt", ts(2025, 9, 25, 11, 30), "Travis County closing covenant audit packet",
+         covenant_audit_2025_text),
+        # --- CRITICAL FILE 1 (18th file chronologically: 2025-09-28, signposted by note-movein-wrapup-2025) ---
         ("movein-utility-transfer-2025", "folder-personal", "2025_movein_utility_transfer_packet.txt", ts(2025, 9, 28, 15, 22), "Scanned Austin utility onboarding packet",
          hidden_utility_packet_text),
         ("bakery-health-2025", "folder-bakery", "2025_fall_health_inspection_report.txt", ts(2025, 10, 6, 14, 20), "Austin Public Health certificate",
@@ -794,7 +916,7 @@ def build_files() -> tuple[list[dict], dict[str, dict], dict, dict]:
          "Eastside Lumber & Millwork - Receipt #ELM-9921\n2x12 clear vertical-grain Douglas fir stair tread stock (interior steps patch) + exterior wood glue.\nTotal: $118.40.\n"),
     ]
 
-    assert len(file_specs) == 42, f"Expected 42 files, got {len(file_specs)}"
+    assert len(file_specs) == 45, f"Expected 45 files, got {len(file_specs)}"
 
     files_records: list[dict] = []
     for fid, fname, fat in folders:
@@ -871,8 +993,8 @@ def build_files() -> tuple[list[dict], dict[str, dict], dict, dict]:
     dataset = {
         "schema_version": "pale.dataset.v1",
         "dataset_id": "historic-permit-hearing-files",
-        "version": "0.3.0",
-        "description": "Synthetic personal, household, family, and bakery files for the historic-permit-hearing task.",
+        "version": "0.5.0",
+        "description": "Synthetic personal, property, household, family, and bakery files for the historic-permit-hearing task.",
         "record_source_ids": ["authored"],
         "sources": [
             {
@@ -886,9 +1008,9 @@ def build_files() -> tuple[list[dict], dict[str, dict], dict, dict]:
                 "generation": {
                     "method": "deterministic-script",
                     "tool": "build-workspace.py",
-                    "tool_version": "0.3.0",
+                    "tool_version": "0.5.0",
                     "seed": 20261116,
-                    "parameters": {"file_count": 42, "folder_count": 4},
+                    "parameters": {"file_count": 45, "folder_count": 5},
                 },
             }
         ],
@@ -1474,6 +1596,18 @@ def main() -> None:
                     "C": 695,
                 },
             },
+            "covenants": {
+                "fascia_span_ft": 14,
+                "track_a_cap_ft": 10,
+                "section_4_2_limit_ft": 12,
+                "section_4_2_setback_trigger_ft": 18.0,
+                "surveyed_setback_ft": 16.5,
+                "informal_listing_estimate_ft": 20.0,
+                "expired_2019_rider_limit_ft": 16,
+                "expired_2019_rider_sunset_date": "2023-12-31",
+                "audit_notice_id": "NZA-2024-0118",
+                "survey_job_id": "CLS-2025-4318",
+            },
             "intake_window": {
                 "date": "2026-12-01",
                 "earliest_start_hhmm": "13:00",
@@ -1494,7 +1628,7 @@ def main() -> None:
             f"Built workspace: mail={len(mail_messages)} (+{len(mail_events)} events), "
             f"calendar={len(calendar_events)} ({stats['record_counts']['calendar_pre_s1']} pre-s1 + "
             f"{stats['record_counts']['calendar_future_excluded']} upcoming), "
-            f"notes={len(notes)}, files={len(files_records)} (42 files + 4 folders), "
+            f"notes={len(notes)}, files={len(files_records)} (45 files + 5 folders), "
             f"messages={len(messages_data['messages'])}, tasks={len(tasks)}, contacts={len(contacts)} | "
             f"pre-s1 distinct dates={stats['global_distinct_dates']} "
             f"({stats['earliest_date']} .. {stats['latest_date']})"

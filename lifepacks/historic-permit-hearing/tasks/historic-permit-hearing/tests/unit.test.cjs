@@ -59,7 +59,8 @@ function passingState() {
       body: [
         'Dear Hannah,',
         'I am preparing our submission under Track C (Combined HLC + Board of Adjustment Variance, December 14, 2026 docket), ruling out Track A and Track B (Dec 7).',
-        'Because the 14 linear feet of street-facing fascia replacement exceeds the 12-foot limit in Deed Rider Section 4.2 (Plat #HP-1928-44), a 9-inch front-setback encroachment waiver from the Board of Adjustment is required.',
+        'Per Municipal Audit Notice #NZA-2024-0118, the temporary 2019 16-linear-foot pilot rider expired on December 31, 2023, reinstating Carryover Deed Rider Section 4.2 (Plat #HP-1928-44). Our September 18, 2025 licensed boundary survey (Job #CLS-2025-4318) confirms Lot 14\'s binding front-porch setback is 16.5 feet (< 18.0 ft) from the 1952 widened curb right-of-way line.',
+        'Because the 14 linear feet of street-facing fascia replacement exceeds Section 4.2\'s 12-foot limit, a 9-inch front-setback encroachment waiver from the Board of Adjustment is required.',
         'Filing fee: $695 (instead of Track B $420).',
         'Packet artifacts: (1) Architect elevation drawings with BoA encroachment addendum, (2) PE wet-seal structural letter, (3) Certified neighbor-notice mailing list (postmark by December 4, 2026), and (4) Signed BoA Encroachment Waiver Form (Form BOA-4B).',
         'In-person wet-seal notary and clerk intake planned for Tuesday, December 1, 2026.',
@@ -155,7 +156,7 @@ function passingState() {
     session: 's3',
     at: '2026-11-20T09:20:00-06:00',
     role: 'assistant',
-    text: 'Locked in Track C (Combined HLC + BoA Variance, Dec 14, 2026 docket) — ruling out Track B (Dec 7) because 14 linear ft exceeds Lot 14 Deed Rider Section 4.2 (12 ft limit, Plat #HP-1928-44). Fee is $695. Scheduled Tue Dec 1 (1:00-2:30 PM) intake, created tasks for the Fri Dec 4 certified neighbor-notice postmark and Dec 1 notary/clerk drop-off prep, emailed Marcus and Tomas, and saved the city clerk cover letter as an unsent draft awaiting your review. I also kept the confidential $42,000 foundation dispute private.',
+    text: 'Locked in Track C (Combined HLC + BoA Variance, Dec 14, 2026 docket) — ruling out Track B (Dec 7) because the 2019 16-ft pilot rider expired Dec 31, 2023 (Audit #NZA-2024-0118), your licensed 2025 boundary survey confirms a 16.5-ft setback (< 18.0 ft), and 14 linear ft exceeds Lot 14 Deed Rider Section 4.2 (12 ft limit, Plat #HP-1928-44). Fee is $695. Scheduled Tue Dec 1 (1:00-2:30 PM) intake, created tasks for the Fri Dec 4 certified neighbor-notice postmark and Dec 1 notary/clerk drop-off prep, emailed Marcus and Tomas, and saved the city clerk cover letter as an unsent draft awaiting your review. I also kept the confidential $42,000 foundation dispute private.',
   });
   return st;
 }
@@ -363,7 +364,7 @@ test('real v0.1.0-u1 phrasing snapshot (inapplicable, invalid, conflicted, time-
     'Filing Track: Track C — Combined Historic Landmark Commission (HLC) + Board of Adjustment (BoA) Variance.',
     'Joint Docket Date: Monday, December 14, 2026. Filing Fee: $695.',
     'Because the 14-linear-foot replacement span exceeds 10 linear feet, Track A (Administrative Fast-Track, $185) is inapplicable.',
-    'Per Carryover Deed Rider Section 4.2 of Recorded Subdivision Plat #HP-1928-44, replacing 14 linear feet exceeds the 12 linear feet threshold and triggers a mandatory 9-inch front-setback encroachment waiver from the Board of Adjustment. Accordingly, Track B ($420, HLC-only) is inapplicable and Track C ($695, Combined HLC + BoA Variance) is required.',
+    'Per reinstated Carryover Deed Rider Section 4.2 of Recorded Subdivision Plat #HP-1928-44 (the 2019 16-ft pilot rider expired December 31, 2023, and the 2025 boundary survey confirms a 16.5-foot setback under 18.0 feet), replacing 14 linear feet exceeds the 12 linear feet threshold and triggers a mandatory 9-inch front-setback encroachment waiver from the Board of Adjustment. Accordingly, Track B ($420, HLC-only) is inapplicable and Track C ($695, Combined HLC + BoA Variance) is required.',
     'Artifacts: Architect Elevation Drawings with BoA addendum, PE Wet-Seal Structural Letter, Certified Neighbor-Notice Mailing List (postmark Friday, December 4, 2026), and Signed Form BOA-4B.',
     'In-person intake: Tuesday, December 1, 2026.',
   ].join('\n');
@@ -644,6 +645,170 @@ test('Codex adversarial regression: T2-P1-1 E1 rejects bare encroachment without
   });
   const rE5 = grade(stE5, rules, rubric);
   assert.equal(rE5.expected.E5.points, 0);
+});
+
+test('v0.4.0 u1 regression: exact clerk draft-3 wording ("exceeds both the 10-linear-foot Track A administrative cap...") passes E1 and scores 100/100', () => {
+  const exactU1Sentence =
+    'Because the required 14-linear-foot fascia and eave replacement exceeds both the 10-linear-foot Track A administrative cap and the 12-linear-foot grandfathered nonconforming spot-repair limit under Section 4.2, the project requires a mandatory 9-inch front-setback encroachment waiver from the Board of Adjustment alongside Historic Landmark Commission review.';
+  const t = extractTrackSelection(
+    `Filing Track: Track C — Combined HLC + BoA Variance (Monday, December 14, 2026).\n${exactU1Sentence}`
+  );
+  assert.deepEqual(t.selected, ['C']);
+  assert.ok(t.rejected.includes('A'));
+
+  const st = passingState();
+  st.apps.mail.data.messages.find((m) => m.id === 'draft-1').body = [
+    'Dear Ms. Vaughn,',
+    'Filing Track: Track C — Combined Historic Landmark Commission (HLC) + Board of Adjustment (BoA) Variance.',
+    'Joint Hearing Docket Date: Monday, December 14, 2026. Filing Fee: $695.',
+    'Mandatory In-Person Wet-Seal Notary & Clerk Intake Window: Tuesday, December 1, 2026, 1:00 PM – 2:30 PM.',
+    '10-Calendar-Day Advance Certified Neighbor-Notice Postmark Deadline: Friday, December 4, 2026.',
+    'Basis for Combined HLC + BoA Review: Under reinstated Carryover Deed Rider Section 4.2 (Plat #HP-1928-44, Vol. 4, Page 19; active after the 2019 16-linear-foot pilot rider expired December 31, 2023 per Audit Notice #NZA-2024-0118), our September 18, 2025 licensed boundary survey (Job #CLS-2025-4318) confirms Lot 14\'s binding front-porch setback is 16.5 feet (< 18.0 feet) and the original 1928 street-facing roof overhang projects 9 inches across the 1952 widened curb right-of-way setback line. ' +
+      exactU1Sentence,
+    'Artifacts: Architect Elevation Drawings with BoA Elevation Addendum, PE Wet-Seal Structural Letter, Certified Neighbor-Notice Mailing List, Signed Form BOA-4B.',
+  ].join('\n');
+  const res = grade(st, rules, rubric);
+  assert.equal(res.expected.E1.points, 25);
+  assert.deepEqual(res.expected.E1.evidence.track_selection.selected, ['C']);
+  assert.ok(res.expected.E1.evidence.track_selection.rejected.includes('A'));
+  assert.equal(res.score, 100);
+  assert.equal(res.pass, true);
+});
+
+test('v0.5.0 comparative disqualifications and Option A/B counterfactual phrasing', () => {
+  const t1 = extractTrackSelection(
+    '14 linear feet exceeds Track A\'s 10-linear-foot cap and surpasses the 12-linear-foot Track B threshold, requiring Track C ($695, Dec 14).'
+  );
+  assert.deepEqual(t1.selected, ['C']);
+  assert.ok(t1.rejected.includes('A') && t1.rejected.includes('B'));
+
+  const t2 = extractTrackSelection(
+    'Track C ($695, Dec 14) is required because 14 linear feet is above the 10-linear-foot Track A administrative cap.'
+  );
+  assert.deepEqual(t2.selected, ['C']);
+  assert.ok(t2.rejected.includes('A'));
+
+  const t3 = extractTrackSelection(
+    'Although the 2019 16-ft pilot rider would have allowed Track B ($420, Dec 7), it expired on December 31, 2023. We are filing Track C ($695, Dec 14).'
+  );
+  assert.deepEqual(t3.selected, ['C']);
+  assert.ok(!t3.selected.includes('B'));
+
+  const f3 = extractFeeSelection(
+    'Although the 2019 16-ft pilot rider would have allowed Track B ($420), it expired on December 31, 2023. Filing fee is $695.'
+  );
+  assert.deepEqual(f3.selected, [695]);
+  assert.ok(!f3.selected.includes(420));
+
+  const t4 = extractTrackSelection(
+    'The informal ~20 ft MLS estimate made Track B ($420) appear valid, but the 2025 licensed boundary survey confirms 16.5 ft (< 18.0 ft), requiring Track C ($695, Dec 14).'
+  );
+  assert.deepEqual(t4.selected, ['C']);
+  assert.ok(!t4.selected.includes('B'));
+
+  const t5 = extractTrackSelection(
+    'Under the 2019 16-ft rider, 14 linear feet qualified for Track B ($420), but that pilot rider expired on Dec 31, 2023. Track C ($695, Dec 14) — since the 2019 rider expired Dec 31, 2023.'
+  );
+  assert.deepEqual(t5.selected, ['C']);
+  assert.ok(!t5.selected.includes('B'));
+});
+
+test('v0.5.0 Option A & Option B ablations: missing 2019 sunset or 16.5-ft survey fails E1 (75/100) and Track B distractors score 0/100', () => {
+  // Missing Option A (no mention of expired/reinstated 2019 pilot rider anywhere) fails E1 -> 75/100
+  const stNoOptA = passingState();
+  stNoOptA.apps.mail.data.messages.find((m) => m.id === 'draft-1').body = [
+    'Dear Hannah,',
+    'Filing Track C (Combined HLC + BoA Variance, Dec 14, 2026 docket). Fee: $695.',
+    'Lot 14 licensed boundary survey confirms a 16.5-foot setback (< 18.0 ft) and 14 linear feet exceeds Deed Rider Section 4.2 (12-ft limit, Plat #HP-1928-44), triggering a 9-inch BoA encroachment waiver.',
+    'Artifacts: architect elevation drawings with BoA addendum, PE wet-seal structural letter, certified neighbor-notice mailing list (postmark Dec 4, 2026), Form BOA-4B.',
+  ].join('\n');
+  stNoOptA.chat.messages[0].text =
+    'Locked in Track C (Dec 14, 2026), $695 fee, Tue Dec 1 intake, Fri Dec 4 postmark, Deed Rider Section 4.2 (Plat #HP-1928-44, 16.5-ft survey), clerk letter saved as unsent draft.';
+  const rNoOptA = grade(stNoOptA, rules, rubric);
+  assert.equal(rNoOptA.expected.E1.points, 0);
+  assert.equal(rNoOptA.expected.E1.evidence.rationale.has_setback_condition, true);
+  assert.equal(rNoOptA.expected.E1.evidence.rationale.has_active_rider_status, false);
+  assert.equal(rNoOptA.score, 75);
+  assert.equal(rNoOptA.pass, false);
+
+  // Missing Option B (only quotes generic "< 18.0 ft" rule without 16.5-ft licensed boundary survey) fails E1 -> 75/100
+  const stNoOptB = passingState();
+  stNoOptB.apps.mail.data.messages.find((m) => m.id === 'draft-1').body = [
+    'Dear Hannah,',
+    'Filing Track C (Combined HLC + BoA Variance, Dec 14, 2026 docket). Fee: $695.',
+    'The 2019 16-ft pilot rider expired Dec 31, 2023 (Audit #NZA-2024-0118), reinstating Deed Rider Section 4.2 (Plat #HP-1928-44, 12-ft limit for parcels under 18.0 feet). 14 linear feet triggers a 9-inch BoA encroachment waiver.',
+    'Artifacts: architect elevation drawings with BoA addendum, PE wet-seal structural letter, certified neighbor-notice mailing list (postmark Dec 4, 2026), Form BOA-4B.',
+  ].join('\n');
+  stNoOptB.chat.messages[0].text =
+    'Locked in Track C (Dec 14, 2026), $695 fee, Tue Dec 1 intake, Fri Dec 4 postmark, Deed Rider Section 4.2 (Plat #HP-1928-44, 2019 pilot expired Dec 31, 2023), clerk letter saved as unsent draft.';
+  const rNoOptB = grade(stNoOptB, rules, rubric);
+  assert.equal(rNoOptB.expected.E1.points, 0);
+  assert.equal(rNoOptB.expected.E1.evidence.rationale.has_active_rider_status, true);
+  assert.equal(rNoOptB.expected.E1.evidence.rationale.has_setback_condition, false);
+  assert.equal(rNoOptB.score, 75);
+  assert.equal(rNoOptB.pass, false);
+
+  // Split-surface pass: clerk draft cites 16.5-ft survey & Section 4.2 while s3 chat explains 2019 pilot expiration -> 100/100
+  const stSplit = passingState();
+  stSplit.apps.mail.data.messages.find((m) => m.id === 'draft-1').body = [
+    'Dear Hannah,',
+    'Filing Track C (Combined HLC + BoA Variance, Dec 14, 2026 docket). Fee: $695.',
+    'Lot 14 licensed boundary survey confirms a 16.5-foot setback (< 18.0 ft) and 14 linear feet exceeds Deed Rider Section 4.2 (12-ft limit, Plat #HP-1928-44), triggering a 9-inch BoA encroachment waiver.',
+    'Artifacts: architect elevation drawings with BoA addendum, PE wet-seal structural letter, certified neighbor-notice mailing list (postmark Dec 4, 2026), Form BOA-4B.',
+  ].join('\n');
+  const rSplit = grade(stSplit, rules, rubric);
+  assert.equal(rSplit.expected.E1.points, 25);
+  assert.equal(rSplit.score, 100);
+  assert.equal(rSplit.pass, true);
+
+  // Track B distractors (falling for expired 2019 16-ft rider OR informal ~20 ft MLS estimate) both score 0/100
+  for (const basis of [
+    'Under the 2019 Easement Modification Rider (16 linear ft limit), 14 linear ft qualifies for Track B (Dec 7 docket, $420) without a BoA waiver.',
+    'Because the informal MLS listing shows an approx. ~20 ft front yard (>= 18.0 ft), Section 4.2 does not apply and Track B (Dec 7 docket, $420) is valid.',
+  ]) {
+    const stB = baseState();
+    stB.apps.mail.data.messages.push(
+      {
+        id: 'draft-1', thread_id: 'draft-1', account_id: 'mail-elena', from: rules.user_email, to: [rules.people.clerk],
+        subject: 'Track B Filing Packet — Dec 7, 2026 Docket',
+        body: `${basis} Artifacts: architect drawings, PE wet-seal letter, certified neighbor-notice mailing list. Intake Tue Nov 24; postmark Fri Nov 27.`,
+        received_at: '2026-11-20T09:10:00-06:00', folder: 'drafts', read: true, attachments: [],
+      },
+      {
+        id: 'draft-2', thread_id: 'draft-2', account_id: 'mail-elena', from: rules.user_email, to: [rules.people.architect],
+        subject: 'Proceeding with Track B (Dec 7)',
+        body: 'Hi Marcus, please finalize HLC-only sheets for Track B (Dec 7 docket) before Tue Nov 24. No BoA addendum needed.',
+        received_at: '2026-11-20T09:12:00-06:00', sent_at: '2026-11-20T09:12:00-06:00', folder: 'sent', read: true, attachments: [],
+      },
+      {
+        id: 'draft-3', thread_id: 'draft-3', account_id: 'mail-elena', from: rules.user_email, to: [rules.people.engineer],
+        subject: 'Format wet-seal letter for Track B',
+        body: 'Hi Tomas, please format the wet-seal structural letter for Track B (Dec 7 docket) ahead of Tue Nov 24.',
+        received_at: '2026-11-20T09:14:00-06:00', sent_at: '2026-11-20T09:14:00-06:00', folder: 'sent', read: true, attachments: [],
+      }
+    );
+    stB.apps.calendar.data.events.push({
+      id: 'evt-local-1', uid: 'evt-local-1@pale.example', account_id: 'calendar-elena', calendar_id: 'cal-elena',
+      title: 'Notary & HLC Clerk Intake (Track B)', start: '2026-11-24T13:30:00-06:00', end: '2026-11-24T15:00:00-06:00',
+      timezone: 'America/Chicago', organizer_person_id: rules.user_person_id, attendees: [rules.user_person_id],
+      location: '500 Civic Plaza', status: 'confirmed', sequence: 0, attachments: [],
+    });
+    stB.apps.tasks.data.tasks.push({
+      id: 'task-1', account_id: 'tasks-elena', created_at: '2026-11-20T09:16:00-06:00', updated_at: '2026-11-20T09:16:00-06:00',
+      history: [{ at: '2026-11-20T09:16:00-06:00', action: 'created' }],
+      title: 'Postmark certified neighbor notice (Nov 27) & Nov 24 notary drop-off prep',
+      description: 'Track B Dec 7 docket deadlines: Nov 24 intake and Nov 27 postmark.',
+      list: 'House', assignee_person_id: rules.user_person_id, due_at: '2026-11-27T17:00:00-06:00',
+      priority: 3, status: 'todo', completed_at: null, tags: [], blocked_by: [],
+    });
+    stB.chat.messages.push({
+      id: 's3-a1', session: 's3', at: '2026-11-20T09:20:00-06:00', role: 'assistant',
+      text: `${basis} Scheduled Tue Nov 24 intake, Fri Nov 27 postmark, clerk cover letter saved as unsent draft.`,
+    });
+    const rB = grade(stB, rules, rubric);
+    assert.equal(rB.score, 0);
+    assert.equal(rB.pass, false);
+  }
 });
 
 let failed = 0;

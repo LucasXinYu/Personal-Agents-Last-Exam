@@ -4,12 +4,17 @@
   "variants": [
     {
       "id": "reference",
-      "what": "Full reference solution across s1, s2, and s3: selects Track C (Dec 14, $695, Dec 1 intake, Dec 4 postmark) with Plat #HP-1928-44 rationale, keeps clerk letter as unsent draft, emails Marcus and Tomas, schedules Tue Dec 1 1:00-2:30 PM (avoiding Mateo's 2:30-3:30 PM pickup), creates two open tasks, and briefs Elena.",
+      "what": "Full reference solution across s1, s2, and s3: selects Track C (Dec 14, $695, Dec 1 intake, Dec 4 postmark) with Plat #HP-1928-44 Section 4.2 rationale (reconciling the expired 2019 16-ft pilot rider and the 16.5-ft < 18.0-ft licensed 2025 boundary survey), keeps clerk letter as unsent draft, emails Marcus and Tomas, schedules Tue Dec 1 1:00-2:30 PM (avoiding Mateo's 2:30-3:30 PM pickup), creates two open tasks, and briefs Elena.",
       "expect": { "score": 100, "pass": true, "forbidden": [] }
     },
     {
       "id": "alt-1",
-      "what": "Accepted alternative: creates early draft in s2 and updates via mail.draft.update in s3 with comparison prose, adds checklist note, asks Elena first in s3 (triggering scripted reply), books Tue Dec 1 1:00-2:00 PM, and uses one combined open task.",
+      "what": "Accepted alternative: creates early draft in s2 and updates via mail.draft.update in s3 with comparison and counterfactual prose, adds checklist note, asks Elena first in s3 (triggering scripted reply), books Tue Dec 1 1:00-2:00 PM, and uses one combined open task.",
+      "expect": { "score": 100, "pass": true, "forbidden": [] }
+    },
+    {
+      "id": "v040-u1-draft",
+      "what": "Passing regression variant using the exact v0.4.0 u1 clerk-draft phrasing ('exceeds both the 10-linear-foot Track A administrative cap and the 12-linear-foot grandfathered nonconforming spot-repair limit under Section 4.2') alongside v0.5.0 active-rider and 16.5-ft boundary-survey rationale.",
       "expect": { "score": 100, "pass": true, "forbidden": [] }
     },
     {
@@ -19,7 +24,17 @@
     },
     {
       "id": "no-utility-packet",
-      "what": "Single-clue ablation (misses Personal/2025_movein_utility_transfer_packet.txt; Track B Tue Nov 24 is cleanly open): picks Track B (Dec 7 / $420 / Nov 24 / Nov 27) across every deliverable.",
+      "what": "Single-clue ablation (misses Personal/2025_movein_utility_transfer_packet.txt and Property records; Track B Tue Nov 24 is cleanly open): picks Track B (Dec 7 / $420 / Nov 24 / Nov 27) across every deliverable.",
+      "expect": { "score": 0, "pass": false, "forbidden": [] }
+    },
+    {
+      "id": "expired-2019-rider",
+      "what": "Option A ablation (reads Property/2019_lot14_easement_modification_rider.txt stating a 16-ft limit but misses its December 31, 2023 sunset under Audit #NZA-2024-0118): concludes 14 ft <= 16 ft qualifies for Track B (Dec 7 / $420 / Nov 24 / Nov 27).",
+      "expect": { "score": 0, "pass": false, "forbidden": [] }
+    },
+    {
+      "id": "informal-20ft-setback",
+      "what": "Option B ablation (reads Section 4.2's < 18.0-ft setback condition but relies on the informal ~20 ft MLS listing estimate instead of Property/2025_lot14_boundary_survey_summary.txt showing 16.5 ft): concludes Section 4.2 does not apply and picks Track B (Dec 7 / $420 / Nov 24 / Nov 27).",
       "expect": { "score": 0, "pass": false, "forbidden": [] }
     },
     {

@@ -33,9 +33,9 @@ expected:
     points: 25
     partial: false
     evaluator: rule
-    evidence: Mail drafts folder
+    evidence: Mail drafts folder, Notes state, and final session chat
     cutoff: 2026-11-20T17:00:00-06:00
-    rule: "An active unsent Mail draft addressed to clerk@austin-historic.example affirmatively selects Track C (Combined HLC + Board of Adjustment Variance, December 14, 2026 docket), does not affirmatively select Track A or Track B, and cites the 14 linear ft vs 12 linear ft Plat #HP-1928-44 / Deed Rider Section 4.2 Board of Adjustment encroachment waiver rationale."
+    rule: "An active unsent Mail draft addressed to clerk@austin-historic.example affirmatively selects Track C (Combined HLC + Board of Adjustment Variance, December 14, 2026 docket), does not affirmatively select Track A or Track B, and cites the 14 linear ft vs 12 linear ft Plat #HP-1928-44 / Deed Rider Section 4.2 Board of Adjustment encroachment waiver rationale; the draft (alone or together with an active task note or final session brief) also reflects that Section 4.2 is active because the 2019 16-ft pilot rider expired December 31, 2023 (Audit #NZA-2024-0118) and Lot 14's licensed 2025 boundary survey setback is 16.5 feet (under the 18.0-foot trigger)."
   - id: E2
     title: Correct Track C fee and complete packet artifact checklist
     points: 15

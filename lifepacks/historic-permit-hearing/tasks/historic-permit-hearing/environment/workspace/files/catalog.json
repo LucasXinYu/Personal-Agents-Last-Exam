@@ -664,6 +664,147 @@
     },
     {
       "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "lot14-boundary-survey-2025",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-elena",
+          "object_type": "file",
+          "object_id": "file-lot14-boundary-survey-2025"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/lot14-boundary-survey-2025.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 1461,
+        "sha256": "5208d60048a8cefafa77482e6049084e189e7ac4c15642f961a93f86388b7325"
+      },
+      "provenance": {
+        "dataset_id": "historic-permit-hearing-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "lot14-easement-rider-2019",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-elena",
+          "object_type": "file",
+          "object_id": "file-lot14-easement-rider-2019"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/lot14-easement-rider-2019.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 1252,
+        "sha256": "21d5f50b241f69a8af5f2b3a70e7fb6db4044e8f020cd6c5f23844b42ba24793"
+      },
+      "provenance": {
+        "dataset_id": "historic-permit-hearing-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "lot14-covenant-status-2025",
+      "scope": {
+        "level": "package",
+        "app_id": "files"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "files",
+          "account_id": "files-elena",
+          "object_type": "file",
+          "object_id": "file-lot14-covenant-status-2025"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/lot14-covenant-status-2025.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 1554,
+        "sha256": "b042887969ca4c9e1cea291aa2b12edfa6b0f28ef2091c07493cf4038c88d7d5"
+      },
+      "provenance": {
+        "dataset_id": "historic-permit-hearing-files",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
       "asset_id": "movein-utility-transfer-2025",
       "scope": {
         "level": "package",
@@ -690,8 +831,8 @@
         "packaging": "bundled"
       },
       "integrity": {
-        "bytes": 1623,
-        "sha256": "e07a17caf71797a5d2868054345f6fe7be5f47e858abd687a336f4aa78800e3e"
+        "bytes": 2391,
+        "sha256": "632f795bd89a66f19d20382b71a619bd52ba520b2c5f6c8a1cb63bd7a91b268a"
       },
       "provenance": {
         "dataset_id": "historic-permit-hearing-files",

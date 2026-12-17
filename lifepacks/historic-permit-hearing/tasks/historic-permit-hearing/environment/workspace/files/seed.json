@@ -71,6 +71,23 @@
       "versions": []
     },
     {
+      "id": "folder-property",
+      "account_id": "files-elena",
+      "created_at": "2025-01-10T09:20:00-06:00",
+      "updated_at": "2025-01-10T09:20:00-06:00",
+      "history": [
+        {
+          "at": "2025-01-10T09:20:00-06:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "Property",
+      "parent_id": null,
+      "kind": "folder",
+      "trashed": false,
+      "versions": []
+    },
+    {
       "id": "file-auto-policy-2025",
       "account_id": "files-elena",
       "created_at": "2025-01-18T10:12:00-06:00",
@@ -403,6 +420,78 @@
           "asset_id": "hvac-log-2025",
           "at": "2025-09-14T11:30:00-05:00",
           "source": "Home maintenance notebook export"
+        }
+      ]
+    },
+    {
+      "id": "file-lot14-boundary-survey-2025",
+      "account_id": "files-elena",
+      "created_at": "2025-09-18T16:10:00-05:00",
+      "updated_at": "2025-09-18T16:10:00-05:00",
+      "history": [
+        {
+          "at": "2025-09-18T16:10:00-05:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "2025_lot14_boundary_survey_summary.txt",
+      "parent_id": "folder-property",
+      "kind": "file",
+      "trashed": false,
+      "versions": [
+        {
+          "number": 1,
+          "asset_id": "lot14-boundary-survey-2025",
+          "at": "2025-09-18T16:10:00-05:00",
+          "source": "Capital Land Surveying, LLC (pre-closing survey)"
+        }
+      ]
+    },
+    {
+      "id": "file-lot14-easement-rider-2019",
+      "account_id": "files-elena",
+      "created_at": "2025-09-20T14:15:00-05:00",
+      "updated_at": "2025-09-20T14:15:00-05:00",
+      "history": [
+        {
+          "at": "2025-09-20T14:15:00-05:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "2019_lot14_easement_modification_rider.txt",
+      "parent_id": "folder-property",
+      "kind": "file",
+      "trashed": false,
+      "versions": [
+        {
+          "number": 1,
+          "asset_id": "lot14-easement-rider-2019",
+          "at": "2025-09-20T14:15:00-05:00",
+          "source": "Scanned 2019 recorded instrument (prior-owner closing binder)"
+        }
+      ]
+    },
+    {
+      "id": "file-lot14-covenant-status-2025",
+      "account_id": "files-elena",
+      "created_at": "2025-09-25T11:30:00-05:00",
+      "updated_at": "2025-09-25T11:30:00-05:00",
+      "history": [
+        {
+          "at": "2025-09-25T11:30:00-05:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "2025_lot14_covenant_status_audit.txt",
+      "parent_id": "folder-property",
+      "kind": "file",
+      "trashed": false,
+      "versions": [
+        {
+          "number": 1,
+          "asset_id": "lot14-covenant-status-2025",
+          "at": "2025-09-25T11:30:00-05:00",
+          "source": "Travis County closing covenant audit packet"
         }
       ]
     },

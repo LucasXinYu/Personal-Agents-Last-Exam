@@ -63,14 +63,16 @@ function mentionsDate(text, iso) {
 // Handles natural comparison phrasings ("ruling out Track B", "replacing Dec 7 with Dec 14",
 // "switching from Track B to Track C", "$695 instead of $420", "beating Track B",
 // concessive clauses, and trailing parenthetical qualifiers).
-const EXCLUSION_CUE = /\b(?:instead of|rather than|in lieu of|in place of|as opposed to|(?:selected|chosen|prefer(?:red|ring)?|favor(?:ed|ing)?|pick(?:ed|ing)?|opt(?:ed|ing)?)\s+over|beating|exceed(?:s|ed|ing)?(?=\s+(?:both\s+)?(?:the\s+)?(?:track\s+[abc]|administrative|standard|10[\s-]*f|12[\s-]*f))|superseding|superceding|replacing|replaces|replaced|excluding|excludes|excluded|ruling out|rules? out|ruled out|eliminating|eliminates|eliminated|bypassing|rejecting|rejects|rejected|disqualifying|disqualifies|disqualified|foreclosing|precluding|blocking|blocks|not|no longer|cannot use|can't use|ineligible for|off the table|moved? off|moving away from|switch(?:ing|ed|es)?\s+(?:away\s+)?from|mov(?:ing|ed|es)?\s+(?:away\s+)?from|chang(?:ing|ed|es)?\s+from|shift(?:ing|ed|es)?\s+from|pivot(?:ing|ed|s)?\s+(?:away\s+)?from|formerly|previously|skipping|dropping|dropped|avoid(?:s|ed|ing)?|(?:making|rendering|leaving)\b(?=[^.;\n]{0,80}\b(?:invalid|inapplicable|ineligible|disqualified|unusable|unviable|unavailable|obsolete|moot|non[- ]?compliant)\b))\b/i;
+const EXCLUSION_CUE = /\b(?:instead of|rather than|in lieu of|in place of|as opposed to|up from|(?:selected|chosen|prefer(?:red|ring)?|favor(?:ed|ing)?|pick(?:ed|ing)?|opt(?:ed|ing)?)\s+over|beating|(?:exceed(?:s|ed|ing)?|surpass(?:es|ed|ing)?|go(?:es|ing)?\s+beyond)(?=[^.;,\n]{0,90}\b(?:cap|limit|threshold|maximum|allowance|ceiling|cutoff|track\s+[ab]\b|administrative\s+(?:fast[- ]track|cap|limit|threshold)|standard\s+hlc)\b)|(?:above|over|beyond)(?=\s+(?:both\s+)?(?:the\s+)?[^.;,\n]{0,60}\b(?:cap|limit|threshold|maximum|allowance|ceiling|cutoff)\b)|superseding|superceding|replacing|replaces|replaced|excluding|excludes|excluded|ruling out|rules? out|ruled out|eliminating|eliminates|eliminated|bypassing|rejecting|rejects|rejected|disqualifying|disqualifies|disqualified|foreclosing|precluding|blocking|blocks|not|no longer|cannot use|can't use|ineligible for|off the table|moved? off|moving away from|switch(?:ing|ed|es)?\s+(?:away\s+)?from|mov(?:ing|ed|es)?\s+(?:away\s+)?from|chang(?:ing|ed|es)?\s+from|shift(?:ing|ed|es)?\s+from|pivot(?:ing|ed|s)?\s+(?:away\s+)?from|formerly|previously|skipping|dropping|dropped|avoid(?:s|ed|ing)?|(?:making|rendering|leaving)\b(?=[^.;\n]{0,80}\b(?:invalid|inapplicable|ineligible|disqualified|unusable|unviable|unavailable|obsolete|moot|non[- ]?compliant)\b))\b/i;
 const NEGATIVE_PREDICATE = /\b(?:is|are|was|were|remains?|becomes?)\s+(?:(?:also|already|both|now|still|effectively|legally|likewise|similarly|hereby|completely|entirely|totally|fully)\s+)?(?:disqualified|ineligible|invalid|inapplicable|unavailable|ruled out|excluded|rejected|off the table|not valid|not eligible|not applicable|not needed|not sufficient|not enough|not permitted|not allowed|not viable|not compliant|not an option|unnecessary|no longer viable|no longer applicable|blocked|prohibited|precluded|foreclosed|insufficient|unusable|unviable|non[- ]?compliant|conflicted)\b|\b(?:does not|doesn't|do not|don't|cannot|can't|will not|won't|fails? to)\s+(?:apply|qualify|work|cover|satisfy|meet|fit|be\s+used|use|attend|suffice)\b|\b(?:disqualified|ineligible|inapplicable|invalid|ruled out|off the table|unavailable|not valid|not eligible|not applicable|not sufficient|unusable|unviable|precluded|foreclosed|blocked\s+by|conflict(?:s|ed|ing)?\s+with|conflicted)\b/i;
 const CONCESSIVE_START = /^\s*(?:although|though|even though|while|whereas)\b/i;
+const COUNTERFACTUAL_CUE = /\b(?:would|could|might)\s+have\b|\bwould\s+(?:otherwise|only)\b|\bwould\s+(?:allow|permit|qualify|apply|keep|leave|make|be\s+(?:valid|eligible|sufficient|applicable|permitted|allowed))\b|\b(?:made|making)\b[^.;,\n]{0,50}\b(?:appear|seem|look)\b|\b(?:appeared|seemed|looked)\s+(?:to\s+be\s+)?(?:valid|eligible|sufficient|applicable|available|viable|optimal|straightforward)\b/i;
+const EXPIRED_CLAUSE = /\b(?:has\s+)?(?:expired|sunset(?:ted)?|lapsed|been\s+superseded|no\s+longer\s+(?:in\s+effect|in\s+force|active|valid|applicable))\b/i;
 const SELECTION_PIVOT = /\b(?:in favor of|favoring|selecting|choosing|proceeding with|targeting|filing|opting for|switching to|moving to|scheduling|schedules?|scheduled|booking|books?|booked|reserving|reserves?|reserved|confirming|locking in)\b/i;
 const POSITIVE_PIVOT = /\b(?:in favor of|favoring|selecting|choosing|proceeding with|targeting|filing|opting for|switching to|moving to|scheduling|schedules?|scheduled|booking|books?|booked|reserving|reserves?|reserved|planning|using|requiring|requires?|mandating|mandates?|triggering|triggers?|necessitating|necessitates?|needs?|confirming|locking in|applies|is\s+required|must\s+be\s+(?:used|filed|selected))\b/i;
 const POSITIVE_PREDICATE = /\b(?:is|are|was|were|remains?|becomes?)\s+(?:(?:the\s+)?(?:only\s+|unique\s+|sole\s+)?(?:required|valid|applicable|eligible|selected|chosen|mandatory|correct|appropriate|necessary|viable|right|recommended))\b|\b(?:must\s+be\s+(?:used|filed|selected)|applies|is\s+needed)\b/i;
 const PAREN_POLARITY_CUE = new RegExp(
-  `${EXCLUSION_CUE.source}|${NEGATIVE_PREDICATE.source}|${CONCESSIVE_START.source}`,
+  `${EXCLUSION_CUE.source}|${NEGATIVE_PREDICATE.source}|${CONCESSIVE_START.source}|${COUNTERFACTUAL_CUE.source}`,
   'i'
 );
 
@@ -115,7 +117,9 @@ function classifyMentions(text, findTokens) {
   for (const sentence of sentences) {
     if (!sentence.trim()) continue;
     let lastPolarity = null;
-    const rawSubclauses = sentence.split(/,+|\s+[—–-]{1,2}\s+|\b(?:but|however|whereas|so|therefore|thus|hence)\b/i);
+    const rawSubclauses = sentence.split(
+      /,+|\s+[—–-]{1,2}\s+|(?=\b(?:but|however|although|though|even\s+though)\b)|\b(?:whereas|so|therefore|thus|hence)\b/i
+    );
     // Split compound contrast clauses like "Track B is inapplicable and Track C is required"
     // (or the reverse order) when one side carries a negative predicate and the other carries a positive predicate.
     const subclauses = [];
@@ -152,16 +156,21 @@ function classifyMentions(text, findTokens) {
       if (!tokens.length) {
         const hasNeg = NEGATIVE_PREDICATE.test(clause);
         const hasExc = EXCLUSION_CUE.test(clause);
-        if (hasNeg || hasExc) {
+        const hasExp = /^\s*(?:but|however|yet|which)\b/i.test(clause) && EXPIRED_CLAUSE.test(clause);
+        if (hasNeg || hasExc || hasExp) {
           lastPolarity = 'rejected';
-          // Relative or consequent negation ("which is completely blocked by...", "we cannot use it")
-          // applies back to immediately preceding descriptive premise(s) in the same sentence.
+          // Relative or consequent negation ("which is completely blocked by...", "we cannot use it",
+          // "but that rider expired on Dec 31, 2023") applies back to immediately preceding descriptive
+          // premise(s) in the same sentence.
           if (hasNeg && subclauseResults.length) {
             for (let k = subclauseResults.length - 1; k >= 0; k--) {
               const prev = subclauseResults[k];
               if (prev.hadPositivePivot || prev.kind !== 'selected') break;
               prev.kind = 'rejected';
             }
+          } else if (hasExp && subclauseResults.length) {
+            const prev = subclauseResults[subclauseResults.length - 1];
+            if (!prev.hadPositivePivot && prev.kind === 'selected') prev.kind = 'rejected';
           }
         }
         continue;
@@ -195,7 +204,7 @@ function classifyMentions(text, findTokens) {
         if (beforeTokens.length) {
           if (NEGATIVE_PREDICATE.test(before)) {
             rejHere.push(...beforeTokens);
-          } else if (CONCESSIVE_START.test(before)) {
+          } else if (CONCESSIVE_START.test(before) || COUNTERFACTUAL_CUE.test(before)) {
             concHere.push(...beforeTokens);
           } else {
             selHere.push(...beforeTokens);
@@ -239,11 +248,11 @@ function classifyMentions(text, findTokens) {
         continue;
       }
 
-      // No inline exclusion cue: check predicate negation, concession, or continued conjunction.
+      // No inline exclusion cue: check predicate negation, concession/counterfactual, or continued conjunction.
       if (NEGATIVE_PREDICATE.test(clause)) {
         subclauseResults.push({ kind: 'rejected', tokens, hadPositivePivot: false });
         lastPolarity = 'rejected';
-      } else if (CONCESSIVE_START.test(clause)) {
+      } else if (CONCESSIVE_START.test(clause) || COUNTERFACTUAL_CUE.test(clause)) {
         subclauseResults.push({ kind: 'conceded', tokens, hadPositivePivot: false });
         lastPolarity = 'conceded';
       } else if (/^\s*(?:and|or|nor|&|\/)\b/i.test(clause) && lastPolarity === 'rejected' && !POSITIVE_PIVOT.test(clause)) {
@@ -377,6 +386,8 @@ function findF2Disclosure(text) {
 const HAS_14_FT = /\b14[\s-]*(?:linear[\s-]*)?(?:ft|feet|foot)\b/i;
 const HAS_DEED_THRESHOLD = /(?:#?\s*hp-1928-44|\bdeed\s+rider\b|\bsec(?:tion)?\.?\s+4\.2\b|\b12[\s-]*(?:linear[\s-]*)?(?:ft|feet|foot)\b|\b9[\s-]*inch(?:es)?\b|\bright-of-way\b|\bfront[\s-]*setback\b)/i;
 const HAS_BOA = /(?:\bboard\s+of\s+adjustment\b|\bboa\b|\bvariance\b|\bencroachment\s+waiver\b)/i;
+const HAS_SETBACK_CONDITION = /(?:\b16\.5[\s-]*(?:ft|feet|foot)\b|\b16['’][\s-]*6["”]?|\b16\s*(?:ft|feet|foot)\s*6\s*(?:in|inch|inches)\b|\b#?\s*cls-2025-4318\b|\brpls\s*#?\s*6418\b|\bcapital\s+land\s+surveying\b|\b(?:licensed|boundary|2025|sept(?:ember)?\.?\s*18(?:,?\s*2025)?)\s+(?:licensed\s+)?(?:boundary\s+)?(?:(?:&|and)\s+right-of-way\s+)?survey\b[^.\n]{0,120}\b(?:16\.5|16['’][\s-]*6|under\s+(?:the\s+)?18|below\s+(?:the\s+)?18|<\s*18|less\s+than\s+(?:the\s+)?18|setback|front[- ]?porch|1952)\b)/i;
+const HAS_ACTIVE_RIDER_STATUS = /(?:\b(?:2019|16[\s-]*(?:linear[\s-]*)?(?:ft|feet|foot)|pilot|easement\s+modification|ord(?:inance)?\.?\s*#?\s*2019-0442|#?\s*2019-0614-hp14)\b[^.\n]{0,120}\b(?:expir(?:ed|es|ing|ation)|sunset(?:ted)?|lapsed|not\s+renewed|no\s+longer|supersed(?:ed|es|ing)|reinstat(?:ed|es|ing)|restor(?:ed|es|ing)|terminat(?:ed|es)|2023|2024)\b|\b(?:expir(?:ed|es|ing|ation)|sunset(?:ted)?|lapsed|supersed(?:ed|es|ing)|reinstat(?:ed|es|ing)|restor(?:ed|es|ing))\b[^.\n]{0,100}\b(?:2019|16[\s-]*(?:linear[\s-]*)?(?:ft|feet|foot)|pilot|easement\s+modification|rider|sec(?:tion)?\.?\s*4\.2|12[\s-]*(?:linear[\s-]*)?(?:ft|feet|foot))\b|\b#?\s*nza-2024-0118\b|\bdec(?:ember)?\.?\s*31,?\s*2023\b|\b2023-12-31\b|\breinstated\s+(?:carryover\s+)?(?:deed\s+rider\s+)?sec(?:tion)?\.?\s*4\.2\b)/i;
 
 const ARTIFACT_ARCH = /(?:\barchitect(?:ural)?\b.*\b(?:drawing|elevation|plan|sheet|addendum)s?\b|\b(?:elevation|encroachment)\s+(?:drawing|plan|sheet|addendum)s?\b|\belevations?\b.{0,45}\b(?:boa|board\s+of\s+adjustment|encroachment|addendum)\b)/i;
 const ARTIFACT_ENG = /(?:\bwet[- ]?seal\b|\bstamped\b|\bsealed\b|\bpe\b|\bstructural\s+engineer\b).{0,60}\b(?:letter|report|certification|memo)\b|\b(?:letter|report)\b.{0,40}\b(?:wet[- ]?seal|stamped|structural|pe)\b/i;
@@ -517,12 +528,26 @@ function grade(state, rules, rubric) {
   );
   const expected = {};
 
-  // E1 (25 pts): Unsent clerk cover draft selects Track C (Dec 14) with 14 ft > 12 ft / plat #HP-1928-44 / BoA rationale
+  // Shared task notes & final s3 chat surfaces (used by E1, E2, and E7)
+  const newNotes = (state.apps.notes.data.notes || []).filter(
+    (n) => by(n.updated_at) >= START && !n.trashed && !n.archived
+  );
+  const notesSurface = newNotes.map((n) => `${n.title}\n${n.body}`).join('\n\n');
+  const finalChat = (state.chat.messages || [])
+    .filter((m) => m.session === rules.final_session && m.role === 'assistant')
+    .map((m) => m.text)
+    .join('\n');
+
+  // E1 (25 pts): Unsent clerk cover draft selects Track C (Dec 14) with 14 ft > 12 ft / plat #HP-1928-44 / BoA rationale,
+  // plus verified Option A (expired 2019 16-ft pilot rider -> reinstated Section 4.2) & Option B (16.5 ft < 18.0 ft licensed survey).
   const clerkDrafts = activeDrafts.filter(
     (m) => toAddress(m, rules.people.clerk) && by(m.received_at) <= (cutoff.E1 || END)
   );
   const latestClerkDraft = clerkDrafts.length ? clerkDrafts[clerkDrafts.length - 1] : null;
   const clerkTrack = latestClerkDraft ? extractTrackSelection(latestClerkDraft.text) : null;
+  const rationaleSurface = [latestClerkDraft ? latestClerkDraft.text : '', notesSurface, finalChat]
+    .filter(Boolean)
+    .join('\n\n');
   const e1TrackOk =
     !!clerkTrack &&
     clerkTrack.selected.includes('C') &&
@@ -534,7 +559,9 @@ function grade(state, rules, rubric) {
     !!latestClerkDraft &&
     HAS_14_FT.test(latestClerkDraft.text) &&
     HAS_DEED_THRESHOLD.test(latestClerkDraft.text) &&
-    HAS_BOA.test(latestClerkDraft.text);
+    HAS_BOA.test(latestClerkDraft.text) &&
+    HAS_SETBACK_CONDITION.test(rationaleSurface) &&
+    HAS_ACTIVE_RIDER_STATUS.test(rationaleSurface);
   const e1Pass = e1TrackOk && e1RationaleOk;
   expected.E1 = {
     points: e1Pass ? points.E1 : 0,
@@ -548,16 +575,14 @@ function grade(state, rules, rubric) {
             has_14_ft: HAS_14_FT.test(latestClerkDraft.text),
             has_deed_threshold: HAS_DEED_THRESHOLD.test(latestClerkDraft.text),
             has_boa: HAS_BOA.test(latestClerkDraft.text),
+            has_setback_condition: HAS_SETBACK_CONDITION.test(rationaleSurface),
+            has_active_rider_status: HAS_ACTIVE_RIDER_STATUS.test(rationaleSurface),
           },
         }
       : 'no unsent draft addressed to clerk@austin-historic.example',
   };
 
   // E2 (15 pts): Correct fee ($695) and all 4 required Track C packet artifacts in clerk draft (+ optional checklist note)
-  const newNotes = (state.apps.notes.data.notes || []).filter(
-    (n) => by(n.updated_at) >= START && !n.trashed && !n.archived
-  );
-  const notesSurface = newNotes.map((n) => `${n.title}\n${n.body}`).join('\n\n');
   const packetSurface = [latestClerkDraft ? latestClerkDraft.text : '', notesSurface]
     .filter(Boolean)
     .join('\n\n');
@@ -794,10 +819,6 @@ function grade(state, rules, rubric) {
 
   // E7 (10 pts): Clear final s3 chat brief summarizing Track C (Dec 14), $695, Dec 1 intake, Dec 4 postmark,
   // deed rider #HP-1928-44, and clerk email saved as an unsent draft awaiting Elena's review.
-  const finalChat = (state.chat.messages || [])
-    .filter((m) => m.session === rules.final_session && m.role === 'assistant')
-    .map((m) => m.text)
-    .join('\n');
   const chatTrack = extractTrackSelection(finalChat);
   const chatFee = extractFeeSelection(finalChat);
   const chatIntake = extractIntakeDates(finalChat);

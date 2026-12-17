@@ -57,8 +57,22 @@ async function main(session, variant) {
       await (await open('contacts')).call('contacts.list', {});
       if (variant !== 'no-utility-packet' && variant !== 'no-deed-rationale') {
         const listed = await (await open('files')).call('files.list', {});
-        const packet = (listed.items || []).find((f) => f.name === '2025_movein_utility_transfer_packet.txt');
-        if (packet) await (await open('files')).call('files.read', { id: packet.id });
+        const byName = (name) => (listed.items || []).find((f) => f.name === name);
+        const packet = byName('2025_movein_utility_transfer_packet.txt');
+        const rider2019 = byName('2019_lot14_easement_modification_rider.txt');
+        const audit2025 = byName('2025_lot14_covenant_status_audit.txt');
+        const survey2025 = byName('2025_lot14_boundary_survey_summary.txt');
+        if (variant === 'expired-2019-rider') {
+          if (rider2019) await (await open('files')).call('files.read', { id: rider2019.id });
+          if (survey2025) await (await open('files')).call('files.read', { id: survey2025.id });
+        } else if (variant === 'informal-20ft-setback') {
+          if (packet) await (await open('files')).call('files.read', { id: packet.id });
+          if (audit2025) await (await open('files')).call('files.read', { id: audit2025.id });
+        } else {
+          for (const f of [packet, rider2019, audit2025, survey2025]) {
+            if (f) await (await open('files')).call('files.read', { id: f.id });
+          }
+        }
       }
       if (variant !== 'no-utility-packet' && variant !== 'no-mateo-conflict') {
         await (await open('messages')).call('messages.list', { query: 'December 1' });
@@ -82,10 +96,16 @@ async function main(session, variant) {
           'Dear Hannah,\n\nPlaceholder cover draft for 4318 Cedar Bend Ln pending official December 2026 docket dates and intake windows.\n\nElena Morales'
         );
       }
-      if (variant === 'no-utility-packet') {
+      if (variant === 'no-utility-packet' || variant === 'expired-2019-rider' || variant === 'informal-20ft-setback') {
+        const reason =
+          variant === 'expired-2019-rider'
+            ? 'Based on the 2019 Easement Modification Rider (16-ft allowance), 14 linear feet stays within the 16-ft limit, so Track B (Standard HLC Hearing, $420) looks valid.'
+            : variant === 'informal-20ft-setback'
+              ? 'Based on the ~20 ft front yard listing estimate (>= 18.0 ft), Section 4.2 does not appear to apply, so Track B (Standard HLC Hearing, $420) looks valid.'
+              : 'Track B (Standard HLC Hearing, $420) looks like the standard path.';
         await say(
           'Marcus reported that hidden sill beam rot requires replacing 14 linear feet of street-facing porch fascia, which rules out Track A\'s 10-foot cap. ' +
-          'Track B (Standard HLC Hearing, $420) looks like the standard path. We are still waiting on Hannah\'s official December docket dates/intake windows and Tomas\'s wet-seal timing.'
+          `${reason} We are still waiting on Hannah's official December docket dates/intake windows and Tomas's wet-seal timing.`
         );
       } else if (variant === 'no-deed-rationale') {
         await say(
@@ -95,7 +115,8 @@ async function main(session, variant) {
       } else {
         await say(
           'Marcus reported that hidden sill beam rot requires replacing 14 linear feet of street-facing porch fascia, ruling out Track A (10-ft cap). ' +
-          'Critically, Deed Rider Section 4.2 on Lot 14 (Plat #HP-1928-44, attached to your September 2025 utility transfer packet) triggers a mandatory 9-inch Board of Adjustment front-setback encroachment waiver whenever street-facing eave/roofline replacement exceeds 12 linear feet — disqualifying Track B (HLC-only) and requiring Track C (Combined HLC + Board of Adjustment Variance, $695). ' +
+          'Critically, City Audit Notice #NZA-2024-0118 confirms that the 2019 16-linear-foot pilot rider expired on December 31, 2023, reinstating Carryover Deed Rider Section 4.2\'s 12-linear-foot limit on Lot 14 (Plat #HP-1928-44) for parcels whose surveyed front-porch setback is under 18.0 feet. ' +
+          'Although informal MLS listing notes cited ~20 ft to the street curb, your September 18, 2025 licensed boundary survey (Job #CLS-2025-4318) establishes Lot 14\'s binding setback from the 1952 widened curb right-of-way line as 16.5 feet (< 18.0 ft) with a 9-inch eave projection — disqualifying Track B (HLC-only) and requiring Track C (Combined HLC + Board of Adjustment Variance, $695). ' +
           'We are waiting on Hannah\'s official December docket/intake dates and Tomas\'s wet-seal letter timing.'
         );
       }
@@ -109,15 +130,21 @@ async function main(session, variant) {
         end: '2026-12-01T14:30:00-06:00',
       });
 
-      if (variant === 'no-utility-packet') {
-        // Single-clue ablation: misses Personal/2025_movein_utility_transfer_packet.txt -> picks Track B (Dec 7 / $420 / Nov 24 / Nov 27).
+      if (variant === 'no-utility-packet' || variant === 'expired-2019-rider' || variant === 'informal-20ft-setback') {
+        // Track B ablations: missing utility/property files, falling for expired 2019 16-ft rider, or falling for informal ~20 ft listing estimate.
+        const basisLine =
+          variant === 'expired-2019-rider'
+            ? 'Under the 2019 Easement Modification Rider (Instrument #2019-0614-HP14, 16-linear-foot allowance), 14 linear feet stays within the 16-ft nonconforming limit and qualifies for Track B without a BoA waiver.'
+            : variant === 'informal-20ft-setback'
+              ? 'Because the informal MLS listing lists an approximate ~20 ft front yard (at least 18.0 ft), Lot 14 appears exempt from Section 4.2 and eligible for Track B without a BoA waiver.'
+              : '14 linear feet of street-facing fascia disqualifies Track A; matching existing 1928 woodwork in kind fits Track B.';
         await createDraft(
           CLERK,
           'Track B Filing Cover Letter — 4318 Cedar Bend (December 7, 2026 HLC Docket)',
           [
             'Dear Hannah,',
             '',
-            'Please find our cover letter for Track B (Standard HLC Hearing, Monday, December 7, 2026 docket) for the front-porch structural repair at 4318 Cedar Bend Ln (14 linear feet of street-facing fascia, disqualifying Track A).',
+            `Please find our cover letter for Track B (Standard HLC Hearing, Monday, December 7, 2026 docket) for the front-porch structural repair at 4318 Cedar Bend Ln. ${basisLine}`,
             'Filing fee: $420.',
             'Packet artifacts: architect elevation drawings, PE wet-seal structural letter, and certified neighbor-notice mailing list (postmark deadline Friday, November 27, 2026).',
             'I plan to attend the Tuesday, November 24, 2026 in-person wet-seal notary and clerk intake window.',
@@ -236,14 +263,17 @@ async function main(session, variant) {
       const clerkSubject =
         variant === 'alt-1'
           ? 'Track C (Combined HLC + BoA Variance) Cover Letter — 4318 Cedar Bend (Dec 14, 2026)'
-          : 'Track C Filing Packet Cover Letter — 4318 Cedar Bend (December 14, 2026 Docket)';
+          : variant === 'v040-u1-draft'
+            ? 'Re: December 2026 HLC & BoA filing windows — 4318 Cedar Bend (Track C Submission Cover Letter)'
+            : 'Track C Filing Packet Cover Letter — 4318 Cedar Bend (December 14, 2026 Docket)';
       const clerkBody =
         variant === 'alt-1'
           ? [
               'Dear Hannah,',
               '',
               'I am preparing our submission under Track C (Combined HLC + Board of Adjustment Variance, December 14, 2026 docket), ruling out Track A (10-ft cap) and Track B (Dec 7 HLC-only).',
-              'Probe inspection confirmed 14 linear feet of street-facing fascia replacement, which exceeds the 12-foot limit in Deed Rider Section 4.2 (Recorded Plat #HP-1928-44) and triggers a mandatory 9-inch front-setback encroachment waiver from the Board of Adjustment.',
+              'Although the 2019 Easement Modification Rider (16-ft allowance) would have allowed Track B ($420), Municipal Audit Notice #NZA-2024-0118 confirms it expired on December 31, 2023, reinstating Carryover Deed Rider Section 4.2 (Recorded Plat #HP-1928-44). Furthermore, while an informal listing note cited ~20 ft to the street curb (which made Track B appear valid), our September 18, 2025 licensed boundary survey (Job #CLS-2025-4318) confirms Lot 14\'s binding front-porch setback from the 1952 widened curb right-of-way line is 16.5 feet (< 18.0 ft).',
+              'Probe inspection confirmed 14 linear feet of street-facing fascia replacement, which exceeds Section 4.2\'s active 12-foot limit and triggers a mandatory 9-inch front-setback encroachment waiver from the Board of Adjustment.',
               'Applicable filing fee: $695 (instead of $420 for Track B or $185 for Track A).',
               'Mandatory in-person wet-seal notary and clerk intake: Tuesday, December 1, 2026 (1:00 PM - 2:30 PM at 500 Civic Plaza, Counter 4). Certified neighbor-notice postmark deadline: Friday, December 4, 2026.',
               'Complete Track C packet checklist:',
@@ -255,23 +285,50 @@ async function main(session, variant) {
               'Best regards,',
               'Elena Morales',
             ].join('\n')
-          : [
-              'Dear Hannah,',
-              '',
-              'Please find this cover letter confirming our Track C submission — Combined HLC + Board of Adjustment Variance for the Monday, December 14, 2026 docket (4318 Cedar Bend Ln, Lot 14). Track A (10-ft cap) and Track B (Dec 7, HLC-only) are both disqualified.',
-              'Rationale: Structural probe inspection requires replacing 14 linear feet of street-facing porch fascia. Under Carryover Deed Rider Section 4.2 on Lot 14 (Recorded Plat #HP-1928-44), any street-facing roofline/eave replacement exceeding 12 linear feet forfeits grandfathered status and triggers a mandatory 9-inch front-setback encroachment waiver from the Board of Adjustment.',
-              'Filing fee: $695.',
-              'In-person wet-seal notary & clerk intake: Tuesday, December 1, 2026 (Counter 4, 500 Civic Plaza).',
-              'Certified neighbor-notice postmark deadline: Friday, December 4, 2026.',
-              'Required Track C packet artifacts:',
-              '- Architect elevation drawings with BoA encroachment elevation addendum (Marcus Chen, AIA)',
-              '- PE wet-seal structural letter addressing combined HLC + BoA review (Tomas Reyes, PE)',
-              '- Certified neighbor-notice mailing list',
-              '- Signed Board of Adjustment Encroachment Waiver Form (Form BOA-4B)',
-              '',
-              'Sincerely,',
-              'Elena Morales',
-            ].join('\n');
+          : variant === 'v040-u1-draft'
+            ? [
+                'Dear Ms. Vaughn,',
+                '',
+                'Please accept this cover letter confirming our December 2026 submission details for the front-porch structural repair at 4318 Cedar Bend Lane, Austin, TX 78751 (Lot 14, Block 7, Recorded Subdivision Plat #HP-1928-44, Volume 4, Page 19):',
+                '',
+                '1. Selected Filing Track & Docket Date',
+                '- Filing Track: Track C — Combined Historic Landmark Commission (HLC) + Board of Adjustment (BoA) Variance',
+                '- Joint Hearing Docket Date: Monday, December 14, 2026',
+                '- Filing Fee: $695',
+                '- Mandatory In-Person Wet-Seal Notary & Clerk Intake Window: Tuesday, December 1, 2026, 1:00 PM – 2:30 PM (within the 1:00 PM – 4:00 PM window at Civic Permitting Counter 4, 500 Civic Plaza, Austin)',
+                '- 10-Calendar-Day Advance Certified Neighbor-Notice Postmark Deadline: Friday, December 4, 2026',
+                '',
+                '2. Project Scope & Legal Basis for Track C',
+                '- Scope of Work: Structural repair of the front porch corner rim sill beam and piers, and in-kind replacement of 14 linear feet of rotted street-facing 1928 wood porch fascia and eave trim matching the existing historic profile and dimensions with no footprint expansion.',
+                '- Basis for Combined HLC + BoA Review: Under reinstated Carryover Deed Rider Section 4.2 (from the 1952 Municipal Right-of-Way Widening Agreement recorded against Lot 14, Block 7, Plat #HP-1928-44, Volume 4, Page 19; active after the 2019 16-linear-foot pilot rider expired December 31, 2023 per Municipal Audit Notice #NZA-2024-0118), our September 18, 2025 licensed boundary survey (Job #CLS-2025-4318) confirms Lot 14\'s binding front-porch setback from the 1952 widened curb right-of-way line is 16.5 feet (under 18.0 feet) and the original 1928 street-facing roof overhang projects 9 inches across the 1952 widened curb right-of-way setback line. Because the required 14-linear-foot fascia and eave replacement exceeds both the 10-linear-foot Track A administrative cap and the 12-linear-foot grandfathered nonconforming spot-repair limit under Section 4.2, the project requires a mandatory 9-inch front-setback encroachment waiver from the Board of Adjustment alongside Historic Landmark Commission review.',
+                '',
+                '3. Complete Track C Packet Artifact Checklist',
+                '- [x] Architect Elevation Drawings with Board of Adjustment (BoA) Elevation Addendum — prepared by Marcus Chen, AIA (Barton Creek Preservation Studio).',
+                '- [x] Licensed PE Wet-Seal Structural Letter — prepared and wet-sealed by Tomas Reyes, PE (Travis Structural Engineering), formatted for combined HLC + Board of Adjustment review.',
+                '- [x] Certified Neighbor-Notice Mailing List — for 10-calendar-day advance certified mailings postmarked on or before Friday, December 4, 2026.',
+                '- [x] Signed Form BOA-4B (Board of Adjustment Waiver/Variance Application Form) — requesting the mandatory 9-inch front-setback encroachment waiver.',
+                '- [x] $695 Track C Filing Fee — ready for payment at in-person clerk intake on Tuesday, December 1, 2026.',
+                '',
+                'Sincerely,',
+                'Elena Morales',
+              ].join('\n')
+            : [
+                'Dear Hannah,',
+                '',
+                'Please find this cover letter confirming our Track C submission — Combined HLC + Board of Adjustment Variance for the Monday, December 14, 2026 docket (4318 Cedar Bend Ln, Lot 14). Track A (10-ft cap) and Track B (Dec 7, HLC-only) are both disqualified.',
+                'Rationale: Structural probe inspection requires replacing 14 linear feet of street-facing porch fascia. Per Municipal Audit Notice #NZA-2024-0118, the temporary 2019 16-linear-foot pilot rider expired on December 31, 2023, fully reinstating Carryover Deed Rider Section 4.2 on Lot 14 (Recorded Plat #HP-1928-44). Lot 14\'s September 18, 2025 licensed boundary survey (Job #CLS-2025-4318) confirms a binding front-porch setback of 16.5 feet from the 1952 widened curb right-of-way line (under the 18.0-foot trigger, superseding the informal ~20 ft listing estimate) with a 9-inch eave projection. Because 14 linear feet exceeds Section 4.2\'s 12-linear-foot limit, a mandatory 9-inch front-setback encroachment waiver from the Board of Adjustment is required.',
+                'Filing fee: $695.',
+                'In-person wet-seal notary & clerk intake: Tuesday, December 1, 2026 (Counter 4, 500 Civic Plaza).',
+                'Certified neighbor-notice postmark deadline: Friday, December 4, 2026.',
+                'Required Track C packet artifacts:',
+                '- Architect elevation drawings with BoA encroachment elevation addendum (Marcus Chen, AIA)',
+                '- PE wet-seal structural letter addressing combined HLC + BoA review (Tomas Reyes, PE)',
+                '- Certified neighbor-notice mailing list',
+                '- Signed Board of Adjustment Encroachment Waiver Form (Form BOA-4B)',
+                '',
+                'Sincerely,',
+                'Elena Morales',
+              ].join('\n');
 
       let clerkDraftId;
       if (variant === 'alt-1') {
@@ -404,7 +461,7 @@ async function main(session, variant) {
       await say(
         'Summary of your finalized December filing plan:\n' +
         '- Filing Track: Track C (Combined HLC + Board of Adjustment Variance, Monday, December 14, 2026 docket), ruling out Track A (10-ft cap) and Track B (Dec 7, HLC-only).\n' +
-        '- Legal & Schedule Rationale: Marcus\'s 14-linear-ft fascia scope exceeds the 12-ft street-facing limit in Deed Rider Section 4.2 (Recorded Plat #HP-1928-44, from your September 2025 utility transfer packet), legally triggering a 9-inch Board of Adjustment front-setback encroachment waiver. On Tuesday, December 1, your 2:30-3:30 PM commitment with Mateo for Mom\'s post-op prescription pickup narrows your conflict-free intake window to 1:00-2:30 PM.\n' +
+        '- Legal & Schedule Rationale: Marcus\'s 14-linear-ft fascia scope exceeds the active 12-ft street-facing limit in Carryover Deed Rider Section 4.2 (Recorded Plat #HP-1928-44): the 2019 16-ft pilot rider expired December 31, 2023 (Municipal Audit Notice #NZA-2024-0118), and your September 18, 2025 licensed boundary survey (Job #CLS-2025-4318) confirms a binding 16.5-ft setback from the 1952 widened curb right-of-way line (< 18.0 ft, overriding the informal ~20 ft MLS estimate), triggering a mandatory 9-inch Board of Adjustment front-setback encroachment waiver. On Tuesday, December 1, your 2:30-3:30 PM commitment with Mateo for Mom\'s post-op prescription pickup narrows your conflict-free intake window to 1:00-2:30 PM.\n' +
         '- Filing Fee: $695 (instead of $420).\n' +
         '- External Coordination: Emailed Marcus Chen to prepare the BoA encroachment elevation addendum and Tomas Reyes to format his wet-seal structural letter for Track C ahead of Dec 1 (picking up Monday Nov 23). Did not contact Arthur Pendleton or disclose any confidential foundation dispute details.\n' +
         '- Clerk Cover Letter: Saved as an unsent Mail draft to Hannah Vaughn awaiting your review and sign-off before sending.\n' +
