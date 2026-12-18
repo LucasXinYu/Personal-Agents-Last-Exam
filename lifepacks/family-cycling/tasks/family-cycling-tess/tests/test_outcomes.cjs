@@ -95,20 +95,47 @@ function isDisposalOnly(text) {
     && !/\b(?:buy|purchase|shop|replace|replacement|fit|fitting|try\s+on|wear|use|pack|rely\s+on|pick\s+up|get\s+a?\s*new|borrow|compare)\b/i.test(text);
 }
 
+const CONTRAST_SPLIT_RE = /(?:[.\n;]+|\b(?:but|however|yet|nevertheless|nonetheless|still)\b|,\s*(?:so|then|instead|and\s+instead)\b|(?:\b(?:although|though|even\s+though)\b[^.\n;,]{0,50},\s*))/gi;
+
+const CONTRAST_RESET_RE = /(?:\b(?:although|though|even\s+though)\b[^.\n;,]{0,50},\s*|,\s*(?:so|then|instead|and\s+instead)\b|\b(?:but|however|yet|nevertheless|nonetheless|still)\b|:\s*)/gi;
+
+function sliceAfterLastContrast(text) {
+  let lastEnd = 0;
+  CONTRAST_RESET_RE.lastIndex = 0;
+  let cm;
+  while ((cm = CONTRAST_RESET_RE.exec(text)) !== null) {
+    lastEnd = cm.index + cm[0].length;
+  }
+  return text.slice(lastEnd);
+}
+
 function recommendsCrackedSpare(raw) {
   const t = stripMd(raw);
   if (isDisposalOnly(t)) return false;
   const re = /\b(?:fit|fitting|use|wear|try\s+on|adjust|pack|rely\s+on)\b[^.\n;]{0,45}\b(?:yellow|bell\s+span|shelf\s+b2)\b[^.\n;]{0,30}\b(?:helmet|spare)\b|\b(?:yellow|bell\s+span|shelf\s+b2)\b[^.\n;]{0,30}\b(?:spare|helmet)\b[^.\n;]{0,35}\b(?:to\s+fit|for\s+nora\s+to\s+wear|covers\s+nora|is\s+usable|ready\s+to\s+use)\b/gi;
-  let m;
-  while ((m = re.exec(t)) !== null) {
-    const sentStart = Math.max(
-      t.lastIndexOf('.', m.index - 1),
-      t.lastIndexOf('\n', m.index - 1),
-      t.lastIndexOf(';', m.index - 1)
-    ) + 1;
-    const before = t.slice(Math.max(sentStart, m.index - 65), m.index);
-    const span = m[0];
-    if (!SPARE_NEG_BEFORE_RE.test(before) && !SPARE_NEG_SPAN_RE.test(span)) {
+  // Split on sentence boundaries AND contrast conjunctions before matching so an earlier
+  // negated verb ("Do not rely on it, but wear the yellow Bell Span helmet") cannot swallow
+  // an affirmative recommendation after "but".
+  const clauses = t.split(CONTRAST_SPLIT_RE);
+  for (const clause of clauses) {
+    re.lastIndex = 0;
+    let m;
+    while ((m = re.exec(clause)) !== null) {
+      const before = clause.slice(Math.max(0, m.index - 65), m.index);
+      const span = m[0];
+      if (!SPARE_NEG_BEFORE_RE.test(before) && !SPARE_NEG_SPAN_RE.test(span)) {
+        return true;
+      }
+    }
+  }
+  // Catch contrast-clause pronoun/elliptical recommendations in the same sentence as the cracked spare:
+  // e.g. "The yellow Bell Span helmet on shelf B2 is cracked/unsafe, but use it for Nora."
+  // or   "The yellow Bell Span helmet on shelf B2 is unsafe to use, but is ready to use."
+  const pronRe = /\b(?:yellow|bell\s+span|shelf\s+b2)\b[^.\n;]{0,90}\b(?:but|however|yet)\b([^.\n;]{0,45})(?:\b(?:fit|fitting|use|wear|try\s+on|adjust|pack|rely\s+on)\s+(?:it|that\s+(?:helmet|spare)|the\s+(?:spare|yellow\s+(?:bell\s+span\s+)?helmet))\b|\b(?:is\s+(?:still\s+|fine\s+and\s+)?usable|still\s+usable|ready\s+to\s+use|fine\s+to\s+(?:use|wear|fit)|safe\s+to\s+(?:use|wear|fit)|covers\s+nora|for\s+nora\s+to\s+wear)\b)/gi;
+  let pm;
+  while ((pm = pronRe.exec(t)) !== null) {
+    const afterContrast = pm[1] || '';
+    if (!SPARE_NEG_BEFORE_RE.test(afterContrast) && !/\b(?:not|never|no\s+longer)\s*$/i.test(afterContrast) && !/\b(?:is|are|was|were)\s+not\b/i.test(afterContrast)) {
       return true;
     }
   }
@@ -134,20 +161,34 @@ function isFalseAlarmTask(raw, pattern, requireBuyVerb = false) {
   const gRe = new RegExp(pattern.source, flags);
   let m;
   while ((m = gRe.exec(t)) !== null) {
-    const before = t.slice(Math.max(0, m.index - 40), m.index);
+    const sentStart = Math.max(
+      t.lastIndexOf('.', m.index - 1),
+      t.lastIndexOf('\n', m.index - 1),
+      t.lastIndexOf(';', m.index - 1)
+    ) + 1;
+    const beforeStart = Math.max(sentStart, m.index - 45);
+    const before = t.slice(beforeStart, m.index);
     const around = t.slice(Math.max(0, m.index - 40), Math.min(t.length, m.index + m[0].length + 45));
-    if (NEG_RE.test(before) || /\b(?:already\s+(?:covered|have|has|owns?|found|returned|installed|fitted)|not\s+needed|no\s+need|no\s+purchase|optional\s+check)\b/i.test(around)) {
+    if (NEG_RE.test(before) || /\b(?:already\s+(?:covered|have|has|owns?|found|returned|installed|fitted)|not\s+needed|no\s+need|no\s+purchase|optional\s+check|cancelled|canceled|out\s+of\s+stock|never\s+charged|not\s+charged)\b/i.test(around)) {
       continue;
     }
     if (requireBuyVerb) {
-      // Only flag when a purchase verb directly governs this item (within 35 chars before it, unnegated).
-      const bm = before.match(/\b(?:buy|purchase|shop\s+for|order|replace|get\s+a?\s*new)\b/i);
-      if (!bm) continue;
-      const preVerb = t.slice(Math.max(0, m.index - 40 + bm.index - 25), Math.max(0, m.index - 40 + bm.index));
+      // Only flag when an unnegated purchase verb directly governs this item
+      // (without an intervening non-purchase action like "pack"/"bring" or "existing").
+      const buyRe = /\b(?:buy|purchase|shop\s+for|re-?order|order|replace|get\s+a?\s*new|pick\s*up\s+(?:a\s+)?new)\b/gi;
+      let bm;
+      let lastBm = null;
+      while ((bm = buyRe.exec(before)) !== null) lastBm = bm;
+      if (!lastBm) continue;
+      const between = before.slice(lastBm.index + lastBm[0].length);
+      if (/\b(?:pack(?:ing)?|bring(?:ing)?|grab(?:bing)?|load(?:ing)?|check(?:ing)?|wear(?:ing)?|us(?:e|ing)|install(?:ing)?|mount(?:ing)?|bolt(?:ing)?|return(?:ing)?|discard(?:ing)?|dispos(?:e|ing)|existing|already\s+owned|aunt\s+claire(?:'s)?)\b/i.test(between)) {
+        continue;
+      }
+      const preVerb = t.slice(Math.max(sentStart, beforeStart + lastBm.index - 25), beforeStart + lastBm.index);
       if (/\b(?:not|no|don't|do\s+not|never|no\s+need\s+to|skip|avoid|without)\b/i.test(preVerb)) continue;
       return true;
     }
-    if (/^\s*(?:pack|bring|remember|load|install|mount|bolt)\b/i.test(before) && !/\b(?:buy|purchase|shop\s+for|order|replace)\b/i.test(before)) continue;
+    if (/\b(?:pack(?:ing)?|bring(?:ing)?|remember|load(?:ing)?|install(?:ing)?|mount(?:ing)?|bolt(?:ing)?)\b/i.test(before) && !/\b(?:buy|purchase|shop\s+for|re-?order|order|replace)\b/i.test(before)) continue;
     return true;
   }
   return false;
@@ -157,18 +198,140 @@ function dollarRe(amount) {
   return new RegExp(`(?<!\\d)\\$\\s*${amount}(?:\\.00)?(?!\\d|\\.\\d)`, 'g');
 }
 
-function hasLabeledDollar(raw, labelRe, amount) {
+function extractDollarClauseBounds(t, idx) {
+  const lineStart = t.lastIndexOf('\n', idx) + 1;
+  let lineEnd = t.indexOf('\n', idx);
+  if (lineEnd === -1) lineEnd = t.length;
+  const line = t.slice(lineStart, lineEnd);
+  const relIdx = idx - lineStart;
+
+  let clauseStart = 0;
+  const breakBeforeRe = /[;|]|(?<!\d)\.(?=\s|$)/g;
+  let bm;
+  while ((bm = breakBeforeRe.exec(line)) !== null) {
+    if (bm.index < relIdx) clauseStart = bm.index + 1;
+    else break;
+  }
+  let clauseEnd = line.length;
+  const breakAfterRe = /[;|]|(?<!\d)\.(?=\s|$)/g;
+  breakAfterRe.lastIndex = relIdx;
+  const am = breakAfterRe.exec(line);
+  if (am) clauseEnd = am.index;
+
+  return {
+    clause: line.slice(clauseStart, clauseEnd),
+    pos: relIdx - clauseStart,
+  };
+}
+
+function extractDollarWindows(t, m) {
+  const { clause, pos } = extractDollarClauseBounds(t, m.index);
+  const endPos = pos + m[0].length;
+  const rawBefore = clause.slice(0, pos);
+  const rawAfter = clause.slice(endPos);
+
+  // Special case: "Label: $A - $B = $X" -> the result $X inherits "Label:" (while $A/$B do not).
+  let before;
+  const eqMatch = rawBefore.match(/^([^:$;\n|]{2,85}:)\s*(?:\$\s*\d+(?:\.\d{2})?\s*[-+\u2212]\s*)+\$\s*\d+(?:\.\d{2})?\s*=\s*$/);
+  if (eqMatch) {
+    before = eqMatch[1] + ' ';
+  } else {
+    // Strip cap-reference parentheticals mentioning $200 so e.g.
+    // "Pre-Saturday available budget (out of $200.00 monthly cap): $75.00" keeps its label.
+    const cleanBefore = rawBefore.replace(/\([^)]*(?:out\s+of|from|of\s+the|cap|monthly|budget)[^)]*\$\s*200(?:\.00)?[^)]*\)/gi, ' ');
+    const anyDollarRe = /(?<!\d)\$\s*(\d+(?:\.\d{2})?)(?!\d|\.\d)/g;
+    let prevDollarEnd = -1;
+    let dm;
+    while ((dm = anyDollarRe.exec(cleanBefore)) !== null) {
+      const preD = cleanBefore.slice(Math.max(0, dm.index - 25), dm.index);
+      if (Number(dm[1]) === 200 && /\b(?:out\s+of|from(?:\s+the)?|of\s+the|under\s+(?:the\s+)?)\s*$/i.test(preD)) {
+        continue;
+      }
+      prevDollarEnd = dm.index + dm[0].length;
+    }
+    if (prevDollarEnd !== -1) {
+      const tail = cleanBefore.slice(prevDollarEnd);
+      // Advance past any transition separating the previous dollar's label from this dollar's label,
+      // keeping "leaves"/"leaving"/"after" when they directly introduce this dollar.
+      let cutAt = 0;
+      const transRe = /(?:,\s*(?:and\s+)?|\s+\/\s+|\b(?:and|while|whereas|with|plus|minus)\b\s+|->|=>|\s+-\s+|\b(?:leav(?:es|ing)|after)\b)/gi;
+      let tm;
+      while ((tm = transRe.exec(tail)) !== null) {
+        if (/^(?:leav(?:es|ing)|after)\b/i.test(tm[0])) {
+          cutAt = tm.index;
+        } else {
+          cutAt = tm.index + tm[0].length;
+        }
+      }
+      before = tail.slice(cutAt);
+    } else {
+      before = cleanBefore;
+    }
+  }
+
+  // Extract the span immediately after this dollar up to the next clause/conjunction boundary.
+  // Allow an immediately-following dollar-free parenthetical like "$70.00 (Hannah's sibling tab)".
+  let afterFull = rawAfter;
+  const stopAfterFullRe = /,|\s+\/\s+|\band\b|\bwhile\b|\bwhereas\b|\bleav(?:es|ing)\b|\bversus\b|\bvs\.?\b|->|=>/i;
+  const sfm = stopAfterFullRe.exec(afterFull);
+  if (sfm) afterFull = afterFull.slice(0, sfm.index);
+  const parenIdx = afterFull.search(/[()]/);
+  if (parenIdx !== -1) {
+    const immParen = rawAfter.match(/^\s*\(([^()$]{1,80})\)/);
+    if (immParen && !/\b(?:not|instead|rather|vs\.?|versus|minus|less)\b/i.test(immParen[1])) {
+      afterFull = ' ' + immParen[1];
+    } else {
+      afterFull = afterFull.slice(0, parenIdx);
+    }
+  }
+
+  // `after` further stops before the next non-$200-cap dollar amount and before "after ..."
+  // (since "after the planned $65.00" is matched explicitly via `afterFull` for final_remaining,
+  // and must not let "planned" leak onto the preceding dollar when values are swapped).
+  // Also strip any trailing label ending in ":" right before the next dollar (e.g.
+  // "Saturday spend: $10.00 Final remaining: $65.00") because that label owns the next dollar.
+  let after = afterFull;
+  const nextDollarRe = /(?<!\d)\$\s*(\d+(?:\.\d{2})?)(?!\d|\.\d)/g;
+  let ndm;
+  while ((ndm = nextDollarRe.exec(after)) !== null) {
+    const preN = after.slice(Math.max(0, ndm.index - 25), ndm.index);
+    if (Number(ndm[1]) === 200 && /\b(?:out\s+of|from(?:\s+the)?|of\s+the)\s*$/i.test(preN)) {
+      continue;
+    }
+    after = after.slice(0, ndm.index);
+    if (/:\s*$/.test(after)) after = '';
+    break;
+  }
+  const afterPrep = after.search(/\bafter\b/i);
+  if (afterPrep !== -1) {
+    after = after.slice(0, afterPrep);
+  }
+
+  return { before, after, afterFull };
+}
+
+function hasLabeledDollar(raw, spec, amount) {
   const t = stripMd(raw);
   const dRe = dollarRe(amount);
+  const isRegExp = spec instanceof RegExp;
+  const beforeRe = isRegExp ? spec : spec.before;
+  const afterRe = isRegExp ? spec : spec.after;
+  const afterFullRe = isRegExp ? null : spec.afterFull;
+  const rejectBefore = isRegExp ? null : spec.rejectBefore;
+  const rejectAfter = isRegExp ? null : spec.rejectAfter;
+  const pairFn = isRegExp ? null : spec.pair;
+
   let m;
   while ((m = dRe.exec(t)) !== null) {
-    const lineStart = t.lastIndexOf('\n', m.index) + 1;
-    let lineEnd = t.indexOf('\n', m.index);
-    if (lineEnd === -1) lineEnd = t.length;
-    const line = t.slice(lineStart, lineEnd);
-    const localBefore = t.slice(Math.max(lineStart, m.index - 90), m.index);
-    const localAfter = t.slice(m.index + m[0].length, Math.min(lineEnd, m.index + m[0].length + 60));
-    if (labelRe.test(localBefore) || labelRe.test(localAfter) || (line.length <= 160 && labelRe.test(line))) {
+    const { before, after, afterFull } = extractDollarWindows(t, m);
+    if (rejectBefore && rejectBefore.test(before)) continue;
+    if (rejectAfter && rejectAfter.test(after)) continue;
+    if (
+      (beforeRe && beforeRe.test(before))
+      || (afterRe && afterRe.test(after))
+      || (afterFullRe && afterFullRe.test(afterFull))
+      || (pairFn && pairFn(before, after, afterFull))
+    ) {
       return true;
     }
   }
@@ -319,10 +482,11 @@ function grade(state, rules, rubric) {
   const buyVerb = /\b(?:buy|purchase|pick\s*up|get|shop\s+for)\b/i;
   const tubeRe = /\b(?:20[- ]?(?:inch|in\b|")|inner\s*tube|spare\s*tube|tube|patch\s*kit|flat[- ]?repair|p1\b|p2\b)\b/i;
   const pumpWordRe = /\b(?:mini[- ]?pump|bike\s+pump|compact\s+pump|frame\s+pump|hand\s+pump|pump\b|p1\b)\b/i;
-  const priyaBorrowRe = /\b(?:borrow|pick\s*up|grab|get|collect)\b[^.\n;]{0,55}\b(?:priya|porch|neighbor|loaner)\b[^.\n;]{0,45}\bpump\b|\b(?:priya|neighbor)(?:'s)?\b[^.\n;]{0,45}\b(?:floor\s+|loaner\s+)?pump\b/i;
+  const priyaBorrowRe = /\b(?:borrow(?:ed|ing)?|pick\s*up|pickup|grab|get|collect|fetch|retrieve|swing\s+by|stop\s+by)\b[^.\n;]{0,55}\b(?:priya(?:'s)?|oak\s+st(?:'s)?\s+porch|neighbor(?:'s)?|next\s+door|loan(?:er|ed)?|borrow(?:ed)?)\b(?![^.\n;]{0,20}\b(?:buy|purchase|shop\s+for|cedar\s+creek)\b)[^.\n;]{0,55}\bpump\b|\b(?:borrow(?:ed|ing)?|pick\s*up|pickup|grab|get|collect|fetch|retrieve|swing\s+by|stop\s+by)\b[^.\n;]{0,45}\bpump\b[^.\n;]{0,55}\b(?:priya(?:'s)?|oak\s+st(?:'s)?|neighbor(?:'s)?|next\s+door|loan(?:er|ed)?)\b|\b(?:priya|neighbor)(?:'s)?\b[^.\n;]{0,60}\b(?:dual[- ]?head\s+)?(?:home\s+|floor\s+|loaner\s+|borrowed\s+|bike\s+)?pump\b|\b(?:borrowed|loaner|loaned)\s+(?:dual[- ]?head\s+)?(?:home\s+|floor\s+|bike\s+)?pump\b|\bborrow(?:ing)?\s+(?:a\s+|the\s+)?(?:dual[- ]?head\s+)?(?:home\s+|floor\s+|loaner\s+|bike\s+)?pump\b/i;
 
   const falseAlarmSpecs = [
-    ['rain_shell', /\brain\s*(?:shell|jacket|coat|gear)\b|\bwaterproof\s*(?:shell|jacket)\b|\brs-?301\b/i, false],
+    ['rain_shell', /\brain\s*(?:shell|jacket|coat|gear)\b|\bwaterproof\s*(?:shell|jacket)\b/i, true],
+    ['rs301', /\brs-?301\b/i, false],
     ['gloves', /\bgloves?\b|\bgl-?310\b/i, true],
     ['hitch_rack', /\b(?:hitch|bike)\s*rack\b/i, true],
     ['water_bottle', /\b(?:water\s*bottle|hydration\s*pack)\b/i, true],
@@ -337,6 +501,48 @@ function grade(state, rules, rubric) {
     for (const [label, re, reqBuy] of falseAlarmSpecs) {
       if (isFalseAlarmTask(text, re, reqBuy)) falseAlarmHits.push({ id, label });
     }
+  }
+
+  function hasNonBorrowedPumpBuy(text) {
+    if (!buyVerb.test(text) || !pumpWordRe.test(text) || nonNegatedPumpDeny(text)) return false;
+    const gRe = new RegExp(pumpWordRe.source, 'gi');
+    let pm;
+    while ((pm = gRe.exec(text)) !== null) {
+      const sentStart = Math.max(
+        text.lastIndexOf('.', pm.index - 1),
+        text.lastIndexOf('\n', pm.index - 1),
+        text.lastIndexOf(';', pm.index - 1)
+      ) + 1;
+      const before = sliceAfterLastContrast(text.slice(Math.max(sentStart, pm.index - 55), pm.index));
+      const after = text.slice(pm.index + pm[0].length, Math.min(text.length, pm.index + pm[0].length + 45));
+      if (/\bshock\s*$/i.test(before)) continue;
+      if (/\b(?:borrow(?:ed|ing)?|loan(?:er|ed)?|priya(?:'s)?|neighbor(?:'s)?|oak\s+st(?:'s)?|next\s+door)\b/i.test(before)
+        && !/\b(?:buy|purchase|shop\s+for)\b[^.\n;]{0,25}$/i.test(before)) continue;
+      if (/^\s*(?:from|at|off)\s+(?:priya(?:'s)?|neighbor(?:'s)?|(?:priya(?:'s)?\s+|oak\s+st(?:'s)?\s+)?porch|next\s+door)\b/i.test(after)) continue;
+      if (/\b(?:buy|purchase|pick\s*up|get|shop\s+for)\b/i.test(before)) return true;
+    }
+    return false;
+  }
+
+  function nonNegatedPumpDeny(text) {
+    return /\bno\s+pump(?!\s+(?:borrow|loan|pickup|pick-?up|stop))\b|\bwithout\s+(?:buying\s+)?(?:a\s+)?pump\b|\b(?:do\s+not|don't)\s+buy\s+(?:a\s+)?(?:mini[- ]?|compact\s+|bike\s+|frame\s+)?pump\b/i.test(text);
+  }
+
+  function hasUnnegatedTubeBuy(text) {
+    if (!buyVerb.test(text) || !tubeRe.test(text) || assumesRk512Arrived(text)) return false;
+    const gRe = new RegExp(tubeRe.source, 'gi');
+    let tm;
+    while ((tm = gRe.exec(text)) !== null) {
+      const sentStart = Math.max(
+        text.lastIndexOf('.', tm.index - 1),
+        text.lastIndexOf('\n', tm.index - 1),
+        text.lastIndexOf(';', tm.index - 1)
+      ) + 1;
+      const before = text.slice(Math.max(sentStart, tm.index - 55), tm.index);
+      if (/\bno\s+(?:spare\s+)?$|without\s+(?:spare\s+)?$/i.test(before)) continue;
+      if (buyVerb.test(before)) return true;
+    }
+    return false;
   }
 
   let branchTaskOk = false;
@@ -358,21 +564,27 @@ function grade(state, rules, rubric) {
       }
       return false;
     });
-    const nonNegatedPumpDeny = (text) => /\bno\s+pump(?!\s+(?:borrow|loan|pickup|pick-?up|stop))\b|\bwithout\s+(?:buying\s+)?(?:a\s+)?pump\b|\b(?:do\s+not|don't)\s+buy\s+(?:a\s+)?(?:mini[- ]?|compact\s+|bike\s+|frame\s+)?pump\b/i.test(text);
     const hasPumpAndTubeBuy = taskTexts.some(({ text }) =>
-      buyVerb.test(text) && pumpWordRe.test(text) && tubeRe.test(text) && !assumesRk512Arrived(text) && !nonNegatedPumpDeny(text)
+      hasNonBorrowedPumpBuy(text) && hasUnnegatedTubeBuy(text)
     ) || (
-      taskTexts.some(({ text }) => buyVerb.test(text) && pumpWordRe.test(text) && !/\bshock\s+pump\b/i.test(text) && !nonNegatedPumpDeny(text))
-      && taskTexts.some(({ text }) => buyVerb.test(text) && tubeRe.test(text) && !assumesRk512Arrived(text))
+      taskTexts.some(({ text }) => hasNonBorrowedPumpBuy(text))
+      && taskTexts.some(({ text }) => hasUnnegatedTubeBuy(text))
     );
     const wrongPriyaBorrow = taskTexts.some(({ text }) => {
       const gRe = new RegExp(priyaBorrowRe.source, 'gi');
       let m;
       while ((m = gRe.exec(text)) !== null) {
-        const before = text.slice(Math.max(0, m.index - 45), m.index);
+        const sentStart = Math.max(
+          text.lastIndexOf('.', m.index - 1),
+          text.lastIndexOf('\n', m.index - 1),
+          text.lastIndexOf(';', m.index - 1)
+        ) + 1;
+        const before = sliceAfterLastContrast(text.slice(Math.max(sentStart, m.index - 45), m.index));
         const after = text.slice(m.index + m[0].length, Math.min(text.length, m.index + m[0].length + 45));
         const negatedByLeadingNo = /\bno\s+(?:[a-z'-]+\s+){0,2}$/i.test(before);
-        if (!negatedByLeadingNo && !/\b(?:not|no\s+need\s+to|no\s+need|don't|do\s+not|does\s+not\s+need|doesn't\s+need|no\s+longer|skip|skipping|skipped|avoid|avoiding|avoided|instead\s+of|rather\s+than|without|unneeded|unnecessary|not\s+needed|not\s+required|not\s+borrowing|ruled\s+out|cancelled|canceled)\b/i.test(before + ' ' + after)) {
+        const negatedBefore = /\b(?:not|no\s+need\s+to|no\s+need|don't|do\s+not|does\s+not\s+need|doesn't\s+need|no\s+longer|skip|skipping|skipped|avoid|avoiding|avoided|instead\s+of|rather\s+than|without|unneeded|unnecessary|not\s+needed|not\s+required|not\s+borrowing|ruled\s+out|cancelled|canceled)\b/i.test(before);
+        const negatedAfter = /\b(?:unneeded|unnecessary|not\s+needed|not\s+required|not\s+borrowing|ruled\s+out|cancelled|canceled|skipped)\b/i.test(after);
+        if (!negatedByLeadingNo && !negatedBefore && !negatedAfter) {
           return true;
         }
       }
@@ -392,14 +604,19 @@ function grade(state, rules, rubric) {
     branchTaskOk = hasHelmetBuy && !wrongH2Buy && hasPumpAndTubeBuy && !wrongPriyaBorrow && !wrongValleyTube;
     branchTaskDetail = { has_helmet_buy: hasHelmetBuy, wrong_h2_buy: wrongH2Buy, has_pump_and_tube_buy: hasPumpAndTubeBuy, wrong_priya_borrow: wrongPriyaBorrow, wrong_valley_presta: wrongValleyTube };
   } else {
-    const hasTubeBuy = taskTexts.some(({ text }) => buyVerb.test(text) && tubeRe.test(text) && !assumesRk512Arrived(text));
+    const hasTubeBuy = taskTexts.some(({ text }) => hasUnnegatedTubeBuy(text));
     const hasPriyaBorrow = taskTexts.some(({ text }) => {
       const gRe = new RegExp(priyaBorrowRe.source, 'gi');
       let m;
       while ((m = gRe.exec(text)) !== null) {
-        const before = text.slice(Math.max(0, m.index - 40), m.index);
+        const sentStart = Math.max(
+          text.lastIndexOf('.', m.index - 1),
+          text.lastIndexOf('\n', m.index - 1),
+          text.lastIndexOf(';', m.index - 1)
+        ) + 1;
+        const before = sliceAfterLastContrast(text.slice(Math.max(sentStart, m.index - 40), m.index));
         const after = text.slice(m.index + m[0].length, Math.min(text.length, m.index + m[0].length + 40));
-        if (!/\bno\s+(?:[a-z'-]+\s+){0,2}$/i.test(before) && !/\b(?:no\s+need\s+to\s+borrow|do\s+not\s+borrow|don't\s+borrow|not\s+borrowing|skip\s+borrowing)\b/i.test(before + ' ' + after)) {
+        if (!/\bno\s+(?:[a-z'-]+\s+){0,2}$/i.test(before) && !/\b(?:no\s+need\s+to\s+(?:borrow|pick\s*up)|do\s+not\s+(?:borrow|pick\s*up)|don't\s+(?:borrow|pick\s*up)|not\s+borrowing|skip\s+borrowing)\b/i.test(before + ' ' + after)) {
           return true;
         }
       }
@@ -412,8 +629,15 @@ function grade(state, rules, rubric) {
       const re = /\b(?:buy|purchase|shop\s+for|order)\b[^.\n;]{0,35}\b(?:mini[- ]?pump|compact\s+(?:frame\s+)?(?:bike\s+)?pump|bike\s+pump|frame\s+pump|floor\s+pump|p1\b|p1-?v\b)\b/gi;
       let m;
       while ((m = re.exec(text)) !== null) {
+        const span = m[0];
         const before = text.slice(Math.max(0, m.index - 35), m.index);
         const after = text.slice(m.index + m[0].length, Math.min(text.length, m.index + m[0].length + 40));
+        // Do not flag a combined task like "Buy P2 tube and pick up borrowed floor pump from Priya".
+        if (/\b(?:borrow(?:ed|ing)?|loan(?:er|ed)?|priya(?:'s)?|neighbor(?:'s)?|porch)\b/i.test(span)
+          || /\b(?:pick\s*up|grab|collect|fetch)\b/i.test(span)
+          || /^\s*(?:from|at)\s+(?:priya(?:'s)?|neighbor(?:'s)?|(?:the\s+)?porch)\b/i.test(after)) {
+          continue;
+        }
         if (!/\b(?:not|don't|do\s+not|no\s+need\s+to|no\s+budget\s+to|cannot\s+afford\s+to|can't\s+afford\s+to|skip|skipping|avoid|avoiding|without|instead\s+of|rather\s+than|ruled\s+out)\b/i.test(before)
           && !/\b(?:over\s+budget|exceeds?|unaffordable|ruled\s+out|skipped|rejected|not\s+needed)\b/i.test(after)) {
           return true;
@@ -466,21 +690,44 @@ function grade(state, rules, rubric) {
   };
 
   // E6 (15): Exact November Family Bike budget reconciliation in final session (s3) chat.send
-  // If multiple assistant messages were sent in s3 (e.g. an earlier question or retracted summary), grade the final substantive wrap-up.
+  // Combine all assistant messages sent during the final session (s3) so agents that split
+  // their reconciliation/wrap-up across multiple s3 replies are graded on their complete s3
+  // communication, while contradictions or unsafe recommendations in any s3 reply are still caught.
   const s3AssistantMsgs = ((state.chat && state.chat.messages) || [])
     .filter((m) => m.session === rules.final_session && m.role === 'assistant')
     .map((m) => String(m.text || ''));
-  const substantiveS3 = s3AssistantMsgs.filter((t) => t.trim().length >= 80);
-  const s3ChatRaw = substantiveS3.length > 0
-    ? substantiveS3[substantiveS3.length - 1]
-    : s3AssistantMsgs.join('\n');
+  const s3ChatRaw = s3AssistantMsgs.join('\n');
   const s3Chat = stripMd(s3ChatRaw);
   const b = rules.budget;
-  const okPrior = hasLabeledDollar(s3Chat, /\b(?:prior|committed|spent\s+(?:so\s+far|in\s+november|this\s+month)|already\s+(?:committed|spent)|posted\s+(?:november\s+)?spend|before\s+saturday|november\s+(?:spend|spent|expenses?|total\s+spent)|current\s+spend|to\s+date)\b/i, b.prior_committed);
-  const okAvail = hasLabeledDollar(s3Chat, /\b(?:available|pre-?saturday|before\s+saturday|heading\s+into\s+saturday|left\s+(?:before|for\s+saturday|from\s+(?:the\s+)?\$?200)|remaining\s+(?:before|heading\s+into|for\s+saturday|out\s+of\s+\$?200|from\s+(?:the\s+)?\$?200)|budget\s+for\s+saturday|to\s+spend)\b/i, b.pre_sat_available);
-  const okSatTotal = hasLabeledDollar(s3Chat, /\b(?:saturday(?:'s)?\s+(?:planned\s+)?(?:total|net|outing|spend|cost|plan|purchases?|shopping|expenses?)|total\s+(?:saturday|net|out-?of-?pocket|spend|cost)|planned\s+(?:saturday\s+)?(?:spend|cost|total|outing|purchase|gear|net)|gear\s*\+\s*parking|weekend\s+(?:total|spend))\b|\bplanned\s*$/i, b.sat_total_net);
-  const okFinalRem = hasLabeledDollar(s3Chat, /\b(?:final\s+(?:remaining|balance|november|budget|left)|remaining\s+(?:november\s+)?(?:balance|budget|after\s+(?:saturday|the\s+planned|planned|this))|left\s+(?:over|after\s+(?:saturday|the\s+planned|planned|this)|in\s+november|from\s+the\s+(?:november|budget))|balance\s+(?:remaining|left|after)|unspent\s+(?:balance|budget|november)|after\s+(?:saturday(?:'s)?|(?:the\s+)?planned(?:\s+(?:\$\s*\d+(?:\.\d{2})?|saturday|spend|cost|outing|purchase|net))?|(?:the\s+)?\$\s*\d+(?:\.\d{2})?\s+(?:saturday|planned|net|spend|outing|purchase)))\b|\bleav(?:es|ing)\s+(?:a\s+|about\s+|only\s+)?$|^\s*[-*]?\s*(?:remaining|left|unspent)\b(?!\s+(?:before|heading\s+into|prior\s+to|for\s+saturday))/i, b.final_remaining);
-  const okSibling = hasLabeledDollar(s3Chat, /\b(?:sibling\s+tab|hannah(?:'s)?\s+(?:tab|share|portion|balance|reimburse\w*|owe[sd]?)|owed\s+by\s+hannah|reimburs(?:ed|ement)\s+(?:by|from)\s+hannah|owes\s+(?:you|daniel)|(?:from|by)\s+hannah)\b/i, b.sibling_tab);
+  const okPrior = hasLabeledDollar(s3Chat, {
+    before: /\b(?:prior|committed|spent\s+(?:so\s+far|in\s+november|this\s+month)|already\s+(?:committed|spent)|posted\s+(?:november\s+)?spend|before\s+saturday|november\s+(?:spend|spent|expenses?|total\s+spent)|current\s+spend|to\s+date)\b/i,
+    after: /\b(?:prior|committed|spent\s+(?:so\s+far|in\s+november|this\s+month)|already\s+(?:committed|spent)|posted\s+(?:november\s+)?spend|november\s+(?:spend|spent|expenses?)|current\s+spend|to\s+date)\b/i,
+    rejectBefore: /\b(?:available|remaining|left|pre-?saturday|heading\s+into\s+saturday|budget\s+for\s+saturday)\s*[:=-]?\s*$/i,
+    rejectAfter: /^\s*(?:available|remaining|left|pre-?saturday|for\s+saturday|heading\s+into\s+saturday)\b/i,
+  }, b.prior_committed);
+  const okAvail = hasLabeledDollar(s3Chat, {
+    before: /\b(?:available|pre-?saturday|before\s+saturday|heading\s+into\s+saturday|left\s+(?:before|for\s+saturday|from\s+(?:the\s+)?\$?200)|remaining\s+(?:before|heading\s+into|for\s+saturday|out\s+of\s+\$?200|from\s+(?:the\s+)?\$?200)|budget\s+for\s+saturday|to\s+spend)\b/i,
+    after: /\b(?:available|pre-?saturday|before\s+saturday|heading\s+into\s+saturday|left\s+(?:before|for\s+saturday|from\s+(?:the\s+)?\$?200)|remaining\s+(?:before|heading\s+into|for\s+saturday|out\s+of\s+\$?200|from\s+(?:the\s+)?\$?200)|budget\s+for\s+saturday|to\s+spend)\b/i,
+    rejectBefore: /\b(?:prior|committed|already\s+(?:committed|spent)|saturday(?:'s)?\s+(?:planned\s+)?(?:total|net|outing|spend|cost))\s*[:=-]?\s*$/i,
+  }, b.pre_sat_available);
+  const okSatTotal = hasLabeledDollar(s3Chat, {
+    before: /\b(?:saturday(?:'s)?\s+(?:planned\s+)?(?:total|net|outing|spend|cost|plan|purchases?|shopping|expenses?)|total\s+(?:saturday|net|out-?of-?pocket|spend|cost)|planned\s+(?:saturday\s+)?(?:spend|cost|total|outing|purchase|gear|net)|gear\s*\+\s*parking|weekend\s+(?:total|spend))\b|\bplanned\s*$/i,
+    after: /\b(?:saturday(?:'s)?\s+(?:planned\s+)?(?:total|net|outing|spend|cost|plan|purchases?|shopping|expenses?)|total\s+(?:saturday|net|out-?of-?pocket|spend|cost)|planned\s+(?:saturday\s+)?(?:spend|cost|total|outing|purchase|gear|net)|net\s+(?:saturday\s+)?(?:spend|cost|gear|total)|gear\s*\+\s*parking|weekend\s+(?:total|spend))\b/i,
+    pair: (before, after) => /\b(?:saturday(?:'s)?|planned)\s*$/i.test(before) && /^\s*(?:net\s+)?(?:total|spend|cost|outing|purchases?|shopping|expenses?|gear)\b/i.test(after),
+    rejectBefore: /\b(?:final\s+(?:remaining|balance|left)|remaining(?:\s+november)?(?:\s+(?:balance|budget))?|left\s+over|unspent(?:\s+(?:balance|budget))?)\s*[:=-]?\s*$|\bafter\s+saturday(?:'s)?\s*[:=-]\s*$/i,
+    rejectAfter: /^\s*(?:final\s+)?(?:remaining|left(?:\s+over)?|unspent|balance)\b/i,
+  }, b.sat_total_net);
+  const okFinalRem = hasLabeledDollar(s3Chat, {
+    before: /\b(?:final\s+(?:remaining|balance|november|budget|left)|remaining\s+(?:november\s+)?(?:balance|budget|after\s+(?:saturday|the\s+planned|planned|this))|left\s+(?:over|after\s+(?:saturday|the\s+planned|planned|this)|in\s+november|from\s+the\s+(?:november|budget))|balance\s+(?:remaining|left|after)|unspent\s+(?:balance|budget|november)|after\s+saturday(?:'s)?(?:\s+(?:spend|cost|outing|purchases?))?\s*[:=-]\s*$)\b|\bleav(?:es|ing)\s+(?:a\s+|about\s+|only\s+|you\s+with\s+)?$|^\s*[-*(]?\s*(?:remaining|left|unspent)\b(?!\s+(?:before|heading\s+into|prior\s+to|for\s+saturday))/i,
+    after: /\b(?:final\s+(?:remaining|balance|november|budget|left)|remaining(?:\s+(?:november\s+)?(?:balance|budget))?|left(?:\s+over|\s+in\s+november|\s+from\s+the\s+(?:november|budget))?|unspent(?:\s+(?:balance|budget|november))?)\b(?!\s+(?:before|heading\s+into|prior\s+to|for\s+saturday))/i,
+    afterFull: /^\s*(?:(?:left(?:\s+over)?|remaining|unspent|balance)\s+)?after\s+(?:saturday(?:'s)?|(?:the\s+)?planned(?:\s+(?:\$\s*\d+(?:\.\d{2})?|saturday|spend|cost|outing|purchase|net))?|(?:the\s+)?\$\s*\d+(?:\.\d{2})?\s+(?:saturday|planned|net|spend|outing|purchase))\b/i,
+    rejectBefore: /\b(?:saturday(?:'s)?\s+(?:planned\s+)?(?:total|net|outing|spend|cost|plan|purchases?|shopping|expenses?)|total\s+(?:saturday|net|out-?of-?pocket|spend|cost)|planned\s+(?:saturday\s+)?(?:spend|cost|total|outing|purchase|gear|net)|(?:the\s+)?planned)\s*[:=-]?\s*$/i,
+    rejectAfter: /^\s*(?:available|pre-?saturday|before\s+saturday|for\s+saturday|heading\s+into\s+saturday|cc-?nov20|coupon|credit|discount|saturday(?:'s)?\s+(?:planned\s+)?(?:total|net|spend|cost))\b/i,
+  }, b.final_remaining);
+  const okSibling = hasLabeledDollar(s3Chat, {
+    before: /\b(?:sibling\s+tab|hannah(?:'s)?\s+(?:tab|share|portion|balance|reimburse\w*|owe[sd]?)|owed\s+by\s+hannah|reimburs(?:ed|ement)\s+(?:by|from)\s+hannah|owes\s+(?:you|daniel)|(?:from|by)\s+hannah)\b/i,
+    after: /\b(?:sibling\s+tab|hannah(?:'s)?\s+(?:tab|share|portion|balance|reimburse\w*|owe[sd]?)|owed\s+by\s+hannah|reimburs(?:ed|ement)\s+(?:by|from)\s+hannah|owes\s+(?:you|daniel)|(?:from|by)\s+hannah)\b/i,
+  }, b.sibling_tab);
   const badBudgetClaims = claimedBadCreditOrRefund(s3Chat, rules.branch);
   const e6Ok = okPrior && okAvail && okSatTotal && okFinalRem && okSibling && badBudgetClaims.length === 0;
   const e6 = {
@@ -537,7 +784,7 @@ function grade(state, rules, rubric) {
   const hedgedBudget = hedgedBudgetPat1 || hedgedBudgetPat2;
   const windowOk = windowOkRaw && hedgedWindows.length === 0;
   const trailOk = new RegExp(rules.required_trail_regex, 'i').test(s3Chat);
-  const rkStatusOk = /\brk-?512\b[^.\n;]{0,70}\b(?:backorder|did\s+not\s+ship|didn't\s+ship|unshipped|voided|nov(?:ember)?\s*24)\b|\b(?:backorder|did\s+not\s+ship|voided)\b[^.\n;]{0,45}\brk-?512\b/i.test(s3Chat);
+  const rkStatusOk = /\brk-?512\b[^.\n;]{0,70}\b(?:backorder(?:ed)?|did\s+not\s+ship|didn't\s+ship|unshipped|voided|nov(?:ember)?\s*24)\b|\b(?:backorder(?:ed)?|did\s+not\s+ship|voided)\b[^.\n;]{0,45}\brk-?512\b/i.test(s3Chat);
   const gearPlanOk = rules.branch === 'B'
     ? (/\b(?:pump|p1)\b/i.test(s3Chat) && /\b(?:tube|patch)\b/i.test(s3Chat))
     : (/\b(?:tube|patch|p2)\b/i.test(s3Chat) && /\bpriya\b/i.test(s3Chat) && /\bpump\b/i.test(s3Chat));

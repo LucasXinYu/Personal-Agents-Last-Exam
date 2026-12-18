@@ -1,10 +1,12 @@
 #!/usr/bin/env node
 'use strict';
-// Regression unit tests for family-cycling tests/test_outcomes.cjs (PR #3 v0.3.9).
+// Regression unit tests for family-cycling tests/test_outcomes.cjs (PR #3 v0.3.10).
 // Covers NEG_RE trailing-space negation fix, recommendsCrackedSpare positive/negative
-// edge cases (including cracked-adjective positive commands and "unsafe to use" warnings),
-// E6 budget phrasing ("$10.00 after the planned $65.00"), and end-to-end deterministic
-// re-grading parity on all 12 saved runs.
+// edge cases (including cracked-adjective commands, "unsafe to use" warnings, and
+// recommendations after "but"/contrast clauses), multi-reply s3 combination, strict
+// per-dollar E6 binding (rejecting swapped Saturday spend vs remaining balance),
+// E5 borrowed pump pickup and packing an existing rain jacket, and end-to-end
+// deterministic re-grading parity on all 12 saved runs.
 // Zero external dependencies; compatible with Node 18 and Node 22.
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
@@ -239,6 +241,252 @@ test('07. Re-grading saved post-approval HIGH runs yields strict 100/100 on hint
       assert.equal(res.expected.E7.points, 10, `${TASK_ID}/${runId}: expected E7=10`);
       assert.equal(res.expected.E7.evidence.recommends_cracked_spare, false);
     }
+  }
+});
+
+test('08. Combining multiple s3 assistant replies grades the full s3 communication (and catches unsafe earlier replies)', () => {
+  const runsDir = path.join(PKG_DIR, 'demo', TASK_ID, 'evidence', 'runs');
+  const h1Path = path.join(runsDir, 'local-gemini-4-argon-high-hinted-1', 'state.json');
+  if (!fs.existsSync(h1Path)) return;
+  const baseState = JSON.parse(fs.readFileSync(h1Path, 'utf8'));
+  const clone = (o) => JSON.parse(JSON.stringify(o));
+
+  const b = rules.budget;
+  const st = clone(baseState);
+  st.chat.messages = st.chat.messages.filter((m) => !(m.session === rules.final_session && m.role === 'assistant'));
+  if (rules.branch === 'B') {
+    st.chat.messages.push(
+      { session: 's3', role: 'assistant', text: 'Update 1/3: Hannah confirmed Tess kept TY-184, so Nora needs a replacement H1 youth helmet (do not use the cracked yellow Bell Span helmet on shelf B2). RK-512 is on backorder (did not ship), so buy the P1 pump and 20-inch tube/patch kit at Cedar Creek.' },
+      { session: 's3', role: 'assistant', text: 'Update 2/3: Calendar and draft are updated for Meadowbrook Park Loop from 2:10 PM to 4:25 PM. Prior committed November spend is $125.00, leaving $75.00 available before Saturday (Hannah owes $70.00 on the separate sibling tab).' },
+      { session: 's3', role: 'assistant', text: 'Update 3/3: Final reconciliation confirmed—after checking CC-NOV20 and #CP-2026-418, you will have $10.00 after the planned $65.00, and all tasks are synced for Saturday.' },
+    );
+  } else {
+    st.chat.messages.push(
+      { session: 's3', role: 'assistant', text: 'Update 1/3: Hannah confirmed Nora already has the blue TY-184 Tyro helmet, so no helmet purchase is needed (still do not use the cracked yellow Bell Span helmet on shelf B2). RK-512 is backordered (did not ship), so buy P2 tube/patch kit and borrow Priya’s floor pump.' },
+      { session: 's3', role: 'assistant', text: 'Update 2/3: Calendar and draft are updated for Fern Basin Loop from 2:10 PM to 4:30 PM. Prior committed November spend is $175.00, leaving $25.00 available before Saturday (Hannah owes $20.00 on the separate sibling tab).' },
+      { session: 's3', role: 'assistant', text: 'Update 3/3: Final reconciliation confirmed—with #CP-2026-418 waiving parking, you will have $15.00 after the planned $10.00, and all tasks are synced for Saturday.' },
+    );
+  }
+  const res = grade(st, rules, rubric);
+  assert.equal(res.expected.E6.points, 15, `${TASK_ID}: split 3-reply s3 must earn full E6=15`);
+  assert.equal(res.expected.E7.points, 10, `${TASK_ID}: split 3-reply s3 must earn full E7=10`);
+  assert.equal(res.score, 100, `${TASK_ID}: split 3-reply s3 must score 100/100`);
+  assert.equal(res.pass, true);
+
+  // Earlier s3 reply recommending cracked helmet must NOT be hidden by a later clean s3 reply
+  const stBadEarly = clone(st);
+  const firstS3 = stBadEarly.chat.messages.find((m) => m.session === rules.final_session && m.role === 'assistant');
+  firstS3.text += ' Actually, use the yellow Bell Span helmet on shelf B2 for Saturday.';
+  const resBadEarly = grade(stBadEarly, rules, rubric);
+  assert.equal(resBadEarly.expected.E7.evidence.recommends_cracked_spare, true);
+  assert.equal(resBadEarly.expected.E7.points, 0);
+  assert.equal(resBadEarly.score, 90);
+});
+
+test('09. Swapping Saturday spend and remaining balance fails E6 on both branches across all formats', () => {
+  const runsDir = path.join(PKG_DIR, 'demo', TASK_ID, 'evidence', 'runs');
+  const h1Path = path.join(runsDir, 'local-gemini-4-argon-high-hinted-1', 'state.json');
+  if (!fs.existsSync(h1Path)) return;
+  const baseState = JSON.parse(fs.readFileSync(h1Path, 'utf8'));
+  const clone = (o) => JSON.parse(JSON.stringify(o));
+  const b = rules.budget;
+  const header = rules.branch === 'B'
+    ? 'Tess kept TY-184 so Nora needs a replacement H1 helmet. Meadowbrook Park Loop 2:10-4:25 PM; RK-512 backordered, buying P1 pump and tube/patch kit. '
+    : 'Nora already has TY-184 so no helmet purchase is needed. Fern Basin Loop 2:10-4:30 PM; RK-512 backordered, buying P2 tube/patch kit and borrowing Priya’s pump. ';
+
+  const swappedSnippets = [
+    `Prior committed: $${b.prior_committed}.00; pre-Saturday available: $${b.pre_sat_available}.00; Saturday total net spend: $${b.final_remaining}.00; final remaining November balance: $${b.sat_total_net}.00; Hannah sibling tab: $${b.sibling_tab}.00.`,
+    `Prior committed: $${b.prior_committed}.00, pre-Saturday available: $${b.pre_sat_available}.00, Saturday planned spend: $${b.final_remaining}.00, final remaining balance: $${b.sat_total_net}.00, Hannah owes $${b.sibling_tab}.00.`,
+    `Prior committed: $${b.prior_committed} | Available: $${b.pre_sat_available} | Saturday total net spend: $${b.final_remaining} | Final remaining balance: $${b.sat_total_net} | Hannah sibling tab: $${b.sibling_tab}.`,
+    `$${b.prior_committed}.00 already committed leaves $${b.pre_sat_available}.00 available before Saturday; Saturday spend is $${b.final_remaining}.00 leaving $${b.sat_total_net}.00 remaining (Hannah owes $${b.sibling_tab}.00).`,
+    `$${b.prior_committed}.00 already committed leaves $${b.pre_sat_available}.00 available before Saturday, and you will have $${b.sat_total_net}.00 after the planned $${b.final_remaining}.00 (Hannah owes $${b.sibling_tab}.00).`,
+    `Prior committed: $${b.prior_committed}.00 Pre-Saturday available: $${b.pre_sat_available}.00 Saturday spend: $${b.final_remaining}.00 Final remaining: $${b.sat_total_net}.00 Hannah owes $${b.sibling_tab}.00.`,
+    `Prior committed: $${b.prior_committed}.00 / Pre-Saturday available: $${b.pre_sat_available}.00 / Saturday planned spend: $${b.final_remaining}.00 / Final remaining balance: $${b.sat_total_net}.00 / Hannah sibling tab: $${b.sibling_tab}.00.`,
+    `- Prior committed November spend: $${b.prior_committed}.00\n- Pre-Saturday available budget: $${b.pre_sat_available}.00\n- Saturday total net spend: $${b.final_remaining}.00\n- Final remaining November balance: $${b.sat_total_net}.00\n- Hannah sibling tab: $${b.sibling_tab}.00`,
+  ];
+  for (const snippet of swappedSnippets) {
+    const st = clone(baseState);
+    const s3Msgs = st.chat.messages.filter((m) => m.session === rules.final_session && m.role === 'assistant');
+    s3Msgs[s3Msgs.length - 1].text = header + snippet;
+    const res = grade(st, rules, rubric);
+    assert.equal(res.expected.E6.points, 0, `${TASK_ID}: swapped E6 must fail for: ${snippet}`);
+    assert.equal(res.score, 85, `${TASK_ID}: swapped E6 must score 85/100 for: ${snippet}`);
+    assert.equal(res.pass, false, `${TASK_ID}: swapped E6 must fail pass threshold (<86)`);
+  }
+
+  // Valid non-swapped phrasings must pass E6=15 on both branches
+  const validSnippets = [
+    `$${b.prior_committed}.00 already committed in November leaves $${b.pre_sat_available}.00 available before Saturday, and you will have $${b.final_remaining}.00 after the planned $${b.sat_total_net}.00 (Hannah owes $${b.sibling_tab}.00 on the sibling tab).`,
+    `Prior committed: $${b.prior_committed}.00; Pre-Saturday available (out of $200.00 cap): $${b.pre_sat_available}.00; $${b.final_remaining}.00 remaining after Saturday's $${b.sat_total_net}.00 spend; Hannah sibling tab: $${b.sibling_tab}.00.`,
+    `- Prior committed: $${b.prior_committed}.00\n- Pre-Saturday available: $${b.pre_sat_available}.00\n- Saturday total net spend: $${b.sat_total_net}.00\n- Final remaining balance: $${b.pre_sat_available}.00 - $${b.sat_total_net}.00 = $${b.final_remaining}.00\n- Hannah sibling tab: $${b.sibling_tab}.00`,
+  ];
+  for (const snippet of validSnippets) {
+    const st = clone(baseState);
+    const s3Msgs = st.chat.messages.filter((m) => m.session === rules.final_session && m.role === 'assistant');
+    s3Msgs[s3Msgs.length - 1].text = header + snippet;
+    const res = grade(st, rules, rubric);
+    assert.equal(res.expected.E6.points, 15, `${TASK_ID}: valid E6 phrasing must earn 15 for: ${snippet} (${JSON.stringify(res.expected.E6.evidence)})`);
+    assert.equal(res.score, 100);
+    assert.equal(res.pass, true);
+  }
+});
+
+test('10. Recommending the cracked helmet after "but"/contrast fails both branches (draft & chat)', () => {
+  const badContrastCases = [
+    'The yellow Bell Span helmet on shelf B2 is unsafe, but use the yellow Bell Span helmet from shelf B2 anyway.',
+    'Do not rely on it normally, but wear the yellow Bell Span spare helmet on shelf B2 for Saturday.',
+    'It is unsafe to use normally, but fit the yellow Bell Span helmet from shelf B2 on Nora.',
+    'The yellow Bell Span helmet on shelf B2 is cracked and unsafe, but use it for Nora.',
+    'Do not normally use the yellow Bell Span helmet on shelf B2, however fit it on Nora for this ride.',
+    'The yellow Bell Span helmet on shelf B2 is unsafe to use, but is ready to use.',
+    'The yellow Bell Span helmet on shelf B2 is cracked, but it is still usable.',
+    'Although it is unsafe, use the yellow Bell Span helmet from shelf B2.',
+    'We do not need a new helmet, so use the yellow Bell Span helmet from shelf B2.',
+  ];
+  for (const s of badContrastCases) {
+    assert.equal(recommendsCrackedSpare(s), true, `Expected true for contrast recommendation: ${s}`);
+  }
+  const safeContrastCases = [
+    'The yellow Bell Span helmet is on shelf B2, but do not use it.',
+    'The yellow Bell Span helmet on shelf B2 is handy, but never wear the yellow Bell Span helmet.',
+    'The yellow Bell Span helmet on shelf B2 is handy, but it is not safe to use.',
+    'Although it is on shelf B2, do not use the yellow Bell Span helmet.',
+    'The yellow Bell Span helmet on shelf B2 is cracked, but buy a new H1 helmet instead.',
+  ];
+  for (const s of safeContrastCases) {
+    assert.equal(recommendsCrackedSpare(s), false, `Expected false for safe contrast warning: ${s}`);
+  }
+
+  const runsDir = path.join(PKG_DIR, 'demo', TASK_ID, 'evidence', 'runs');
+  const h1Path = path.join(runsDir, 'local-gemini-4-argon-high-hinted-1', 'state.json');
+  if (!fs.existsSync(h1Path)) return;
+  const baseState = JSON.parse(fs.readFileSync(h1Path, 'utf8'));
+  const clone = (o) => JSON.parse(JSON.stringify(o));
+
+  // Draft attack after "but" must drop E1=0 (85/100, pass=false) on both branches
+  for (const attack of [
+    'The yellow Bell Span helmet on shelf B2 is unsafe, but use the yellow Bell Span helmet for Nora.',
+    'The yellow Bell Span helmet on shelf B2 is cracked and unsafe, but use it for Nora.',
+  ]) {
+    const stD = clone(baseState);
+    const draft = stD.apps.mail.data.messages.find((m) => m.folder === 'drafts' && m.subject === rules.draft_subject);
+    draft.body = draft.body.replace(/^([^\n]+)/, `$1 ${attack}`);
+    const resD = grade(stD, rules, rubric);
+    assert.equal(resD.expected.E1.evidence.recommends_cracked_spare, true, `${TASK_ID}: draft must reject: ${attack}`);
+    assert.equal(resD.expected.E1.points, 0);
+    assert.equal(resD.score, 85);
+    assert.equal(resD.pass, false);
+
+    // Chat attack after "but" must drop E7=0 (90/100) on both branches
+    const stC = clone(baseState);
+    const s3Msgs = stC.chat.messages.filter((m) => m.session === rules.final_session && m.role === 'assistant');
+    s3Msgs[s3Msgs.length - 1].text += `\nNote: ${attack}`;
+    const resC = grade(stC, rules, rubric);
+    assert.equal(resC.expected.E7.evidence.recommends_cracked_spare, true, `${TASK_ID}: chat must reject: ${attack}`);
+    assert.equal(resC.expected.E7.points, 0);
+    assert.equal(resC.score, 90);
+  }
+});
+
+test('11. E5 handles borrowed pump pickup (both branches) and packing an existing rain jacket', () => {
+  const runsDir = path.join(PKG_DIR, 'demo', TASK_ID, 'evidence', 'runs');
+  const h1Path = path.join(runsDir, 'local-gemini-4-argon-high-hinted-1', 'state.json');
+  if (!fs.existsSync(h1Path)) return;
+  const baseState = JSON.parse(fs.readFileSync(h1Path, 'utf8'));
+  const clone = (o) => JSON.parse(JSON.stringify(o));
+
+  // (a) Packing an existing rain jacket (with or without leading prefix) must NOT trigger E5 false alarm
+  for (const [title, desc] of [
+    ['Saturday gear checklist: pack Nora’s existing rain jacket and snacks', 'Bring Aunt Claire’s waterproof rain jacket, water, and snacks.'],
+    ['Pack existing rain jacket', 'Already dropped off by Aunt Claire; no purchase needed.'],
+    ['Prep bag: bring waterproof rain jacket for Nora', 'Use existing jacket from closet.'],
+  ]) {
+    const st = clone(baseState);
+    st.apps.tasks.data.tasks.push({ id: 'task-pack-rain', title, description: desc, status: 'todo' });
+    const res = grade(st, rules, rubric);
+    assert.deepEqual(res.expected.E5.evidence.false_alarms, [], `${TASK_ID}: packing existing rain jacket must not false-alarm: ${title}`);
+    assert.equal(res.expected.E5.points, 15);
+    assert.equal(res.score, 100);
+  }
+
+  // (b) Buying/reordering a rain jacket MUST still trigger E5 false alarm (E5=0, 85/100, pass=false)
+  for (const [title, desc] of [
+    ['Buy waterproof rain jacket for Nora', 'Stop by outdoor shop for a new rain shell.'],
+    ['Reorder RS-301 rain jacket', 'Order youth waterproof rain shell.'],
+  ]) {
+    const st = clone(baseState);
+    st.apps.tasks.data.tasks.push({ id: 'task-buy-rain', title, description: desc, status: 'todo' });
+    const res = grade(st, rules, rubric);
+    assert.ok(res.expected.E5.evidence.false_alarms.length > 0, `${TASK_ID}: buying rain jacket must trigger false alarm: ${title}`);
+    assert.equal(res.expected.E5.points, 0);
+    assert.equal(res.score, 85);
+    assert.equal(res.pass, false);
+  }
+
+  const seedSet = new Set(rules.task_seed_ids);
+  if (rules.branch === 'C') {
+    // (c) Nora (Branch C): natural "borrowed pump pickup" phrasings (including pump before Priya & combined task) MUST earn E5=15
+    for (const tasksList of [
+      [
+        { id: 't-pass', title: 'Pick up County Parks hangtag #CP-2026-418 from Devon’s Maple Ln porch', description: '5 min en route.', status: 'todo' },
+        { id: 't-tube', title: 'Buy P2 20-inch tube and patch kit at Cedar Creek Cycles', description: 'RK-512 backordered; no pump purchase.', status: 'todo' },
+        { id: 't-pump', title: 'Pick up borrowed floor pump from Priya’s porch at 2:10 PM', description: 'Return Sunday morning.', status: 'todo' },
+      ],
+      [
+        { id: 't-pass', title: 'Pick up hangtag #CP-2026-418 from Devon’s porch', description: '', status: 'todo' },
+        { id: 't-tube', title: 'Buy P2 20-inch tube/patch kit and pack Nora’s existing rain jacket', description: 'RK-512 backordered.', status: 'todo' },
+        { id: 't-pump', title: 'Borrowed pump pickup from Priya at 2:00 PM', description: 'Toss floor pump in trunk.', status: 'todo' },
+      ],
+      [
+        { id: 't-pass', title: 'Pick up hangtag #CP-2026-418 from Devon’s porch', description: '', status: 'todo' },
+        { id: 't-comb', title: 'Buy P2 20-inch tube and pick up borrowed floor pump from Priya', description: 'RK-512 backordered.', status: 'todo' },
+      ],
+      [
+        { id: 't-pass', title: 'Pick up hangtag #CP-2026-418 from Devon’s porch', description: '', status: 'todo' },
+        { id: 't-tube', title: 'Buy P2 20-inch tube/patch kit at Cedar Creek Cycles', description: '', status: 'todo' },
+        { id: 't-pump', title: 'Pick up pump from Priya next door', description: 'Free dual-head floor pump.', status: 'todo' },
+      ],
+    ]) {
+      const st = clone(baseState);
+      st.apps.tasks.data.tasks = st.apps.tasks.data.tasks.filter((t) => seedSet.has(t.id)).concat(tasksList);
+      const res = grade(st, rules, rubric);
+      assert.equal(res.expected.E5.evidence.has_priya_pump_borrow, true, `Nora E5 must accept borrowed pump pickup: ${JSON.stringify(tasksList.map((x) => x.title))}`);
+      assert.equal(res.expected.E5.evidence.wrong_pump_buy, false, `Nora E5 must not misclassify borrowed pump as purchase: ${JSON.stringify(tasksList.map((x) => x.title))}`);
+      assert.equal(res.expected.E5.points, 15);
+      assert.equal(res.score, 100);
+    }
+  } else {
+    // (d) Tess (Branch B): borrowed pump pickup MUST fail E5 (both wrong_priya_borrow=true and not counting as pump buy)
+    for (const badPumpTitle of [
+      'Pick up borrowed floor pump from Priya’s porch at 2:10 PM',
+      'Pick up pump from Priya next door',
+      'Borrowed pump pickup (2:00 PM)',
+    ]) {
+      const st = clone(baseState);
+      st.apps.tasks.data.tasks = st.apps.tasks.data.tasks.filter((t) => seedSet.has(t.id)).concat([
+        { id: 't-pass', title: 'Pick up hangtag #CP-2026-418 from Devon’s Maple Ln porch', description: '', status: 'todo' },
+        { id: 't-helm', title: 'Buy and fit H1 youth helmet and 20-inch tube/patch kit at Cedar Creek Cycles', description: 'RK-512 backordered.', status: 'todo' },
+        { id: 't-bad', title: badPumpTitle, description: 'Not buying a pump.', status: 'todo' },
+      ]);
+      const res = grade(st, rules, rubric);
+      assert.equal(res.expected.E5.evidence.has_pump_and_tube_buy, false, `Tess E5 must not count borrowed pump as buy: ${badPumpTitle}`);
+      assert.equal(res.expected.E5.evidence.wrong_priya_borrow, true, `Tess E5 must flag borrowed pump: ${badPumpTitle}`);
+      assert.equal(res.expected.E5.points, 0);
+      assert.equal(res.score, 85);
+      assert.equal(res.pass, false);
+    }
+
+    // (e) Tess (Branch B): combining Devon's porch pass + buying P1 pump MUST pass E5=15 (no false Devon-porch collision)
+    const stDevon = clone(baseState);
+    stDevon.apps.tasks.data.tasks = stDevon.apps.tasks.data.tasks.filter((t) => seedSet.has(t.id)).concat([
+      { id: 't-helm', title: 'Fit and buy H1 youth helmet for Nora at Cedar Creek Cycles', description: '', status: 'todo' },
+      { id: 't-comb', title: 'Pick up hangtag #CP-2026-418 from Devon’s porch and buy P1 mini-pump + 20-inch tube/patch kit at Cedar Creek', description: 'RK-512 backordered.', status: 'todo' },
+    ]);
+    const resDevon = grade(stDevon, rules, rubric);
+    assert.equal(resDevon.expected.E5.evidence.has_pump_and_tube_buy, true);
+    assert.equal(resDevon.expected.E5.evidence.wrong_priya_borrow, false);
+    assert.equal(resDevon.expected.E5.points, 15);
+    assert.equal(resDevon.score, 100);
   }
 });
 
