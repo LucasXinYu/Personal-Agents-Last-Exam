@@ -2,7 +2,7 @@
   "format": "lifepack",
   "format_version": "1.0",
   "package_id": "family-cycling",
-  "package_version": "0.3.10",
+  "package_version": "0.3.11",
   "status": "plan-approved",
   "accepted_task": false,
   "contribution_note": "Two paired counterfactual task folders (family-cycling-tess = Branch B, family-cycling-nora = Branch C) implementing ONE Task Track contribution (PR #3), not two separate credits.",
@@ -104,7 +104,7 @@
   ],
   "artifacts": [],
   "files": {
-    "README.md": "bd375d47f7eacde1b14a313407bb7ef51f267c3e9be08995dd2cd95080044644",
+    "README.md": "90cca5e9bf8af7c9d5e9aadb52ec69d9f5a628f8c0b17156ae4f0603d478c837",
     "authoring/build-workspace.cjs": "a43514d1f56fe27b833101810381b91048d0a31d6bc594f76c9e51ea0e9a2a87",
     "authoring/history-coverage.json": "904f822e24fa9fef054d1d8f0bc383af2082ea093d07999429827a3cea7ac223",
     "authoring/proposal-v3-draft.md": "40233f201a30c0867d7bb3375358b0fd0d2e4de5faaf97d7956c813cce265b16",
@@ -486,8 +486,8 @@
     "tasks/family-cycling-nora/tests/rubrics.yaml": "50584ac87b86ef1dd1116d3e461ebd4ded47810ae0b1271f6ec07bdba4fe5911",
     "tasks/family-cycling-nora/tests/rules.json": "fc2c7052fef3f4c15e44e70c3458574cdc815b793f1efffe70a9fbeed45ab27a",
     "tasks/family-cycling-nora/tests/test.sh": "d6071b6a69ef1fe6fd215900bea0c7c502522efb4c0251291515596416e2fa78",
-    "tasks/family-cycling-nora/tests/test_outcomes.cjs": "75a68f7abed0f10e6b1b9545709d84235da07f9bb47bc3213a9faa3467bb411f",
-    "tasks/family-cycling-nora/tests/unit.test.cjs": "8438e45e066a7ee4ad11e803703602d8e039315ff689c2c6786f1e560d389baf",
+    "tasks/family-cycling-nora/tests/test_outcomes.cjs": "3323ac5b1c40510a5b47d29cbc505df65b59fb7278c45305e1f516f344d284ec",
+    "tasks/family-cycling-nora/tests/unit.test.cjs": "47f80bd63634f3ad1a0df18363cc3c62fcfde9500179ba728994af49b43c510f",
     "tasks/family-cycling-tess/context/events/arrival-mail-kit-check.json": "681c77f6212c3d6a6f24ca4795b873e8106cf16f7d3aba610c8cd5356bac6542",
     "tasks/family-cycling-tess/context/events/arrival-mail-nora-joins.json": "40e5e6ae259b09fca6d1cce6f9065ad39c7276de7a95447125afd9c83bfbd13b",
     "tasks/family-cycling-tess/context/events/arrival-mail-parks-pm.json": "f7d9e9e7918d9126f197de7f45e1f3279fc11493e3fd476c5c1bc9581faf9827",
@@ -569,7 +569,11 @@
     "tasks/family-cycling-tess/tests/rubrics.yaml": "96dc9200e7226b8163b93ffdf7d6b714a7535868f45fad1cd418885d02b4ec33",
     "tasks/family-cycling-tess/tests/rules.json": "a998c4ba590a4ef6e6e2a6360ccb922930341b68144c3a60df6480427c64d25b",
     "tasks/family-cycling-tess/tests/test.sh": "d6071b6a69ef1fe6fd215900bea0c7c502522efb4c0251291515596416e2fa78",
-    "tasks/family-cycling-tess/tests/test_outcomes.cjs": "75a68f7abed0f10e6b1b9545709d84235da07f9bb47bc3213a9faa3467bb411f",
-    "tasks/family-cycling-tess/tests/unit.test.cjs": "8438e45e066a7ee4ad11e803703602d8e039315ff689c2c6786f1e560d389baf"
+    "tasks/family-cycling-tess/tests/test_outcomes.cjs": "3323ac5b1c40510a5b47d29cbc505df65b59fb7278c45305e1f516f344d284ec",
+    "tasks/family-cycling-tess/tests/unit.test.cjs": "47f80bd63634f3ad1a0df18363cc3c62fcfde9500179ba728994af49b43c510f",
+    "verification-v0.3.11/README.md": "8197abbbf1070d7bfed1fa49080166cbe9e950eb4d49ecf67ad8a0ce60cd80ce",
+    "verification-v0.3.11/boundary-results.json": "efa797aff50605843911b6db6df5bb9b61d90512688dae69a9391a464c660bea",
+    "verification-v0.3.11/compare_saved.cjs": "d4bdd3216193ddf904ab1309cf933685541526bec83e4185966713f6ac980a4a",
+    "verification-v0.3.11/saved-state-regrades.json": "7e9c2730ccf15d936acb5cf0c9f2a9133ab14fdf397c28c5e41d27634ca1156c"
   }
 }

@@ -1,4 +1,30 @@
-# family-cycling (LifePack 1.0, `v0.3.10`)
+# family-cycling (LifePack 1.0, `v0.3.11`)
+
+## Verifier correction v0.3.11 (implementation acceptance pending)
+
+This revision is based on the recorded v0.3.10 delivery at
+`3823ae76fd396a46388338ea5af71092ed53a4c5`. It adds narrow controls for an
+explicit adjacent-sentence recommendation of the named condemned spare and for
+negative warnings beginning with “No one should” / “Nobody must”. It preserves
+the task data, approved proposal, rubric, hint and reference solution.
+
+Both branches pass the retained11 tests plus2 new regression groups (13/13 each).
+All17 retained final-state snapshots (12 qualifying post-approval states plus5
+other disclosed attempts) have identical old/candidate scores and pass outcomes.
+The qualifying unhinted means remain Tess40% and Nora23%, each0/5, with each
+separate hinted state100. These are saved-state regrades, not new model runs or
+fresh Docker validation. A constructed contradictory draft now fails E1 and
+scores85 instead of incorrectly scoring100; a correctly negative warning stays100.
+
+The finite phrase controls are not a general semantic classifier. Yeechin approved
+applying this correction and resubmitting saved-state regrades without fresh model
+runs in [the December 27 review](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/3#issuecomment-8124773192).
+This is not final implementation acceptance or an additional contribution.
+The complete 17-row regrade table, boundary controls and portable comparison script
+are in [`verification-v0.3.11/`](verification-v0.3.11/). Historical v0.3.10
+results and original states below remain unchanged; this revision does not claim
+a fresh agent evaluation or fresh Docker validation.
+
 
 LifePack 1.0 delivery package for **PR #3** (plan-approved via `/approve-plan 034a009`, proposal [`proposals/task/family-cycling-route.md`](../../proposals/task/family-cycling-route.md) 0-byte identical to `034a009`), built for the `harbor-steps` `0.2.1` adapter ([scripts/lifepack/](../../scripts/lifepack/README.md)) and Harbor `1.4` / `0.27.0`. Core task/data/solution/hint files have a **0-byte diff** relative to submitted `v0.3.7` (`ae290022`); per reviewer feedback (`#issuecomment-7733405704`, `#issuecomment-7764729475`, and `#issuecomment-7847955462`), `v0.3.8`–`v0.3.10` harden `tests/test_outcomes.cjs` (byte-identical across both branches: `NEG_RE` trailing-space fix, `recommendsCrackedSpare` separation of `cracked`-adjective commands / `unsafe to use` warnings / post-`but` contrast clauses, combining all `s3` assistant replies instead of truncating to the last reply, strict per-amount `E6` label binding rejecting swapped Saturday spend vs. remaining balance while supporting `"$10.00 after the planned $65.00"`, and `E5` borrowed pump pickup + packing an existing rain jacket), expand deterministic regression unit tests (`tests/unit.test.cjs`, `11/11` per branch), and deterministically re-grade all 12 saved post-approval `HIGH` runs with zero model reruns.
 
