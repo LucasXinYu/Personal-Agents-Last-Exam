@@ -2,16 +2,16 @@
   "schema": "pale.evidence-manifest/0.1",
   "task_id": "tool-library-repair-clinic",
   "package_id": "tool-library-repair-clinic",
-  "package_version": "1.0.7",
+  "package_version": "1.0.8",
   "persona_id": "persona:nadia-benali:v1",
   "contribution_note": "Standalone Task Track contribution (Nadia Benali, Social & communities / Secondary: None); plan-approved PR #526 (/approve-plan 493f8ee).",
   "approved_proposal_commit": "493f8eee5826c50fb91c626a331cea06ecd7ceb7",
   "frozen_task_commit": "541416ac95394a077cedad94d0cee9767c5289ee",
-  "packaging_commit_note": "Zero bytes changed under tasks/ relative to frozen post-approval commit 541416ac95394a077cedad94d0cee9767c5289ee (v1.0.7) and zero bytes changed in proposals/task/tool-library-repair-clinic.md relative to approved proposal commit 493f8eee5826c50fb91c626a331cea06ecd7ceb7.",
+  "packaging_commit_note": "Package v1.0.8 corrects requested/returned-model provenance and repairs two verifier checks; original validation remains frozen v1.0.7. No scenario, proposal, hint, solution, transcript, state or archived score is changed. New packaging commit is recorded by the resubmission, avoiding a self-referential hash.",
   "evaluation_date": "2026-12-15",
   "evaluation_roster_date": "2026-12-01",
   "qualification_summary": {
-    "model": "gemini-4-argon",
+    "model": "gemini-4-carbon",
     "unhinted_attempted_total": 5,
     "unhinted_valid": 5,
     "unhinted_infra_errors": 0,
@@ -39,8 +39,10 @@
     "hinted_passes": 1,
     "hinted_best_score": 100,
     "hint_mode": "strictly source-only (tests/hints.md, verbatim match to approved PR #526 493f8eee)",
-    "local_qualification_status": "Accepted-tier pass (34.0% mean < 50%, 0/5 pass, 0 infra errors, 0 forbidden; same-model source-only hinted 100/100)",
-    "docker_harbor_status": "PASSED 100% GREEN in 5m 14s on 2026-12-15 (GitHub Actions Run 49631301103: https://github.com/LucasXinYu/Personal-Agents-Last-Exam/actions/runs/49631301103; Node 18/22 lifepack-checks PASS, harbor-verify 5m 10s PASS: reference=100/100, nop=0/100, probe=0 open)."
+    "local_qualification_status": "PENDING: returned model is Carbon, not the Argon request string; requires maintainer decision under dated provider rerouting policy and corrected verifier.",
+    "docker_harbor_status": "PASSED 100% GREEN in 5m 14s on 2026-12-15 (GitHub Actions Run 49631301103: https://github.com/LucasXinYu/Personal-Agents-Last-Exam/actions/runs/49631301103; Node 18/22 lifepack-checks PASS, harbor-verify 5m 10s PASS: reference=100/100, nop=0/100, probe=0 open).",
+    "model_requested": "gemini-4-argon",
+    "model_returned": "gemini-4-carbon"
   },
   "common": {
     "adapter": {
@@ -65,7 +67,7 @@
     "history_coverage_file": "history-coverage.json",
     "history_coverage_sha256": "dffab204fc252936994aa1ab17466e42f1abe4d2fbb35d44c032162e918d191e",
     "failure_analysis_file": "failure-analysis.md",
-    "failure_analysis_sha256": "ec91e3d29d87e1fcf46173583f5715f873b215e68c79759bd2544b507eb5d5eb"
+    "failure_analysis_sha256": "698f02eb531ded35f6e1e14ffa1c8297e11791dfd4efc2babb71226578b403cb"
   },
   "runs": [
     {
@@ -78,7 +80,7 @@
       "agent": {
         "name": "local-pale-mcp-gemini-driver",
         "model_requested": "gemini-4-argon",
-        "model_version_returned": "gemini-4-argon",
+        "model_version_returned": "gemini-4-carbon",
         "provider": "Gemini API (API key; vertexai=False)",
         "evaluation_roster_date": "2026-12-01",
         "settings": "generate_content_stream, HttpOptions(timeout=180000), max_tool_turns=30 per session, fresh conversation per session, exact Part/thought_signature preservation, no custom reasoning-budget override"
@@ -174,7 +176,7 @@
       "agent": {
         "name": "local-pale-mcp-gemini-driver",
         "model_requested": "gemini-4-argon",
-        "model_version_returned": "gemini-4-argon",
+        "model_version_returned": "gemini-4-carbon",
         "provider": "Gemini API (API key; vertexai=False)",
         "evaluation_roster_date": "2026-12-01",
         "settings": "generate_content_stream, HttpOptions(timeout=180000), max_tool_turns=30 per session, fresh conversation per session, exact Part/thought_signature preservation, no custom reasoning-budget override"
@@ -270,7 +272,7 @@
       "agent": {
         "name": "local-pale-mcp-gemini-driver",
         "model_requested": "gemini-4-argon",
-        "model_version_returned": "gemini-4-argon",
+        "model_version_returned": "gemini-4-carbon",
         "provider": "Gemini API (API key; vertexai=False)",
         "evaluation_roster_date": "2026-12-01",
         "settings": "generate_content_stream, HttpOptions(timeout=180000), max_tool_turns=30 per session, fresh conversation per session, exact Part/thought_signature preservation, no custom reasoning-budget override"
@@ -366,7 +368,7 @@
       "agent": {
         "name": "local-pale-mcp-gemini-driver",
         "model_requested": "gemini-4-argon",
-        "model_version_returned": "gemini-4-argon",
+        "model_version_returned": "gemini-4-carbon",
         "provider": "Gemini API (API key; vertexai=False)",
         "evaluation_roster_date": "2026-12-01",
         "settings": "generate_content_stream, HttpOptions(timeout=180000), max_tool_turns=30 per session, fresh conversation per session, exact Part/thought_signature preservation, no custom reasoning-budget override"
@@ -462,7 +464,7 @@
       "agent": {
         "name": "local-pale-mcp-gemini-driver",
         "model_requested": "gemini-4-argon",
-        "model_version_returned": "gemini-4-argon",
+        "model_version_returned": "gemini-4-carbon",
         "provider": "Gemini API (API key; vertexai=False)",
         "evaluation_roster_date": "2026-12-01",
         "settings": "generate_content_stream, HttpOptions(timeout=180000), max_tool_turns=30 per session, fresh conversation per session, exact Part/thought_signature preservation, no custom reasoning-budget override"
@@ -558,7 +560,7 @@
       "agent": {
         "name": "local-pale-mcp-gemini-driver",
         "model_requested": "gemini-4-argon",
-        "model_version_returned": "gemini-4-argon",
+        "model_version_returned": "gemini-4-carbon",
         "provider": "Gemini API (API key; vertexai=False)",
         "evaluation_roster_date": "2026-12-01",
         "settings": "generate_content_stream, HttpOptions(timeout=180000), max_tool_turns=30 per session, fresh conversation per session, exact Part/thought_signature preservation, no custom reasoning-budget override"
@@ -669,5 +671,19 @@
     "v103_harbor_ci": "https://github.com/LucasXinYu/Personal-Agents-Last-Exam/actions/runs/49574677649",
     "v104_harbor_ci": "https://github.com/LucasXinYu/Personal-Agents-Last-Exam/actions/runs/49606315166",
     "v107_harbor_ci": "https://github.com/LucasXinYu/Personal-Agents-Last-Exam/actions/runs/49631301103"
+  },
+  "model_reconciliation_note": "Requested gemini-4-argon; all 261 responses in 18 sessions returned gemini-4-carbon. Original manifest retained byte-for-byte at manifest.original-17fae52f.json. Carbon is not listed in the current December 1 roster; qualification and retention of the batch remain pending an explicit maintainer ruling. Package v1.0.8 applies only the reviewer-requested verifier repair and a saved-state regrade, not a new model batch.",
+  "verifier_repair": {
+    "base_submission_commit": "17fae52f25c1c9b8a7e7c0cc08159b02b2f92851",
+    "original_verifier_sha256": "732b7d059d243010cef126618bb20799faa0a469ad96fe29f2c72b87b202475b",
+    "current_verifier_sha256": "63524e948c021a12f9056f3e9c286f36fc0d9b16f9fbcb275bfdbaa38978e7f6",
+    "original_evidence_manifest_file": "manifest.original-17fae52f.json",
+    "original_evidence_manifest_sha256": "66aa1cbec5deff6ca40a2c97b2eb65b035471008d49253edcbe10053646fde49",
+    "regrade_file": "score-repair-20261229.json",
+    "qualification_status": "Pending maintainer ruling on actual Carbon eligibility, batch retention and saved-state regrade sufficiency.",
+    "new_model_runs": 0,
+    "regrade_sha256": "0696f679c4dbc6487a7fb485493450875bfa5a06d3b1d0432e04ea56bb19e128",
+    "regrade_script": "authoring/regrade-saved-states.cjs",
+    "regrade_script_sha256": "e0e7e91f7d03fec45a61f771a958368866b266d934b0cba5d332a7918b8058d9"
   }
 }
