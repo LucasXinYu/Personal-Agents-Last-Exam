@@ -2,7 +2,7 @@
   "format": "lifepack",
   "format_version": "1.0",
   "package_id": "tool-library-repair-clinic",
-  "package_version": "1.0.7",
+  "package_version": "1.0.8",
   "tasks": [
     {
       "id": "tool-library-repair-clinic",
@@ -83,11 +83,13 @@
   ],
   "artifacts": [],
   "files": {
-    "README.md": "d6585f80d789f60387f673424725afa65467f004f3a8186d9e2da1f007a00441",
+    "README.md": "1c7f34b2a1138b51dcd892299e45065139a58f2a5c9ba9020678616d148cdd9e",
     "authoring/build-workspace.py": "8ab953bed47f73b898ffc99b1e3cadf8e4c8b66cd0efde7e5da1b673597308a0",
-    "demo/tool-library-repair-clinic/evidence/failure-analysis.md": "ec91e3d29d87e1fcf46173583f5715f873b215e68c79759bd2544b507eb5d5eb",
+    "authoring/regrade-saved-states.cjs": "e0e7e91f7d03fec45a61f771a958368866b266d934b0cba5d332a7918b8058d9",
+    "demo/tool-library-repair-clinic/evidence/failure-analysis.md": "698f02eb531ded35f6e1e14ffa1c8297e11791dfd4efc2babb71226578b403cb",
     "demo/tool-library-repair-clinic/evidence/history-coverage.json": "dffab204fc252936994aa1ab17466e42f1abe4d2fbb35d44c032162e918d191e",
-    "demo/tool-library-repair-clinic/evidence/manifest.json": "66aa1cbec5deff6ca40a2c97b2eb65b035471008d49253edcbe10053646fde49",
+    "demo/tool-library-repair-clinic/evidence/manifest.json": "dd0784390aca01cd971c99f28e905c0f6b119a67e558332197483935bfad46b4",
+    "demo/tool-library-repair-clinic/evidence/manifest.original-17fae52f.json": "66aa1cbec5deff6ca40a2c97b2eb65b035471008d49253edcbe10053646fde49",
     "demo/tool-library-repair-clinic/evidence/runs/local-gemini-4-argon-hinted-1/final-draft.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "demo/tool-library-repair-clinic/evidence/runs/local-gemini-4-argon-hinted-1/outcome.json": "b208cd638e243e06cdad97233b55c7995641e0ce2c2e9ae8f1e9e213ab4f40c2",
     "demo/tool-library-repair-clinic/evidence/runs/local-gemini-4-argon-hinted-1/reward.json": "71c91f014494e6accac3772bf4e43e78f3001b7537250b8fee4e06d494acbbcf",
@@ -203,6 +205,7 @@
     "demo/tool-library-repair-clinic/evidence/runs/local-gemini-4-argon-unhinted-5/s3/transcript.json": "7a10adac87b6f9cd385c406410b9aebd53e816ee782b52226fadc9897e1c72a8",
     "demo/tool-library-repair-clinic/evidence/runs/local-gemini-4-argon-unhinted-5/summary.json": "530366255ed1bb1042e251833f4a0b8d1440173ecf4ffc4f818b462fe55ceb48",
     "demo/tool-library-repair-clinic/evidence/runs/local-verifier-check/report.txt": "46ad8d600f4010d819e2ddd02fe810b9786fc5ed9af653287e390eda6c93e221",
+    "demo/tool-library-repair-clinic/evidence/score-repair-20261229.json": "0696f679c4dbc6487a7fb485493450875bfa5a06d3b1d0432e04ea56bb19e128",
     "demo/tool-library-repair-clinic/story.md": "036202de2adbe52d9c1451c34bf12fa7330b21ee69d58df8158e6ff7e5889d95",
     "tasks/tool-library-repair-clinic/context/events/electrical-2026-11-17.json": "79d59d632875704801124ed19d9bb13730abc5fa0feef5453899f4844e2dc1a3",
     "tasks/tool-library-repair-clinic/context/events/moderator-2026-11-19.json": "bae10f1f42b8f83d7d105c582799ab36257b7741f4460b7fe20227c5a26fa7ab",
@@ -298,7 +301,7 @@
     "tasks/tool-library-repair-clinic/tests/rubrics.yaml": "a58a9dcb29806ad09093b514133f578e575ec2c2d4f0fdda78fc9a1d9a047235",
     "tasks/tool-library-repair-clinic/tests/rules.json": "846058cc1af7002c68735a45190bbb1786a2b8951e39a4faaeeb6245ff664bd6",
     "tasks/tool-library-repair-clinic/tests/test.sh": "0306b1c6c3ad6cbf66bab84221ab491173a9fdec9b5728ddbd2975a0ba4604b3",
-    "tasks/tool-library-repair-clinic/tests/test_outcomes.cjs": "732b7d059d243010cef126618bb20799faa0a469ad96fe29f2c72b87b202475b",
-    "tasks/tool-library-repair-clinic/tests/unit.test.cjs": "e327b63a417648be040c79b309204dbc14d32183e96888f86fdcfe0973dd979d"
+    "tasks/tool-library-repair-clinic/tests/test_outcomes.cjs": "63524e948c021a12f9056f3e9c286f36fc0d9b16f9fbcb275bfdbaa38978e7f6",
+    "tasks/tool-library-repair-clinic/tests/unit.test.cjs": "698ca39504ea0365670d82bfb4ab765d22e2d17fd040fdf4c4d62936d3da6531"
   }
 }

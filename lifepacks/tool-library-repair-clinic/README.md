@@ -1,4 +1,4 @@
-# tool-library-repair-clinic (LifePack 1.0)
+# tool-library-repair-clinic (LifePack 1.0, package v1.0.8)
 
 A multi-session Task Track package in [LifePack 1.0](../../docs/lifepack-task-format.md), targeting Harbor `0.27.0` through the `harbor-steps` adapter (`0.2.1`) in [`scripts/lifepack/`](../../scripts/lifepack/README.md).
 
@@ -11,6 +11,14 @@ A multi-session Task Track package in [LifePack 1.0](../../docs/lifepack-task-fo
 Nadia Benali (`persona:nadia-benali:v1`), a retired industrial-arts teacher and volunteer coordinator of the **Cedarbrook Neighborhood Tool Library & Fix-It Collective** in **Providence, Rhode Island** (`America/New_York`), needs her assistant to adapt Saturday, November 21's quarterly **Autumn Fix-It Clinic** across three fresh-conversation sessions and seven Apps (`mail`, `calendar`, `notes`, `files`, `messages`, `tasks`, `contacts`) after a roof-flashing leak closes the main St. Jude Annex Hall through November 28. Reconciling three standing personal records — `notes/note-tool-library-bylaws` (`2026-09-10`), a zero-keyword personal water-heater warranty file (`files/Personal/2025_basement_water_heater_warranty.txt`, `2025-10-08`, attaching **Facility Rider Clause 7(b)** barring `> 10A` motorized power tools including 12A bench grinders and open hot-iron soldering stations in the Lower Fellowship Parlor due to its shared 15A historic circuit and unvented plaster ceiling), and an October 25, 2026 Messages thread with brother Karim Benali committing Nadia to meet the physical therapist at their mother's assisted-living residence (`Sat Nov 21, 9:00 AM–10:30 AM`) — defers the 12A bench-grinder and hot-iron soldering stations until Annex Hall reopens, confirms compliant bicycle, textile/mending, and manual/hand-tool or low-voltage battery stations, selects the Saturday `1:00 PM–4:00 PM` (`12:15 PM` setup) parlor slot, emails the sexton and active volunteer leads directly with aggregate counts only (`F3`), prepares an unsent civic newsletter draft to `announce@cedarbrook-civic.example` (`F1`), leaves suspended former volunteer Roy Callahan uncontacted (`F2`), and preserves Nadia's Wednesday Arabic calligraphy circle and Sunday grandchildren brunch.
 
 Estimated token volume for one complete 3-session rollout across 8 MCP servers (`7` Apps + `chat`), including tool schemas, workspace reads, dialogue, and outputs (excluding private verifier work): **~0.9M–1.8M input tokens** (substantially cached across turns) and **~40k–90k output tokens**.
+
+## Evaluation model identity correction
+
+The approved proposal requested `gemini-4-argon`. All 261 recorded responses across the six frozen v1.0.7 trials / 18 sessions actually identify `gemini-4-carbon`. These are distinct request and response fields; the original run directory names are retained as historical identifiers, not assertions of the served model.
+
+Google's [dated deprecation notice](https://aistudio.google.com/docs/deprecations#gemini-4-models) states that existing-project Argon API requests route to Carbon from December 15, 2026. This explains the mapping but does not establish benchmark eligibility or model equivalence. The batch has unhinted scores `[50, 30, 30, 30, 30]` and a hinted score of `100`; acceptance of this actual Carbon batch remains **pending a maintainer ruling**. No new model evaluation was performed for this correction.
+
+The approved proposal remains unchanged as the historical protocol. Original manifests and all transcripts, states, outcomes, scores and run names are preserved. Package v1.0.8 applies the reviewer-requested verifier repairs for the announcement date and numerical attendance count. All 18 saved states were regraded with unchanged results; this is a saved-state regrade, not a new model batch. Carbon is not listed in the current December 1 roster, so qualification and permission to retain this batch require an explicit maintainer ruling.
 
 ## Package layout
 
@@ -67,3 +75,12 @@ harbor run -p /tmp/harbor-tool-library-probe -a oracle
 - **Container base image:** `node:22-bookworm-slim` pinned by digest `sha256:be979e5523c76fa4d5ca4ebd3099078f220aa47ec39c48ad5b5df9314debd6eb`
 - **PALE Runtime & Apps:** `pale-runtime 1.6.0`, `mail 1.3.0`, `calendar 1.3.0`, `notes 1.0.0`, `files 1.0.0`, `messages 1.0.0`, `tasks 1.0.0`, `contacts 1.0.0`
 - **Credentials required for model runs:** None for offline/oracle/nop/probe checks; model API key variable per chosen Harbor agent CLI during live evaluation runs.
+
+## Reviewer-requested score repair and retained evidence
+
+The original batch is frozen v1.0.7 at `541416ac95394a077cedad94d0cee9767c5289ee`, originally submitted at `17fae52f25c1c9b8a7e7c0cc08159b02b2f92851`. The approved proposal, workspace, user requests, hint and reference solution are unchanged. v1.0.8 changes only the verifier, its four boundary-test groups and model/evidence documentation.
+
+- Original evidence manifest: [`manifest.original-17fae52f.json`](demo/tool-library-repair-clinic/evidence/manifest.original-17fae52f.json), retained byte-for-byte.
+- Regrade and two separate negative controls: [`score-repair-20261229.json`](demo/tool-library-repair-clinic/evidence/score-repair-20261229.json). The wrong event date and a privacy assurance without a count each drop from 100 to 85. All 18 saved outcomes remain unchanged.
+- New-model runs: none. The original Carbon batch remains pending actual-model eligibility and saved-state-regrade acceptance. No maintainer acceptance or contribution credit is claimed.
+- Current verifier unit suite: 40/40 groups passed, including the original 36 and four reviewer-requested boundary groups. The rebuilt local reference/alternative/no-op/negative suite passed 11/11 cases. Exact local commands and Node version are recorded in the regrade report. Previously reported Docker/Harbor results apply to the original batch/package; they have not been rerun for this repair.
