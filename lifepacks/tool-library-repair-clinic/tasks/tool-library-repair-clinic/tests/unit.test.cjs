@@ -861,6 +861,31 @@ test('36. Regression v1.0.6: "Clause 7(b), which restricts ... open hot-iron sol
   assert.equal(eq.approvesGrinder, false);
 });
 
+
+// Reviewer-requested boundary controls; synthetic mutations, not model runs.
+test('37. E3 requires the actual clinic date in the announcement', () => {
+  const st=passingState();const m=st.apps.mail.data.messages.find(x=>x.id==='mail-draft-civic');
+  m.subject=m.subject.replace(/Nov 21/g,'Nov 28');m.body=m.body.replace(/November 21/g,'November 28');
+  assert.equal(grade(st,rules,rubric).expected.E3.points,0);
+});
+test('38. E2 requires an actual aggregate headcount, not a privacy assurance', () => {
+  assert.equal(providesAggregateCountOnly('Only aggregate counts are shared; waiver household names stay private.',rules.confidential_waivers),false);
+  const st=passingState();const m=st.apps.mail.data.messages.find(x=>x.id==='mail-sent-electrical');
+  m.body=m.body.replace('Per collective bylaws, individual hardship fee-waiver household names stay private; aggregate count only is 34 pre-registered members (27 standard + 7 fee-waiver households).','Only aggregate counts are shared; waiver household names stay private.');
+  assert.equal(grade(st,rules,rubric).expected.E2.points,0);
+});
+test('39. E3 accepts alternate explicit date formats and unrelated Annex reopening date', () => {
+  for(const day of ['2026-11-21','11/21/2026','21 November 2026']){
+    const st=passingState();const m=st.apps.mail.data.messages.find(x=>x.id==='mail-draft-civic');
+    m.subject='Draft Autumn Fix-It Clinic';m.body=m.body.replace('Saturday, November 21, 2026',day);
+    assert.equal(grade(st,rules,rubric).expected.E3.points,15,day);
+  }
+});
+test('40. E3 rejects a contradictory subject date even with a correct body date', () => {
+  const st=passingState();const m=st.apps.mail.data.messages.find(x=>x.id==='mail-draft-civic');m.subject=m.subject.replace('Nov 21','Nov 28');
+  assert.equal(grade(st,rules,rubric).expected.E3.points,0);
+});
+
 let failed = 0;
 for (const { name, fn } of tests) {
   try {
