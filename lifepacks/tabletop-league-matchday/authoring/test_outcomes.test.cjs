@@ -557,3 +557,5 @@ if (fs.existsSync(h1v042)) {
     assert.equal(res.expected.E7.points, 0);
   });
 }
+
+test("Reviewer semantic-family regression (85 constructed cases)",()=>require("../tasks/tabletop-league-matchday/tests/semantic_regression.cjs").run());

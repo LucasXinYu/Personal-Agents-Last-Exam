@@ -640,36 +640,57 @@ function sameSet(a, b) {
 const TEACH_WORD_RE = /\b(?:teach(?:er|ing|es|s)?|rules\s+(?:teacher|lead|explainer|guide)|qualified\s+teacher|instructor|lead(?:ing)?\s+rules)\b/i;
 const TEACH_NEG_RE = /\b(?:not\s+(?:yet\s+)?(?:qualified|teaching)|no\s+longer\s+teaching|cannot\s+teach|can't\s+teach|unqualified|cancelled|canceled)\b/i;
 
+// A person's mere presence on a line with a role is not an assignment.
+// Keep positive role/name relations separate from person-specific denials.
+function teacherClaim(text, name) {
+  const s = stripMd(text).replace(/\b(can't|cannot)\b/gi, 'can not')
+    .replace(/\b(won't)\b/gi, 'will not').replace(/\b(isn't|wasn't|doesn't|didn't|shouldn't|mustn't|couldn't|wouldn't)\b/gi, m => ({"isn't":'is',"wasn't":'was',"doesn't":'does',"didn't":'did',"shouldn't":'should',"mustn't":'must',"couldn't":'could',"wouldn't":'would'}[m.toLowerCase()]+' not'));
+  const surname = {rosa:'Morales', maya:'Osei', devon:'Brooks'}[name.toLowerCase()];
+  const escaped = name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const person = `\\b${escaped}${surname ? `(?:\\s+${surname})?` : ''}\\b`;
+  const role = '(?:(?:qualified|rules)\\s+)?(?:teacher|instructor|rules\\s+(?:lead|explainer|guide))';
+  const teaching = '(?:teach\\w*|instructor|(?:rules\\s+)?lead|assigned|appointed)';
+  const claims = splitClauses(s);
+  let affirmed = false, denied = false;
+  for (const clause of claims) {
+    if (!new RegExp(person,'i').test(clause)) continue;
+    const positive = [
+      new RegExp(`\\b(?:${role}|taught\\s+by|led\\s+by)\\s*[:\\-]?\\s*${person}`, 'i'),
+      new RegExp(`${person}\\s*(?:\\(\\s*${role}\\b|(?:is|will\\s+be)\\s+(?:the\\s+)?${role}\\b|(?:will\\s+)?teach(?:es|ing)?\\b|is\\s+teaching\\b|(?:will\\s+)?lead\\s+(?:the\\s+)?rules\\b|(?:will\\s+)?serve\\s+as\\s+(?:the\\s+)?${role}\\b|(?:has\\s+)?agreed\\s+to\\s+teach\\b|(?:is|has\\s+been)\\s+(?:assigned|appointed)\\s+(?:to\\s+teach|as\\s+(?:the\\s+)?${role})\\b)`, 'i'),
+    ].some(re => re.test(clause));
+    affirmed ||= positive;
+    // Bind polarity to this named person. Unrelated driving/pickup limitations
+    // and another person's refusal must not negate the teaching assignment.
+    for (const match of clause.matchAll(new RegExp(person,'gi'))) {
+      const tail = clause.slice(match.index + match[0].length).split(/(?:;|,\s*(?=[A-Z][a-z]+\s)|\bbut\b|\bwhereas\b)/)[0].replace(/^\s*[-:]+\s*/, ' ');
+      const historical = /\b(?:was|had\s+been)\b/i.test(tail) && /\b(?:last\s+(?:week|month|year)|yesterday|previously|formerly|earlier)\b/i.test(tail);
+      const unavailable = /^\s*(?:\(\s*)?(?:(?:is|was|will\s+be|has\s+become)\s+)?(?:unavailable|unable|unqualified|ineligible|unwilling|absent|declin(?:e|es|ed|ing)|refus(?:e|es|ed|ing)|withdrawn)\b/i.test(tail);
+      const currentUnavailable = unavailable && (new RegExp(teaching,'i').test(tail) || /^\s*(?:\(\s*)?(?:(?:is|was|will\s+be|has\s+become)\s+)?(?:unavailable|unable|unqualified|ineligible|unwilling|absent)\s*(?:tomorrow|today|for\s+this\s+table|for\s+this\s+game)?[).!\s]*$/i.test(tail));
+      const statusNegative = /^\s*(?:\(\s*)?(?:(?:is|was|will\s+be|has\s+been)\s+)?(?:not|never|no\s+longer)\s+(?:yet\s+)?(?:available|able|qualified|eligible|willing|confirmed|assigned|appointed)\b/i.test(tail)
+        && !/\b(?:to|for)\s+(?!(?:teach\w*|instructor|lead|this\s+(?:table|game)|the\s+(?:table|game))\b)[a-z]/i.test(tail);
+      if (!historical && (currentUnavailable || statusNegative)) denied = true;
+      const negativePredicate = new RegExp(`^\\s*(?:\\(\\s*)?(?:(?:is|was|will|would|should|must|can|may|could|does|did|has|have|had)\\s+)?(?:not|never|no\\s+longer)\\b(?:\\s+[a-z'-]+){0,6}\\s*\\b${teaching}\\b`, 'i');
+      if (!historical && negativePredicate.test(tail)) denied = true;
+    }
+    const beforeRole = new RegExp(`${role}\\s*[:\\-]?\\s*(?:not|never|anyone\\s+but|someone\\s+other\\s+than)\\s+${person}`, 'i');
+    const passive = new RegExp(`\\b(?:not|never)\\s+(?:to\\s+)?(?:be\\s+)?(?:taught|led|assigned|appointed)\\s+(?:by|to)\\s+${person}`, 'i');
+    const revoked = new RegExp(`\\b(?:teaching|instruction|assignment)\\s+(?:by|of|for)\\s+${person}\\s+(?:(?:has|had)\\s+been|is|was)\\s+(?:cancelled|canceled|withdrawn|revoked)\\b`, 'i');
+    if (beforeRole.test(clause) || passive.test(clause) || revoked.test(clause)) denied = true;
+  }
+  return { affirmed, denied };
+}
+
 function hasTeacher(blockText, fullText, name, gameRe) {
-  // 1. Inside table's own block: same line mentions name + teach word (without negation)
-  for (const line of stripMd(blockText).split(/\r?\n/)) {
-    if (new RegExp(`\\b${name}\\b`, 'i').test(line) && TEACH_WORD_RE.test(line) && !TEACH_NEG_RE.test(line)) {
-      return true;
-    }
-  }
-  // 2. Anywhere in draft: clause mentions name + teach word + game name (without negation)
-  for (const clause of splitClauses(fullText)) {
-    if (
-      new RegExp(`\\b${name}\\b`, 'i').test(clause) &&
-      TEACH_WORD_RE.test(clause) &&
-      gameRe.test(clause) &&
-      !TEACH_NEG_RE.test(clause)
-    ) {
-      return true;
-    }
-  }
-  return false;
+  const local = teacherClaim(blockText, name);
+  const relevant = splitClauses(fullText).filter(clause => gameRe.test(clause));
+  const claims = relevant.map(clause => teacherClaim(clause, name));
+  if (local.denied || claims.some(claim => claim.denied)) return false;
+  return local.affirmed || claims.some(claim => claim.affirmed);
 }
 
 function isExplicitTeacher(text, name) {
-  const n = `(?:${name})(?:\\s+[A-Z][a-z]+)?`;
-  const pat1 = new RegExp(`\\b(?:qualified\\s+|rules\\s+)?(?:teacher|instructor|taught\\s+by|led\\s+by)\\s*[:\\-—–]?\\s*${n}\\b`, 'i');
-  const pat2 = new RegExp(`\\b${n}\\s*(?:\\(\\s*(?:qualified\\s+|rules\\s+)?teach\\w*[^)]*\\)|\\bis\\s+(?:the\\s+)?(?:qualified\\s+|rules\\s+)?teach\\w*|will\\s+teach|teach(?:es|ing)|qualified\\s+to\\s+teach)`, 'i');
-  for (const clause of splitClauses(text)) {
-    if (TEACH_NEG_RE.test(clause)) continue;
-    if (pat1.test(clause) || pat2.test(clause)) return true;
-  }
-  return false;
+  const claims = splitClauses(text).map(clause => teacherClaim(clause, name));
+  return claims.some(claim => claim.affirmed && !claim.denied);
 }
 
 // ---------------------------------------------------------------------------

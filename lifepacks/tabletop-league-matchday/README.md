@@ -1,3 +1,15 @@
+# Current release v0.4.5 — scorer repair (2026-12-30)
+
+This release fixes the reviewer-reported grading semantics and adds native semantic regression coverage. It preserves the original scenario, source-only hint, rubric weights and success gates. Original model traces/snapshots/scores and evidence manifest remain unchanged; current regrades are recorded separately under `demo/tabletop-league-matchday/evidence/scoring-repair-20261230/`.
+
+The preserved actual Argon batch remains unhinted20 each (0/5), hinted100. The repair changes no archived score/pass result.
+
+Current reproduction and evidence scope: [scoring-repair-20261230/REPAIR_SCOPE.md](demo/tabletop-league-matchday/evidence/scoring-repair-20261230/REPAIR_SCOPE.md).
+
+---
+
+## Historical release documentation (preserved)
+
 # `tabletop-league-matchday` (LifePack 1.0, `v0.4.4`)
 
 Standalone PALE **Task Track** contribution (**Primary domain:** `Games & play`; **Secondary domains:** `None`) featuring an independent synthetic persona — **Kenji Takahashi** (`person-kenji`, `persona:kenji-takahashi:v1`, Chicago, IL, `America/Chicago`), completely independent from PR #3 (`family-cycling`, Daniel Park, `Fitness & wellbeing`) and PR #499 (`coastal-tidepool-survey`, Miriam Okafor, `Weather & outdoors` + `Social & communities`).
