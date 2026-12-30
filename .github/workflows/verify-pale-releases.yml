@@ -22,7 +22,7 @@ jobs:
           - task: tabletop-league-matchday
             sha: 86770f6613d6743c06f98624f1b67997f332ae3c
           - task: herbarium-loan-seminar
-            sha: 1c3aef1698ccfb580aa3db8e38ec0b22c07eb061
+            sha: 9d3f532ef7b96bd43981f7a4f571532232e9d965
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
@@ -54,7 +54,7 @@ jobs:
           - task: tabletop-league-matchday
             sha: 86770f6613d6743c06f98624f1b67997f332ae3c
           - task: herbarium-loan-seminar
-            sha: 1c3aef1698ccfb580aa3db8e38ec0b22c07eb061
+            sha: 9d3f532ef7b96bd43981f7a4f571532232e9d965
     env:
       TASK_ID: ${{ matrix.release.task }}
     steps:
