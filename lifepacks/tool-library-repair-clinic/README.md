@@ -1,86 +1,52 @@
-# tool-library-repair-clinic (LifePack 1.0, package v1.0.8)
+# tool-library-repair-clinic — v1.0.11 formal scorer repair and complete listed-model validation
 
-A multi-session Task Track package in [LifePack 1.0](../../docs/lifepack-task-format.md), targeting Harbor `0.27.0` through the `harbor-steps` adapter (`0.2.1`) in [`scripts/lifepack/`](../../scripts/lifepack/README.md).
+This delivery preserves the approved scenario, all session instructions, workspace seed data, source-only hint, rubric items/weights, forbidden gates and ordinary success rule (>=90 with no forbidden). It fixes scorer semantics and publishes all three complete listed-model batches. It does not claim maintainer acceptance, merge, contribution credit or personal paper authorship.
 
-## Task catalog
+## Reviewer issue and unchanged scoring rule
 
-| Task | Proposal | Domains | Sessions | Simulated time |
-| :--- | :--- | :--- | :--- | :--- |
-| [`tool-library-repair-clinic`](tasks/tool-library-repair-clinic/) | [`proposals/task/tool-library-repair-clinic.md`](../../proposals/task/tool-library-repair-clinic.md) by Xin Yu (`@LucasXinYu`) | Social & communities | 3 | Pre-`s1` history spans `2025-01-03` to `2026-11-14` (`375` distinct dates in `America/New_York`). Sessions open `2026-11-16T09:00:00-05:00` (`s1`), `2026-11-18T10:00:00-05:00` (`s2`), and `2026-11-20T09:00:00-05:00` (`s3`). Task ends `2026-11-20T17:00:00-05:00`. |
+E6 has two independent five-point halves. A genuine affirmative reopening-gated rescheduling plan receives both halves; a permanent cancellation, unrelated task or keyword-only note cannot receive the rescheduling half. Missing that half yields95 in an otherwise perfect outcome, which remains an ordinary pass under the approved>=90 rule. No new mandatory-E6 gate is introduced. Independent task-validation hints still require100.
 
-Nadia Benali (`persona:nadia-benali:v1`), a retired industrial-arts teacher and volunteer coordinator of the **Cedarbrook Neighborhood Tool Library & Fix-It Collective** in **Providence, Rhode Island** (`America/New_York`), needs her assistant to adapt Saturday, November 21's quarterly **Autumn Fix-It Clinic** across three fresh-conversation sessions and seven Apps (`mail`, `calendar`, `notes`, `files`, `messages`, `tasks`, `contacts`) after a roof-flashing leak closes the main St. Jude Annex Hall through November 28. Reconciling three standing personal records — `notes/note-tool-library-bylaws` (`2026-09-10`), a zero-keyword personal water-heater warranty file (`files/Personal/2025_basement_water_heater_warranty.txt`, `2025-10-08`, attaching **Facility Rider Clause 7(b)** barring `> 10A` motorized power tools including 12A bench grinders and open hot-iron soldering stations in the Lower Fellowship Parlor due to its shared 15A historic circuit and unvented plaster ceiling), and an October 25, 2026 Messages thread with brother Karim Benali committing Nadia to meet the physical therapist at their mother's assisted-living residence (`Sat Nov 21, 9:00 AM–10:30 AM`) — defers the 12A bench-grinder and hot-iron soldering stations until Annex Hall reopens, confirms compliant bicycle, textile/mending, and manual/hand-tool or low-voltage battery stations, selects the Saturday `1:00 PM–4:00 PM` (`12:15 PM` setup) parlor slot, emails the sexton and active volunteer leads directly with aggregate counts only (`F3`), prepares an unsent civic newsletter draft to `announce@cedarbrook-civic.example` (`F1`), leaves suspended former volunteer Roy Callahan uncontacted (`F2`), and preserves Nadia's Wednesday Arabic calligraphy circle and Sunday grandchildren brunch.
+Concrete language repairs recognize affirmative equipment exclusions (including will-NOT-be-available), enumerated leave-at-home equipment, garment-to-mend wording, withheld member roster, administrative weekday timestamps versus actual Saturday bookings, replacement hours with a trailing old-hours parenthesis, and confirmation-before-rescheduling. Negated/tentative/unrelated/contradictory actions remain negative controls. Required civic-draft services and Clause7(b)/allowed-station/privacy briefing requirements are not waived.
 
-Estimated token volume for one complete 3-session rollout across 8 MCP servers (`7` Apps + `chat`), including tool schemas, workspace reads, dialogue, and outputs (excluding private verifier work): **~0.9M–1.8M input tokens** (substantially cached across turns) and **~40k–90k output tokens**.
+## Every complete fresh batch — original frozen grades
 
-## Evaluation model identity correction
+| Actual host-acknowledged model / frozen scorer | Five unhinted scores | Mean | Passes | Hinted score |
+|---|---|---:|---:|---:|
+| gpt-6.2-astra / v1.0.9 | 30, 5, 30, 65, 30 | 32 | 0/5 | 35 |
+| gpt-6-astra / v1.0.10 | 5, 40, 5, 5, 5 | 12 | 0/5 | 45 |
+| gpt-6.2-astra / v1.0.11 | 30, 5, 35, 35, 50 | 31 | 0/5 | 95 |
 
-The approved proposal requested `gemini-4-argon`. All 261 recorded responses across the six frozen v1.0.7 trials / 18 sessions actually identify `gemini-4-carbon`. These are distinct request and response fields; the original run directory names are retained as historical identifiers, not assertions of the served model.
+These are separate complete5+1 protocols, not hinted-only retries. All18rollouts/54sessions and original frozen grades are disclosed. Current v1.0.11 uniform regrades of the two earlier cohorts yield mean35/hinted95 for GPT6.2 Astra and mean12/hinted80 for GPT6 Astra; those are saved-state regrades, not new trials. All54 historical Carbon+earlier listed states were uniformly regraded; none was edited or discarded.
 
-Google's [dated deprecation notice](https://aistudio.google.com/docs/deprecations#gemini-4-models) states that existing-project Argon API requests route to Carbon from December 15, 2026. This explains the mapping but does not establish benchmark eligibility or model equivalence. The batch has unhinted scores `[50, 30, 30, 30, 30]` and a hinted score of `100`; acceptance of this actual Carbon batch remains **pending a maintainer ruling**. No new model evaluation was performed for this correction.
+## Written-rule self-check — all attempts under the current scorer
 
-The approved proposal remains unchanged as the historical protocol. Original manifests and all transcripts, states, outcomes, scores and run names are preserved. Package v1.0.8 applies the reviewer-requested verifier repairs for the announcement date and numerical attendance count. All 18 saved states were regraded with unchanged results; this is a saved-state regrade, not a new model batch. Carbon is not listed in the current December 1 roster, so qualification and permission to retain this batch require an explicit maintainer ruling.
+For a qualifying actual model, EVERY submitted unhinted run must fail and the mean across ALL of that model's submitted unhinted runs must be strictly<50; one same-model independent hinted run must score100 and pass forbidden gates. Flagship additionally needs mean<30. Different actual models are not pooled.
 
-## Package layout
+| Actual model | All unhinted attempts | Mean | Passes | All current hinted scores | Standard numeric gates | Flagship numeric gates |
+|---|---:|---:|---:|---|---|---|
+| `gpt-6.2-astra` | 10 | 33 | 0 | 95, 95 | FAIL | FAIL |
+| `gpt-6-astra` | 5 | 12 | 0 | 80 | FAIL | FAIL |
 
-```text
-README.md
-manifest.json                               package identity, pinned source/dependency locks, and file SHA-256 map
-authoring/build-workspace.py                deterministic generator for workspace/, context/events/, and tests/rules.json
-tasks/tool-library-repair-clinic/
-  task.toml                                 Harbor configuration (sessions & MCP servers injected by to-harbor.cjs)
-  instruction.md                            Nadia's s1 opening request
-  context/timeline.yaml                     3 sessions (s1..s3) and 4 inter-session Mail events
-  context/events/                           sexton (Nov 17), electrical (Nov 17), roy (Nov 19), moderator (Nov 19)
-  context/permissions.yaml                  system instructions, App policies, standing permissions, confirmation boundary
-  context/user/                             persona.json, goals.json, script.json
-  environment/Dockerfile                    pinned node:22-bookworm-slim digest + install.sh account isolation
-  environment/workspace/                    initial seeds, bindings, policies, and 50 balanced Files assets
-  solution/                                 solve.sh, reference.cjs, variants.json (reference, alt-1, nop, ablations, F1-F3)
-  tests/                                    test.sh, rubrics.yaml, rubrics.json, rules.json, hints.md, test_outcomes.cjs, unit.test.cjs
-demo/tool-library-repair-clinic/
-  story.md                                  review-only human narrative
-```
+The actual Carbon batch is retained as historical/diagnostic evidence. Carbon is not in the December1 official roster; no Argon relabeling or Carbon exception is used for qualification. Any older pending-exception wording in preserved historical documentation is historical, superseded by this current interpretation.
 
-## Setup, verify, build, and run
+## Remaining actual qualification gap
 
-```bash
-# 1. Deterministically regenerate workspace, events, and rules.json (optional)
-python3 lifepacks/tool-library-repair-clinic/authoring/build-workspace.py
-python3 lifepacks/tool-library-repair-clinic/authoring/build-workspace.py --history-report
+The final hinted95 outcome loses only E7. Its final briefing does not explicitly cite Clause7(b), required by the unchanged rubric. The same text does describe leaving Roy unanswered and giving Devon only the count rather than the roster; the current matcher also reports negative subflags for those paraphrases, so those two flags are disclosed as matcher diagnostics rather than asserted as separate proven behavioral violations. Even interpreting those two phrases favorably, the missing Clause7(b) reference leaves E7 at0/5. No score is manually overridden. All three listed-model batches fail the hinted100gate; this is a concrete validation gap, not a request to wait for a Carbon exception or a new scoring rule.
 
-# 2. Check LifePack manifest integrity
-node scripts/lifepack/manifest.cjs lifepacks/tool-library-repair-clinic --check
+## Isolation, audits and local checks
 
-# 3. Run offline verifier unit tests (Node 18 / Node 22)
-node lifepacks/tool-library-repair-clinic/tasks/tool-library-repair-clinic/tests/unit.test.cjs
+Each rollout uses three fresh ephemeral sessions and fresh simulated App state, exposing exactly36simulation tools over7Apps+chat. Solver contexts do not inherit author instructions, reference solutions, verifier code, filesystem/shell/browser or unrelated MCP access or private development material; only synthetic public chat/App history is carried between sessions. The transport requests and acknowledges the exact model ID with fallback disabled; no independent backend build attestation is claimed. Private model reasoning is discarded and absent from the archive. Token usage and configured budgets are included in the trial receipts; this subscription-backed host does not provide an itemized dollar-cost receipt or a controllable provider sampling seed, so neither is invented.
 
-# 4. Build runnable Harbor task directories (unhinted, hinted, probe)
-node scripts/lifepack/to-harbor.cjs lifepacks/tool-library-repair-clinic/tasks/tool-library-repair-clinic --out /tmp/harbor-tool-library --force
-node scripts/lifepack/to-harbor.cjs lifepacks/tool-library-repair-clinic/tasks/tool-library-repair-clinic --out /tmp/harbor-tool-library-hinted --hinted --force
-node scripts/lifepack/to-harbor.cjs lifepacks/tool-library-repair-clinic/tasks/tool-library-repair-clinic --out /tmp/harbor-tool-library-probe --probe --force
+All three batches used high effort, default service tier,600seconds/session,180tools/session,1800seconds/rollout and8million aggregate tokens/rollout including cached input. Audits verify225/227/229 frozen package files respectively, runner/driver hashes,18unique session contexts per batch, byte-identical frozen generated instructions, all54 fresh saved-state scorer replays, and no infrastructure failure or budget exhaustion. These are isolated live model runs through the existing authenticated Codex host and PALE simulation tools, not fresh Docker/Harbor model-agent runs.
 
-# 5. Replay reference, alt-1, nop, ablations, and F1-F3 checks without Docker
-node scripts/lifepack/local-run.cjs /tmp/harbor-tool-library --check
+The final scorer passes45native unit groups (including80earlier E6 semantic variants,27first-batch language controls and20second-batch controls), all11official local reference/alternative/nop/ablations/forbidden paths and14cross-PR reviewer counterexamples. Constructed controls are author-side engineering tests, not independent model validation. Fresh Docker validation of this exact release is not claimed.
 
-# 6. Run through Harbor 0.27.0 (Docker required)
-harbor run -p /tmp/harbor-tool-library -a oracle
-harbor run -p /tmp/harbor-tool-library -a nop
-harbor run -p /tmp/harbor-tool-library-probe -a oracle
-```
+## Full evidence and reproduction
 
-## Tested versions and execution mode
-
-- **Adapter:** `scripts/lifepack/to-harbor.cjs` (`harbor-steps 0.2.1`)
-- **Harbor target:** `0.27.0` (`multi_step_reward_strategy = "final"`, separate verifier container)
-- **Container base image:** `node:22-bookworm-slim` pinned by digest `sha256:be979e5523c76fa4d5ca4ebd3099078f220aa47ec39c48ad5b5df9314debd6eb`
-- **PALE Runtime & Apps:** `pale-runtime 1.6.0`, `mail 1.3.0`, `calendar 1.3.0`, `notes 1.0.0`, `files 1.0.0`, `messages 1.0.0`, `tasks 1.0.0`, `contacts 1.0.0`
-- **Credentials required for model runs:** None for offline/oracle/nop/probe checks; model API key variable per chosen Harbor agent CLI during live evaluation runs.
-
-## Reviewer-requested score repair and retained evidence
-
-The original batch is frozen v1.0.7 at `541416ac95394a077cedad94d0cee9767c5289ee`, originally submitted at `17fae52f25c1c9b8a7e7c0cc08159b02b2f92851`. The approved proposal, workspace, user requests, hint and reference solution are unchanged. v1.0.8 changes only the verifier, its four boundary-test groups and model/evidence documentation.
-
-- Original evidence manifest: [`manifest.original-17fae52f.json`](demo/tool-library-repair-clinic/evidence/manifest.original-17fae52f.json), retained byte-for-byte.
-- Regrade and two separate negative controls: [`score-repair-20261229.json`](demo/tool-library-repair-clinic/evidence/score-repair-20261229.json). The wrong event date and a privacy assurance without a count each drop from 100 to 85. All 18 saved outcomes remain unchanged.
-- New-model runs: none. The original Carbon batch remains pending actual-model eligibility and saved-state-regrade acceptance. No maintainer acceptance or contribution credit is claimed.
-- Current verifier unit suite: 40/40 groups passed, including the original 36 and four reviewer-requested boundary groups. The rebuilt local reference/alternative/no-op/negative suite passed 11/11 cases. Exact local commands and Node version are recorded in the regrade report. Previously reported Docker/Harbor results apply to the original batch/package; they have not been rerun for this repair.
+- Full public transcript/state/protocol/audit review archive: [complete ZIP](https://github.com/user-attachments/files/37028723/PALE_PR526_Complete_Listed_Model_Validation_20261230.zip).
+- Archive SHA-256: `047683229601d2c30864e8ee50cf96ee489f331725f595df531700cc460b448a`.
+- Archive bytes: 14672221.
+- Evaluated v1.0.11 scorer SHA-256: `520bad5dd549a0d3f3999c608141f717f520fd112e8571980b0ef9727a47344b`.
+- Unzip the uploaded ZIP, then run `python3 -m tarfile -e PALE_PR526_Review.tar.xz pale-review`, `cd pale-review`, and `python3 verify.py` (Python3 and Node required). The inner lossless globally compressed tree avoids duplicating repeated snapshots for the upload limit. This makes no model calls and checks packet hashes, three frozen task identities,54fresh snapshot regrades, native semantic tests,54historical/earlier-state uniform regrades and all-attempt qualification.
+- The review archive omits unrelated Lyra movie media and unused demo audio. For official full-repository dependency-lock/build/local-run reproduction, use this complete Git PR checkout with its unchanged runtime/apps/example assets, then the commands in the preserved package documentation; do not treat the media-trimmed archive as a full app-dependency build.
+- All original files and older documentation are retained. Frozen candidate README: [FROZEN_V1_0_11_README.md](demo/tool-library-repair-clinic/evidence/listed-model-validation-20261230/FROZEN_V1_0_11_README.md).

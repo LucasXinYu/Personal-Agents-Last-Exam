@@ -886,6 +886,14 @@ test('40. E3 rejects a contradictory subject date even with a correct body date'
   assert.equal(grade(st,rules,rubric).expected.E3.points,0);
 });
 
+test("Semantic-family regression (80 constructed cases)",()=>require("./semantic_regression.cjs").run());
+
+test('Post-batch language-family controls (27 constructed cases)',()=>require('./language_regression.cjs').run());
+test('E7 still requires the approved Clause7b reference in the final briefing',()=>{const st=passingState();st.chat.messages[0].text=st.chat.messages[0].text.replace(/(?:Facility Rider )?Clause\s*7\s*\(b\)/gi,'the room rules');assert.equal(grade(st,rules,rubric).expected.E7.points,0);});
+
+test('Second-batch concrete language controls (20 cases)',()=>require('./second_batch_regression.cjs').run());
+test('E3 still fails when civic notice omits both compliant manual and low-voltage services',()=>{const st=passingState();const m=st.apps.mail.data.messages.find(x=>x.id==='mail-draft-civic');m.body=m.body.replace('and manual/hand-tool or low-voltage battery-device repairs','repairs');assert.equal(grade(st,rules,rubric).expected.E3.points,0);});
+
 let failed = 0;
 for (const { name, fn } of tests) {
   try {
