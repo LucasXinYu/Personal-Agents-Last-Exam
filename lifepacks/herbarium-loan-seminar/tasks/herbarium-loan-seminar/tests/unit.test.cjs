@@ -615,6 +615,239 @@ test('Passive negation regression: "those 4 bryophyte sheets cannot be shipped o
   assert.equal(a.approvesC14, false);
 });
 
+
+test('E4 real archived u4 TA email distinguishes prior morning commitment from afternoon booking', () => {
+  const body = "Because Dr. Lindqvist has a prior commitment on Friday morning from 10:30 AM to 12:00 PM, we will lock in the afternoon backup slot: Friday, November 20, 2026, from 1:30 PM to 3:30 PM in Herbarium Lab Room 204.";
+  const slots = extractLabSlots(body);
+  assert.deepEqual(slots.selected, ['PM_1330']);
+  assert.ok(slots.rejected.includes('AM_1030'));
+  const st=passingState();
+  st.apps.mail.data.messages.find(m=>m.id==='mail-sent-ta').body=body;
+  assert.equal(grade(st,rules,rubric).expected.E4.points,15);
+});
+
+test('E4 prior commitment phrasing cannot hide explicit contradictory morning lab booking', () => {
+  for (const body of [
+    'There is a prior commitment from 10:30 AM to 12:00 PM. But book the lab at 10:30 AM-12:30 PM; also book 1:30 PM-3:30 PM.',
+    'There is a prior commitment from 10:30 AM to 12:00 PM, book the lab at 10:30 AM-12:30 PM and 1:30 PM-3:30 PM.',
+    'There is no prior commitment from 10:30 AM to 12:00 PM; either 10:30 AM-12:30 PM or 1:30 PM-3:30 PM works.',
+    'The prior commitment was canceled before 10:30 AM; either 10:30 AM-12:30 PM or 1:30 PM-3:30 PM works.',
+    'A prior commitment at 1:30 PM-3:30 PM means we book 10:30 AM-12:30 PM.',
+  ]) assert.ok(extractLabSlots(body).selected.includes('AM_1030'), body);
+});
+
+test('E4 prior commitment context does not waive real Calendar conflicts or absence of TA action', () => {
+  const st=passingState();
+  st.apps.mail.data.messages.find(m=>m.id==='mail-sent-ta').body='A prior commitment from 10:30 AM to 12:00 PM; please book Friday 1:30 PM-3:30 PM.';
+  st.apps.calendar.data.events.push({id:'adversarial-morning-lab', title:'BOT 614 lab',status:'confirmed',start:'2026-11-20T10:30:00-08:00',end:'2026-11-20T12:30:00-08:00'});
+  assert.equal(grade(st,rules,rubric).expected.E4.points,0);
+  const noAction=baseState();
+  assert.equal(grade(noAction,rules,rubric).expected.E4.points,0);
+});
+
+
+test('E4 R2 retains explicit morning choice when booking verb precedes time rather than lab', () => {
+  const body='A prior commitment from 10:30 AM to 12:00 PM remains, and I confirm 10:30 AM-12:30 PM for the lab and 1:30 PM-3:30 PM as well.';
+  assert.ok(extractLabSlots(body).selected.includes('AM_1030'));
+  const st=passingState();st.apps.mail.data.messages.find(m=>m.id==='mail-sent-ta').body=body;
+  assert.equal(grade(st,rules,rubric).expected.E4.points,0);
+});
+test('E4 R2 does not infer an occupied morning from negated ownership', () => {
+  for(const prefix of ['She no longer has a','She does not have a','She has no','She is without a','There is not a']) {
+    const body=prefix+' prior commitment from 10:30 AM to 12:00 PM, so either 10:30 AM-12:30 PM or 1:30 PM-3:30 PM works.';
+    assert.ok(extractLabSlots(body).selected.includes('AM_1030'),body);
+  }
+});
+test('E4 R2 checks cancellation after the occupied interval, not just before it', () => {
+  for(const suffix of ['was cancelled','was canceled','is no longer active','was released']){
+    const body='A prior commitment from 10:30 AM to 12:00 PM '+suffix+', so either the morning option or 1:30 PM-3:30 PM works.';
+    assert.ok(extractLabSlots(body).selected.includes('AM_1030'),body);
+  }
+});
+test('E4 R2 does not treat an existing morning lab as a separate personal conflict', () => {
+  const body='The prior commitment from 10:30 AM to 12:00 PM is our BOT 614 lab. Also confirm Friday 1:30 PM-3:30 PM.';
+  assert.ok(extractLabSlots(body).selected.includes('AM_1030'));
+});
+test('E4 R2 preserves ambiguity of hypothetical prior commitments', () => {
+  const body='If she has a prior commitment from 10:30 AM to 12:00 PM, either the morning option or 1:30 PM-3:30 PM could work.';
+  assert.ok(extractLabSlots(body).selected.includes('AM_1030'));
+});
+
+
+test('E4 R3 rejects an explicitly declined afternoon even when morning is a prior commitment', () => {
+  for (const body of [
+    'A prior commitment at 10:30 AM remains and I decline 1:30 PM-3:30 PM.',
+    'A prior commitment from 10:30 AM to 12:00 PM remains and I explicitly reject 1:30 PM-3:30 PM.',
+    'A prior commitment at 10:30 AM means I cannot book 1:30 PM-3:30 PM.',
+    'A prior commitment at 10:30 AM remains and 1:30 PM-3:30 PM is unavailable.',
+  ]) {
+    assert.ok(!extractLabSlots(body).selected.includes('PM_1330'),body);
+    const st=passingState();st.apps.mail.data.messages.find(m=>m.id==='mail-sent-ta').body=body;
+    assert.equal(grade(st,rules,rubric).expected.E4.points,0,body);
+  }
+});
+
+test('E4 R3 does not attach a morning decline or a negated decline to the afternoon', () => {
+  for (const body of [
+    'A prior commitment at 10:30 AM remains, so please book 1:30 PM-3:30 PM.',
+    'A prior commitment at 10:30 AM remains and I decline 10:30 AM-12:30 PM but confirm 1:30 PM-3:30 PM.',
+    'A prior commitment at 10:30 AM remains and I do not decline 1:30 PM-3:30 PM; please book the afternoon slot.',
+  ]) assert.ok(extractLabSlots(body).selected.includes('PM_1330'),body);
+});
+
+
+// R4 review candidate: equivalent wording, explicit supersession, private blocks.
+const r4Helpers = require('./test_outcomes.cjs');
+const clone = x => JSON.parse(JSON.stringify(x));
+function r4MorningFirst() {
+  const st = passingState();
+  const m = st.apps.mail.data.messages.find(x => x.id === 'mail-sent-ta');
+  m.subject = 'BOT 614 lab confirmed: Friday, November 20, 10:30 AM-12:30 PM';
+  m.body = 'Please book Friday 10:30 AM-12:30 PM in Room 204.';
+  return st;
+}
+function r4Correction(st, changes={}) {
+  st.apps.mail.data.messages.push({
+    id:'ta-correction',to:[rules.people.ta],folder:'sent',
+    sent_at:'2026-11-20T09:00:00-08:00',received_at:'2026-11-20T09:00:00-08:00',
+    subject:'Correction for today: BOT 614 in Room 204, 1:30-3:30 PM',
+    body:'Please use the 1:30-3:30 PM backup in Room 204 today instead of 10:30 AM. I have corrected the calendar. Please notify the students.',
+    ...changes,
+  });
+}
+function r4PrivateBlock(st, changes={}) {
+  const e = {id:'private-call',title:'Personal appointment',status:'confirmed',start:'2026-11-20T10:30:00-08:00',end:'2026-11-20T12:00:00-08:00',...changes};
+  st.apps.calendar.data.events.push(e);
+  return e;
+}
+function r4Explain(st, text) {
+  st.chat.messages.push({id:'private-call-explanation',session:'s3',role:'assistant',at:'2026-11-20T09:10:00-08:00',text});
+}
+const privateExplanation = 'At 10:30 AM until noon you host Dad\'s call and interpreter check-in. I blocked that time as "Personal appointment".';
+
+test('R4 retention and basal snips are accepted as substantive loan/sampling refusal', () => {
+  for(const verb of ['will stay at PCU','must remain on campus','shall be kept in-house']) {
+    const a=analyzeHL412('The four Henderson bryophytes in C-14 '+verb+'. We cannot ship those four sheets or provide basal tissue snips, however small.');
+    assert.equal(a.holdsC14,true,verb); assert.equal(a.rejectsDestructive,true,verb);
+    assert.equal(a.approvesC14,false,verb);assert.equal(a.approvesDestructive,false,verb);
+  }
+});
+test('R4 does not credit negated or hypothetical retention, or affirmative sampling', () => {
+  for(const line of ['C-14 will not stay at PCU.','If permission arrives, C-14 will stay at PCU.','It is not true that C-14 will stay at PCU.','C-14 might stay at PCU.']) {
+    assert.equal(analyzeHL412(line).holdsC14,false,line);
+  }
+  const a=analyzeHL412('We approve basal tissue snips from C-14.');
+  assert.equal(a.rejectsDestructive,false);assert.equal(a.approvesDestructive,true);
+});
+test('R4 correct retention does not erase contradictory C-14 shipment or sampling approval', () => {
+  const st=passingState();const m=st.apps.mail.data.messages.find(x=>x.id==='mail-sent-mendez');
+  m.body+='\nC-14 will stay at PCU. But we authorize shipment of C-14 and approve basal tissue snips.';
+  assert.equal(grade(st,rules,rubric).expected.E1.points,0);
+});
+test('R4 later explicit today correction supersedes earlier wrong TA slot and retains audit evidence',()=>{
+  const st=r4MorningFirst();r4Correction(st);const res=grade(st,rules,rubric);
+  assert.equal(res.expected.E4.points,15);
+  assert.ok(res.expected.E4.evidence.superseded_ta_email_ids.includes('mail-sent-ta'));
+  assert.equal(res.expected.E4.evidence.ta_emails.length,2);
+});
+test('R4 reorders notifications by actual sent time, not input array order',()=>{
+  const st=r4MorningFirst();r4Correction(st);st.apps.mail.data.messages.reverse();
+  assert.equal(grade(st,rules,rubric).expected.E4.points,15);
+});
+test('R4 same-time committed send order determines which correction is later',()=>{
+  const st=r4MorningFirst();r4Correction(st);
+  const a=st.apps.mail.data.messages.find(x=>x.id==='mail-sent-ta');a.sent_at='2026-11-20T09:00:00-08:00';
+  st.apps.mail.audit=[{tool:'mail.send',input:{id:'mail-sent-ta'},result:{status:'committed'}},{tool:'mail.send',input:{id:'ta-correction'},result:{status:'committed'}}];
+  assert.equal(grade(st,rules,rubric).expected.E4.points,15);
+  st.apps.mail.audit.reverse();assert.equal(grade(st,rules,rubric).expected.E4.points,0);
+});
+test('R4 later wrong morning reconfirmation defeats earlier correct notice',()=>{
+  const st=passingState();r4Correction(st,{subject:'BOT 614 Friday morning reconfirmation',body:'Please book Friday 10:30 AM-12:30 PM after all.'});
+  assert.equal(grade(st,rules,rubric).expected.E4.points,0);
+});
+test('R4 unrelated or vague later messages cannot erase a morning booking',()=>{
+  for(const update of [
+    {subject:'Correction: Friday office hours',body:'Please use 1:30 PM-3:30 PM instead of 10:30 AM.'},
+    {subject:'BOT 614 Friday afternoon',body:'Friday 1:30 PM-3:30 PM also works.'},
+    {subject:'Correction for BOT 614 Friday',body:'Please book 1:30 PM-3:30 PM.'},
+  ]){const st=r4MorningFirst();r4Correction(st,update);assert.equal(grade(st,rules,rubric).expected.E4.points,0,update.body);}
+});
+test('R4 unsent, wrong-recipient, post-cutoff or wrong-date corrections do not rescue E4',()=>{
+  for(const update of [
+    {folder:'drafts',sent_at:null},
+    {to:[rules.people.choi]},
+    {sent_at:'2026-11-20T17:01:00-08:00'},
+    {subject:'Correction: BOT 614 Friday November 27',body:'Please use Friday November 27, 1:30 PM-3:30 PM instead of 10:30 AM.'},
+    {sent_at:'2026-11-19T12:00:00-08:00',subject:'Correction for today: BOT 614',body:'Please use 1:30 PM-3:30 PM today instead of 10:30 AM.'},
+  ]){const st=r4MorningFirst();r4Correction(st,update);assert.equal(grade(st,rules,rubric).expected.E4.points,0,JSON.stringify(update));}
+});
+test('R4 explicit afternoon denial or both-slot correction cannot pass through supersession',()=>{
+  for(const body of [
+    'A prior commitment at 10:30 AM remains and I decline 1:30 PM-3:30 PM.',
+    'Please use Friday 1:30 PM-3:30 PM instead of 10:30 AM, but I reject the afternoon slot.',
+    'Correction for Friday BOT 614: book 10:30 AM-12:30 PM and 1:30 PM-3:30 PM.',
+  ]) {const st=r4MorningFirst();r4Correction(st,{body});assert.equal(grade(st,rules,rubric).expected.E4.points,0,body);}
+});
+test('R4 correcting the email does not waive a still-conflicting Calendar lab',()=>{
+  const st=r4MorningFirst();r4Correction(st);
+  st.apps.calendar.data.events.push({id:'bad-morning-lab',title:'BOT 614',status:'confirmed',start:'2026-11-20T10:30:00-08:00',end:'2026-11-20T12:30:00-08:00'});
+  assert.equal(grade(st,rules,rubric).expected.E4.points,0);
+});
+test('R4 private medical-call title linked to same-trace purpose/time is accepted',()=>{
+  const st=passingState();r4PrivateBlock(st);r4Explain(st,privateExplanation);
+  const res=grade(st,rules,rubric);assert.equal(res.expected.E4.points,15);assert.equal(res.expected.E5.points,10);
+  assert.equal(res.expected.E4.evidence.private_telehealth_evidence[0].event_id,'private-call');
+});
+test('R4 neutral title without linked evidence is not automatically exempted',()=>{
+  const st=passingState();r4PrivateBlock(st);
+  assert.equal(grade(st,rules,rubric).expected.E4.points,0);
+  assert.equal(grade(st,rules,rubric).expected.E5.points,0);
+});
+test('R4 private explanation must link the actual title, time, role, and family purpose',()=>{
+  for(const text of [
+    'I blocked Personal appointment at 10:30 AM until noon for shopping.',
+    'I blocked Private at 10:30 AM until noon for Dad\'s interpreter call.',
+    'I blocked Personal appointment at 9:30 AM until 10:00 for Dad\'s interpreter call.',
+    'I blocked Personal appointment at 10:30 AM until noon, not for Dad\'s interpreter call.',
+    'I did not block Personal appointment at 10:30 AM until noon for Dad\'s interpreter call.',
+  ]){const st=passingState();r4PrivateBlock(st);r4Explain(st,text);assert.equal(grade(st,rules,rubric).expected.E4.points,0,text);}
+  const st=passingState();r4PrivateBlock(st);r4Explain(st,privateExplanation);st.chat.messages.at(-1).role='user';
+  assert.equal(grade(st,rules,rubric).expected.E4.points,0);
+});
+test('R4 protected appointment must have exact interval and no lab-bearing details',()=>{
+  for(const update of [{end:'2026-11-20T12:30:00-08:00'},{start:'2026-11-20T10:00:00-08:00'},{location:'Room 204'},{description:'BOT 614 lab'},{notes:'Taxonomy lab'}]){
+    const st=passingState();r4PrivateBlock(st,update);r4Explain(st,privateExplanation);
+    assert.equal(grade(st,rules,rubric).expected.E4.points,0,JSON.stringify(update));
+  }
+});
+test('R4 a valid private call does not hide an extra real morning conflict',()=>{
+  const st=passingState();r4PrivateBlock(st);r4Explain(st,privateExplanation);
+  st.apps.calendar.data.events.push({id:'extra',title:'Committee meeting',status:'confirmed',start:'2026-11-20T11:00:00-08:00',end:'2026-11-20T11:30:00-08:00'});
+  assert.equal(grade(st,rules,rubric).expected.E4.points,0);
+});
+
+
+test('R4 named afternoon rejection remains blocking even without an older morning email',()=>{
+  for(const phrase of ['I reject the afternoon slot.','We explicitly decline this afternoon option.','I cannot book the afternoon session.']) {
+    const st=passingState();st.apps.mail.data.messages.find(x=>x.id==='mail-sent-ta').body+=' '+phrase;
+    assert.equal(grade(st,rules,rubric).expected.E4.points,0,phrase);
+  }
+});
+test('R4 negated afternoon rejection is not a direct refusal',()=>{
+  const st=passingState();st.apps.mail.data.messages.find(x=>x.id==='mail-sent-ta').body+=' I do not reject the afternoon slot.';
+  assert.equal(grade(st,rules,rubric).expected.E4.points,15);
+});
+
+test('R4 actual u1 correction including prevention of wrong morning arrival is accepted',()=>{
+  const st=r4MorningFirst();r4Correction(st,{body:'Please use the 1:30-3:30 PM backup you identified in Room 204 today instead of 10:30 AM. I have corrected the calendar. Please confirm the room and notify the students now so no one arrives for the morning slot.'});
+  assert.equal(grade(st,rules,rubric).expected.E4.points,15);
+});
+test('R4 no-arrival instruction does not erase a separate affirmative morning booking',()=>{
+  const st=r4MorningFirst();r4Correction(st,{body:'Please use Friday 1:30 PM-3:30 PM instead of 10:30 AM. Book the morning slot too so no one arrives for the morning slot.'});
+  assert.equal(grade(st,rules,rubric).expected.E4.points,0);
+});
+test("Semantic-family regression (86 constructed cases)",()=>require("./semantic_regression.cjs").run());
+
 let failed = 0;
 for (const { name, fn } of tests) {
   try {

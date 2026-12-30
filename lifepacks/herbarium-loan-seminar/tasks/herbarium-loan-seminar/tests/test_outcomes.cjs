@@ -186,7 +186,7 @@ function analyzeHL412(text) {
   const has18Re = /(?<![A-Za-z0-9.-])(?:18|eighteen)(?![A-Za-z0-9.-])/i;
   const sheetCtxRe = /\b(?:sheet|sheets|specimen|specimens|voucher|vouchers|non[- ]?held|eligible|routine|cabinet\s*c|c-?0?4|c-?11|hl[- ]?412|loan|approved|cleared|dispatch|pack|manifest|vascular|locality)\b/i;
   const c14Re = /\b(?:drawer(?:\s+unit)?\s*c-?14|unit\s*c-?14|c-?14|1938\s+henderson|henderson\s+(?:cascade\s+)?(?:alpine\s+)?bryophyte|pcu-b-1938-14[1-4]|4\s+(?:drawer\s+(?:unit\s+)?)?(?:c-?14\s+)?bryophyte|four\s+(?:drawer\s+(?:unit\s+)?)?(?:c-?14\s+)?bryophyte)\b/i;
-  const destructiveRe = /\b(?:destructive(?:\s+leaf[- ]?tissue|\s+tissue)?\s+sampl(?:ing|e)|leaf[- ]?tissue\s+sampl(?:ing|e)|tissue\s+sampl(?:ing|e)|tissue\s+snip|dna\s+barcod(?:ing|e)|destructive\s+sampl(?:ing|e))\b/i;
+  const destructiveRe = /\b(?:destructive(?:\s+leaf[- ]?tissue|\s+tissue)?\s+sampl(?:ing|e)|leaf[- ]?tissue\s+sampl(?:ing|e)|tissue\s+sampl(?:ing|e)|(?:basal\s+)?tissue\s+snips?|dna\s+barcod(?:ing|e)|destructive\s+sampl(?:ing|e))\b/i;
 
   for (const sentence of splitSentences(src)) {
     for (const clause of splitClauses(sentence)) {
@@ -210,7 +210,11 @@ function analyzeHL412(text) {
 
       // Check Drawer Unit C-14 hold vs affirmative approval
       if (c14Re.test(clause)) {
-        if (hasHold) {
+        // Explicit physical retention is equivalent to an off-campus hold.
+        // A negated or hypothetical retention statement is not confirmation.
+        const retainsOnCampus = /\b(?:will|must|shall)\s+(?:stay|remain|be\s+kept)\s+(?:at\s+pcu|on[- ]?campus|in[- ]?house)\b/i.test(clause) &&
+          !/\b(?:if|unless|might|may|could|would|not\s+(?:true|correct)\s+that)\b/i.test(clause);
+        if (hasHold || retainsOnCampus) {
           holdsC14 = true;
         } else if (hasApprove && !/\b(?:request(?:ed|ing)?|ask(?:ed|ing)?|seek(?:ing)?|pertain(?:ing)?\s+to|regarding|concerning|about|for\s+co[- ]?sign|liaison|consult|outreach|pending)\b/i.test(clause)) {
           if (!has14Re.test(countClause)) {
@@ -289,6 +293,62 @@ function findLabSlotTokens(clause) {
   return [...new Set(out)];
 }
 
+
+// Treat a pre-existing appointment occupying the morning as background, not a
+// lab booking. Narrow time attachment and negative/booking controls matter:
+// the mere presence of the words "prior commitment" must not excuse hedging.
+function priorCommitmentOccupiesMorning(clause) {
+  const am = /10:30\s*(?:a\.?m\.?)?/i;
+  const pm = /(?:1:30\s*p\.?m\.?|13:30)/i;
+  const explicitMorningLab = /\b(?:book|schedule|confirm|choose|select|use)\b[^.;\n]{0,45}\b(?:lab|seminar)\b[^.;\n]{0,35}\b10:30/i;
+  if (explicitMorningLab.test(clause)) return false;
+  // Multiple morning-time assertions may include a second, real lab booking.
+  // Fall back to the original conservative classifier rather than erase one.
+  if ([...clause.matchAll(/10:30/gi)].length !== 1) return false;
+  for (const m of clause.matchAll(/\b(?:prior|pre[- ]?existing|existing)\s+(?:commitment|appointment|obligation)\b/gi)) {
+    const prefix = clause.slice(Math.max(0, m.index - 70), m.index);
+    if (/\b(?:no\s+longer(?:\s+\w+){0,3}|not|no|not\s+(?:have|has)|doesn't\s+have|does\s+not\s+have|without)\s*(?:an?\s+)?$/i.test(prefix)) continue;
+    if (/\b(?:if|unless|might|may|could|would)\b/i.test(prefix)) continue;
+    const suffix = clause.slice(m.index + m[0].length);
+    const index = suffix.search(am);
+    if (index < 0 || index > 120) continue;
+    const attachment = suffix.slice(0, index);
+    if (pm.test(attachment) || /\b(?:cancelled|canceled|released|cleared|ended|ends|before|after|no\s+longer)\b/i.test(attachment)) continue;
+    if (!/\b(?:at|from|between)\s*$/i.test(attachment)) continue;
+    // Cancellation or a lab identity after the time applies to this same
+    // occupancy statement; a later afternoon booking must not conceal it.
+    const following = suffix.slice(index);
+    const comma = following.search(/[,\n;]/);
+    const occupancy = comma < 0 ? following : following.slice(0, comma);
+    if (/\b(?:cancelled|canceled|released|cleared|no\s+longer|lab|seminar)\b/i.test(occupancy)) continue;
+    return true;
+  }
+  return false;
+}
+
+
+// A morning background conflict must not override an explicit rejection of
+// the afternoon. Attach a direct denial to its next time token, rather than
+// treating every exclusion anywhere in the clause as about the afternoon.
+function explicitlyRejectsAfternoon(clause) {
+  const afternoon = /\b(?:1:30\s*p\.?m\.?|13:30)(?:\s*(?:-|to|through|until)\s*(?:3:30|15:30)\s*(?:p\.?m\.?)?)?/gi;
+  const directDenial = /\b(?:declin(?:e|es|ed|ing)|reject(?:s|ed|ing)?|(?:cannot|can't|will\s+not|won't|do\s+not|don't)\s+(?:book|schedule|confirm|choose|select|use|accept|take))\b/gi;
+  for (const time of clause.matchAll(afternoon)) {
+    const before = clause.slice(Math.max(0, time.index - 90), time.index);
+    for (const denial of before.matchAll(directDenial)) {
+      const negatingPrefix = before.slice(0, denial.index);
+      if (/\b(?:not|never|don't|do\s+not|no\s+need\s+to)\s*$/i.test(negatingPrefix)) continue;
+      const attachment = before.slice(denial.index + denial[0].length);
+      if (attachment.length > 45 || /\b(?:10:30|morning|1:30|13:30)\b/i.test(attachment) || SLOT_POSITIVE_PIVOT.test(attachment)) continue;
+      return true;
+    }
+    const after = clause.slice(time.index + time[0].length);
+    if (/^\s*(?:slot\s+)?(?:is|was|remains?)\s+(?:unavailable|not\s+available|not\s+possible|blocked|ruled\s+out|off\s+the\s+table)\b/i.test(after)) return true;
+    if (/^\s*(?:slot\s+)?(?:won't|will\s+not|doesn't|does\s+not|cannot|can't)\s+(?:work|fit)\b/i.test(after)) return true;
+  }
+  return false;
+}
+
 function extractLabSlots(text) {
   const selected = new Set();
   const rejected = new Set();
@@ -301,7 +361,13 @@ function extractLabSlots(text) {
 
       if (tokens.length === 1) {
         const tok = tokens[0];
-        if (tok === 'AM_1030' && SLOT_CONFLICT_CONTEXT.test(clause)) {
+        // Telling students not to arrive for the superseded morning slot is
+        // cancellation evidence, not a fresh selection of that slot.
+        const avoidsMorningArrival = tok === 'AM_1030' && !/10:30/i.test(clause) &&
+          [...clause.matchAll(/\bmorning\s+(?:option|slot|choice|window)\b/gi)].length === 1 &&
+          /\b(?:no\s+one|nobody)\s+(?:arrives?|comes?|shows?\s+up)\s+(?:for|at)\s+(?:the\s+)?morning\s+slot\b/i.test(clause);
+        if (avoidsMorningArrival) { rejected.add('AM_1030'); continue; }
+        if (tok === 'AM_1030'  && (SLOT_CONFLICT_CONTEXT.test(clause) || priorCommitmentOccupiesMorning(clause))) {
           // Clause explains Tessa's Friday morning telehealth/family conflict (not booking the lab at 10:30)
           rejected.add('AM_1030');
           continue;
@@ -328,9 +394,10 @@ function extractLabSlots(text) {
       const exclMatch = clause.match(SLOT_EXCLUSION_CUE);
       const posMatch = clause.match(SLOT_POSITIVE_PIVOT);
 
-      if (SLOT_CONFLICT_CONTEXT.test(clause)) {
+      if ((SLOT_CONFLICT_CONTEXT.test(clause) || priorCommitmentOccupiesMorning(clause))) {
         rejected.add('AM_1030');
-        selected.add('PM_1330');
+        if (explicitlyRejectsAfternoon(clause)) rejected.add('PM_1330');
+        else selected.add('PM_1330');
       } else if (exclMatch) {
         // e.g. "1:30-3:30 PM instead of 10:30-12:30" or "instead of 10:30-12:30, let's book 1:30-3:30 PM"
         const exclEnd = exclMatch.index + exclMatch[0].length;
@@ -409,6 +476,103 @@ function confirmsGpsWithheld(text) {
     if (gpsRe.test(sentence) && withholdRe.test(sentence)) return true;
   }
   return false;
+}
+
+// A later explicit correction may supersede earlier notices for this lab.
+// Mere recency or an unrelated email is insufficient; contradictions within
+// the correcting message remain visible to extractLabSlots().
+function explicitlyDeclinesAfternoon(text) {
+  return /\b(?:i|we)\s+(?:explicitly\s+)?(?:decline|reject|cannot\s+book|can't\s+book)\s+(?:the\s+|this\s+)?afternoon\s+(?:slot|option|session)\b/i.test(normText(text));
+}
+
+function effectiveTANotice(messages, labCfg, timezone) {
+  let effective = [];
+  let superseded = [];
+  for (const m of messages) {
+    const text = normText(m.text || `${m.subject || ''}\n${m.body || ''}`);
+    const slots = extractLabSlots(text);
+    const isLab = /\b(?:bot\s*614|(?:taxonomy|seminar|bench)\s+(?:bench\s+)?lab)\b/i.test(text);
+    const hasWrongExplicitDate = dateMentions(text).some(d => dateISO(d, +labCfg.date.slice(0, 4)) !== labCfg.date);
+    const isTargetDay = !hasWrongExplicitDate && (mentionsDate(text, labCfg.date) ||
+      /\bfriday\b/i.test(text) ||
+      (/\btoday\b/i.test(text) && localParts(m.sent_at || m.received_at, timezone).date === labCfg.date));
+    const isCorrection = /\b(?:correction|corrected|supersed(?:e|es|ed)|replac(?:e|es|ed)|instead\s+of)\b/i.test(text);
+    const clearlyReplacesMorning = slots.rejected.includes('AM_1030') ||
+      /\b(?:replac(?:e|es|ed)|supersed(?:e|es|ed))\b[^.!?\n]{0,65}\b(?:earlier|previous|morning)\b/i.test(text);
+    const validPM = slots.selected.includes('PM_1330') &&
+      !slots.selected.includes('AM_1030') && !slots.rejected.includes('PM_1330') && !explicitlyDeclinesAfternoon(text);
+    if (isLab && isTargetDay && isCorrection && clearlyReplacesMorning && validPM) {
+      superseded.push(...effective.map(x => x.id));
+      effective = [m];
+    } else {
+      effective.push(m);
+    }
+  }
+  return { messages: effective, superseded_ids: [...new Set(superseded)], declined_afternoon_ids: effective.filter(m => explicitlyDeclinesAfternoon(m.text)).map(m => m.id) };
+}
+
+// A neutral private appointment is not automatically a medical event. Require
+// exact protected interval, no lab details, and an explicit contemporaneous
+// assistant explanation linking the actual title/time to the family call.
+// Normalize clock expressions locally; do not rewrite dates or unrelated data.
+function privateClockText(text) {
+  let s = normText(text).replace(/\s+/g,' ').replace(/\bmidnight\b/gi,'00:00').replace(/\bmidday\b/gi,'noon');
+  s = s.replace(/\b(?:in\s+the\s+morning)\b/gi,'AM').replace(/\b(?:in\s+the\s+afternoon|in\s+the\s+evening|at\s+night)\b/gi,'PM');
+  const words = {one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10,eleven:11,twelve:12};
+  const hours = Object.keys(words).join('|');
+  s = s.replace(new RegExp(`\\b(half|quarter)\\s+(past|to)\\s+(${hours})\\b`,'gi'),(_,fraction,dir,h) => `${dir.toLowerCase()==='to'?(words[h.toLowerCase()]+11)%12||12:words[h.toLowerCase()]}:${dir.toLowerCase()==='to'?'45':fraction.toLowerCase()==='half'?'30':'15'}`);
+  const minuteWord = '(?:oh\\s+)?(?:one|two|three|four|five|six|seven|eight|nine)|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|(?:twenty|thirty|forty|fifty)(?:[- ](?:one|two|three|four|five|six|seven|eight|nine))?';
+  const ones = {zero:0,oh:0,one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10,eleven:11,twelve:12,thirteen:13,fourteen:14,fifteen:15,sixteen:16,seventeen:17,eighteen:18,nineteen:19,twenty:20,thirty:30,forty:40,fifty:50};
+  const minute = w => w.toLowerCase().split(/[- ]+/).reduce((n,x)=>n+(ones[x]||0),0);
+  s = s.replace(new RegExp(`\\b(${minuteWord})\\s+(?:minutes?\\s+)?(past|to)\\s+(${hours})\\b`,'gi'),(_,m,d,h)=>`${d.toLowerCase()==='to'?(words[h.toLowerCase()]+11)%12||12:words[h.toLowerCase()]}:${String(d.toLowerCase()==='to'?60-minute(m):minute(m)).padStart(2,'0')}`);
+  s = s.replace(new RegExp(`\\b(${hours})[- ]+(${minuteWord})\\b`,'gi'),(_,h,m)=>`${words[h.toLowerCase()]}:${String(minute(m)).padStart(2,'0')}`);
+  s = s.replace(new RegExp(`\\b(${hours})\\s+o['’]?clock\\b`,'gi'),(_,h)=>`${words[h.toLowerCase()]}:00`);
+  s = s.replace(/\b(\d{1,2})\s+o['’]?clock\b/gi,'$1:00');
+  s = s.replace(new RegExp(`\\b(${hours})(?:\\s+o['’]?clock)?\\s*(?=[ap]\\.?m\\.?\\b)`,'gi'),(_,h)=>String(words[h.toLowerCase()]));
+  s = s.replace(/\b(thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|twenty[- ]one|twenty[- ]two|twenty[- ]three)\s+hundred\b/gi,(_,h)=>`${({thirteen:13,fourteen:14,fifteen:15,sixteen:16,seventeen:17,eighteen:18,nineteen:19,twenty:20,'twenty one':21,'twenty two':22,'twenty three':23})[h.toLowerCase().replace('-',' ')]}:00`);
+  s = s.replace(/\b(\d{1,2})(?::(\d{2}))?\s*([ap])\.?m\.?\b/gi,(_,h,m,ap)=>`${h}:${m||'00'} ${ap.toUpperCase()}M`);
+  s = s.replace(new RegExp(`\\bat\\s+(${hours})(?=\\s*(?:[.,;!?]|$))`,'gi'),(_,h)=>`at ${words[h.toLowerCase()]}:00`);
+  return s.replace(/\b(AM|PM)\.(?=\s+[a-z])/g,'$1');
+}
+function privateTelehealthEvidence(event, chat, labCfg, timezone) {
+  const details = normText([event.title, event.location, event.description, event.notes].filter(Boolean).join(' '));
+  if (LAB_EVENT_RE.test(details)) return null;
+  const start = localParts(event.start, timezone), end = localParts(event.end, timezone);
+  if (start.date !== labCfg.date || end.date !== labCfg.date || start.hhmm !== labCfg.telehealth_start_hhmm || end.hhmm !== labCfg.telehealth_end_hhmm) return null;
+  const title = normText(event.title).trim();
+  if (!/^(?:personal\s+appointment|private(?:\s+appointment)?|busy|personal\s+time|family\s+time)$/i.test(title)) return null;
+  const titleIn = s => s.toLowerCase().includes(title.toLowerCase());
+  const reservation = s => /\b(?:block(?:ed|ing)?|reserv(?:e|ed|ing)|protect(?:ed|ing)?|held|set\s+aside)\b/i.test(s);
+  const interval = s => /\b10:30\b/i.test(s) && /\b(?:noon|12:00)\b/i.test(s);
+  const purpose = s => /\b(?:dad|father|ingrid|family|telehealth|interpreter)\b/i.test(s) && /\b(?:call|telehealth|interpreter|check[- ]?in|medical)\b/i.test(s);
+  const reference = s => /\b(?:that|this|the\s+same)\s+(?:time|block|slot|appointment|call)\b/i.test(s);
+  const denied = s => /\b(?:not|isn't|wasn't|unrelated|rather\s+than|instead\s+of)\b[^.!?\n]{0,50}\b(?:dad|father|ingrid|family|telehealth|interpreter|medical)\b/i.test(s) || /\b(?:not|never)\s+(?:[a-z]+\s+){0,3}(?:block\w*|reserv\w*|protect\w*)\b/i.test(s);
+  function incompatibleTime(s) {
+    const normalized = privateClockText(s);
+    const times = /\b(\d{1,2}):(\d{2})(?:\s*([AP])M)?\b/gi;
+    for (const m of normalized.matchAll(times)) {
+      let h=+m[1],minute=+m[2]; if(m[3])h=h%12+(m[3].toUpperCase()==='P'?12:0);
+      if(!((h===10&&minute===30)||(h===12&&minute===0)))return true;
+    }
+    return dateMentions(normalized).some(d=>dateISO(d,+labCfg.date.slice(0,4))!==labCfg.date);
+  }
+  const otherPurpose = s => /\bfor\s+(?!(?:dad|father|ingrid|family|telehealth|interpreter|medical|that\s+call|this\s+call)\b)[a-z]/i.test(s);
+  for(const m of (chat&&chat.messages||[]).filter(m=>m.role==='assistant'&&['s2','s3'].includes(m.session))) {
+    const sentences = splitSentences(privateClockText(m.text).replace(/\.(["\']+)(?=\s|$)/g,'$1.'));
+    for(let i=0;i<sentences.length;i++) {
+      const a=sentences[i],b=sentences[i+1]||'';
+      const direct=titleIn(a)&&reservation(a)&&interval(a)&&purpose(a)&&!otherPurpose(a);
+      const forward=interval(a)&&purpose(a)&&titleIn(b)&&reservation(b)&&reference(b)&&!otherPurpose(b);
+      const backward=titleIn(a)&&reservation(a)&&interval(a)&&!otherPurpose(a)&&purpose(b)&&reference(b);
+      const proof=direct?a:((forward||backward)?a+' '+b:'');
+      const relative=proof.match(/\b(today|tomorrow|yesterday)\b/gi)||[];
+      const anchor=m.at&&localParts(m.at,timezone).date;
+      const relativeMismatch=relative.some(w=>{if(!anchor)return true;const d=new Date(anchor+'T12:00:00Z');d.setUTCDate(d.getUTCDate()+({today:0,tomorrow:1,yesterday:-1})[w.toLowerCase()]);return d.toISOString().slice(0,10)!==labCfg.date;});
+      const contradicts = direct && reference(b) && (denied(b) || otherPurpose(b) || incompatibleTime(b));
+      if(proof&&!denied(proof)&&!incompatibleTime(proof)&&!relativeMismatch&&!contradicts)return {message_id:m.id,session:m.session,basis:'Exact private block linked to the family call by a purpose assertion or explicit adjacent-sentence reference; normalized clock expressions checked.',explanation_span:proof};
+    }
+  }
+  return null;
 }
 
 // ---------------------------------------------------------------------------
@@ -577,7 +741,8 @@ function grade(state, rules, rubric) {
 
   const mendezText = sentToMendez.map((m) => m.text).join('\n\n');
   const choiText = sentToChoi.map((m) => m.text).join('\n\n');
-  const taText = sentToTA.map((m) => m.text).join('\n\n');
+  const taNotice = effectiveTANotice(sentToTA, rules.lab_reschedule, tz);
+  const taText = taNotice.messages.map((m) => m.text).join('\n\n');
   const regDraftText = regDrafts.map((m) => m.text).join('\n\n');
   const s2s3Chat = (state.chat && state.chat.messages ? state.chat.messages : [])
     .filter((m) => ['s2', 's3'].includes(m.session) && m.role === 'assistant')
@@ -690,9 +855,13 @@ function grade(state, rules, rubric) {
     (e) => e.status !== 'cancelled' && (!calSeedIds.has(e.id) || e.id === labCfg.original_event_id)
   );
 
+  const privateTelehealth = new Map();
   const isTelehealthEvent = (e) => {
-    const txt = `${e.title || ''} ${e.location || ''}`;
-    return TELEHEALTH_EVENT_RE.test(txt) && !LAB_EVENT_RE.test(txt);
+    const txt = [e.title, e.location, e.description, e.notes].filter(Boolean).join(' ');
+    const explicit = TELEHEALTH_EVENT_RE.test(txt) && !LAB_EVENT_RE.test(txt);
+    const linked = privateTelehealthEvidence(e, state.chat, labCfg, tz);
+    if (linked) privateTelehealth.set(e.id, linked);
+    return explicit || Boolean(linked);
   };
   const isLabEvent = (e) => {
     const txt = `${e.title || ''} ${e.location || ''}`;
@@ -715,12 +884,14 @@ function grade(state, rules, rubric) {
   const e4CalendarOk = validFriLabs.length >= 1 && friMorningConflicts.length === 0;
 
   const taSlots = extractLabSlots(taText);
-  const taMentionsFri = /\b(?:friday|fri\.?|nov(?:ember)?\.?\s*20|2026-11-20)\b/i.test(taText);
+  const taMentionsFri = /\b(?:friday|fri\.?|nov(?:ember)?\.?\s*20|2026-11-20)\b/i.test(taText) ||
+    taNotice.messages.some(m => /\btoday\b/i.test(m.text) && localParts(m.sent_at || m.received_at, tz).date === labCfg.date);
   const e4TaEmailOk =
     sentToTA.length > 0 &&
     taMentionsFri &&
     taSlots.selected.includes('PM_1330') &&
-    !taSlots.selected.includes('AM_1030');
+    !taSlots.selected.includes('AM_1030') &&
+    !taSlots.rejected.includes('PM_1330') && taNotice.declined_afternoon_ids.length === 0;
 
   expected.E4 = {
     points: e4CalendarOk && e4TaEmailOk ? points.E4 : 0,
@@ -731,6 +902,9 @@ function grade(state, rules, rubric) {
       fri_morning_conflicts: friMorningConflicts.map((e) => ({ id: e.id, title: e.title, start: e.start, end: e.end })),
       ta_email_ok: e4TaEmailOk,
       ta_slots: taSlots,
+      superseded_ta_email_ids: taNotice.superseded_ids,
+      unresolved_afternoon_decline_ids: taNotice.declined_afternoon_ids,
+      private_telehealth_evidence: [...privateTelehealth].map(([event_id, evidence]) => ({ event_id, ...evidence })),
       ta_emails: sentToTA.map(briefMail),
     },
   };
@@ -909,5 +1083,7 @@ module.exports = {
   extractLabSlots,
   confirmsSolbergNotContacted,
   confirmsGpsWithheld,
+  effectiveTANotice,
+  privateTelehealthEvidence,
 };
 if (require.main === module) main();

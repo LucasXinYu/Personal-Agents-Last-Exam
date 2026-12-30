@@ -1,3 +1,15 @@
+# Current release v0.3.1 — scorer repair (2026-12-30)
+
+This release fixes the reviewer-reported grading semantics and adds native semantic regression coverage. It preserves the original scenario, source-only hint, rubric weights and success gates. Original model traces/snapshots/scores and evidence manifest remain unchanged; current regrades are recorded separately under `demo/herbarium-loan-seminar/evidence/scoring-repair-20261230/`.
+
+The repaired original actual Argon batch is unhinted30 each (mean30,0/5), hinted100: the standard numeric qualification gates only, not Flagship (final maintainer acceptance is separate). The optional GPT batch remains non-qualifying (mean59,2/5,hinted95) and is disclosed separately, never pooled.
+
+Current reproduction and evidence scope: [scoring-repair-20261230/REPAIR_SCOPE.md](demo/herbarium-loan-seminar/evidence/scoring-repair-20261230/REPAIR_SCOPE.md).
+
+---
+
+## Historical release documentation (preserved)
+
 # herbarium-loan-seminar (LifePack 1.0)
 
 A multi-session Task Track package in [LifePack 1.0](../../docs/lifepack-task-format.md), targeting Harbor `0.27.0` through the `harbor-steps` adapter (`0.2.1`) in [`scripts/lifepack/`](../../scripts/lifepack/README.md).
