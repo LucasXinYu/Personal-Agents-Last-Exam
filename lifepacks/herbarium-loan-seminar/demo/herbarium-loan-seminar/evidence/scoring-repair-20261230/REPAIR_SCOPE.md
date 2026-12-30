@@ -29,3 +29,7 @@ The original actual `gemini-4-argon` batch is uniformly regraded to30,30,30,30,3
 The optional complete `gpt-6.2-astra` batch remains non-qualifying (mean59;2/5 passes;hinted95) and is not pooled with Argon. Its eighteen saved session states are included here for uniform reproduction. The full prior public traces/config/attempt disclosure remain in the [R4 comment](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/524#issuecomment-8198491140) and [archived evidence ZIP](https://github.com/user-attachments/files/36981988/PALE_PR524_R4_Scoring_Review.zip), SHA256 `ece163212fd318d258e79bdb5ee6c7358e6ec834c02ef9f79edd1fec395e85f8`. No optional results are hidden or presented as qualifying.
 
 `tests/rubrics.json` is a normalized mirror parsed by the official YAML parser from the unchanged `rubrics.yaml` for portable test/replay use; the published rubric YAML remains unchanged.
+
+## Provenance-label correction
+
+The first formal commit `1c3aef1` mislabeled the separate R3 scorer hash/scores as the frozen original baseline. This correction computes the actual original scorer directly from Git commit `3df4a4d91b00ff84b37ec088f9d4de61cf1b412c` and reports the original, R3 and current scores in distinct fields. Current repaired scores, pass decisions, saved state hashes, and all original model evidence are unchanged. This is a report provenance correction, not another scoring change or new model batch.
