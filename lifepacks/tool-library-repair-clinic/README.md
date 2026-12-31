@@ -37,3 +37,7 @@ No final acceptance, merge, credit allocation or personal authorship is claimed.
 CI final status: all three jobs SUCCESS.
 
 [Complete v14 review ZIP](https://github.com/user-attachments/files/37038596/PALE_PR526_v1_0_14_Complete_Validation.zip) - SHA256 `121ba436042bc175f6ba21b2f0ad1388efc86bfbb13babd5e4bac40f713c88a9`, 15419343 bytes. Unzip, then `python3 -m tarfile -e PALE_PR526_v1_0_14_Review.tar.xz pale-review`, `cd pale-review`, `python3 verify.py`. Fresh extraction passed all checks.
+
+## Release labels and current qualification audit
+
+The root package release is 1.0.15. The prior root label 1.0.14 was stale after the grader-only repair; it is corrected here. Frozen task-config and original evidence version fields identify their historical inputs and are deliberately retained. The task subtree, grader, hint, reference, protocols and all original model answers are byte-identical to the CI-tested implementation 74499ac4c30f20ed3dd3f27e2f85888435fa67a7. Current scores, optional failures and version mapping are in [CURRENT_QUALIFICATION.json](demo/tool-library-repair-clinic/evidence/anti-hacking-audit-20261230/CURRENT_QUALIFICATION.json). This packaging metadata clarification is not a new model run or a changed success criterion.

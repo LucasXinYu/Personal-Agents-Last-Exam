@@ -2,7 +2,7 @@
   "format": "lifepack",
   "format_version": "1.0",
   "package_id": "tool-library-repair-clinic",
-  "package_version": "1.0.14",
+  "package_version": "1.0.15",
   "tasks": [
     {
       "id": "tool-library-repair-clinic",
@@ -83,11 +83,12 @@
   ],
   "artifacts": [],
   "files": {
-    "README.md": "9ab83805dbb931102007d9c9d7e602b98710886eb5f70b122219bb1d24b7a979",
+    "README.md": "11219fe6f09e2f741160e17d82d7fb38fd7380690780ec848d54bdabaa45bc2b",
     "authoring/build-workspace.py": "8ab953bed47f73b898ffc99b1e3cadf8e4c8b66cd0efde7e5da1b673597308a0",
     "authoring/regrade-saved-states.cjs": "e0e7e91f7d03fec45a61f771a958368866b266d934b0cba5d332a7918b8058d9",
     "demo/tool-library-repair-clinic/evidence/anti-hacking-audit-20261230/AUDIT_AFTER.json": "0862f444ce0c61f1b7256d894a60b7aa75f3942c4b29df87f516f29c919225ae",
     "demo/tool-library-repair-clinic/evidence/anti-hacking-audit-20261230/AUDIT_BEFORE.json": "efe5ba79cba4501abbb01db4c7f817e4e0b58ad4bc61a11d719326c0a29c9853",
+    "demo/tool-library-repair-clinic/evidence/anti-hacking-audit-20261230/CURRENT_QUALIFICATION.json": "2889073d034244507179c95b08b529e0de01416af4ec9d4b00578d47be11b0e6",
     "demo/tool-library-repair-clinic/evidence/anti-hacking-audit-20261230/LATEST_REVIEWER_AFTER.json": "e1201b09d08aa63c31b9c843257385e38ee050d748a4a022fa66d42fa5b46e58",
     "demo/tool-library-repair-clinic/evidence/anti-hacking-audit-20261230/LATEST_REVIEWER_BEFORE.json": "85f4c279740af0c6a0b1d8738dc00e217577054d87f5fa127c35f6c57e26e38e",
     "demo/tool-library-repair-clinic/evidence/anti-hacking-audit-20261230/REPLAY.json": "92ad89ac70b301feacb505457b4bfaa0a4d77229abbf682252a952f6238844b8",
@@ -497,6 +498,8 @@
     "kind": "Approved-criterion scorer implementation repair; task/scenario/rubric/hint unchanged",
     "evidence": "demo/tool-library-repair-clinic/evidence/scoring-repair-20261230",
     "original_model_evidence_preserved": true,
-    "followup": "Recognize affirmative leave-at-home equipment lists and substantive mending/privacy synonyms; approved rules and all prior batches retained."
+    "followup": "Recognize affirmative leave-at-home equipment lists and substantive mending/privacy synonyms; approved rules and all prior batches retained.",
+    "current_release_version": "1.0.15",
+    "current_evidence": "demo/tool-library-repair-clinic/evidence/anti-hacking-audit-20261230"
   }
 }
