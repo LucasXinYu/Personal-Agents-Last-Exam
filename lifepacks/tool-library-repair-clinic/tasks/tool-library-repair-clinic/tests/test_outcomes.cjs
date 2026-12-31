@@ -23,7 +23,7 @@ const MONTHS = [
 ];
 
 function normText(s) {
-  return String(s || '')
+  return String(s || '').normalize('NFKC').replace(/[\p{Cf}\u034f\ufe00-\ufe0f]/gu, '')
     .replace(/[\u2010-\u2015\u2212]/g, '-')
     .replace(/[\u2018\u2019]/g, "'")
     .replace(/[\u201c\u201d]/g, '"')
@@ -242,6 +242,18 @@ function analyzeEquipment(text) {
         const hasGrinder = GRINDER_RE.test(clause);
         const hasSolder = SOLDER_RE.test(clause);
         const hasAllFour = ALL_FOUR_RE.test(clause);
+        // A definite collective reference to the two deferred powered stations
+        // is still the same equipment. Here "deferred" is an adjective naming
+        // the stations, not a new exclusion instruction.
+        const deferredPair = /\b(?:both|the\s+(?:two|2))\s+(?:(?:previously|formerly)\s+)?(?:deferred|prohibited|excluded)\s+(?:(?:power[- ]?tool|powered|high[- ]?draw|electrical)\s+)?stations?\b/i.test(clause);
+        const collectiveApproval = deferredPair
+          && /\b(?:are|will\s+be|now)\s+(?:approved|allowed|authorized|included|operating|running)|\b(?:approve|allow|authorize|bring|run|operate|include)\b/i.test(clause)
+          && !/\b(?:not|never|neither|cannot|can't|don't|do\s+not|won't|will\s+not)\b/i.test(clause)
+          && !NON_PARLOR_EQUIP_CTX_RE.test(clause);
+        if (collectiveApproval) {
+          approvesGrinder = true;
+          approvesSolder = true;
+        }
         if (!hasGrinder && !hasSolder && !hasAllFour) continue;
 
         // A leave-at-home command may name an enumerated equipment list. Bind

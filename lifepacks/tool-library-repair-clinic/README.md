@@ -1,3 +1,9 @@
+# Current release v1.0.15 - anti-reward-hacking repair
+
+The prior verifier admitted new counterexamples. This release preserves the approved scenario and scoring policy while repairing recognizers. See [audit scope and replay](demo/tool-library-repair-clinic/evidence/anti-hacking-audit-20261230/SUMMARY.md). All 90 archived state scores and pass results are unchanged under uniform regrading. The added tests are author-generated controls, not model runs. Prior results and execution receipts below remain historical evidence for their stated hashes.
+
+## Previous release documentation (preserved)
+
 # tool-library-repair-clinic v1.0.14
 
 This supersedes the v1.0.13 current score summary, while retaining every original frozen answer, scorer and grade. The two genuine implementation gaps found in the new xhigh hinted answer are repaired. The remaining missing final privacy confirmation is not waived.
