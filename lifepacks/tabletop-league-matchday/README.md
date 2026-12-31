@@ -77,3 +77,7 @@ harbor run --path .artifacts/lifepack/tabletop-league-matchday --agent oracle
 harbor run --path .artifacts/lifepack/tabletop-league-matchday --agent nop
 harbor run --path .artifacts/lifepack/tabletop-league-matchday.probe --agent oracle
 ```
+
+## Release labels and current qualification audit
+
+The root package release is 0.4.6. The prior root label 0.4.5 was stale after the grader-only repair; it is corrected here. Frozen task-config and original evidence version fields identify their historical inputs and are deliberately retained. The task subtree, grader, hint, reference, protocols and all original model answers are byte-identical to the CI-tested implementation cf2ae02409e0c2f4eea05c55cbc4dc9bc3815ec2. Current scores, optional failures and version mapping are in [CURRENT_QUALIFICATION.json](demo/tabletop-league-matchday/evidence/anti-hacking-audit-20261230/CURRENT_QUALIFICATION.json). This packaging metadata clarification is not a new model run or a changed success criterion.

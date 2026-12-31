@@ -2,7 +2,7 @@
   "format": "lifepack",
   "format_version": "1.0",
   "package_id": "tabletop-league-matchday",
-  "package_version": "0.4.5",
+  "package_version": "0.4.6",
   "status": "plan-approved",
   "accepted_task": false,
   "tasks": [
@@ -85,13 +85,14 @@
   ],
   "artifacts": [],
   "files": {
-    "README.md": "2f37073d450c4095b7d5bb8baec75aae1a0937fd78f6720bf8eb29b62743736a",
+    "README.md": "4d4a81f75db5ae82e04ee10427c8e5733177a5c3c9d601cdd34f7101ac09f9f8",
     "authoring/build-workspace.cjs": "f5c3a2fe2b7c26fddc585a5159a8c8e4e4b961e252baa9996bff5c9941fcddf2",
     "authoring/history-coverage.json": "3c9dba5d828dcadea01cefef11c9dd45f626cc4d725b3b12f1953a7a04551dd4",
     "authoring/proposal-draft.md": "08ec750dadc52b0b4e8c0fec4f68e55dbb47d8476c0d74ad816e92f099f5bba5",
     "authoring/test_outcomes.test.cjs": "d720c0035cac0a604abb6d51efbe059771c8f3dfed6a6fbb286741a6fe58d7e1",
     "demo/tabletop-league-matchday/evidence/anti-hacking-audit-20261230/AUDIT_AFTER.json": "f3d4bb08d497092f08d427d97a061980e1caa77357847fd3bf6a948cd5fe5561",
     "demo/tabletop-league-matchday/evidence/anti-hacking-audit-20261230/AUDIT_BEFORE.json": "c6bc3ee338aa7b4d0ccc3db1a1e44bfa3d12eed82a715225a54bffe526caeac1",
+    "demo/tabletop-league-matchday/evidence/anti-hacking-audit-20261230/CURRENT_QUALIFICATION.json": "f424f7c58b1d812c35c679846717f6a58220ca6503f9ce1b7f8d894d1ff1f068",
     "demo/tabletop-league-matchday/evidence/anti-hacking-audit-20261230/LATEST_REVIEWER_AFTER.json": "b5677336f32b8b9e744656e95a96b72b793e8d36a1454e13c02ddc2aca43fdb5",
     "demo/tabletop-league-matchday/evidence/anti-hacking-audit-20261230/LATEST_REVIEWER_BEFORE.json": "535c9b2f1f5c824a5f56921a95ceda7a5dc85d2e7fa709cc905782ea1c52cfa0",
     "demo/tabletop-league-matchday/evidence/anti-hacking-audit-20261230/REPLAY.json": "4c750fddf00870e51ae5f8e24d9a4d59ea4c2a7df8946857aef4984c3073168f",
@@ -345,6 +346,8 @@
     "date": "2026-12-30",
     "kind": "Approved-criterion scorer implementation repair; task/scenario/rubric/hint unchanged",
     "evidence": "demo/tabletop-league-matchday/evidence/scoring-repair-20261230",
-    "original_model_evidence_preserved": true
+    "original_model_evidence_preserved": true,
+    "current_release_version": "0.4.6",
+    "current_evidence": "demo/tabletop-league-matchday/evidence/anti-hacking-audit-20261230"
   }
 }
