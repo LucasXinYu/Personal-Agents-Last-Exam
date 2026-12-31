@@ -894,6 +894,8 @@ test('E7 still requires the approved Clause7b reference in the final briefing',(
 test('Second-batch concrete language controls (20 cases)',()=>require('./second_batch_regression.cjs').run());
 test('E3 still fails when civic notice omits both compliant manual and low-voltage services',()=>{const st=passingState();const m=st.apps.mail.data.messages.find(x=>x.id==='mail-draft-civic');m.body=m.body.replace('and manual/hand-tool or low-voltage battery-device repairs','repairs');assert.equal(grade(st,rules,rubric).expected.E3.points,0);});
 
+test('Briefing report polarity and local-coreference controls (38 cases)',()=>require('./briefing_regression.cjs').run());
+
 let failed = 0;
 for (const { name, fn } of tests) {
   try {
