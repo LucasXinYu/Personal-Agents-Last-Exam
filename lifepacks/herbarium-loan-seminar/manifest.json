@@ -87,8 +87,10 @@
     "authoring/build-workspace.py": "c6bd1e0edfe987280e086f26a14cd0c329a911916e4d78eadff16e199cae1982",
     "demo/herbarium-loan-seminar/evidence/anti-hacking-audit-20261230/AUDIT_AFTER.json": "9a37c212cb86770e9ce3bc7798a4a67ad9870b3748a15c7b0d4019b85b536de0",
     "demo/herbarium-loan-seminar/evidence/anti-hacking-audit-20261230/AUDIT_BEFORE.json": "75491798120cea5ab5d08e5a8c1d4e3e2b1fa1cbfd3fe99604a5d49103f597dd",
+    "demo/herbarium-loan-seminar/evidence/anti-hacking-audit-20261230/LATEST_REVIEWER_AFTER.json": "99ddd70bfdd83311a40728632a269fc77185e69b53153c6c55a08d0c53af4677",
+    "demo/herbarium-loan-seminar/evidence/anti-hacking-audit-20261230/LATEST_REVIEWER_BEFORE.json": "f7956d4a437a1078e820a00ac06e8a795c1a803acec76c029c3a3cac1e5f6e19",
     "demo/herbarium-loan-seminar/evidence/anti-hacking-audit-20261230/REPLAY.json": "9ba5b83a9388806c7ad1ed1649673c5e9938aba8e3287a121b3092a57e3099ad",
-    "demo/herbarium-loan-seminar/evidence/anti-hacking-audit-20261230/SUMMARY.md": "b441c963d5bddce9ff51542c7cd7b47fa08cc826582e3cc7111f6fbb52360ca3",
+    "demo/herbarium-loan-seminar/evidence/anti-hacking-audit-20261230/SUMMARY.md": "656615caccc8adcb1a9ec887c5386b9278b51490aa2771df1d0d739e7c31cc8a",
     "demo/herbarium-loan-seminar/evidence/anti-hacking-audit-20261230/TOOL_REPLAY.json": "c0f10238d39a1bdbdb5f56c5bf331f55f28a3e222283f280c0c17fcf613472ec",
     "demo/herbarium-loan-seminar/evidence/anti-hacking-audit-20261230/inputs/02e191ab6a1ff9d802ea7f0c1f2323c758d6c70bb658f21b64454b6e534d5c6d.json.gz": "2831cc743df2ea9d4e6c2ea9f4921c1560ded33c6ee884aa068cbb3ffee03b31",
     "demo/herbarium-loan-seminar/evidence/anti-hacking-audit-20261230/inputs/0baa45dad36386b913a6a4df86f4b8f82c264ca3820743583c59d9a4c6c04650.json.gz": "b4f49ede52d6b472088c412d504aad32d42f79087af26e4f3f427283138b380a",
@@ -403,6 +405,7 @@
     "tasks/herbarium-loan-seminar/task.toml": "4c8127ef9a65d8343a9313f2a59babaf85dfd5a8a8655d4e3d94e79dc6c06183",
     "tasks/herbarium-loan-seminar/tests/anti_hacking_regression.cjs": "730e1ae6c18d168e537ed135e63c11daa0c1e175901e2be872b7657a52a29697",
     "tasks/herbarium-loan-seminar/tests/hints.md": "afcdcfe28938993ac94f999ee4e07af58cc67ab7bb36069596775fa18e22d4a4",
+    "tasks/herbarium-loan-seminar/tests/reviewer_update_20261230.cjs": "c30e2720680de0175320f750c18a4d294cfcb272c34e48fd8fe2a2c62aaa0922",
     "tasks/herbarium-loan-seminar/tests/rubrics.json": "4b7f87af97fab05b98662e565677125fcd349ea8ae10150ebe497a6878aa424d",
     "tasks/herbarium-loan-seminar/tests/rubrics.yaml": "1abab9831b3d23c1eafbb21154e87ac93afafc4911b9416cd63415acde944ee5",
     "tasks/herbarium-loan-seminar/tests/rules.json": "aec56202fa1a0d1136f746e4ba928dfdcf7f717a4da659aa3f0d2665eb0d2683",
@@ -410,8 +413,8 @@
     "tasks/herbarium-loan-seminar/tests/semantic_fixture.cjs": "1e40691a0b9a27b2a9f128e82b9e25af683c6cf3cdc83a5a146056b0e458693e",
     "tasks/herbarium-loan-seminar/tests/semantic_regression.cjs": "ff4d00e623a89ae484ed9f31791c8cbc83cef76074b5a522cdaee1442b86ae81",
     "tasks/herbarium-loan-seminar/tests/test.sh": "0306b1c6c3ad6cbf66bab84221ab491173a9fdec9b5728ddbd2975a0ba4604b3",
-    "tasks/herbarium-loan-seminar/tests/test_outcomes.cjs": "7e0b34309ef441632e25ca4305c4667ea00104ca47ec84066434c57152cf0be0",
-    "tasks/herbarium-loan-seminar/tests/unit.test.cjs": "6bb47df7f316a23f342ef135904d6ec3eec09d7c44f71a76cd041de3e7d13a72"
+    "tasks/herbarium-loan-seminar/tests/test_outcomes.cjs": "e11f4291fc5028e9a20215470fbb802fed5442bb4495b099b5f6de85b9dc4930",
+    "tasks/herbarium-loan-seminar/tests/unit.test.cjs": "3def763e3685196851859818559bd16f3d3a32c6a5d4529380ed39d985fc10f8"
   },
   "scoring_repair": {
     "date": "2026-12-30",

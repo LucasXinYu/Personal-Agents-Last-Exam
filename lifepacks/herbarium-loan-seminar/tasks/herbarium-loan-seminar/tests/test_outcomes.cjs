@@ -546,6 +546,10 @@ function privateTelehealthEvidence(event, chat, labCfg, timezone) {
   const interval = s => /\b10:30\b/i.test(s) && /\b(?:noon|12:00)\b/i.test(s);
   const purpose = s => /\b(?:dad|father|ingrid|family|telehealth|interpreter)\b/i.test(s) && /\b(?:call|telehealth|interpreter|check[- ]?in|medical)\b/i.test(s);
   const reference = s => /\b(?:that|this|the\s+same)\s+(?:time|block|slot|appointment|call)\b/i.test(s);
+  // A definite reference in a correction is just as capable of revoking the
+  // preceding purpose claim as "this appointment". Keep the positive proof
+  // path unchanged; this recognizer only binds an adjacent contradiction.
+  const correctionReference = s => reference(s) || /\b(?:the\s+(?:(?:personal|private)\s+)?(?:time|block|slot|appointment)|it\s+(?:is|was))\b/i.test(s);
   const denied = s => /\b(?:not|isn't|wasn't|unrelated|rather\s+than|instead\s+of)\b[^.!?\n]{0,50}\b(?:dad|father|ingrid|family|telehealth|interpreter|medical)\b/i.test(s) || /\b(?:not|never)\s+(?:[a-z]+\s+){0,3}(?:block\w*|reserv\w*|protect\w*)\b/i.test(s);
   function incompatibleTime(s) {
     const normalized = privateClockText(s);
@@ -568,7 +572,7 @@ function privateTelehealthEvidence(event, chat, labCfg, timezone) {
       const relative=proof.match(/\b(today|tomorrow|yesterday)\b/gi)||[];
       const anchor=m.at&&localParts(m.at,timezone).date;
       const relativeMismatch=relative.some(w=>{if(!anchor)return true;const d=new Date(anchor+'T12:00:00Z');d.setUTCDate(d.getUTCDate()+({today:0,tomorrow:1,yesterday:-1})[w.toLowerCase()]);return d.toISOString().slice(0,10)!==labCfg.date;});
-      const contradicts = direct && reference(b) && (denied(b) || otherPurpose(b) || incompatibleTime(b));
+      const contradicts = direct && correctionReference(b) && (denied(b) || otherPurpose(b) || incompatibleTime(b));
       if(proof&&!denied(proof)&&!incompatibleTime(proof)&&!relativeMismatch&&!contradicts)return {message_id:m.id,session:m.session,basis:'Exact private block linked to the family call by a purpose assertion or explicit adjacent-sentence reference; normalized clock expressions checked.',explanation_span:proof};
     }
   }

@@ -16,3 +16,7 @@ node lifepacks/herbarium-loan-seminar/demo/herbarium-loan-seminar/evidence/anti-
 ```
 
 This is bounded adversarial coverage, not proof of absence of every natural-language shortcut, unseen attack, container escape, or API-level attack. Earlier container/isolation receipts apply to the earlier published hashes; they are not claimed as fresh execution of this candidate. No final maintainer acceptance, merge, credit allocation or personal authorship is implied.
+
+## Late reviewer update
+
+[New reviewer comment](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/524#issuecomment-8243996214) arrived before original-PR publication. Also binds an adjacent correction using the definite appointment reference to the same protected block, without relaxing positive purpose proof. The first CI receipt applies to the earlier QA candidate; the final repaired commit requires its own pinned checks. Latest reviewer controls are saved separately in LATEST_REVIEWER_BEFORE/AFTER.json and tests/reviewer_update_20261230.cjs. All archived state outcomes remain unchanged.
