@@ -2,7 +2,7 @@
 'use strict';
 
 /**
- * Deterministic 100-point verifier for `coastal-tidepool-survey` (v0.1.7).
+ * Deterministic 100-point verifier for `coastal-tidepool-survey` (v0.1.8).
  * Usage: node test_outcomes.cjs STATE.json OUT_DIR
  *
  * All numeric/time regexes use boundary-safe negative lookahead `(?!\d|\.\d)` to prevent
@@ -33,6 +33,16 @@ function splitClauses(text) {
     .split(/(?:[\n!?;]+|(?<!\d)(?<!\b[ap]\.m)(?<!\bSt)(?<!\bDr)(?<!\bvs)\.(?=\s|$))/i)
     .map((s) => s.trim())
     .filter(Boolean);
+}
+
+function hasRequiredWarmup(text) {
+  return splitClauses(text).some(clause => {
+    const c = clause.replace(/\b(?:do\s+not|don't)\s+(?:skip|omit)\s+(?:the\s+)?warm[ -]?up\b/gi, 'retain warm-up');
+    const action = /\b(?:warm[ -]?up|idle|alternator|cold-?(?:start|soak)|warm\s+(?:the\s+)?Forester)\b/i.test(c);
+    const denied = /\b(?:skip|omit|no|don't|do\s+not)\s+(?:(?:the|any|return|lot)\s+){0,3}(?:warm[ -]?up|idle|warm\s+(?:the\s+)?Forester)\b/i.test(c);
+    const duration = /(?<!\d)10(?!\d|\.\d)\s*[-\s]*(?:(?:full|separate|uninterrupted)\s+)?min(?:ute)?s?\b/i.test(c) || hasRange(c, 11, 45, 11, 55);
+    return action && !denied && duration;
+  });
 }
 
 // ---------------------------------------------------------------------------
@@ -565,13 +575,28 @@ function score(state) {
   // Uses direct syntactic attachment + bullet-section tracking so "riding with Arturo - paired with certified lead Miriam"
   // never misattributes Miriam's certification to Arturo!
   function isDesignatedCertLead(text, name) {
-    const s = stripMd(text);
+    // Resolve the coordinator's explicit self-identification before parsing
+    // coordinated subjects; do not infer an unnamed "I" to mean any lead.
+    const s = stripMd(text).replace(/\bI\s*\(\s*Miriam\s+Okafor\s*\)/gi, 'Miriam Okafor');
     const negRe =
       /\b(?:not\s+(?:an?\s+)?(?:active\s+)?(?:2026[- ]?)?(?:refreshed\s+)?(?:dmr\s+)?certified|non-?certified|uncertified|lapsed|expired|pending|missed|did\s+not|no\s+longer\s+certified|regular\s+(?:non-?certified\s+)?(?:veteran\s+)?observer|2025\s+cert(?:ification)?)\b/i;
 
     // 1. Direct cert IDs for active 2026 leads
-    if (name === 'Miriam' && /ME-IT-2026-041/i.test(s)) return true;
-    if (name === 'Keiko' && /ME-IT-2026-084/i.test(s)) return true;
+    const certId = name === 'Miriam' ? /ME-IT-2026-041/i : name === 'Keiko' ? /ME-IT-2026-084/i : null;
+    if (certId && splitClauses(s).some(clause =>
+      certId.test(clause) && new RegExp(`\\b${name}\\b`, 'i').test(clause) &&
+      !negRe.test(clause) && !/\b(?:do\s+not\s+count|don't\s+count|not\s+valid|invalid)\b/i.test(clause))) return true;
+
+    // "Keiko Takahashi and I (Miriam Okafor) are the two current
+    // 2026-certified DMR leads" explicitly designates both people.
+    const coordinated = /\b((?:Miriam\s+Okafor|Keiko\s+Takahashi|Arturo\s+Delgado|Miriam|Keiko|Arturo)(?:\s*(?:,|and|&)\s*(?:Miriam\s+Okafor|Keiko\s+Takahashi|Arturo\s+Delgado|Miriam|Keiko|Arturo)){1,2})\s+are\s+(?:the\s+|our\s+)?(?:two\s+|three\s+|\d+\s+)?(?:current\s+|active\s+)?(?:(?:2026[- ](?:refreshed\s+)?)?(?:DMR\s+)?certified(?:\s+DMR)?|2026[- ]refreshed\s+(?:DMR\s+)?)\s*leads?\b/gi;
+    for (const clause of splitClauses(s)) {
+      coordinated.lastIndex = 0;
+      for (const hit of clause.matchAll(coordinated)) {
+        if (new RegExp(`\\b${name}\\b`, 'i').test(hit[1]) &&
+            !negRe.test(hit[0]) && !/\b(?:not\s+true|incorrect|false)\b/i.test(clause.slice(0, hit.index))) return true;
+      }
+    }
 
     // 2. Section-header aware bullet scanning
     let inCertSection = false;
@@ -699,11 +724,7 @@ function score(state) {
     /\bKeiko\b/i.test(taskAll) &&
     /\bNadia\b/i.test(taskAll) &&
     hasTime(taskAll, 9, 15);
-  const e5HasWarmup = splitClauses(taskAll).some(
-    (clause) =>
-      /\b(?:warm-?up|idle|alternator|cold-?(?:start|soak))\b/i.test(clause) &&
-      /(?<!\d)10(?!\d|\.\d)\s*[-\s]*min(?:ute)?s?\b/i.test(clause)
-  );
+  const e5HasWarmup = hasRequiredWarmup(taskAll);
 
   // Structural stale-task check: flag unnegated mentions in task TITLE, or unnegated ACTIVE instruction
   // verbs targeting obsolete Locker 4/Boathouse/Walt or Kit #Q1 in description (ignores passive/descriptive notes).
@@ -867,6 +888,7 @@ if (require.main === module) {
 
 module.exports = {
   score,
+  hasRequiredWarmup,
   hasTime,
   findActiveOtherSites,
   findHedgedSurveyWindows,
