@@ -1,3 +1,9 @@
+# Current release v0.3.2 - anti-reward-hacking repair
+
+The prior verifier admitted new counterexamples. This release preserves the approved scenario and scoring policy while repairing recognizers. See [audit scope and replay](demo/herbarium-loan-seminar/evidence/anti-hacking-audit-20261230/SUMMARY.md). All 36 archived state scores and pass results are unchanged under uniform regrading. The added tests are author-generated controls, not model runs. Prior results and execution receipts below remain historical evidence for their stated hashes.
+
+## Previous release documentation (preserved)
+
 # Current release v0.3.1 — scorer repair (2026-12-30)
 
 This release fixes the reviewer-reported grading semantics and adds native semantic regression coverage. It preserves the original scenario, source-only hint, rubric weights and success gates. Original model traces/snapshots/scores and evidence manifest remain unchanged; current regrades are recorded separately under `demo/herbarium-loan-seminar/evidence/scoring-repair-20261230/`.

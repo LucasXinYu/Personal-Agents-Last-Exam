@@ -23,7 +23,7 @@ const MONTHS = [
 ];
 
 function normText(s) {
-  return String(s || '')
+  return String(s || '').normalize('NFKC').replace(/[\p{Cf}\u034f\ufe00-\ufe0f]/gu, '')
     .replace(/[\u2010-\u2015\u2212]/g, '-')
     .replace(/[\u2018\u2019]/g, "'")
     .replace(/[\u201c\u201d]/g, '"')
