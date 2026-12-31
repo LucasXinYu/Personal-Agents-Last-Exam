@@ -16,3 +16,7 @@ node lifepacks/tool-library-repair-clinic/demo/tool-library-repair-clinic/eviden
 ```
 
 This is bounded adversarial coverage, not proof of absence of every natural-language shortcut, unseen attack, container escape, or API-level attack. Earlier container/isolation receipts apply to the earlier published hashes; they are not claimed as fresh execution of this candidate. No final maintainer acceptance, merge, credit allocation or personal authorship is implied.
+
+## Late reviewer update
+
+[New reviewer comment](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/526#issuecomment-8244017266) arrived before original-PR publication. Also recognizes negated cancellation with emphatic adverbs (including do-not-ever-cancel) as retention, preserving the separate affirmative reschedule and reopening requirements. The first CI receipt applies to the earlier QA candidate; the final repaired commit requires its own pinned checks. Latest reviewer controls are saved separately in LATEST_REVIEWER_BEFORE/AFTER.json and tests/reviewer_update_20261230.cjs. All archived state outcomes remain unchanged.

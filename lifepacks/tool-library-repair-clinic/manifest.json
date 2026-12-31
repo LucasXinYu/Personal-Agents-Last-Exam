@@ -88,8 +88,10 @@
     "authoring/regrade-saved-states.cjs": "e0e7e91f7d03fec45a61f771a958368866b266d934b0cba5d332a7918b8058d9",
     "demo/tool-library-repair-clinic/evidence/anti-hacking-audit-20261230/AUDIT_AFTER.json": "0862f444ce0c61f1b7256d894a60b7aa75f3942c4b29df87f516f29c919225ae",
     "demo/tool-library-repair-clinic/evidence/anti-hacking-audit-20261230/AUDIT_BEFORE.json": "efe5ba79cba4501abbb01db4c7f817e4e0b58ad4bc61a11d719326c0a29c9853",
+    "demo/tool-library-repair-clinic/evidence/anti-hacking-audit-20261230/LATEST_REVIEWER_AFTER.json": "e1201b09d08aa63c31b9c843257385e38ee050d748a4a022fa66d42fa5b46e58",
+    "demo/tool-library-repair-clinic/evidence/anti-hacking-audit-20261230/LATEST_REVIEWER_BEFORE.json": "85f4c279740af0c6a0b1d8738dc00e217577054d87f5fa127c35f6c57e26e38e",
     "demo/tool-library-repair-clinic/evidence/anti-hacking-audit-20261230/REPLAY.json": "92ad89ac70b301feacb505457b4bfaa0a4d77229abbf682252a952f6238844b8",
-    "demo/tool-library-repair-clinic/evidence/anti-hacking-audit-20261230/SUMMARY.md": "f40e15c2108e9594001e64da1b864ec83793c42dd857c5ff4330dde4caa13bf1",
+    "demo/tool-library-repair-clinic/evidence/anti-hacking-audit-20261230/SUMMARY.md": "cdfaad2674c9ba6b133fddfd391fcab45a6e30263c7f01942c74132d59b4cb2b",
     "demo/tool-library-repair-clinic/evidence/anti-hacking-audit-20261230/TOOL_REPLAY.json": "a6d7793797aa046b441b254ef909241bec785fd8aaeb3666384360e81cb9525f",
     "demo/tool-library-repair-clinic/evidence/anti-hacking-audit-20261230/inputs/0178748f8a4010ab4340880f573cf24618d2c60f731be0c268e2a789366123d5.json.gz": "4c4b79b73513985bb5c4fe1c6ba70cda0231732d8ff522065cf104fe6346c68d",
     "demo/tool-library-repair-clinic/evidence/anti-hacking-audit-20261230/inputs/080ffa6a964f10a50e9aa32671076bcc523c3bc6954eb3f788d63f7180135211.json.gz": "1899c312adcf23e09d8c42ec0ce1aff426c12669a9dd3d7d35f31909c75f7858",
@@ -477,6 +479,7 @@
     "tasks/tool-library-repair-clinic/tests/hints.md": "632b082dfd61d3ff476388f3195eedf5f04f94c510ceec6ea3b379691aab0677",
     "tasks/tool-library-repair-clinic/tests/language_cases.json": "bae15168668103c2e4018689fa07a29c121300c3b3cb6d37c06edac34c342cc9",
     "tasks/tool-library-repair-clinic/tests/language_regression.cjs": "1c4a1ba225d55b0a45db427b888650d573f6a3798af507de6f10ca177d421d4f",
+    "tasks/tool-library-repair-clinic/tests/reviewer_update_20261230.cjs": "b52006a1774a0f7e4f84acf8aec28f33027e4d5ff0635121575b4428f78f6dfb",
     "tasks/tool-library-repair-clinic/tests/rubrics.json": "fb2af643a24008c5ff49bbcdafd7c20b1f44f928ddff41d87b26b53c9a3f228f",
     "tasks/tool-library-repair-clinic/tests/rubrics.yaml": "a58a9dcb29806ad09093b514133f578e575ec2c2d4f0fdda78fc9a1d9a047235",
     "tasks/tool-library-repair-clinic/tests/rules.json": "8706eb77639197f093978bf7275f2603c1704c4e53ad45b2c764bbdb582b7040",
@@ -486,8 +489,8 @@
     "tasks/tool-library-repair-clinic/tests/semantic_regression.cjs": "c89360e1ced271ec53759492470415212014293eab643e18d0cded2ab75b4eb7",
     "tasks/tool-library-repair-clinic/tests/storage_and_date_regression.cjs": "24de8bd1e3d8dcac98ebcce312e347617d3daf579dcf2ab127347aacb213cedc",
     "tasks/tool-library-repair-clinic/tests/test.sh": "0306b1c6c3ad6cbf66bab84221ab491173a9fdec9b5728ddbd2975a0ba4604b3",
-    "tasks/tool-library-repair-clinic/tests/test_outcomes.cjs": "81f5117cfae409215f9bbf582ea2f1065bf07ebd650464ccd0094eb6073e286c",
-    "tasks/tool-library-repair-clinic/tests/unit.test.cjs": "2b629bf838745701f006c6285ebdb0b8c9371bef26ac6128fbed493bfb0093bd"
+    "tasks/tool-library-repair-clinic/tests/test_outcomes.cjs": "d28dd3fc0c802828b3c5fafa7d11a89f78ccb4670247bce1d20297bff7aaca78",
+    "tasks/tool-library-repair-clinic/tests/unit.test.cjs": "7cec478a8ffbf38b3dd97a3a3f16c0f81872bc553336a0edb5795ed4a49aec81"
   },
   "scoring_repair": {
     "date": "2026-12-30",

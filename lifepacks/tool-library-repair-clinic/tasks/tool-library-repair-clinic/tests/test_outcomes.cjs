@@ -545,7 +545,7 @@ function equipmentReschedulePlan(task) {
   const reopen=/\b(?:(?:confirm\w*|verify\w*|check\w*)\b[^.!?;\n]{0,45}\b(?:annex(?:\s+hall)?\s+reopen\w*|reopen\w*\s+of\s+annex(?:\s+hall)?)\b[^.!?;\n]{0,35}\bbefore\s+(?:reschedul\w*|rebook\w*|schedul\w*)|(?:after|once|when|until)\b[^.!?;\n]{0,65}\b(?:annex(?:\s+hall)?|roof\s+repairs?)[^.!?;\n]{0,55}\b(?:reopen\w*|complete\w*|finish\w*)|post[- ]?nov(?:ember)?\.?\s*28|after\s+(?:saturday[, ]+)?nov(?:ember)?\.?\s*28)\b/i;
   const result={grinder:false,solder:false,evidence:[],blocked:{grinder:false,solder:false}},blocked=result.blocked;
   for(let clause of splitSentences(text).flatMap(splitClauses)) {
-    const noCancel=clause.replace(/\b(?:do\s+not|never|will\s+not)\s+cancel\b/gi,'retain').replace(/\b(?:not|never)\s+(?:been\s+|be\s+|being\s+)?cancel(?:led|ed|ling|ing)?\b/gi,'retained').replace(/\bnot\s+only\b/gi,'also');
+    const noCancel=clause.replace(/\b(?:do\s+not|never|will\s+not)\s+(?:(?:ever|again|actually|really|[a-z]+ly|under\s+any\s+circumstances)\s+){0,3}cancel\b/gi,'retain').replace(/\b(?:not|never)\s+(?:been\s+|be\s+|being\s+)?cancel(?:led|ed|ling|ing)?\b/gi,'retained').replace(/\bnot\s+only\b/gi,'also');
     const targets={grinder:grinder.test(clause),solder:solder.test(clause)};
     if(!targets.grinder&&!targets.solder&&/\b(?:both|them|these\s+stations|deferred\s+stations|power\s+tools|(?:this|that|the)\s+(?:plan|follow[- ]?up|make[- ]?up\s+clinic))\b/i.test(clause))Object.assign(targets,all);
     const cancel=/\b(?:cancel(?:led|ed|ling|ing)?|abandon(?:ed|ing)?|scrap(?:ped|ping)?|permanently\s+(?:drop|remove))\b/i.test(noCancel);

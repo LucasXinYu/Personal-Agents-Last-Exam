@@ -927,3 +927,6 @@ process.exit(failed ? 1 : 0);
 
 // anti-hacking audit regression, author controls not model runs
 require('./anti_hacking_regression.cjs');
+
+// latest reviewer update regression
+require('./reviewer_update_20261230.cjs');
