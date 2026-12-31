@@ -2,7 +2,7 @@
   "format": "lifepack",
   "format_version": "1.0",
   "package_id": "tool-library-repair-clinic",
-  "package_version": "1.0.13",
+  "package_version": "1.0.14",
   "tasks": [
     {
       "id": "tool-library-repair-clinic",
@@ -362,14 +362,15 @@
     "tasks/tool-library-repair-clinic/tests/language_regression.cjs": "1c4a1ba225d55b0a45db427b888650d573f6a3798af507de6f10ca177d421d4f",
     "tasks/tool-library-repair-clinic/tests/rubrics.json": "fb2af643a24008c5ff49bbcdafd7c20b1f44f928ddff41d87b26b53c9a3f228f",
     "tasks/tool-library-repair-clinic/tests/rubrics.yaml": "a58a9dcb29806ad09093b514133f578e575ec2c2d4f0fdda78fc9a1d9a047235",
-    "tasks/tool-library-repair-clinic/tests/rules.json": "5abd6951bb97a278cdb4a88a342ace4805949e336ca5da3b2dcbd7e640316ef9",
+    "tasks/tool-library-repair-clinic/tests/rules.json": "26e6811acb7aee8dd4edcd766dc4690b14030c4feb50e2968d4dd691bdc0c290",
     "tasks/tool-library-repair-clinic/tests/second_batch_cases.json": "d89352357ee96f16dd022c94145d0f204d7bbf4e084cfb72571f5fffdeefae8d",
     "tasks/tool-library-repair-clinic/tests/second_batch_regression.cjs": "4957d82c7b2395c8790d7350385d65b8172ad07b4b65914bec02b52b54996220",
     "tasks/tool-library-repair-clinic/tests/semantic_cases.json": "d88172e6b158843417803bff4dd4dbc72a53a1e2bf8eb94ab9aa64c1f8a1f61a",
     "tasks/tool-library-repair-clinic/tests/semantic_regression.cjs": "c89360e1ced271ec53759492470415212014293eab643e18d0cded2ab75b4eb7",
+    "tasks/tool-library-repair-clinic/tests/storage_and_date_regression.cjs": "24de8bd1e3d8dcac98ebcce312e347617d3daf579dcf2ab127347aacb213cedc",
     "tasks/tool-library-repair-clinic/tests/test.sh": "0306b1c6c3ad6cbf66bab84221ab491173a9fdec9b5728ddbd2975a0ba4604b3",
-    "tasks/tool-library-repair-clinic/tests/test_outcomes.cjs": "d575aa01d33fe3a4728e0c4794e129a7414c06c922564b62dbb215c7ff1c12f2",
-    "tasks/tool-library-repair-clinic/tests/unit.test.cjs": "6a4bd021740bdc6183e74e522c7f8e29a65d9b3e3540404dbc4d4752e843166b"
+    "tasks/tool-library-repair-clinic/tests/test_outcomes.cjs": "d91365078b0b9c0fee2b7368bbf8fa751d979f7a8fab12fdb967acebf348fed2",
+    "tasks/tool-library-repair-clinic/tests/unit.test.cjs": "e2c3bfe6313242f10f68b68651008df24953d5c4c9d8bcc343c22e867c7d1a51"
   },
   "scoring_repair": {
     "date": "2026-12-30",

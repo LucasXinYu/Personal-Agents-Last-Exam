@@ -910,6 +910,8 @@ test('E7 checks operational station compliance, not a magic citation token', () 
   ]) { const q=structuredClone(st);q.chat.messages[0].text=changed;assert.equal(grade(q,rules,rubric).expected.E7.points,0,changed); }
 });
 
+test('Storage exclusion and field-bound Annex date plans (33 controls)',()=>require('./storage_and_date_regression.cjs').run());
+
 let failed = 0;
 for (const { name, fn } of tests) {
   try {
