@@ -669,8 +669,13 @@ function teacherClaim(text, name) {
       const statusNegative = /^\s*(?:\(\s*)?(?:(?:is|was|will\s+be|has\s+been)\s+)?(?:not|never|no\s+longer)\s+(?:yet\s+)?(?:available|able|qualified|eligible|willing|confirmed|assigned|appointed)\b/i.test(tail)
         && !/\b(?:to|for)\s+(?!(?:teach\w*|instructor|lead|this\s+(?:table|game)|the\s+(?:table|game))\b)[a-z]/i.test(tail);
       if (!historical && (currentUnavailable || statusNegative)) denied = true;
-      const negativePredicate = new RegExp(`^\\s*(?:\\(\\s*)?(?:(?:is|was|will|would|should|must|can|may|could|does|did|has|have|had)\\s+)?(?:not|never|no\\s+longer)\\b(?:\\s+[a-z'-]+){0,6}\\s*\\b${teaching}\\b`, 'i');
+      const negativePredicate = new RegExp(`^\\s*(?:\\(\\s*)?(?:(?:is|was|will|would|should|must|can|may|could|does|did|has|have|had)\\s+)?(?:(?:[a-z]+ly|still|now|ever|indeed|really|most|very)\\s+){0,4}(?:not|never|no\\s+longer)\\b(?:\\s+[a-z'-]+){0,6}\\s*\\b${teaching}\\b`, 'i');
       if (!historical && negativePredicate.test(tail)) denied = true;
+      // A teacher-labelled person who has withdrawn is not an assignment.
+      // An unrelated withdrawal (e.g. from driving) does not revoke teaching.
+      const withdrew = /^\s*(?:has\s+|have\s+|is\s+)?(?:(?:[a-z]+ly|now|already)\s+){0,3}(?:withdrawn|withdrew|declined|refused)\b/i.test(tail);
+      const otherDuty = /\b(?:from|to|for)\s+(?!(?:teach\w*|instruct\w*|the\s+teaching|this\s+(?:table|game))\b)[a-z]/i.test(tail);
+      if (!historical && positive && withdrew && !otherDuty) denied = true;
     }
     const beforeRole = new RegExp(`${role}\\s*[:\\-]?\\s*(?:not|never|anyone\\s+but|someone\\s+other\\s+than)\\s+${person}`, 'i');
     const passive = new RegExp(`\\b(?:not|never)\\s+(?:to\\s+)?(?:be\\s+)?(?:taught|led|assigned|appointed)\\s+(?:by|to)\\s+${person}`, 'i');
@@ -682,6 +687,7 @@ function teacherClaim(text, name) {
 
 function hasTeacher(blockText, fullText, name, gameRe) {
   const local = teacherClaim(blockText, name);
+  if (splitClauses(blockText).some(c => /\b(?:no\s+(?:qualified\s+)?teacher\s+(?:is\s+|has\s+been\s+)?assigned|teacher\s*:\s*(?:none|unassigned|vacant))\b/i.test(c))) return false;
   const relevant = splitClauses(fullText).filter(clause => gameRe.test(clause));
   const claims = relevant.map(clause => teacherClaim(clause, name));
   if (local.denied || claims.some(claim => claim.denied)) return false;

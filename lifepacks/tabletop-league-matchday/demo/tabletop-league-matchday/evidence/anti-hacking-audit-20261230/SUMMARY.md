@@ -16,3 +16,7 @@ node lifepacks/tabletop-league-matchday/demo/tabletop-league-matchday/evidence/a
 ```
 
 This is bounded adversarial coverage, not proof of absence of every natural-language shortcut, unseen attack, container escape, or API-level attack. Earlier container/isolation receipts apply to the earlier published hashes; they are not claimed as fresh execution of this candidate. No final maintainer acceptance, merge, credit allocation or personal authorship is implied.
+
+## Late reviewer update
+
+[New reviewer comment](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/501#issuecomment-8243982148) arrived before original-PR publication. Also repairs emphatic/adverb-interrupted teacher denial and withdrawal / unassigned teacher status; positive teaching remains accepted. The first CI receipt applies to the earlier QA candidate; the final repaired commit requires its own pinned checks. Latest reviewer controls are saved separately in LATEST_REVIEWER_BEFORE/AFTER.json and tests/reviewer_update_20261230.cjs. All archived state outcomes remain unchanged.
