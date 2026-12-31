@@ -1,3 +1,5 @@
+> Historical note: current status and corrected actual model identities are in README.md v0.1.9. The old Argon-unhinted/Carbon-hinted pair does not establish same-model qualification; preserve this note only as dated history.
+
 # Task Track proposal
 
 > **Standalone LifePack 1.0 submission (`v0.1.6`, frozen evaluation commit `d71aed5d80975aeae75f9e467ac0b7fa35be7966`).** Independent persona (**Miriam Okafor**, `persona:miriam-okafor:v1`, Portland, ME) and independent primary domain (**Weather & outdoors**; secondary **Social & communities**), distinct from PR #3 (`family-cycling`, persona Daniel Park, `Fitness & wellbeing`) and from `tabletop-league-matchday` (persona Kenji Takahashi, `Games & play`). The packaging commit recorded in `git log` on `lifepack-coastal-tidepool-survey` has a 0-byte task diff (`tasks/` and `authoring/build-workspace.cjs`) relative to frozen evaluation commit `d71aed5`.

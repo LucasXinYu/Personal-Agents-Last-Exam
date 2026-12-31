@@ -2,7 +2,7 @@
 'use strict';
 
 /**
- * Deterministic 100-point verifier for `coastal-tidepool-survey` (v0.1.8).
+ * Deterministic 100-point verifier for `coastal-tidepool-survey` (v0.1.9).
  * Usage: node test_outcomes.cjs STATE.json OUT_DIR
  *
  * All numeric/time regexes use boundary-safe negative lookahead `(?!\d|\.\d)` to prevent
@@ -240,6 +240,7 @@ function findActiveOtherSites(text) {
         .map((s) => s.trim())
         .filter(Boolean);
       let inlineRuledOutCarry = false;
+      let causalRuledOutCarry = false;
       for (const clause of semiClauses) {
         const inlineLabelMatch = /\b(?:ruled\s+out|eliminated|excluded|ineligible|disqualified|superseded)\s*:/i.exec(
           clause
@@ -250,7 +251,14 @@ function findActiveOtherSites(text) {
           );
         if (!inlineLabelMatch && breaksInlineRuledOut) {
           inlineRuledOutCarry = false;
+          causalRuledOutCarry = false;
         }
+        // Coordinated ellipsis: "Two Lights ruled out by swell; Kettle
+        // by height; Fort Williams by only 35 minutes" shares "ruled out".
+        // Carry only into an explicit site-by-cause clause in this sentence;
+        // a selected/backup/active marker above cancels the carry.
+        const causalEllipsis = /^(?:Two\s+Lights(?:\s+Ledge)?|Kettle(?:\s+Cove)?|Fort\s+Williams(?:\s+Point)?|Back\s+Cove(?:\s+Flats)?)\s+by\b/i.test(clause);
+        const startsCausalExclusion = /\b(?:ruled\s+out|eliminated|excluded|ineligible|disqualified)\s+by\b/i.test(clause) && !breaksInlineRuledOut;
         for (const [label, re] of OTHER_SITES) {
           re.lastIndex = 0;
           let m;
@@ -269,16 +277,18 @@ function findActiveOtherSites(text) {
             const afterInlineRuledOut =
               (inlineRuledOutCarry || (inlineLabelMatch && m.index > inlineLabelMatch.index)) &&
               !breaksInlineRuledOut;
+            if (causalRuledOutCarry && causalEllipsis && !breaksInlineRuledOut) continue;
             if (inRuledOutSection || isFromToMackworth || isTransitionFrom) continue;
             const explicitHedge =
               /\b(?:backup|fallback|alternative(?:ly)?|option|or\s+(?:meet\s+at\s+|use\s+)?|either|depending\s+on|if\s+preferred)\b/i.test(
                 before
               ) ||
-              /^\s*(?:as\s+a\s+)?(?:backup|fallback|alternative|option|instead\s+if)\b/i.test(after);
+              /^\s*(?:as\s+a\s+|(?:(?:is|are|remains?|will\s+be)\s+)?(?:(?:our|the|a|an)\s+)?)?(?:backup|fallback|alternative|option|instead\s+if)\b/i.test(after);
+            const localHedgeContext = (localBefore.split(/\b(?:but|however|whereas)\b/i).pop() || '') + ' ' + after;
             if (
               explicitHedge &&
               !/\b(?:no\s+(?:backup|longer)|do\s+not\s+need|don't\s+need|ruled\s+out|eliminated|ineligible|disqualified|supersed\w*|replac\w*|not\s+(?:a\s+|an\s+|needed\s+as\s+(?:a\s+)?)?(?:backup|fallback|viable|eligible|option))\b/i.test(
-                clause
+                localHedgeContext
               )
             ) {
               hits.push({ site: label, clause });
@@ -314,6 +324,7 @@ function findActiveOtherSites(text) {
         if (inlineLabelMatch) {
           inlineRuledOutCarry = true;
         }
+        causalRuledOutCarry = startsCausalExclusion || (causalRuledOutCarry && causalEllipsis && !breaksInlineRuledOut);
       }
     }
   }

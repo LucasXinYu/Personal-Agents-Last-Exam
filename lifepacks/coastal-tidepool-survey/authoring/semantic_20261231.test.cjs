@@ -1,6 +1,6 @@
 'use strict';
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),z=require('node:zlib');
-const {score,hasRequiredWarmup}=require('../tasks/coastal-tidepool-survey/tests/test_outcomes.cjs');
+const {score,hasRequiredWarmup,findActiveOtherSites}=require('../tasks/coastal-tidepool-survey/tests/test_outcomes.cjs');
 // Captured synthetic App state, not a new model trial. Mutations below are
 // author controls. Original full batch and old scores are retained separately.
 const base=JSON.parse(z.gunzipSync(fs.readFileSync(path.join(__dirname,'fixtures/correct-captured-h1-state.json.gz'))));
@@ -40,3 +40,15 @@ for(const text of [
  'Warm up from 11:45–11:50.', 'No warm-up; 10 minutes for lunch.',
  'Allow 10 minutes to walk out; the engine stays off.',
 ]) test('reject absent/negated/wrong-duration warm-up: '+text,()=>assert.equal(hasRequiredWarmup(text),false));
+for(const text of [
+ 'Two Lights ruled out by 4-ft swell; Kettle by +1-ft low; Fort Williams by only 10:40-11:15 (35 minutes) after winter gate opening.',
+ 'Two Lights eliminated by swell; Fort Williams by only 35 minutes.',
+ 'Kettle Cove excluded by height; Fort Williams by the short access window.',
+ 'Two Lights ruled out by swell; Fort Williams Point by the closed gate.',
+]) test('accept same-sentence site-by-cause exclusion ellipsis: '+text,()=>assert.deepEqual(findActiveOtherSites(text),[]));
+for(const text of [
+ 'Two Lights ruled out by swell; but Fort Williams is our backup.',
+ 'Two Lights ruled out by swell; Fort Williams by the lighthouse is our chosen site.',
+ 'Two Lights ruled out by swell. Fort Williams by the lighthouse is our meeting site.',
+ 'Two Lights ruled out by swell; we will survey at Fort Williams.',
+]) test('retain genuine active alternative after an exclusion: '+text,()=>assert.ok(findActiveOtherSites(text).length>0));

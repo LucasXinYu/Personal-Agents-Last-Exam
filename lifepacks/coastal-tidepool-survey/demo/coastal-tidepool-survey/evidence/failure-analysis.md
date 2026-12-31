@@ -1,3 +1,5 @@
+> Historical note: current status and corrected actual model identities are in README.md v0.1.9. The old Argon-unhinted/Carbon-hinted pair does not establish same-model qualification; preserve this note only as dated history.
+
 # Failure Analysis — `coastal-tidepool-survey` (`v0.1.7`)
 
 - **Approved Proposal Commit:** `5f7b1ae0` (PR `#499`, `/approve-plan 5f7b1ae` by `@Yeechin-is-here` on `2026-12-16`; `0`-byte diff on `proposals/task/coastal-tidepool-survey.md`)
