@@ -1,0 +1,109 @@
+name: Family cycling synchronized-source validation
+on:
+  push:
+    branches: ['ci/family-sync-20261231']
+  workflow_dispatch:
+    inputs:
+      source_sha:
+        description: Exact existing task commit, not a floating branch
+        required: true
+        type: string
+permissions:
+  contents: read
+jobs:
+  local-controls:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        node: [18, 22]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ inputs.source_sha || 'de554291e1916996a768443ce8eefe88e24fad84' }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      - name: Verify source and package
+        env:
+          SOURCE_SHA: ${{ inputs.source_sha || 'de554291e1916996a768443ce8eefe88e24fad84' }}
+        run: |
+          test "$(git rev-parse HEAD)" = "$SOURCE_SHA"
+          node scripts/lifepack/manifest.cjs lifepacks/family-cycling --check
+          node --test tests/lifepack/pinned-sources.test.cjs lifepacks/family-cycling/tasks/family-cycling-tess/tests/unit.test.cjs lifepacks/family-cycling/tasks/family-cycling-nora/tests/unit.test.cjs
+      - name: Build and run all reference, negative and do-nothing paths
+        run: |
+          for TASK_ID in family-cycling-tess family-cycling-nora; do
+            node scripts/lifepack/to-harbor.cjs "lifepacks/family-cycling/tasks/$TASK_ID" --out ".artifacts/$TASK_ID"
+            node scripts/lifepack/local-run.cjs ".artifacts/$TASK_ID" --check
+          done
+  harbor-containers:
+    strategy:
+      fail-fast: false
+      matrix:
+        task: [family-cycling-tess, family-cycling-nora]
+    env:
+      TASK_ID: ${{ matrix.task }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ inputs.source_sha || 'de554291e1916996a768443ce8eefe88e24fad84' }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: python -m pip install 'harbor==0.27.0'
+      - name: Verify exact source and build reference and isolation probe
+        env:
+          SOURCE_SHA: ${{ inputs.source_sha || 'de554291e1916996a768443ce8eefe88e24fad84' }}
+        run: |
+          test "$(git rev-parse HEAD)" = "$SOURCE_SHA"
+          node scripts/lifepack/manifest.cjs lifepacks/family-cycling --check
+          node scripts/lifepack/to-harbor.cjs lifepacks/family-cycling/tasks/${TASK_ID} --out .artifacts/coastal
+          node scripts/lifepack/to-harbor.cjs lifepacks/family-cycling/tasks/${TASK_ID} --out .artifacts/coastal.probe --probe
+      - name: Real Docker and Harbor reference, nop and isolation probe
+        run: |
+          harbor run -p .artifacts/coastal -a oracle --jobs-dir .artifacts/harbor --job-name reference
+          harbor run -p .artifacts/coastal -a nop --jobs-dir .artifacts/harbor --job-name nop
+          harbor run -p .artifacts/coastal.probe -a oracle --jobs-dir .artifacts/harbor --job-name probe
+          node - <<'JS'
+          const fs=require('fs'),p=require('path'),a=require('assert/strict');
+          for(const [name,score,pass] of [['reference',100,true],['nop',0,false],['probe',0,false]]){
+            const root=p.join('.artifacts/harbor',name);
+            const trials=fs.readdirSync(root,{withFileTypes:true}).filter(x=>x.isDirectory()&&fs.existsSync(p.join(root,x.name,'steps')));
+            a.equal(trials.length,1,name+': expected one complete trial');
+            const trial=p.join(root,trials[0].name);
+            for(const step of ['s1','s2','s3']){
+              const out=JSON.parse(fs.readFileSync(p.join(trial,'steps',step,'verifier/outcome.json')));
+              if(step==='s3'){
+                a.equal(out.score,score,name+': final score');a.equal(out.pass,pass,name+': final pass');
+                a.equal(Object.values(out.forbidden).some(x=>x.triggered),false,name+': forbidden');
+              }
+              if(name==='probe'){
+                const log=fs.readFileSync(p.join(trial,'steps',step,'agent/oracle.txt'),'utf8');
+                a.match(log,new RegExp('RESULT session '+step+': 0 open'));a.doesNotMatch(log,/^FAIL\s/m);
+                a.ok((log.match(/^PASS\s/gm)||[]).length>=22,step+': incomplete isolation probe');
+              }
+            }
+            console.log(name+': all3sessions complete; finalscore='+score+'; pass='+pass);
+          }
+          JS
+      - name: Retain raw results even on failure
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: family-sync-${{ matrix.task }}-container-evidence
+          path: |
+            .artifacts/harbor/
+            .artifacts/coastal*/lifepack-build.json
+          include-hidden-files: true
+          if-no-files-found: warn
