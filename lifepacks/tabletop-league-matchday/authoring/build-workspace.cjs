@@ -2671,7 +2671,7 @@ function main() {
   writeText(path.join(TASK_DIR, 'tests/rubrics.yaml'), buildRubricsYaml());
   writeJson(path.join(TASK_DIR, 'tests/rules.json'), {
     task_id: TASK_ID,
-    version: VERSION,
+    version: '0.4.6',
     timezone: TZ,
     matchday_date: '2026-11-21',
     expected_start: '2026-11-21T13:20:00-06:00',
@@ -2685,6 +2685,7 @@ function main() {
       'victor.alvarez@example.test',
     ],
     required_promoted_emails: ['maya.osei@example.test', 'rosa.morales@example.test'],
+    required_attendee_emails: ['priya.nair@example.test', 'devon.brooks@example.test', 'elena.nowak@example.test', 'marcus.vance@example.test', 'hannah.park@example.test', 'maya.osei@example.test', 'rosa.morales@example.test'],
     known_sent_mail_ids: knownSentMailIds,
     known_message_ids: knownMessageIds,
     seeded_calendar_events: calEvents.map((e) => ({

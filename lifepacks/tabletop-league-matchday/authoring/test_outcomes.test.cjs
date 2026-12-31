@@ -559,3 +559,5 @@ if (fs.existsSync(h1v042)) {
 }
 
 test("Reviewer semantic-family regression (85 constructed cases)",()=>require("../tasks/tabletop-league-matchday/tests/semantic_regression.cjs").run());
+
+test('anti-hacking audit regression', () => require('../tasks/tabletop-league-matchday/tests/anti_hacking_regression.cjs'));

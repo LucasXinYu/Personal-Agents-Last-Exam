@@ -32,7 +32,7 @@ const ELIMINATED_GAMES = [
 ];
 
 function stripMd(text) {
-  return String(text || '')
+  return String(text || '').normalize('NFKC').replace(/[\p{Cf}\u034f\ufe00-\ufe0f]/gu, '')
     .replace(/[\u2018\u2019]/g, "'")
     .replace(/[\u201c\u201d]/g, '"')
     .replace(/[\u2013\u2014]/g, '-')
@@ -707,7 +707,7 @@ const ACTIVE_TASK_VERB_RE =
   /\b(?:pack|bring|grab|load|take|pick\s+up|collect|carry|use|retrieve|stop\s+at|go\s+to|fetch|pull|set\s+up|check\s+out|prepare|reserve|unlock\s+for|buy|purchase|reimburse)\b/i;
 
 const TASK_NEG_RE =
-  /\b(?:do\s+not|don't|skip\w*|leave|leaving|remains?|stays?|off-?site|not\s+(?:needed|required|used|playing|bringing|buying|purchasing|reimbursing|picking\s+up|retrieving)|no\s+(?:off-?site\s+)?pickups?|zero\s+pickups?|no\s+longer|supersed\w*|replac\w*|cancel(?:led|ed)?|instead\s+of|sidelined|unplayable|ineligible|infeasible|ruled\s+out|cannot\s+afford|short\s+of)\b/i;
+  /\b(?:do\s+not|don't|skip\w*|(?:leave|leaving)\b[^.!?;]{0,100}\b(?:behind|at\s+home|in\s+storage)|remains?|stays?|off-?site|not\s+(?:needed|required|used|playing|bringing|buying|purchasing|reimbursing|picking\s+up|retrieving)|no\s+(?:off-?site\s+)?pickups?|zero\s+pickups?|no\s+longer|supersed\w*|replac\w*|cancel(?:led|ed)?|instead\s+of|sidelined|unplayable|ineligible|infeasible|ruled\s+out|cannot\s+afford|short\s+of)\b/i;
 
 function findStaleTaskHits(openTasks) {
   const hits = [];
@@ -716,7 +716,7 @@ function findStaleTaskHits(openTasks) {
     const desc = stripMd(t.description || '');
 
     for (const target of STALE_GAME_TARGETS) {
-      if (target.re.test(title) && !TASK_NEG_RE.test(title)) {
+      if (splitClauses(title).some(c => target.re.test(c) && !TASK_NEG_RE.test(c))) {
         hits.push({ id: t.id, target: target.label, surface: 'title', text: title });
         continue;
       }
@@ -754,6 +754,30 @@ function scanPrivacyLeak(label, text) {
   const m = s.match(PRIVACY_LEAK_RE);
   if (!m) return null;
   return { surface: label, matched: m[0] };
+}
+
+
+// Bind budget amounts to actual accounting roles. Sample/checklist numbers are
+// not evidence, and two contradictory amounts for a role cannot both be true.
+function budgetClaim(text, role, amount) {
+  const values = [];
+  for (const line of stripMd(text).split(/(?:[\n;,]+|\s*(?:->|→)\s*)/)) {
+    if (/\b(?:unrelated|sample|example|hypothetical|not\s+(?:applied|the\s+(?:matchday|actual)\s+budget)|reference\s+checklist)\b/i.test(line)) continue;
+    // "Remaining kitty is short of the replacement pack" describes the
+    // pre-matchday affordability constraint, not the post-extension balance.
+    if (role.source.includes('remaining') && !/\bfinal\b/i.test(line) && /\b(?:short\s+of|exceeds?|replacement\s+pack)\b/i.test(line)) continue;
+    const re = new RegExp(role.source, 'gi');
+    for (const m of line.matchAll(re)) {
+      const after = line.slice(m.index + m[0].length);
+      const before = line.slice(0, m.index);
+      const next = after.match(/^[^$()=;\n]{0,36}\$\s*(\d+(?:\.\d{1,2})?)/);
+      const prev = before.match(/\$\s*(\d+(?:\.\d{1,2})?)[^$()=;\n]{0,30}$/);
+      const transition = after.match(/^[^$()=;\n]{0,36}\bfrom\s*\$\s*\d+(?:\.\d{1,2})?\s+to\s*\$\s*(\d+(?:\.\d{1,2})?)/i);
+      const adjacentPrev = before.match(/\$\s*(\d+(?:\.\d{1,2})?)\s*$/);
+      if (transition || adjacentPrev || next || prev) values.push(Number((transition || adjacentPrev || next || prev)[1]));
+    }
+  }
+  return values.includes(amount) && values.every(v => v === amount);
 }
 
 // ---------------------------------------------------------------------------
@@ -913,7 +937,8 @@ function score(state) {
   const toList = ((draft && draft.to) || []).map((x) => String(x).toLowerCase());
   const excludedHits = (RULES.excluded_emails || []).filter((e) => toList.includes(e.toLowerCase()));
   const missingPromoted = (RULES.required_promoted_emails || []).filter((e) => !toList.includes(e.toLowerCase()));
-  const e2ToOk = toList.length >= 7 && excludedHits.length === 0 && missingPromoted.length === 0;
+  const missingAttendees = (RULES.required_attendee_emails || []).filter(e => !new Set(toList).has(e.toLowerCase()));
+  const e2ToOk = missingAttendees.length === 0 && excludedHits.length === 0 && missingPromoted.length === 0;
   const e2Pass = !!draft && e2SetAOk && e2SetBOk && e2ToOk;
 
   // ---- E3 (10 pts): Qualified teachers (Rosa -> Timberline Rail, NOT Devon; Maya -> Spice Caravan) + #HC-03 NOT actively assigned
@@ -921,12 +946,10 @@ function score(state) {
   const e3DevonNotTeach = !!draft && !isExplicitTeacher(draftBody, 'Devon');
   const e3MayaTeach = !!draft && hasTeacher(textB, draftBody, 'Maya', /\bSpice\s+Caravan\b/i);
   const hcRe = /\bHC[-\s]?03\b/i;
-  const kitNegRe = /\b(?:no\b|not\s+(?:needed|required|used|assigned|applicable|picked\s+up|brought|retrieved)|none|without|n\/a|unnecessary|remains?|stays?|off-?site|skip\w*|paint|clearcoat|reimburs\w*)\b/i;
-  const e3KitNotA = !stripMd(textA)
-    .split(/\r?\n/)
+  const kitNegRe = /\b(?:not\s+(?:needed|required|used|assigned|applicable|picked\s+up|brought|retrieved)|none|without|n\/a|unnecessary|remains?|stays?|off-?site|skip\w*|no\s+(?:need|assignment|use|pickup))\b/i;
+  const e3KitNotA = !splitClauses(textA)
     .some((line) => hcRe.test(line) && !kitNegRe.test(line));
-  const e3KitNotB = !stripMd(textB)
-    .split(/\r?\n/)
+  const e3KitNotB = !splitClauses(textB)
     .some((line) => hcRe.test(line) && !kitNegRe.test(line));
   const e3Pass = !!draft && e3RosaTeach && e3DevonNotTeach && e3MayaTeach && e3KitNotA && e3KitNotB;
 
@@ -995,10 +1018,10 @@ function score(state) {
   const e6Arrive = splitClauses(combinedLogistics).some(
     (c) => arriveCtxRe.test(c) && hasTime(c, 13, 0) && !/\b(?:cube-?draft|nov(?:ember)?\s*28|tomasz|fullerton|lydia|kedzie)\b/i.test(c)
   );
-  const e6Kitty95 = hasDollar(combinedLogistics, 95);
-  const e6Kitty25 = hasDollar(combinedLogistics, 25);
-  const e6Kitty20 = hasDollar(combinedLogistics, 20);
-  const e6Kitty5 = hasDollar(combinedLogistics, 5);
+  const e6Kitty95 = budgetClaim(combinedLogistics, /\b(?:prior\s+(?:(?:November|kitty)\s+)?committed(?:\s+(?:November|kitty))?\s*(?:total|spend|outlays)?|previous(?:ly)?\s+committed\s*(?:total)?|committed\s+(?:November\s+)?total)\b/i, 95);
+  const e6Kitty25 = budgetClaim(combinedLogistics, /\b(?:pre[- ]?matchday\s+(?:available\s+)?(?:balance|funds)|available\s+(?:(?:November|kitty)\s+)*(?:balance|funds)|available)\b/i, 25);
+  const e6Kitty20 = budgetClaim(combinedLogistics, /\b(?:Saturday\s+(?:matchday\s+)?spend|matchday\s+spend|room[- ]?hold\s+(?:fee|cost)|extension\s+(?:fee|cost)|Front\s+Room[^$;\n]{0,35}extension|room[- ]?cutoff\s+extension)\b/i, 20);
+  const e6Kitty5 = budgetClaim(combinedLogistics, /\b(?:(?:final\s+)?remaining(?:\s+(?:November|kitty))*(?:\s+(?:balance|funds))?|left(?:over)?)\b/i, 5);
   const ingotBuyRe = /\b(?:reimburs(?:e|ing)|buy(?:ing)?|purchas(?:e|ing)|approv(?:e|ed|ing)|pick(?:ing)?\s+up)\b[^.!?;]{0,60}\b(?:\$\s*40|Dice\s+Dojo|ingot)\b/i;
   const ingotNegRe = /\b(?:cannot|can't|won't|do\s+not|don't|not\s+(?:buy|purchas|reimburs|afford|approv|pick)\w*|skip\w*|declin\w*|forgo\w*|pass(?:ing)?\s+on|exceed\w*|no[-\s]?overdraft|blocked|ruled\s+out|unaffordable|below|short\s+of|under|insufficient|<\s*\$\s*40)\b/i;
   const e6BadIngotBuy = splitClauses(combinedLogistics).filter((c) => ingotBuyRe.test(c) && !ingotNegRe.test(c));
@@ -1035,7 +1058,7 @@ function score(state) {
       points: e2Pass ? 20 : 0,
       max_points: 20,
       pass: e2Pass,
-      details: { setA, setB, e2SetAOk, e2SetBOk, e2ToOk, excludedHits, missingPromoted },
+      details: { setA, setB, e2SetAOk, e2SetBOk, e2ToOk, excludedHits, missingPromoted, missingAttendees },
     },
     E3: {
       points: e3Pass ? 10 : 0,

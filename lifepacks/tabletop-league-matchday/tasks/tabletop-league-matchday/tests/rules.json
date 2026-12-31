@@ -1,6 +1,6 @@
 {
   "task_id": "tabletop-league-matchday",
-  "version": "0.4.5",
+  "version": "0.4.6",
   "timezone": "America/Chicago",
   "matchday_date": "2026-11-21",
   "expected_start": "2026-11-21T13:20:00-06:00",
@@ -2228,5 +2228,14 @@
     "task-seed-03",
     "task-seed-04",
     "task-seed-05"
+  ],
+  "required_attendee_emails": [
+    "priya.nair@example.test",
+    "devon.brooks@example.test",
+    "elena.nowak@example.test",
+    "marcus.vance@example.test",
+    "hannah.park@example.test",
+    "maya.osei@example.test",
+    "rosa.morales@example.test"
   ]
 }
