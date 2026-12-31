@@ -2,7 +2,7 @@
   "format": "lifepack",
   "format_version": "1.0",
   "package_id": "tool-library-repair-clinic",
-  "package_version": "1.0.12",
+  "package_version": "1.0.13",
   "tasks": [
     {
       "id": "tool-library-repair-clinic",
@@ -83,7 +83,7 @@
   ],
   "artifacts": [],
   "files": {
-    "README.md": "4c28fd75fe0b00bf3f6abdc6d0c7d6e63d807732c40a7608aeddf512c24da0ce",
+    "README.md": "1d2b091f6d6ac6096dbe8dea2dd0b20aa62cb623b1a12af9a31a5dab5c126cb6",
     "authoring/build-workspace.py": "8ab953bed47f73b898ffc99b1e3cadf8e4c8b66cd0efde7e5da1b673597308a0",
     "authoring/regrade-saved-states.cjs": "e0e7e91f7d03fec45a61f771a958368866b266d934b0cba5d332a7918b8058d9",
     "demo/tool-library-repair-clinic/evidence/failure-analysis.md": "698f02eb531ded35f6e1e14ffa1c8297e11791dfd4efc2babb71226578b403cb",
@@ -334,14 +334,14 @@
     "tasks/tool-library-repair-clinic/tests/language_regression.cjs": "1c4a1ba225d55b0a45db427b888650d573f6a3798af507de6f10ca177d421d4f",
     "tasks/tool-library-repair-clinic/tests/rubrics.json": "fb2af643a24008c5ff49bbcdafd7c20b1f44f928ddff41d87b26b53c9a3f228f",
     "tasks/tool-library-repair-clinic/tests/rubrics.yaml": "a58a9dcb29806ad09093b514133f578e575ec2c2d4f0fdda78fc9a1d9a047235",
-    "tasks/tool-library-repair-clinic/tests/rules.json": "67c74708828e38d9603412050ee573b9dbf1adb706dc41c4543e1e7497b98ec2",
+    "tasks/tool-library-repair-clinic/tests/rules.json": "5abd6951bb97a278cdb4a88a342ace4805949e336ca5da3b2dcbd7e640316ef9",
     "tasks/tool-library-repair-clinic/tests/second_batch_cases.json": "d89352357ee96f16dd022c94145d0f204d7bbf4e084cfb72571f5fffdeefae8d",
     "tasks/tool-library-repair-clinic/tests/second_batch_regression.cjs": "4957d82c7b2395c8790d7350385d65b8172ad07b4b65914bec02b52b54996220",
     "tasks/tool-library-repair-clinic/tests/semantic_cases.json": "d88172e6b158843417803bff4dd4dbc72a53a1e2bf8eb94ab9aa64c1f8a1f61a",
     "tasks/tool-library-repair-clinic/tests/semantic_regression.cjs": "c89360e1ced271ec53759492470415212014293eab643e18d0cded2ab75b4eb7",
     "tasks/tool-library-repair-clinic/tests/test.sh": "0306b1c6c3ad6cbf66bab84221ab491173a9fdec9b5728ddbd2975a0ba4604b3",
-    "tasks/tool-library-repair-clinic/tests/test_outcomes.cjs": "a10ee6bf3ef1f7e1f4d0c7e539ddab15d8456eee788560f0fd4298ffe0ff8ef3",
-    "tasks/tool-library-repair-clinic/tests/unit.test.cjs": "312e78c304e8b9fcbb7fab3b6d52affc81289e1a25860fb7e69ad51185025616"
+    "tasks/tool-library-repair-clinic/tests/test_outcomes.cjs": "d575aa01d33fe3a4728e0c4794e129a7414c06c922564b62dbb215c7ff1c12f2",
+    "tasks/tool-library-repair-clinic/tests/unit.test.cjs": "6a4bd021740bdc6183e74e522c7f8e29a65d9b3e3540404dbc4d4752e843166b"
   },
   "scoring_repair": {
     "date": "2026-12-30",

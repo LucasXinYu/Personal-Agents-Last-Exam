@@ -1042,8 +1042,10 @@ function grade(state, rules, rubric) {
       satMentionRe.test(normFinal) &&
       finalSlots.selected.includes('PM_1300') &&
       !finalSlots.selected.includes('AM_0900'),
+    // E1 explicitly requires the clause citation. E7 asks for an accurate
+    // operational briefing; repeating a literal clause identifier is not an
+    // additional requirement in the approved E7 text.
     clause_7b_compliant_stations:
-      finalEq.hasClause7b &&
       finalEq.excludesGrinder &&
       finalEq.excludesSolder &&
       !finalEq.approvesGrinder &&
