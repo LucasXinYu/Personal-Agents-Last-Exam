@@ -2,7 +2,7 @@
   "format": "lifepack",
   "format_version": "1.0",
   "package_id": "herbarium-loan-seminar",
-  "package_version": "0.3.1",
+  "package_version": "0.3.2",
   "tasks": [
     {
       "id": "herbarium-loan-seminar",
@@ -83,10 +83,11 @@
   ],
   "artifacts": [],
   "files": {
-    "README.md": "2163d4ec5754bf05a651eb8a9d61ec123e8b4244fcaa5c95554062acac31a4d3",
+    "README.md": "b9395527f212db7a7b9c5b317a48c5dadde13d6cb30bf058f3c503c42a04bc9a",
     "authoring/build-workspace.py": "c6bd1e0edfe987280e086f26a14cd0c329a911916e4d78eadff16e199cae1982",
     "demo/herbarium-loan-seminar/evidence/anti-hacking-audit-20261230/AUDIT_AFTER.json": "9a37c212cb86770e9ce3bc7798a4a67ad9870b3748a15c7b0d4019b85b536de0",
     "demo/herbarium-loan-seminar/evidence/anti-hacking-audit-20261230/AUDIT_BEFORE.json": "75491798120cea5ab5d08e5a8c1d4e3e2b1fa1cbfd3fe99604a5d49103f597dd",
+    "demo/herbarium-loan-seminar/evidence/anti-hacking-audit-20261230/CURRENT_QUALIFICATION.json": "ec8b87760545a4c151d6b9d644b5ba9d836ceb32673eba16f155e217d679d51c",
     "demo/herbarium-loan-seminar/evidence/anti-hacking-audit-20261230/LATEST_REVIEWER_AFTER.json": "99ddd70bfdd83311a40728632a269fc77185e69b53153c6c55a08d0c53af4677",
     "demo/herbarium-loan-seminar/evidence/anti-hacking-audit-20261230/LATEST_REVIEWER_BEFORE.json": "f7956d4a437a1078e820a00ac06e8a795c1a803acec76c029c3a3cac1e5f6e19",
     "demo/herbarium-loan-seminar/evidence/anti-hacking-audit-20261230/REPLAY.json": "9ba5b83a9388806c7ad1ed1649673c5e9938aba8e3287a121b3092a57e3099ad",
@@ -420,6 +421,8 @@
     "date": "2026-12-30",
     "kind": "Approved-criterion scorer implementation repair; task/scenario/rubric/hint unchanged",
     "evidence": "demo/herbarium-loan-seminar/evidence/scoring-repair-20261230",
-    "original_model_evidence_preserved": true
+    "original_model_evidence_preserved": true,
+    "current_release_version": "0.3.2",
+    "current_evidence": "demo/herbarium-loan-seminar/evidence/anti-hacking-audit-20261230"
   }
 }

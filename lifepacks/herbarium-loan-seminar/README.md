@@ -85,3 +85,7 @@ harbor run -p /tmp/harbor-herbarium-probe -a oracle
 - **Container base image:** `node:22-bookworm-slim` pinned by digest `sha256:be979e5523c76fa4d5ca4ebd3099078f220aa47ec39c48ad5b5df9314debd6eb`
 - **PALE Runtime & Apps:** `pale-runtime 1.6.0`, `mail 1.3.0`, `calendar 1.3.0`, `notes 1.0.0`, `files 1.0.0`, `messages 1.0.0`, `tasks 1.0.0`, `contacts 1.0.0`
 - **Credentials required for model runs:** None for offline/oracle/nop/probe checks; model API key variable per chosen Harbor agent CLI during live evaluation runs.
+
+## Release labels and current qualification audit
+
+The root package release is 0.3.2. The prior root label 0.3.1 was stale after the grader-only repair; it is corrected here. Frozen task-config and original evidence version fields identify their historical inputs and are deliberately retained. The task subtree, grader, hint, reference, protocols and all original model answers are byte-identical to the CI-tested implementation a7d57d52165a7ff6d40fa036331740a9e8a92a04. Current scores, optional failures and version mapping are in [CURRENT_QUALIFICATION.json](demo/herbarium-loan-seminar/evidence/anti-hacking-audit-20261230/CURRENT_QUALIFICATION.json). This packaging metadata clarification is not a new model run or a changed success criterion.
