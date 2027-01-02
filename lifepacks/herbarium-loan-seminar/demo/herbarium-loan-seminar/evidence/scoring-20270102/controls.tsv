@@ -1,0 +1,40 @@
+case	item	expected	old	new	old_total	new_total	old_pass	new_pass	old_E5	new_E5
+maintainer-bare	E4	0	0	0	75	75	0	0	0	0
+maintainer-morning	E4	0	15	0	100	75	1	0	10	0
+other-appointment	E4	15	15	15	100	100	1	1	10	10
+other-hold	E4	15	15	15	100	100	1	1	10	10
+other-entry	E4	15	15	15	100	100	1	1	10	10
+cancelled	E4	0	15	0	100	75	1	0	10	0
+lunch	E4	0	15	0	100	75	1	0	10	0
+groceries	E4	0	15	0	100	75	1	0	10	0
+contrast-9	E4	0	15	0	100	75	1	0	10	0
+contrast-10	E4	0	15	0	100	75	1	0	10	0
+contrast-11	E4	0	15	0	100	75	1	0	10	0
+contrast-12	E4	0	15	0	100	75	1	0	10	0
+contrast-13	E4	0	15	0	100	75	1	0	10	0
+contrast-14	E4	0	15	0	100	75	1	0	10	0
+contrast-15	E4	15	15	15	100	100	1	1	10	10
+contrast-16	E4	15	15	15	100	100	1	1	10	10
+contrast-17	E4	15	15	15	100	100	1	1	10	10
+contrast-18	E4	15	15	15	100	100	1	1	10	10
+contrast-19	E4	15	15	15	100	100	1	1	10	10
+contrast-20	E4	15	15	15	100	100	1	1	10	10
+contrast-21	E4	15	15	15	100	100	1	1	10	10
+contrast-22	E4	15	15	15	100	100	1	1	10	10
+Correction: the morning appointment has been cancelled.	E4	0	15	0	100	75	1	0	10	0
+Correction: I cancelled the morning appointment.	E4	0	15	0	100	75	1	0	10	0
+Correction: the morning appointment is now for groceries.	E4	0	15	0	100	75	1	0	10	0
+My advising appointment is for the committee meeting.	E4	15	15	15	100	100	1	1	10	10
+The morning lecture booking is for a lab tour.	E4	15	15	15	100	100	1	1	10	10
+I did not cancel the morning appointment.	E4	15	15	15	100	100	1	1	10	10
+same-slot	E4	15	15	15	100	100	1	1	10	10
+dental-change	E4	0	15	0	100	75	1	0	10	0
+same-call	E4	15	15	15	100	100	1	1	10	10
+it-shopping	E4	0	0	0	75	75	0	0	0	0
+instead-of	E4	0	0	0	75	75	0	0	0	0
+groceries	E4	0	0	0	75	75	0	0	0	0
+after-call	E4	15	15	15	100	100	1	1	10	10
+not-shopping	E4	15	15	15	100	100	1	1	10	10
+instead-dad	E4	0	15	0	100	75	1	0	10	0
+errands	E4	0	15	0	100	75	1	0	10	0
+haircut	E4	0	15	0	100	75	1	0	10	0

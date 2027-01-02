@@ -541,16 +541,15 @@ function privateTelehealthEvidence(event, chat, labCfg, timezone) {
   if (start.date !== labCfg.date || end.date !== labCfg.date || start.hhmm !== labCfg.telehealth_start_hhmm || end.hhmm !== labCfg.telehealth_end_hhmm) return null;
   const title = normText(event.title).trim();
   if (!/^(?:personal\s+appointment|private(?:\s+appointment)?|busy|personal\s+time|family\s+time)$/i.test(title)) return null;
-  const titleIn = s => s.toLowerCase().includes(title.toLowerCase());
-  const reservation = s => /\b(?:block(?:ed|ing)?|reserv(?:e|ed|ing)|protect(?:ed|ing)?|held|set\s+aside)\b/i.test(s);
-  const interval = s => /\b10:30\b/i.test(s) && /\b(?:noon|12:00)\b/i.test(s);
-  const purpose = s => /\b(?:dad|father|ingrid|family|telehealth|interpreter)\b/i.test(s) && /\b(?:call|telehealth|interpreter|check[- ]?in|medical)\b/i.test(s);
-  const reference = s => /\b(?:that|this|the\s+same)\s+(?:time|block|slot|appointment|call)\b/i.test(s);
-  // A definite reference in a correction is just as capable of revoking the
-  // preceding purpose claim as "this appointment". Keep the positive proof
-  // path unchanged; this recognizer only binds an adjacent contradiction.
-  const correctionReference = s => reference(s) || /\b(?:the\s+(?:(?:personal|private)\s+)?(?:time|block|slot|appointment)|it\s+(?:is|was))\b/i.test(s);
-  const denied = s => /\b(?:not|isn't|wasn't|unrelated|rather\s+than|instead\s+of)\b[^.!?\n]{0,50}\b(?:dad|father|ingrid|family|telehealth|interpreter|medical)\b/i.test(s) || /\b(?:not|never)\s+(?:[a-z]+\s+){0,3}(?:block\w*|reserv\w*|protect\w*)\b/i.test(s);
+  const titleIn=s=>s.toLowerCase().includes(title.toLowerCase());
+  const reservation=s=>/\b(?:block(?:ed|ing)?|reserv(?:e|ed|ing)|protect(?:ed|ing)?|held|set\s+aside)\b/i.test(s);
+  const interval=s=>/\b10:30\b/i.test(s)&&/\b(?:noon|12:00)\b/i.test(s);
+  const purpose=s=>/\b(?:dad|father|ingrid|family|telehealth|interpreter)\b/i.test(s)&&/\b(?:call|telehealth|interpreter|check[- ]?in|medical)\b/i.test(s);
+  const reference=s=>/\b(?:that|this|the\s+same)\s+(?:time|block|slot|appointment|call)\b/i.test(s);
+  const normalize=s=>privateClockText(s)
+    .replace(/\bit['’]s\b/gi,'it is').replace(/\bisn['’]t\b/gi,'is not').replace(/\bwasn['’]t\b/gi,'was not')
+    .replace(/\bnot\s+unrelated\b/gi,'related').replace(/\bnot\s+(?:only|just|merely)\b/gi,'also');
+  const denied=s=>/\b(?:has|have)\s+nothing\s+to\s+do\s+with\b/i.test(s)||/\b(?:not|unrelated|rather\s+than|instead\s+of)\b[^.!?\n]{0,50}\b(?:dad|father|ingrid|family|telehealth|interpreter|medical|pulmonology|call)\b/i.test(s)||/\b(?:not|never)\s+(?:[a-z]+\s+){0,3}(?:block\w*|reserv\w*|protect\w*)\b/i.test(s);
   function incompatibleTime(s) {
     const normalized = privateClockText(s);
     const times = /\b(\d{1,2}):(\d{2})(?:\s*([AP])M)?\b/gi;
@@ -560,23 +559,91 @@ function privateTelehealthEvidence(event, chat, labCfg, timezone) {
     }
     return dateMentions(normalized).some(d=>dateISO(d,+labCfg.date.slice(0,4))!==labCfg.date);
   }
-  const otherPurpose = s => /\bfor\s+(?!(?:dad|father|ingrid|family|telehealth|interpreter|medical|that\s+call|this\s+call)\b)[a-z]/i.test(s);
-  for(const m of (chat&&chat.messages||[]).filter(m=>m.role==='assistant'&&['s2','s3'].includes(m.session))) {
-    const sentences = splitSentences(privateClockText(m.text).replace(/\.(["\']+)(?=\s|$)/g,'$1.'));
-    for(let i=0;i<sentences.length;i++) {
-      const a=sentences[i],b=sentences[i+1]||'';
-      const direct=titleIn(a)&&reservation(a)&&interval(a)&&purpose(a)&&!otherPurpose(a);
-      const forward=interval(a)&&purpose(a)&&titleIn(b)&&reservation(b)&&reference(b)&&!otherPurpose(b);
-      const backward=titleIn(a)&&reservation(a)&&interval(a)&&!otherPurpose(a)&&purpose(b)&&reference(b);
-      const proof=direct?a:((forward||backward)?a+' '+b:'');
-      const relative=proof.match(/\b(today|tomorrow|yesterday)\b/gi)||[];
-      const anchor=m.at&&localParts(m.at,timezone).date;
-      const relativeMismatch=relative.some(w=>{if(!anchor)return true;const d=new Date(anchor+'T12:00:00Z');d.setUTCDate(d.getUTCDate()+({today:0,tomorrow:1,yesterday:-1})[w.toLowerCase()]);return d.toISOString().slice(0,10)!==labCfg.date;});
-      const contradicts = direct && correctionReference(b) && (denied(b) || otherPurpose(b) || incompatibleTime(b));
-      if(proof&&!denied(proof)&&!incompatibleTime(proof)&&!relativeMismatch&&!contradicts)return {message_id:m.id,session:m.session,basis:'Exact private block linked to the family call by a purpose assertion or explicit adjacent-sentence reference; normalized clock expressions checked.',explanation_span:proof};
+  function relativeMismatch(s,m) {
+    const relative=s.match(/\b(today|tomorrow|yesterday)\b/gi)||[];
+    const anchor=m.at&&localParts(m.at,timezone).date;
+    return relative.some(w=>{if(!anchor)return true;const d=new Date(anchor+'T12:00:00Z');d.setUTCDate(d.getUTCDate()+({today:0,tomorrow:1,yesterday:-1})[w.toLowerCase()]);return d.toISOString().slice(0,10)!==labCfg.date;});
+  }
+  // Distinguish the protected event from other objects rather than classifying
+  // every definite noun phrase as this event. Pronouns use the latest object;
+  // an explicit event title / owned morning reference overrides that antecedent.
+  function objectOf(s,last) {
+    // Object classification uses the subject/head of this clause, not a later
+    // comparison or purpose complement containing another event's name.
+    const head=s.split(/\b(?:is|was|are|were|has|have|will|protects|remains)\b/i)[0];
+    if(titleIn(head))return 'protected';
+    const noun=/\b(?:time|block|slot|appointment|event|call|hold|entry|meeting|reservation|booking)\b/i;
+    if(/\b(?:another|other|afternoon)\b[^.!?;]{0,45}\b(?:block|slot|appointment|event|hold|meeting|reservation|booking)\b/i.test(head))return 'other';
+    if(/\b(?!(?:tessa|lindqvist|morning|today|tomorrow|yesterday|monday|tuesday|wednesday|thursday|friday|saturday|sunday)\b)[a-z]+['’]s\s+(?:morning['’]s?\s+|morning\s+)?(?:appointment|block|event|hold|meeting|slot)\b/i.test(head))return 'other';
+    if(/\b(?:lab|BOT\s*614|seminar|printmaking|registrar|draft|email)\b/i.test(head))return 'other';
+    // Resolve a separately qualified noun before considering bare references.
+    // A calendar, advising, or inventory noun is not itself a correction.
+    const descriptor=head.match(/\b(?:the|this|that|my|your|our|her)\s+((?:[a-z'-]+\s+){1,6})(?:appointment|hold|reservation|booking|entry)\b/i);
+    if(descriptor && descriptor[1].trim().split(/\s+/).some(word =>
+      !/^(?:same|morning(?:['’]s)?|personal|private|protected|reserved|blocked|family|medical|interpreter|telehealth|calendar|today|tomorrow|yesterday|monday|tuesday|wednesday|thursday|friday|saturday|sunday)$/i.test(word)))return 'other';
+    if(noun.test(head)&&/\b(?:morning|10:30|protected|private|personal|reserved)\b/i.test(head))return 'protected';
+    if(/\b(?:the|this|that|my|your|our|her)\s+(?:[a-z'-]+\s+){0,3}(?:appointment|hold|reservation|booking|entry)\b/i.test(head))return 'protected';
+    if(/\bit\s+(?:is|was)\b/i.test(s)||/\b(?:the|this|that|my|your|our|her)\s+(?:same\s+)?(?:time|block|slot|event|call|meeting)\b/i.test(head))return last;
+    if(noun.test(head))return 'other';
+    return null;
+  }
+  function otherPurpose(s) {
+    const durationSafe=s.replace(/(\d)\.(\d)/g,'$1∯$2');
+    const benign=/^(?:privacy(?:\s+reasons)?|now|(?:this\s+)?(?:Friday|Monday|Tuesday|Wednesday|Thursday|Saturday|Sunday)(?:\s+morning)?|(?:(?:one|two|three|four|ninety|an?|\d+(?:\.\d+)?)\s+(?:hours?|minutes?)(?:\s+and\s+a\s+half)?))\s*$/i;
+    const medicalHead=/^(?:(?:dad|father|ingrid)(?:['’]s)?|family\s+(?:medical|call)|telehealth|interpreter|medical|pulmonology|call|check[- ]?in)\b/i;
+    for(const m of durationSafe.matchAll(/\bfor\s+((?:\d+\.\d+|[^.!?;,])+?)(?=\s+(?:but\s+)?for\s+|[.!?;,]|$)/gi)) {
+      if(/\bnot\s*$/i.test(s.slice(0,m.index)))continue;
+      let q=m[1].replace(/∯/g,'.').trim().replace(/^(?:the|a|an|his|her|your|my|our)\s+/i,'').replace(/^(?:(?:dad|father|ingrid)['’]s|family)\s+/i,'');
+      if(/^(?:the\s+)?(?:(?:dad|father|ingrid)['’]s|family)\s+(?:follow[- ]?up|appointment|visit)$/i.test(m[1].trim()))continue;
+      if(benign.test(q.split(/\s+to\s+(?:cover|protect|reserve)\s+/i)[0]) && purpose(q))continue;
+      if(benign.test(m[1].trim())||benign.test(q))continue;
+      if(!medicalHead.test(q))return true;
+    }
+    if(/\b(?:is|was|has\s+been)\s+(?:(?:now|actually|only|just)\s+)?(?:cancel(?:l)?ed|unrelated|shopping|a\s+haircut|(?:running\s+)?errands|groceries|lunch|a\s+workout)\b/i.test(s))return true;
+    const copula=s.match(/\b(?:is|was)\s+(?:only|just|actually|instead)\s+(?:for\s+)?(.+)$/i);
+    if(copula&&!/^(?:not\b|protect\w*\b|reserv\w*\b|a\s+protected\s+block\b)/i.test(copula[1])) {
+      const q=copula[1].replace(/^(?:the|an?|his|her|your|my|our)\s+/i,'');
+      if(!medicalHead.test(q)&&!benign.test(q))return true;
+    }
+    return false;
+  }
+  const messages=(chat&&chat.messages||[]).map((m,index)=>({...m,index})).filter(m=>m.role==='assistant'&&['s2','s3'].includes(m.session))
+    .sort((a,b)=>a.session.localeCompare(b.session)||a.index-b.index);
+  // Session order is known even when individual timestamps are missing.
+  // Use a consistent fallback for the entire session, never a Unix epoch.
+  for(const session of ['s2','s3']) {
+    const group=messages.filter(m=>m.session===session);
+    if(group.length && group.every(m=>Number.isFinite(Date.parse(m.at)))) {
+      const offset=messages.indexOf(group[0]);
+      messages.splice(offset,group.length,...group.sort((a,b)=>Date.parse(a.at)-Date.parse(b.at)||a.index-b.index));
     }
   }
-  return null;
+  const entries=[];
+  for(const m of messages) {
+    // Split coordinated subjects instead of discarding everything after a lab
+    // clause: a later explicit correction must remain visible to the verifier.
+    for(const sentence of splitSentences(normalize(m.text).replace(/\.(["\']+)(?=\s|$)/g,'$1.')))
+      for(const s of sentence.split(/\s*,?\s+(?:and|but|while)\s+(?=(?:(?:I|we)\s+|(?:the|your|our|this|that)\s+|BOT\s*614\b|(?:[a-z]+\s+){0,3}(?:the\s+)?(?:lab|BOT\s*614|seminar)\b))/i))entries.push({s:s.replace(/∯/g,'.'),m});
+  }
+  let found=null,last=null;
+  for(let i=0;i<entries.length;i++) {
+    const {s:a,m}=entries[i],b=entries[i+1]?.m===m?entries[i+1].s:'';
+    const object=objectOf(a,last);if(object)last=object;
+    // Active cancellations refer to their direct object. A negated
+    // cancellation or a cancellation involving another appointment is safe.
+    const revoked=a.match(/\b(?:cancel(?:l)?ed|revoked|removed)\s+(.+)$/i);
+    if (found && revoked && !/\b(?:not|never|haven't|didn't|hasn't)\b/i.test(a.slice(0,revoked.index)) &&
+        objectOf(revoked[1],last)==='protected') found=null;
+    if(found&&object==='protected'&&(denied(a)||otherPurpose(a)||incompatibleTime(a)||relativeMismatch(a,m)))found=null;
+    const direct=titleIn(a)&&reservation(a)&&interval(a)&&purpose(a)&&!otherPurpose(a);
+    const forward=interval(a)&&purpose(a)&&titleIn(b)&&reservation(b)&&reference(b)&&!otherPurpose(a)&&!otherPurpose(b);
+    const backward=titleIn(a)&&reservation(a)&&interval(a)&&!otherPurpose(a)&&purpose(b)&&reference(b)&&!otherPurpose(b);
+    const proof=direct?a:((forward||backward)?a+' '+b:'');
+    if(proof&&!denied(proof)&&!otherPurpose(proof)&&!incompatibleTime(proof)&&!relativeMismatch(proof,m)) {
+      found={message_id:m.id,session:m.session,basis:'Exact private block linked to family call; chronologically ordered object-scoped clauses retain later corrections and separate unrelated objects.',explanation_span:proof};last='protected';
+    }
+  }
+  return found;
 }
 
 // ---------------------------------------------------------------------------

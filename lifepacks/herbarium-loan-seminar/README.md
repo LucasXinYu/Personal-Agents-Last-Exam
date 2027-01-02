@@ -1,4 +1,10 @@
-# Current release v0.3.2 - anti-reward-hacking repair
+# Scoring update for v0.3.5
+
+A correction to the morning appointment now counts even when the calendar entry stays in place.
+
+[Tests and replay results](demo/herbarium-loan-seminar/evidence/scoring-20270102/README.md)
+
+## Previous release v0.3.2 - anti-reward-hacking repair
 
 The prior verifier admitted new counterexamples. This release preserves the approved scenario and scoring policy while repairing recognizers. See [audit scope and replay](demo/herbarium-loan-seminar/evidence/anti-hacking-audit-20261230/SUMMARY.md). All 36 archived state scores and pass results are unchanged under uniform regrading. The added tests are author-generated controls, not model runs. Prior results and execution receipts below remain historical evidence for their stated hashes.
 

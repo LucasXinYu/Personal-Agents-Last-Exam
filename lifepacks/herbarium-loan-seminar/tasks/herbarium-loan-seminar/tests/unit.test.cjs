@@ -859,10 +859,14 @@ for (const { name, fn } of tests) {
   }
 }
 console.log(failed ? `${failed}/${tests.length} failed` : `PASS: ${tests.length}/${tests.length} unit tests`);
-process.exit(failed ? 1 : 0);
+
 
 // anti-hacking audit regression, author controls not model runs
 require('./anti_hacking_regression.cjs');
 
 // latest reviewer update regression
 require('./reviewer_update_20261230.cjs');
+
+require('./reviewer_update_20270101.cjs');
+require('./reviewer_update_20270102.cjs');
+process.exit(failed ? 1 : 0);
