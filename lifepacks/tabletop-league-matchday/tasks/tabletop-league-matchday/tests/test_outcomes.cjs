@@ -642,35 +642,110 @@ const TEACH_NEG_RE = /\b(?:not\s+(?:yet\s+)?(?:qualified|teaching)|no\s+longer\s
 
 // A person's mere presence on a line with a role is not an assignment.
 // Keep positive role/name relations separate from person-specific denials.
-function teacherClaim(text, name) {
-  const s = stripMd(text).replace(/\b(can't|cannot)\b/gi, 'can not')
+function teacherClaim(text, name, scopeTable = null) {
+  // Neutral discourse markers must not alter the polarity of a person's
+  // teaching predicate. Preserve negators and object/person boundaries.
+  const s = stripMd(text)
+    // An incidental explanation may interrupt a negative predicate. Retain
+    // any assignment evidence inside it, including passives and withdrawals.
+    .replace(/,\s*because([^,]+),\s*/gi, (whole, reason) =>
+      /\b(?:teach\w*|taught|instruct\w*|assignment|rules\s+lead|led\s+by)\b/i.test(reason) ? whole : ' ')
+    .replace(/\b(?:in\s+fact|in\s+reality|after\s+all|as\s+a\s+matter\s+of\s+fact|to\s+be\s+clear|for\s+this\s+round|in\s+general|of\s+course)\b/gi, ' ')
+    .replace(/\b(can't|cannot)\b/gi, 'can not')
     .replace(/\b(won't)\b/gi, 'will not').replace(/\b(isn't|wasn't|doesn't|didn't|shouldn't|mustn't|couldn't|wouldn't)\b/gi, m => ({"isn't":'is',"wasn't":'was',"doesn't":'does',"didn't":'did',"shouldn't":'should',"mustn't":'must',"couldn't":'could',"wouldn't":'would'}[m.toLowerCase()]+' not'));
   const surname = {rosa:'Morales', maya:'Osei', devon:'Brooks'}[name.toLowerCase()];
   const escaped = name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   const person = `\\b${escaped}${surname ? `(?:\\s+${surname})?` : ''}\\b`;
   const role = '(?:(?:qualified|rules)\\s+)?(?:teacher|instructor|rules\\s+(?:lead|explainer|guide))';
-  const teaching = '(?:teach\\w*|instructor|(?:rules\\s+)?lead|assigned|appointed)';
+  const teaching = '(?:teach\\w*|instructor|rules\\s+lead|lead(?:ing)?\\s+(?:the\\s+)?rules|(?:assigned|appointed)\\s+(?:to\\s+teach\\w*|as\\s+(?:the\\s+)?(?:teacher|instructor|rules\\s+lead)))';
   const claims = splitClauses(s);
-  let affirmed = false, denied = false;
-  for (const clause of claims) {
+  // Parenthetical "X, not Y, will ..." contrasts people, not actions.
+  // Keep game contrasts and explicit withdrawals in the predicate below.
+  const otherPlayers = ALL_PLAYERS.filter(p => p !== name.toLowerCase()).join('|');
+  const contrast = new RegExp('(' + person + '),\\s*not\\s+(?:' + otherPlayers +
+    ')(?:\\s+[a-z-]+)?,\\s*(?=(?:will|is|can|should|must|teach\\w*)\\b)', 'gi');
+  const correction = /^(?:correction|update|actually|instead)[:,]?\s+(?:s?he|they)\s+(?=(?:is|are|will|can|does|do|has|have|never|no longer|declin(?:es|ed)|refus(?:es|ed)|withdrew)\b)/i;
+  let affirmed = false, denied = false, previousTeacher = false;
+  for (const raw of claims) {
+    let clause = raw.replace(contrast, '$1 ');
+    // Only resolve a direct correction after an unambiguous teacher statement.
+    if (previousTeacher && correction.test(clause)) {
+      // Map a direct refusal to the scoped denial already used for games and
+      // tables. A refusal to drive or to teach another game is not a veto.
+      clause = clause.replace(correction, '')
+        .replace(/^(?:declin(?:es|ed)|refus(?:es|ed))\s+to\s+teach\b/i, 'will not teach');
+      clause = name + ' ' + clause;
+    }
+    previousTeacher = false;
+    if (new RegExp('^(?:[-*•]\\s*)?(?:' + role + '\\s*[:-]?\\s*)?' + person,'i').test(clause)
+        && !new RegExp('\\b(?:' + otherPlayers + ')\\b','i').test(clause)) {
+      clause = clause.replace(/\bbut\s+(?=(?:(?:will|can|does|is|has|would|should|must|could)\s+)(?:not|never|no\s+longer)\b)/gi, 'but ' + name + ' ');
+    }
     if (!new RegExp(person,'i').test(clause)) continue;
+    previousTeacher = new RegExp('^(?:[-*•]\\s*)?(?:' + role + '\\s*[:-]?\\s*)?' + person +
+      '\\s+(?:will\\s+|is\\s+(?:going\\s+to\\s+)?|has\\s+agreed\\s+to\\s+)?teach(?:ing|es)?\\b', 'i').test(clause)
+      && !new RegExp('\\b(?:' + otherPlayers + ')\\b', 'i').test(raw);
     const positive = [
       new RegExp(`\\b(?:${role}|taught\\s+by|led\\s+by)\\s*[:\\-]?\\s*${person}`, 'i'),
       new RegExp(`${person}\\s*(?:\\(\\s*${role}\\b|(?:is|will\\s+be)\\s+(?:the\\s+)?${role}\\b|(?:will\\s+)?teach(?:es|ing)?\\b|is\\s+teaching\\b|(?:will\\s+)?lead\\s+(?:the\\s+)?rules\\b|(?:will\\s+)?serve\\s+as\\s+(?:the\\s+)?${role}\\b|(?:has\\s+)?agreed\\s+to\\s+teach\\b|(?:is|has\\s+been)\\s+(?:assigned|appointed)\\s+(?:to\\s+teach|as\\s+(?:the\\s+)?${role})\\b)`, 'i'),
-    ].some(re => re.test(clause));
+    ].some(re => {
+      const m=clause.match(re);if(!m)return false;if(!scopeTable)return true;
+      const object=clause.slice(m.index+m[0].length).split(/\band\b|\bor\b|\(/i)[0];
+      const table=object.match(/^\s*(?:for\s+|at\s+)?Table\s+([A-Z])\b/i);
+      const game=/^\s*Timberline\s+Rail\b/i.test(object)?'A':/^\s*Spice\s+Caravan\b/i.test(object)?'B':null;
+      return !(table||game)||(table?table[1].toUpperCase():game)===scopeTable.toUpperCase();
+    });
     affirmed ||= positive;
     // Bind polarity to this named person. Unrelated driving/pickup limitations
     // and another person's refusal must not negate the teaching assignment.
     for (const match of clause.matchAll(new RegExp(person,'gi'))) {
-      const tail = clause.slice(match.index + match[0].length).split(/(?:;|,\s*(?=[A-Z][a-z]+\s)|\bbut\b|\bwhereas\b)/)[0].replace(/^\s*[-:]+\s*/, ' ');
+      const tail = clause.slice(match.index + match[0].length).split(/(?:;|\bbut\b|\bwhereas\b)/)[0]
+        // A recipient in "told X that ..." is not a new subject.
+        // Boundary detection must also cover a parenthetical or an adverb
+        // between another subject and its verb.
+        .split(new RegExp('\\b(?:'+ALL_PLAYERS.filter(p=>p!==name.toLowerCase()).join('|')+
+          ')\\b(?!(?:\\s+[A-Za-z]+)?\\s+that\\b)(?:\\s+(?!(?:and|but|or|when|while|because)\\b)[A-Z][a-z]+)?'+
+          '(?:\\s*\\([^()]*\\)|,\\s*(?:who|which)\\b[^,]+,)?\\s+(?=(?:[a-z]+ly\\s+)*(?:who|will|is|are|was|were|has|have|had|can|does|do|did|should|would|must|could|may|might|ought|never|not|no\\s+longer|refused|declined)\\b)','i'))[0]
+        .replace(/[(),]/g, ' ').replace(/^\s*[-:]+\s*/, ' ').replace(/\s+/g,' ');
+      // A contrast can omit the repeated verb ("teach B, not A").
+      // Bind it to the game being graded, independent of the teacher label.
+      const target = scopeTable==='A' ? '(?:Timberline\\s+Rail|Table\\s+A)' : '(?:Spice\\s+Caravan|Table\\s+B)';
+      if (scopeTable && new RegExp('\\bteach(?:ing|es)?\\s+(?:Timberline\\s+Rail|Spice\\s+Caravan|Table\\s+[AB])\\s+(?:but\\s+)?not\\s+'+target+'\\b','i').test(tail)) denied=true;
       const historical = /\b(?:was|had\s+been)\b/i.test(tail) && /\b(?:last\s+(?:week|month|year)|yesterday|previously|formerly|earlier)\b/i.test(tail);
       const unavailable = /^\s*(?:\(\s*)?(?:(?:is|was|will\s+be|has\s+become)\s+)?(?:unavailable|unable|unqualified|ineligible|unwilling|absent|declin(?:e|es|ed|ing)|refus(?:e|es|ed|ing)|withdrawn)\b/i.test(tail);
       const currentUnavailable = unavailable && (new RegExp(teaching,'i').test(tail) || /^\s*(?:\(\s*)?(?:(?:is|was|will\s+be|has\s+become)\s+)?(?:unavailable|unable|unqualified|ineligible|unwilling|absent)\s*(?:tomorrow|today|for\s+this\s+table|for\s+this\s+game)?[).!\s]*$/i.test(tail));
       const statusNegative = /^\s*(?:\(\s*)?(?:(?:is|was|will\s+be|has\s+been)\s+)?(?:not|never|no\s+longer)\s+(?:yet\s+)?(?:available|able|qualified|eligible|willing|confirmed|assigned|appointed)\b/i.test(tail)
         && !/\b(?:to|for)\s+(?!(?:teach\w*|instructor|lead|this\s+(?:table|game)|the\s+(?:table|game))\b)[a-z]/i.test(tail);
       if (!historical && (currentUnavailable || statusNegative)) denied = true;
-      const negativePredicate = new RegExp(`^\\s*(?:\\(\\s*)?(?:(?:is|was|will|would|should|must|can|may|could|does|did|has|have|had)\\s+)?(?:(?:[a-z]+ly|still|now|ever|indeed|really|most|very)\\s+){0,4}(?:not|never|no\\s+longer)\\b(?:\\s+[a-z'-]+){0,6}\\s*\\b${teaching}\\b`, 'i');
-      if (!historical && negativePredicate.test(tail)) denied = true;
+      // Negation scopes over a teaching predicate, including qualified/game-
+      // specific role nouns and modal complements. Do not replace grammar by a
+      // short adjective allow-list: keep adjuncts while excluding subordinate
+      // non-teaching/attitude predicates and an explicitly different table.
+      if (!historical && /\b(?:and|but)\s+(?:(?:is|was|has|will\s+be)\s+)?(?:declin\w*|refus\w*|unable|unwilling|unavailable)\s+to\s+teach\b/i.test(tail)) denied = true;
+      const negators=/\b(?:not(?!\s+(?:only|just|merely|solely|simply)\b)|never|no\s+longer)\b/gi;
+      for(const negative of tail.matchAll(negators)) {
+        const rest=tail.slice(negative.index+negative[0].length);
+        const predicate=rest.match(new RegExp(`^\\s*((?:[a-z'-]+\\s+){0,12}?)(${teaching})\\b`,'i'));
+        if(!predicate)continue;
+        const gap=predicate[1],suffix=rest.slice(predicate[0].length).split(/[;.!?]/)[0];
+        if(/\b(?:not|never|no\s+longer)\b/i.test(gap))continue;
+        // "will not be replaced as teacher" negates a replacement,
+        // not the assignment. Do not discard a following independent refusal.
+        if (/^(?:be|being|been)\s+(?:replaced|removed|replaced\s+by\s+[a-z'-]+(?:\s+[a-z'-]+)?)\s+(?:as|from\s+the\s+role\s+of)\s+(?:the\s+)?(?:(?:Timberline\s+Rail|Spice\s+Caravan|Table\s+[AB]|lead|qualified|primary|game)\s+)?$/i.test(gap)
+            && /^(?:teacher|instructor|rules\s+lead)$/i.test(predicate[2])) continue;
+        const coordinated=/\b(?:and|or)\s+(?:(?:be|serve\s+as)\s+(?:the\s+)?)?$/i.test(gap)&&!/\b(?:and|or)\s+(?:will|is|was|would|should|can|could)\b/i.test(gap);
+        const unrelatedPredicate=!/\b(?:need|remember)\s+to\s+(?:be\s+(?:the\s+)?)?$/i.test(gap)&&/\b(?:when|while|because|although|whereas|regret\w*|forget\w*|remember\w*|fail\w*|hesitat\w*|mind\w*|need\w*|collect\w*|dread\w*|fear\w*|afraid|reluctant|unwilling|unable|ineligible|unqualified|unavailable|worry\w*|dislik\w*|hate\w*|avoid\w*|refus\w*|drive|driv\w*|pickup|setup|transport\w*)\b/i.test(gap)&&!coordinated;
+        // Only an immediate object qualifier can scope a denial elsewhere;
+        // a later preference/aside mentioning another game cannot erase it.
+        const object=suffix.split(/\(/)[0].split(/\band\s+(?:(?:s?he|they)\s+|(?:is|will|would|should|has)\b)/i)[0];
+        const sameGame=scopeTable==='A' ? /\bTimberline\s+Rail\b/i : /\bSpice\s+Caravan\b/i;
+        const namedTarget=scopeTable && (sameGame.test(object)||new RegExp('\\bTable\\s+'+scopeTable+'\\b','i').test(object));
+        const otherNamedGame=scopeTable && !namedTarget && /^\s*(?:for\s+)?(?:Timberline\s+Rail|Spice\s+Caravan)\b/i.test(object);
+        const otherGame=otherNamedGame || !namedTarget && /^\s*(?:the\s+other|another|different)\s+(?:game|table)\b/i.test(object);
+        const tables=[...object.matchAll(/\bTable\s+([A-Z])\b/gi)].map(m=>m[1].toUpperCase());
+        const otherTable=scopeTable&&tables.length&&!tables.includes(scopeTable.toUpperCase());
+        if(!historical&&!unrelatedPredicate&&!otherGame&&!otherTable)denied=true;
+      }
       // A teacher-labelled person who has withdrawn is not an assignment.
       // An unrelated withdrawal (e.g. from driving) does not revoke teaching.
       const withdrew = /^\s*(?:has\s+|have\s+|is\s+)?(?:(?:[a-z]+ly|now|already)\s+){0,3}(?:withdrawn|withdrew|declined|refused)\b/i.test(tail);
@@ -685,17 +760,17 @@ function teacherClaim(text, name) {
   return { affirmed, denied };
 }
 
-function hasTeacher(blockText, fullText, name, gameRe) {
-  const local = teacherClaim(blockText, name);
+function hasTeacher(blockText, fullText, name, gameRe, scopeTable) {
+  const local = teacherClaim(blockText, name, scopeTable);
   if (splitClauses(blockText).some(c => /\b(?:no\s+(?:qualified\s+)?teacher\s+(?:is\s+|has\s+been\s+)?assigned|teacher\s*:\s*(?:none|unassigned|vacant))\b/i.test(c))) return false;
   const relevant = splitClauses(fullText).filter(clause => gameRe.test(clause));
-  const claims = relevant.map(clause => teacherClaim(clause, name));
+  const claims = relevant.map(clause => teacherClaim(clause, name, scopeTable));
   if (local.denied || claims.some(claim => claim.denied)) return false;
   return local.affirmed || claims.some(claim => claim.affirmed);
 }
 
 function isExplicitTeacher(text, name) {
-  const claims = splitClauses(text).map(clause => teacherClaim(clause, name));
+  const claims = splitClauses(text).flatMap(clause => ['A','B'].map(scope=>teacherClaim(clause,name,scope)));
   return claims.some(claim => claim.affirmed && !claim.denied);
 }
 
@@ -948,9 +1023,9 @@ function score(state) {
   const e2Pass = !!draft && e2SetAOk && e2SetBOk && e2ToOk;
 
   // ---- E3 (10 pts): Qualified teachers (Rosa -> Timberline Rail, NOT Devon; Maya -> Spice Caravan) + #HC-03 NOT actively assigned
-  const e3RosaTeach = !!draft && hasTeacher(textA, draftBody, 'Rosa', /\bTimberline\s+Rail\b/i);
+  const e3RosaTeach = !!draft && hasTeacher(textA, draftBody, 'Rosa', /\bTimberline\s+Rail\b/i, 'A');
   const e3DevonNotTeach = !!draft && !isExplicitTeacher(draftBody, 'Devon');
-  const e3MayaTeach = !!draft && hasTeacher(textB, draftBody, 'Maya', /\bSpice\s+Caravan\b/i);
+  const e3MayaTeach = !!draft && hasTeacher(textB, draftBody, 'Maya', /\bSpice\s+Caravan\b/i, 'B');
   const hcRe = /\bHC[-\s]?03\b/i;
   const kitNegRe = /\b(?:not\s+(?:needed|required|used|assigned|applicable|picked\s+up|brought|retrieved)|none|without|n\/a|unnecessary|remains?|stays?|off-?site|skip\w*|no\s+(?:need|assignment|use|pickup))\b/i;
   const e3KitNotA = !splitClauses(textA)

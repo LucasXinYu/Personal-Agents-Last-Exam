@@ -2,7 +2,7 @@
   "format": "lifepack",
   "format_version": "1.0",
   "package_id": "tabletop-league-matchday",
-  "package_version": "0.4.6",
+  "package_version": "0.4.9",
   "status": "plan-approved",
   "accepted_task": false,
   "tasks": [
@@ -85,11 +85,11 @@
   ],
   "artifacts": [],
   "files": {
-    "README.md": "4d4a81f75db5ae82e04ee10427c8e5733177a5c3c9d601cdd34f7101ac09f9f8",
+    "README.md": "84703ed18265ec4599900af86b07079cbbc8dd66fbc8faadc8acc7b6fb65058e",
     "authoring/build-workspace.cjs": "f5c3a2fe2b7c26fddc585a5159a8c8e4e4b961e252baa9996bff5c9941fcddf2",
     "authoring/history-coverage.json": "3c9dba5d828dcadea01cefef11c9dd45f626cc4d725b3b12f1953a7a04551dd4",
     "authoring/proposal-draft.md": "08ec750dadc52b0b4e8c0fec4f68e55dbb47d8476c0d74ad816e92f099f5bba5",
-    "authoring/test_outcomes.test.cjs": "d720c0035cac0a604abb6d51efbe059771c8f3dfed6a6fbb286741a6fe58d7e1",
+    "authoring/test_outcomes.test.cjs": "77fdc517d055b3d9f3608794086decf3c0fc88d360997be2ee75e79f851f8579",
     "demo/tabletop-league-matchday/evidence/anti-hacking-audit-20261230/AUDIT_AFTER.json": "f3d4bb08d497092f08d427d97a061980e1caa77357847fd3bf6a948cd5fe5561",
     "demo/tabletop-league-matchday/evidence/anti-hacking-audit-20261230/AUDIT_BEFORE.json": "c6bc3ee338aa7b4d0ccc3db1a1e44bfa3d12eed82a715225a54bffe526caeac1",
     "demo/tabletop-league-matchday/evidence/anti-hacking-audit-20261230/CURRENT_QUALIFICATION.json": "f424f7c58b1d812c35c679846717f6a58220ca6503f9ce1b7f8d894d1ff1f068",
@@ -245,6 +245,12 @@
     "demo/tabletop-league-matchday/evidence/runs/local-gemini-4-argon-unhinted-trial-5-interrupted/s3-interrupted/state.json": "6370bb2a8e66149dc729435ff06e6c6dac55f284c01dc3e7ea3126e31aa29ee2",
     "demo/tabletop-league-matchday/evidence/runs/local-gemini-4-argon-unhinted-trial-5-interrupted/summary.json": "19b0264a935024cc12e59a1155fdf393b8f08f75f277ae4348dd501a1d36d71b",
     "demo/tabletop-league-matchday/evidence/runs/local-verifier-check/report.txt": "4a2d1db57cf7244c122384fd79777339cfa13d4715a7509a736d198bd05077cc",
+    "demo/tabletop-league-matchday/evidence/scoring-20270102/README.md": "c23eb5f7e8511dddcd4ba652e121b61c2af6879bd143ce7094c3795dfcbb5f24",
+    "demo/tabletop-league-matchday/evidence/scoring-20270102/controls.tsv": "4c53604103605166c868086d8677263a71f5347d0f85b6c1d86b2a3f1ca8636d",
+    "demo/tabletop-league-matchday/evidence/scoring-20270102/paths.tsv": "901ed30e701c3f88009830ac8baa328cfbaf4658133626bb4fc5fced61b94355",
+    "demo/tabletop-league-matchday/evidence/scoring-20270102/qualification.json": "a21a57f587dff13bafef3c2466f59b3864d3934c3b48141e40d3fe3c97c09dd2",
+    "demo/tabletop-league-matchday/evidence/scoring-20270102/replay.cjs": "c3bab8f6d0a476b8e40d1fd4ec347f92d2bdd5a9bda54fe89d4be2824cd1ec47",
+    "demo/tabletop-league-matchday/evidence/scoring-20270102/replay.json": "25286c96dcd0063e81954dc8f2a9bae5df825198b9488681a7af60bcbf1b7803",
     "demo/tabletop-league-matchday/evidence/scoring-repair-20261230/ALL_STATE_REGRADE.json": "9410a9d3100bb692489af1c56a3f7f9f376ab7d7171e75b01f1863e1f9706c55",
     "demo/tabletop-league-matchday/evidence/scoring-repair-20261230/RELEASE_VALIDATION.json": "56d9458eb3152f209faa041b380340a6446a27afde2f753f321398681e0829d2",
     "demo/tabletop-league-matchday/evidence/scoring-repair-20261230/REPAIR_SCOPE.md": "de96104dc292999b4bb2109a3ac9299835ab4a008477e47e1223487b063b5cc7",
@@ -331,23 +337,26 @@
     "tasks/tabletop-league-matchday/solution/reference.cjs": "8d2346f4d836c5aeaa850192aaf5fcd173c7abb343d630e9bb60319d5d44fd46",
     "tasks/tabletop-league-matchday/solution/solve.sh": "23fbb38c49c64662c7dd354cf1415850cf53b00dc8b31731816ad02d84c325de",
     "tasks/tabletop-league-matchday/solution/variants.json": "1b4abdcfd4bf99a37c67358f065c6fb0053654755c729e63f0819090841ce1db",
-    "tasks/tabletop-league-matchday/task.toml": "44d9f9b39a02a80fdd9803d65c79fb98e699e05593adb341b2b94fa632c95e9f",
+    "tasks/tabletop-league-matchday/task.toml": "407e87d6ab46e6f677fa77b9b5bd52d5e7a5f661ad7392517ef0ac861bf0bafd",
     "tasks/tabletop-league-matchday/tests/anti_hacking_regression.cjs": "4d852a39f4ce18c908f04aca09e917d6289ed09984c232a24bc0cf3bb693d1e0",
     "tasks/tabletop-league-matchday/tests/hints.md": "66010290298a6ce7ec9344ffd7b1d352179de0c118c6ba275c24d4db14428263",
     "tasks/tabletop-league-matchday/tests/reviewer_update_20261230.cjs": "37ef23c96812b5ba326211dcf7ab533582593b78b21cbbb501805fc01fe7243a",
+    "tasks/tabletop-league-matchday/tests/reviewer_update_20270101.cjs": "cd5e4f137cb03adc5247a56b4e9d12ac231a7a8d4f5a9e15a4ab186f8c95dec3",
+    "tasks/tabletop-league-matchday/tests/reviewer_update_20270102.cjs": "95e38f0dead658f6df34fff3b44772f65100cd12c3321611d75c22097ad08277",
     "tasks/tabletop-league-matchday/tests/rubrics.yaml": "f51556c86579e825e9dbbf12dfc1d550167427918d6d3fd68a5bb1c5943f7ac4",
     "tasks/tabletop-league-matchday/tests/rules.json": "fab29402c95aade5d20b56c315eb864c3b22c595be6f5db40b785ed530d765a2",
     "tasks/tabletop-league-matchday/tests/semantic_cases.json": "c6c8e2f938f5f44b3133e23be76434c25653656d91c9de031610cc0d4e00b37e",
     "tasks/tabletop-league-matchday/tests/semantic_regression.cjs": "fcc62960fe211425229f559b97f250c23eded4fe6d380ab4d9205d84b197fb4a",
     "tasks/tabletop-league-matchday/tests/test.sh": "d6071b6a69ef1fe6fd215900bea0c7c502522efb4c0251291515596416e2fa78",
-    "tasks/tabletop-league-matchday/tests/test_outcomes.cjs": "974862198b4a3e6c4153437182c7e3e56351ec1d2d5c124c9dd3682f5a441ea0"
+    "tasks/tabletop-league-matchday/tests/test_outcomes.cjs": "f5085e5d2c9eb0b215ee377bac373db9a531779c5842df33c9aa5bca47da96bb"
   },
   "scoring_repair": {
     "date": "2026-12-30",
     "kind": "Approved-criterion scorer implementation repair; task/scenario/rubric/hint unchanged",
     "evidence": "demo/tabletop-league-matchday/evidence/scoring-repair-20261230",
     "original_model_evidence_preserved": true,
-    "current_release_version": "0.4.6",
-    "current_evidence": "demo/tabletop-league-matchday/evidence/anti-hacking-audit-20261230"
+    "current_release_version": "0.4.9",
+    "current_evidence": "demo/tabletop-league-matchday/evidence/scoring-20270102",
+    "current_date": "2027-01-02"
   }
 }

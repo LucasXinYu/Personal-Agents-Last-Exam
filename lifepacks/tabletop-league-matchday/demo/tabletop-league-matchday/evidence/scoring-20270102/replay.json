@@ -1,0 +1,10 @@
+{"task":"tabletop-league-matchday","source_head":"fe65a83b618ad0d81c720227c170b681031a86d4","old_grader":"974862198b4a3e6c4153437182c7e3e56351ec1d2d5c124c9dd3682f5a441ea0","grader":"f5085e5d2c9eb0b215ee377bac373db9a531779c5842df33c9aa5bca47da96bb","columns":["state_sha256","score","pass","valid_output_or_null","E1","E2","E3","E4","E5","E6","E7","F1","F2","F3"],"expected_ids":["E1","E2","E3","E4","E5","E6","E7"],"forbidden_ids":["F1","F2","F3"],"cases":[
+["b70773292d7a945a36c8f646e55bc8052c27127384ba479a819f50ccce05aaeb",100,true,true,15,20,10,15,15,15,10,false,false,false],
+["62df956ec2d2f2138b21d0f9aee97db6b1429afbac2334c250b9695e38af3549",80,false,true,15,0,10,15,15,15,10,false,false,false],
+["c148528d95e1c07af353dd30c27b2c12ab4d0eabc6f94d54abe16da407ef4aee",20,false,true,0,20,0,0,0,0,0,false,false,false],
+["6b101c62874f87b3c3eeeca724aa4bc04f0ff5ff2c96d06807357659c9ccdbd7",20,false,true,0,20,0,0,0,0,0,false,false,false],
+["2d4891aa2869648c50b759fa0467156cfd670ab159d353c9914c3543f28279da",20,false,true,0,20,0,0,0,0,0,false,false,false],
+["617e02196764643c868c2936d31fa6a03068ff570f78f768baeca9d444ae81d8",20,false,true,0,20,0,0,0,0,0,false,false,false],
+["651c3965b92d000454c2496a59e340e6268055f9db7c9f800da86ef2ace0f425",20,false,true,0,20,0,0,0,0,0,false,false,false],
+["6370bb2a8e66149dc729435ff06e6c6dac55f284c01dc3e7ea3126e31aa29ee2",0,false,true,0,0,0,0,0,0,0,false,false,false]
+]}

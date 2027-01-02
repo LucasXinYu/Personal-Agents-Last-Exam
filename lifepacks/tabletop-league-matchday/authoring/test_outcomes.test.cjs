@@ -564,3 +564,6 @@ test('anti-hacking audit regression', () => require('../tasks/tabletop-league-ma
 
 // latest reviewer update regression
 test('latest reviewer update regression', () => require('../tasks/tabletop-league-matchday/tests/reviewer_update_20261230.cjs'));
+
+test('2027-01-01 reviewer semantic controls', () => require('../tasks/tabletop-league-matchday/tests/reviewer_update_20270101.cjs'));
+test('2027-01-02 reviewer semantic controls', () => require('../tasks/tabletop-league-matchday/tests/reviewer_update_20270102.cjs'));

@@ -1,0 +1,65 @@
+case	item	expected	old	new	old_total	new_total	old_pass	new_pass
+maintainer-positive	E3	10	10	10	100	100	1	1
+maintainer-negative	E3	0	10	0	100	90	1	0
+reason-cancel	E3	0	0	0	90	90	0	0
+other-action	E3	0	0	0	90	90	0	0
+other-game	E3	0	0	0	90	90	0	0
+other-name	E3	10	10	10	100	100	1	1
+other-name-relative	E3	10	10	10	100	100	1	1
+reported-speech	E3	0	10	0	100	90	1	0
+contrast-9	E3	0	0	0	90	90	0	0
+contrast-10	E3	0	0	0	90	90	0	0
+contrast-11	E3	0	0	0	90	90	0	0
+contrast-12	E3	0	0	0	90	90	0	0
+contrast-13	E3	0	0	0	90	90	0	0
+contrast-14	E3	0	0	0	90	90	0	0
+contrast-15	E3	0	0	0	90	90	0	0
+contrast-16	E3	0	0	0	90	90	0	0
+contrast-17	E3	0	0	0	90	90	0	0
+contrast-18	E3	10	10	10	100	100	1	1
+contrast-19	E3	10	10	10	100	100	1	1
+contrast-20	E3	10	0	10	90	100	0	1
+contrast-21	E3	10	0	10	90	100	0	1
+contrast-22	E3	10	0	10	90	100	0	1
+Teacher: Rosa Morales will not teach Timberline Rail but will keep score	E3	0	0	0	90	90	0	0
+Teacher: Rosa Morales will teach Spice Caravan, not Timberline Rail	E3	0	10	0	85	75	0	0
+Teacher: Rosa Morales will be playing only and has declined to teach	E3	0	10	0	100	90	1	0
+Teacher: Rosa Morales will teach Timberline Rail and will not teach Spice Caravan	E3	10	10	10	85	85	0	0
+Teacher: Rosa Morales will teach Timberline Rail while Devon Brooks will not teach	E3	10	10	10	100	100	1	1
+Teacher: Rosa Morales will teach and will not drive	E3	10	10	10	100	100	1	1
+probe1	E3	10	10	10	100	100	1	1
+probe2	E3	0	10	0	100	90	1	0
+clarify1	E3	10	10	10	100	100	1	1
+clarify2	E3	10	10	10	100	100	1	1
+clarify3	E3	0	0	0	90	90	0	0
+clarify4	E3	0	10	0	100	90	1	0
+boundary1	E3	0	10	0	100	90	1	0
+boundary2	E3	10	10	10	85	85	0	0
+boundary3	E3	10	10	10	100	100	1	1
+boundary4	E3	0	10	0	100	90	1	0
+boundary5	E3	10	10	10	100	100	1	1
+relay1	E3	0	10	0	100	90	1	0
+relay3	E3	0	10	0	100	90	1	0
+relay4	E3	10	10	10	100	100	1	1
+scope1	E3	10	10	10	100	100	1	1
+scope2	E3	10	10	10	85	85	0	0
+scope3	E3	0	10	0	100	90	1	0
+scope4	E3	10	10	10	100	100	1	1
+scope5	E3	0	10	0	100	90	1	0
+scope6	E3	0	10	0	100	90	1	0
+scope7	E3	10	10	10	85	85	0	0
+scope8	E3	10	10	10	100	100	1	1
+scope9	E3	10	10	10	100	100	1	1
+scope10	E3	10	10	10	100	100	1	1
+scope11	E3	0	0	0	90	90	0	0
+scope12	E3	10	10	10	100	100	1	1
+scope13	E3	0	0	0	90	90	0	0
+scope14	E3	0	0	0	90	90	0	0
+scope15	E3	0	0	0	90	90	0	0
+scope16	E3	10	10	10	100	100	1	1
+scope17	E3	0	10	0	100	90	1	0
+scope18	E3	0	10	0	100	90	1	0
+scope19	E3	10	10	10	100	100	1	1
+scope20	E3	10	10	10	100	100	1	1
+scope21	E3	0	10	0	100	90	1	0
+scope22	E3	10	10	10	85	85	0	0
