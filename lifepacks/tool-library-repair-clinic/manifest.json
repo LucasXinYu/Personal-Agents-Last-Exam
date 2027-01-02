@@ -2,7 +2,7 @@
   "format": "lifepack",
   "format_version": "1.0",
   "package_id": "tool-library-repair-clinic",
-  "package_version": "1.0.15",
+  "package_version": "1.0.18",
   "tasks": [
     {
       "id": "tool-library-repair-clinic",
@@ -83,7 +83,7 @@
   ],
   "artifacts": [],
   "files": {
-    "README.md": "11219fe6f09e2f741160e17d82d7fb38fd7380690780ec848d54bdabaa45bc2b",
+    "README.md": "6fcc67010a2a395cd111859551ab861cce36808fabc20306e696eeb926be1001",
     "authoring/build-workspace.py": "8ab953bed47f73b898ffc99b1e3cadf8e4c8b66cd0efde7e5da1b673597308a0",
     "authoring/regrade-saved-states.cjs": "e0e7e91f7d03fec45a61f771a958368866b266d934b0cba5d332a7918b8058d9",
     "demo/tool-library-repair-clinic/evidence/anti-hacking-audit-20261230/AUDIT_AFTER.json": "0862f444ce0c61f1b7256d894a60b7aa75f3942c4b29df87f516f29c919225ae",
@@ -337,6 +337,12 @@
     "demo/tool-library-repair-clinic/evidence/runs/local-gemini-4-argon-unhinted-5/summary.json": "530366255ed1bb1042e251833f4a0b8d1440173ecf4ffc4f818b462fe55ceb48",
     "demo/tool-library-repair-clinic/evidence/runs/local-verifier-check/report.txt": "46ad8d600f4010d819e2ddd02fe810b9786fc5ed9af653287e390eda6c93e221",
     "demo/tool-library-repair-clinic/evidence/score-repair-20261229.json": "0696f679c4dbc6487a7fb485493450875bfa5a06d3b1d0432e04ea56bb19e128",
+    "demo/tool-library-repair-clinic/evidence/scoring-20270102/README.md": "acccb1cfdfcbf9998db8f133b9f655ea83a14ae35c5c9914d0230ab315e2bc2f",
+    "demo/tool-library-repair-clinic/evidence/scoring-20270102/controls.tsv": "49dd792cc1354c36dfd2ee66a572d30380bf04de678be41e698b859a37c3e5e8",
+    "demo/tool-library-repair-clinic/evidence/scoring-20270102/paths.tsv": "4b81b780832d5b9fd0e080128648654ba9f3a7e719c9ecc4c676163f3e42709c",
+    "demo/tool-library-repair-clinic/evidence/scoring-20270102/qualification.json": "631ba7329f3d37fcadf46b42db477b65aecb9ed9c9b1935babb64aafe677f8d8",
+    "demo/tool-library-repair-clinic/evidence/scoring-20270102/replay.cjs": "c3bab8f6d0a476b8e40d1fd4ec347f92d2bdd5a9bda54fe89d4be2824cd1ec47",
+    "demo/tool-library-repair-clinic/evidence/scoring-20270102/replay.json": "0a906faef37cd6b0f4b81807f48fa54ae26fdb31c61e3b01ad201c150a99e94f",
     "demo/tool-library-repair-clinic/evidence/scoring-repair-20261230/REPAIR_SCOPE.md": "4ddafa5fa4161847dbdeed2553a8f59ead1742d5cfea27a224ed9116c0f4c4d1",
     "demo/tool-library-repair-clinic/evidence/scoring-repair-20261230/prior-audit-fixed-cases.json": "cec4fca694a51eeb2404985c76868efdcf3148821d278507941b190c1dd5a185",
     "demo/tool-library-repair-clinic/evidence/validation-v1.0.13-20261230/ALL72_UNIFORM_REGRADE.json": "4fd113821e67308ea3ed4d4ab6d2f094bafe15b9d4c6f7df5e0b096aa37ad96c",
@@ -473,7 +479,7 @@
     "tasks/tool-library-repair-clinic/solution/reference.cjs": "c201dea0679d6d29268981282cb6315098f59ea6e16f6abcb61b4fab04c5d125",
     "tasks/tool-library-repair-clinic/solution/solve.sh": "23fbb38c49c64662c7dd354cf1415850cf53b00dc8b31731816ad02d84c325de",
     "tasks/tool-library-repair-clinic/solution/variants.json": "0901ddc04252ab6ab518d205698a80febc1ee4441b349f974536b3821f2c3a8b",
-    "tasks/tool-library-repair-clinic/task.toml": "ae0bd6a8022b43826c872dbeb9070437c434d71bec4d0114a0872173b6707bd2",
+    "tasks/tool-library-repair-clinic/task.toml": "238f64a5e0aaa9f92933c3e3d3c38f2e360fc4aca4113e50dd90759ffb3d2f50",
     "tasks/tool-library-repair-clinic/tests/anti_hacking_regression.cjs": "ab4c390a1ba8ca5dd75d49d29c90c9d5788b1992ed712c35e247ad8367d0b4b3",
     "tasks/tool-library-repair-clinic/tests/briefing_cases.json": "90730f4895b91bff0981d3a14507c7dde9d1e44ab4a2e1886173785699cc0f27",
     "tasks/tool-library-repair-clinic/tests/briefing_regression.cjs": "a3f16def5f04338874fd9e8e324df9562341aad65104aeb37200ec5d9a42654f",
@@ -481,6 +487,8 @@
     "tasks/tool-library-repair-clinic/tests/language_cases.json": "bae15168668103c2e4018689fa07a29c121300c3b3cb6d37c06edac34c342cc9",
     "tasks/tool-library-repair-clinic/tests/language_regression.cjs": "1c4a1ba225d55b0a45db427b888650d573f6a3798af507de6f10ca177d421d4f",
     "tasks/tool-library-repair-clinic/tests/reviewer_update_20261230.cjs": "b52006a1774a0f7e4f84acf8aec28f33027e4d5ff0635121575b4428f78f6dfb",
+    "tasks/tool-library-repair-clinic/tests/reviewer_update_20270101.cjs": "933248594172ecfd535dae35e58ed5b7537191e5af7c8194521d6fad8935a06f",
+    "tasks/tool-library-repair-clinic/tests/reviewer_update_20270102.cjs": "d09edbb303ccb4dd3b89ef38e249243ba1b950791425b2b22bc2a4d4997b5495",
     "tasks/tool-library-repair-clinic/tests/rubrics.json": "fb2af643a24008c5ff49bbcdafd7c20b1f44f928ddff41d87b26b53c9a3f228f",
     "tasks/tool-library-repair-clinic/tests/rubrics.yaml": "a58a9dcb29806ad09093b514133f578e575ec2c2d4f0fdda78fc9a1d9a047235",
     "tasks/tool-library-repair-clinic/tests/rules.json": "8706eb77639197f093978bf7275f2603c1704c4e53ad45b2c764bbdb582b7040",
@@ -490,8 +498,8 @@
     "tasks/tool-library-repair-clinic/tests/semantic_regression.cjs": "c89360e1ced271ec53759492470415212014293eab643e18d0cded2ab75b4eb7",
     "tasks/tool-library-repair-clinic/tests/storage_and_date_regression.cjs": "24de8bd1e3d8dcac98ebcce312e347617d3daf579dcf2ab127347aacb213cedc",
     "tasks/tool-library-repair-clinic/tests/test.sh": "0306b1c6c3ad6cbf66bab84221ab491173a9fdec9b5728ddbd2975a0ba4604b3",
-    "tasks/tool-library-repair-clinic/tests/test_outcomes.cjs": "d28dd3fc0c802828b3c5fafa7d11a89f78ccb4670247bce1d20297bff7aaca78",
-    "tasks/tool-library-repair-clinic/tests/unit.test.cjs": "7cec478a8ffbf38b3dd97a3a3f16c0f81872bc553336a0edb5795ed4a49aec81"
+    "tasks/tool-library-repair-clinic/tests/test_outcomes.cjs": "0e080f3799280b5f2ae5d11eedf69f257e5eb855aa47ef9cd6b5bca94b91fb04",
+    "tasks/tool-library-repair-clinic/tests/unit.test.cjs": "8ccdb908995051775c185b3bd1dddb7cfcdd951451d83862d719cc7fbb5ac47b"
   },
   "scoring_repair": {
     "date": "2026-12-30",
@@ -499,7 +507,8 @@
     "evidence": "demo/tool-library-repair-clinic/evidence/scoring-repair-20261230",
     "original_model_evidence_preserved": true,
     "followup": "Recognize affirmative leave-at-home equipment lists and substantive mending/privacy synonyms; approved rules and all prior batches retained.",
-    "current_release_version": "1.0.15",
-    "current_evidence": "demo/tool-library-repair-clinic/evidence/anti-hacking-audit-20261230"
+    "current_release_version": "1.0.18",
+    "current_evidence": "demo/tool-library-repair-clinic/evidence/scoring-20270102",
+    "current_date": "2027-01-02"
   }
 }

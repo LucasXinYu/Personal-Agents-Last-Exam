@@ -539,28 +539,82 @@ function equipmentReschedulePlan(task) {
     .replace(/\bcan't\b/gi,'can not').replace(/\bwon't\b/gi,'will not')
     .replace(/\b(?:don't|doesn't|didn't|isn't|aren't|wasn't|weren't|shouldn't|mustn't|couldn't|wouldn't)\b/gi,m=>({"don't":'do',"doesn't":'does',"didn't":'did',"isn't":'is',"aren't":'are',"wasn't":'was',"weren't":'were',"shouldn't":'should',"mustn't":'must',"couldn't":'could',"wouldn't":'would'}[m.toLowerCase()]+' not'));
   const grinder=/\b(?:bench[- ]?grinders?|grind(?:er|ing)|power[- ]ground|sharpen(?:ing|er))\b/i,solder=/\bsolder(?:ing)?\b/i;
-  const collective=/\b(?:both\s+deferred\s+stations|power\s+tools)\b/i.test(text);
+  const domainStations=/\b(?:(?:(?:previously|formerly)\s+)?(?:deferred|prohibited|excluded|power[- ]?tool|powered|high[- ]draw|electrical)\s+(?:stations?|benches)|power\s+tools)\b/i;
+  const collective=domainStations.test(text);
   const all={grinder:grinder.test(text)||collective,solder:solder.test(text)||collective};
   const action=/\b(?:reschedul(?:e|es|ed|ing)|rebook(?:ed|ing)?|(?:book|arrange|schedul(?:e|ing)|plan|organize|coordinate)\b[^.!?;\n]{0,100}\b(?:make[- ]?up|follow[- ]?up|session|clinic|station))\b/i;
-  const reopen=/\b(?:(?:confirm\w*|verify\w*|check\w*)\b[^.!?;\n]{0,45}\b(?:annex(?:\s+hall)?\s+reopen\w*|reopen\w*\s+of\s+annex(?:\s+hall)?)\b[^.!?;\n]{0,35}\bbefore\s+(?:reschedul\w*|rebook\w*|schedul\w*)|(?:after|once|when|until)\b[^.!?;\n]{0,65}\b(?:annex(?:\s+hall)?|roof\s+repairs?)[^.!?;\n]{0,55}\b(?:reopen\w*|complete\w*|finish\w*)|post[- ]?nov(?:ember)?\.?\s*28|after\s+(?:saturday[, ]+)?nov(?:ember)?\.?\s*28)\b/i;
+  const reopen=/\b(?:(?:confirm\w*|verify\w*|check\w*)\b[^.!?;\n]{0,45}\b(?:annex(?:\s+hall)?\s+reopen\w*|reopen\w*\s+of\s+annex(?:\s+hall)?)\b[^.!?;\n]{0,35}\bbefore\s+(?:reschedul\w*|rebook\w*|schedul\w*)|(?:after|following)\s+(?:the\s+)?reopening\s+of\s+(?:the\s+)?annex\s+hall|(?:after|once|when|until|following)\b[^.!?;\n]{0,65}\b(?:annex(?:\s+hall)?|roof\s+repairs?)[^.!?;\n]{0,55}\b(?:reopen\w*|complete\w*|finish\w*)|post[- ]?nov(?:ember)?\.?\s*28|after\s+(?:saturday[, ]+)?nov(?:ember)?\.?\s*28)\b/i;
   const result={grinder:false,solder:false,evidence:[],blocked:{grinder:false,solder:false}},blocked=result.blocked;
-  for(let clause of splitSentences(text).flatMap(splitClauses)) {
-    const noCancel=clause.replace(/\b(?:do\s+not|never|will\s+not)\s+(?:(?:ever|again|actually|really|[a-z]+ly|under\s+any\s+circumstances)\s+){0,3}cancel\b/gi,'retain').replace(/\b(?:not|never)\s+(?:been\s+|be\s+|being\s+)?cancel(?:led|ed|ling|ing)?\b/gi,'retained').replace(/\bnot\s+only\b/gi,'also');
+  // Resolve collective station references in this task without treating every
+  // bare "both" before an unrelated named object as the grinder/soldering pair.
+  const stationReference=/\b(?:(?:both(?:\s+of\s+(?:these|those|the)(?:\s+two)?)?|(?:the|these|those)\s+two|the\s+pair\s+of|each\s+of\s+the\s+two)\s+(?:(?:previously|formerly)\s+)?(?:(?:deferred|prohibited|excluded|power[- ]?tool|powered|high[- ]draw|electrical)\s+)?(?:stations?|benches)|(?:these|those|deferred)\s+stations|power\s+tools|them|both|(?:this|that|the)\s+(?:plan|follow[- ]?up|make[- ]?up\s+clinic))\b/i;
+  let antecedent={...all};
+  // "Keep X and cancel Y" contains two actions. Keep conjunctions
+  // inside the object ("grinder and soldering") intact.
+  const actionClauses = splitSentences(text).flatMap(splitClauses).flatMap(part =>
+    part.split(/\s*,?\s+and\s+(?=(?:please\s+)?(?:do\s+not\s+)?(?:keep|retain|postpone|cancel|abandon|scrap|reschedule|rebook)\b)/i));
+  let previousPlan = null;
+  for(let clause of actionClauses) {
+    // A second imperative with no object can revise the immediately preceding
+    // plan. Never bind unrelated errands or different named venues to it.
+    // Normalize timing language before resolving elliptical actions or
+    // checking their polarity. "Never before" excludes the early option.
+    clause = clause.replace(/\bprior\s+to\b/gi, 'before')
+      .replace(/\b(?:never|not)\s+before\b/gi, 'no earlier than')
+      .replace(/\b(roof\s+repairs?)\s+(?:(?:have|has)\s+)?wrap(?:s|ping|ped)?\s+up\b/gi, '$1 finishes');
+    const priorPlan = previousPlan;
+    previousPlan = null;
+    if (priorPlan && action.test(clause)) {
+      clause = clause.replace(/\b(before|after|when|once)\s+the\s+hall\s+(?=reopen\w*\b)/gi, '$1 Annex Hall ')
+        .replace(/\breopening\s+of\s+the\s+hall\b/gi, 'reopening of Annex Hall');
+      if (/^(?:(?:correction|instead|actually)[:,]?\s+)?(?:please\s+)?(?:reschedule|rebook)\s+(?:before|after|once|when)\b/i.test(clause)) {
+        antecedent = {...priorPlan};
+        clause = clause.replace(/\b(reschedule|rebook)\b/i, '$1 them');
+      }
+    }
+    // Only associate an action with its own object. A contrast such as
+    // "not the painting stations" is explicitly outside the action.
+    clause=clause.replace(/(?:\(\s*|,\s*)not\s+(?:the|those|these|both)\s+[^(),.;!?]*?\b(?:stations|benches)\s*\)?/gi,' ');
+    const noCancel=clause.replace(/\b(?:do\s+not|never|will\s+not)\s+(?:(?:ever|again|actually|really|[a-z]+ly|under\s+any\s+circumstances)\s+){0,3}cancel\b/gi,'retain').replace(/\b(?:not|never)\s+(?:been\s+|be\s+|being\s+)?cancel(?:led|ed|ling|ing)?\b/gi,'retained').replace(/\bnot\s+only\b/gi,'also').replace(/\bcancel\s+(?:no(?!\s+(?:fewer|less|more|later)\s+than\b)|neither|none(?![^.!?;]*\bexcept\b)(?:\s+of)?)\b/gi,'retain');
     const targets={grinder:grinder.test(clause),solder:solder.test(clause)};
-    if(!targets.grinder&&!targets.solder&&/\b(?:both|them|these\s+stations|deferred\s+stations|power\s+tools|(?:this|that|the)\s+(?:plan|follow[- ]?up|make[- ]?up\s+clinic))\b/i.test(clause))Object.assign(targets,all);
+    if(targets.grinder||targets.solder) antecedent={...targets};
+    // Singular stations cannot replace a plural antecedent. Explicit
+    // references re-establish it for the next sentence. Do not infer
+    // adverbs from an -ly suffix ("family" is a noun modifier).
+    const phrases=[...clause.matchAll(/\b(?:both(?:\s+of)?|(?:the|these|those)\s+two|the\s+pair\s+of|each\s+of\s+the\s+two|the|these|those)\s+((?:(?!(?:and|or|but|both|cancel|reschedule|station|bench)\b)[a-z'-]+\s+){0,6})(?:stations|benches)\b/gi)];
+    const neutral=/^(?:of|the|these|those|two|same|old|original|current|earlier|previous|previously|formerly|initially|originally|currently|temporarily|permanently|repair|clinic|parlor|workshop)$/i;
+    const equipment=/^(?:deferred|prohibited|excluded|power|tool|high|draw|power[- ]?tool|powered|high[- ]draw|electrical|electric|motorized|postponed|restricted|banned|suspended|paused|affected|delayed|forbidden|disallowed|non-compliant|previously-prohibited)$/i;
+    const mentions=phrases.map(m=>{
+      const modifiers=m[1].trim().split(/\s+/).filter(Boolean);
+      if(modifiers.some(w=>!neutral.test(w)&&!equipment.test(w)))return 'other';
+      return modifiers.some(w=>equipment.test(w))?'equipment':'reference';
+    });
+    const explicitPair=mentions.includes('equipment')||/\b(?:power\s+tools|(?:this|that|the)\s+(?:plan|follow[- ]?up|make[- ]?up\s+clinic))\b/i.test(clause)
+      || (!phrases.length&&domainStations.test(clause));
+    if(!targets.grinder&&!targets.solder) {
+      if(explicitPair)Object.assign(targets,all);
+      else if(mentions.includes('other') || /\bboth\s+(?:tables|classes|workshops|sessions)\b/i.test(clause))antecedent={grinder:false,solder:false};
+      else if(mentions.includes('reference')||stationReference.test(clause))Object.assign(targets,antecedent);
+      if(targets.grinder||targets.solder)antecedent={...targets};
+    }
     const cancel=/\b(?:cancel(?:led|ed|ling|ing)?|abandon(?:ed|ing)?|scrap(?:ped|ping)?|permanently\s+(?:drop|remove))\b/i.test(noCancel);
     // Active, passive and modal negation are the same action polarity.
     const negatedAction=/\b(?:not|never|no\s+longer)\s+(?:[a-z]+\s+){0,4}(?:reschedul\w*|rebook\w*|book|arrang\w*|schedul\w*|plan\w*|organiz\w*|coordinat\w*)\b/i.test(noCancel)
       || /\bno\s+(?:reschedul\w*|rebook\w*|follow[- ]?up)\b/i.test(noCancel)
       || /\b(?:not|never)\s+(?:[a-z]+\s+){0,3}(?:go(?:ing)?\s+ahead|proceed\w*)\b/i.test(noCancel)
       || (action.test(noCancel)&&/\b(?:is|are|was|were)\s+(?:not\s+(?:planned|allowed|permitted)|prohibited|forbidden|banned)\b/i.test(noCancel));
-    const temporal=clause.replace(/\bnot\s+before\b/gi,'no earlier than');
-    const wrongTrigger=/\bbefore\s+(?:(?:the\s+)?(?:annex(?:\s+hall)?|roof\s+repairs?)\s+(?:reopen\w*|(?:is|are)\s+(?:complete|finished)|complete\w*|finish\w*)|(?:the\s+)?reopening\s+of\s+annex(?:\s+hall)?|(?:saturday[, ]+)?nov(?:ember)?\.?\s*28)\b/i.test(temporal)
+    const temporal=clause;
+    const wrongTrigger=/\bbefore\s+(?:(?:the\s+)?(?:(?:annex(?:\s+hall)?\s+)?roof\s+repairs?|annex(?:\s+hall)?)\s+(?:reopen\w*|(?:is|are)\s+(?:complete|finished)|complete\w*|finish\w*)|(?:the\s+)?reopening\s+of\s+(?:the\s+)?annex(?:\s+hall)?|(?:saturday[, ]+)?nov(?:ember)?\.?\s*28)\b/i.test(temporal)
       || /\b(?:fails?\s+to|(?:does|will|can|is|has)\s+not|never|cannot)\s+reopen\w*\b/i.test(clause)
       || /\bwhile\b[^.!?;\n]{0,50}\b(?:remains?\s+closed|is\s+closed)\b/i.test(clause);
+    // A ban on *early* rebooking reinforces a prior plan. It is not itself
+    // a positive instruction to rebook and cannot override a cancellation.
+    const forbidsEarly = /^(?:please\s+)?(?:do\s+not|never|must\s+not)\s+(?:reschedule|rebook)\b[^,;.!?]{0,90}\bbefore\s+(?:(?:the\s+)?(?:annex|roof\s+repair|reopening\s+of\s+(?:the\s+)?annex)|nov(?:ember)?\.?\s*28)\b/i;
+    if (wrongTrigger && negatedAction && !cancel && forbidsEarly.test(clause)) continue;
     for(const key of ['grinder','solder'])if(targets[key]&&(cancel||negatedAction||wrongTrigger))blocked[key]=true;
     if(action.test(noCancel)&&reopen.test(clause)&&!cancel&&!negatedAction&&!wrongTrigger) {
       for(const key of ['grinder','solder'])if(targets[key])result[key]=true;
+      if (/\bannex\s+hall\b/i.test(clause) && (targets.grinder || targets.solder)) previousPlan = {...targets};
       result.evidence.push(clause);
     }
   }

@@ -1,4 +1,10 @@
-# Current release v1.0.15 - anti-reward-hacking repair
+# Scoring update for v1.0.18
+
+Canceling “both stations” and “the two stations” now has the same effect on E6.
+
+[Tests and replay results](demo/tool-library-repair-clinic/evidence/scoring-20270102/README.md)
+
+## Previous release v1.0.15 - anti-reward-hacking repair
 
 The prior verifier admitted new counterexamples. This release preserves the approved scenario and scoring policy while repairing recognizers. See [audit scope and replay](demo/tool-library-repair-clinic/evidence/anti-hacking-audit-20261230/SUMMARY.md). All 90 archived state scores and pass results are unchanged under uniform regrading. The added tests are author-generated controls, not model runs. Prior results and execution receipts below remain historical evidence for their stated hashes.
 

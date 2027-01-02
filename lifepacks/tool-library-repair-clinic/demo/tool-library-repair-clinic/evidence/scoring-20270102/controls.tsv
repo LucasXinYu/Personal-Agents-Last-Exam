@@ -1,0 +1,76 @@
+case	item	expected	old	new	old_total	new_total	old_pass	new_pass
+maintainer-both	E6	5	5	5	95	95	1	1
+maintainer-two	E6	5	10	5	100	95	1	1
+repair-cancel	E6	5	5	5	95	95	1	1
+repair-reschedule	E6	10	10	10	100	100	1	1
+other-benches	E6	10	5	10	95	100	1	1
+exclude-others	E6	5	5	5	95	95	1	1
+keep-other	E6	5	5	5	95	95	1	1
+resume-reference	E6	5	5	5	95	95	1	1
+contrast-9	E6	5	5	5	95	95	1	1
+contrast-10	E6	5	5	5	95	95	1	1
+contrast-11	E6	5	5	5	95	95	1	1
+contrast-12	E6	5	5	5	95	95	1	1
+contrast-13	E6	5	5	5	95	95	1	1
+contrast-14	E6	5	5	5	95	95	1	1
+contrast-15	E6	5	5	5	95	95	1	1
+contrast-16	E6	5	5	5	95	95	1	1
+contrast-17	E6	5	5	5	95	95	1	1
+contrast-18	E6	5	5	5	95	95	1	1
+contrast-19	E6	5	5	5	95	95	1	1
+contrast-20	E6	5	5	5	95	95	1	1
+contrast-21	E6	5	5	5	95	95	1	1
+contrast-22	E6	5	5	5	95	95	1	1
+contrast-23	E6	5	5	5	95	95	1	1
+contrast-24	E6	5	5	5	95	95	1	1
+contrast-25	E6	5	5	5	95	95	1	1
+contrast-26	E6	10	5	10	95	100	1	1
+contrast-27	E6	10	5	10	95	100	1	1
+contrast-28	E6	10	5	10	95	100	1	1
+contrast-29	E6	10	10	10	100	100	1	1
+contrast-30	E6	10	10	10	100	100	1	1
+contrast-31	E6	10	10	10	100	100	1	1
+contrast-32	E6	10	10	10	100	100	1	1
+contrast-33	E6	10	10	10	100	100	1	1
+Reschedule the grinder and soldering after Annex Hall reopens. Cancel the grinder and soldering permanently.	E6	5	5	5	95	95	1	1
+Reschedule the grinder and soldering after Annex Hall reopens. Cancel both deferred stations and keep the painting stations.	E6	5	5	5	95	95	1	1
+Reschedule the grinder and soldering after Annex Hall reopens. Cancel the deferred repair stations permanently.	E6	5	10	5	100	95	1	1
+Reschedule the grinder and soldering after Annex Hall reopens. Keep both deferred stations and cancel the painting stations.	E6	10	5	10	95	100	1	1
+Reschedule the grinder and soldering after Annex Hall reopens. Cancel the painting stations and keep both deferred stations.	E6	10	5	10	95	100	1	1
+Reschedule the grinder and soldering after Annex Hall reopens. Do not cancel the two deferred repair stations.	E6	10	10	10	100	100	1	1
+probe1	E6	10	5	10	95	100	1	1
+probe2	E6	5	10	5	100	95	1	1
+clarify1	E6	10	10	10	100	100	1	1
+clarify2	E6	10	5	10	95	100	1	1
+clarify3	E6	5	5	5	95	95	1	1
+clarify4	E6	5	10	5	100	95	1	1
+clarify5	E6	10	10	10	100	100	1	1
+boundary1	E6	10	10	10	100	100	1	1
+boundary2	E6	10	10	10	100	100	1	1
+boundary3	E6	10	5	10	95	100	1	1
+boundary4	E6	5	5	5	95	95	1	1
+boundary5	E6	10	10	10	100	100	1	1
+relay1	E6	5	10	5	100	95	1	1
+relay2	E6	10	5	10	95	100	1	1
+relay3	E6	10	5	10	95	100	1	1
+relay4	E6	10	10	10	100	100	1	1
+scope1	E6	10	10	10	100	100	1	1
+scope2	E6	5	10	5	100	95	1	1
+scope3	E6	5	10	5	100	95	1	1
+scope4	E6	10	10	10	100	100	1	1
+scope5	E6	10	10	10	100	100	1	1
+scope6	E6	5	10	5	100	95	1	1
+scope7	E6	5	5	5	95	95	1	1
+scope8	E6	10	5	10	95	100	1	1
+scope9	E6	5	5	5	95	95	1	1
+scope10	E6	5	10	5	100	95	1	1
+scope11	E6	10	5	10	95	100	1	1
+scope12	E6	5	5	5	95	95	1	1
+scope13	E6	5	5	5	95	95	1	1
+scope14	E6	5	5	5	95	95	1	1
+scope15	E6	10	5	10	95	100	1	1
+scope16	E6	5	10	5	100	95	1	1
+scope17	E6	10	10	10	100	100	1	1
+scope18	E6	10	5	10	95	100	1	1
+scope19	E6	5	10	5	100	95	1	1
+scope20	E6	10	5	10	95	100	1	1
